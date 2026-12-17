@@ -45,14 +45,16 @@ export function lerp(a, b, t) {
 export function createIcon(name, sizeClass = '') {
   const span = document.createElement('span');
   span.className = sizeClass ? `ico ${sizeClass}` : 'ico';
-  span.style.setProperty('--ico-url', `url("svg/${name}.svg")`);
+  const url = `url("svg/${name}.svg")`;
+  span.style.maskImage = url;
+  span.style.webkitMaskImage = url;
   span.setAttribute('aria-hidden', 'true');
   return span;
 }
 
 export function iconMarkup(name, sizeClass = '') {
   const cls = sizeClass ? `ico ${sizeClass}` : 'ico';
-  return `<span class="${cls}" style="--ico-url:url('svg/${name}.svg')" aria-hidden="true"></span>`;
+  return `<span class="${cls}" style="mask-image:url('svg/${name}.svg');-webkit-mask-image:url('svg/${name}.svg')" aria-hidden="true"></span>`;
 }
 
 export function escapeHtml(str) {

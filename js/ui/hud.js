@@ -26,7 +26,8 @@ export class HudController {
     } else {
       const coarse = window.matchMedia('(pointer: coarse)').matches;
       const portrait = window.innerHeight > window.innerWidth;
-      tz.classList.toggle('off', !(coarse && portrait));
+      const narrow = window.innerWidth <= 640;
+      tz.classList.toggle('off', !((coarse || narrow) && portrait));
     }
   }
 

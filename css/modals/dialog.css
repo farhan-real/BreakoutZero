@@ -81,6 +81,10 @@ dialog.m3dialog::backdrop {
   min-block-size: 0;
 }
 
+.dlgbody > * {
+  flex-shrink: 0;
+}
+
 .dlgfoot {
   display: flex;
   flex-wrap: wrap;

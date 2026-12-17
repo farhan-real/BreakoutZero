@@ -33,6 +33,8 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.9rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition:
     background-color var(--dur-fast) var(--ease-standard),
     border-radius var(--dur-fast) var(--ease-spring),

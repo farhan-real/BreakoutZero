@@ -88,11 +88,9 @@ button:disabled {
   inline-size: var(--ico-size, 20px);
   block-size: var(--ico-size, 20px);
   background-color: currentColor;
-  mask-image: var(--ico-url);
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: contain;
-  -webkit-mask-image: var(--ico-url);
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
   -webkit-mask-size: contain;
