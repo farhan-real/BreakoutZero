@@ -1,0 +1,28 @@
+{
+  "name": "Breakout Zero",
+  "short_name": "Breakout Zero",
+  "description": "Zero-dependency roguelite brick breaker PWA with Material 3 Expressive visuals, 84 upgrades, 64 levels, and a level creator.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["games", "arcade"],
+  "icons": [
+    {
+      "src": "svg/appicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "svg/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

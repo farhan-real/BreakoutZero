@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Breakout Zero is a zero-dependency, offline roguelite brick breaker PWA with Material 3 Expressive visuals, 84 upgrades, 64 levels, and a JSON level creator.">
+  <title>Breakout Zero</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="svg/appicon.svg">
+  <link rel="apple-touch-icon" href="svg/appicon.svg">
+
+  <link rel="stylesheet" href="css/core/tokens.css">
+  <link rel="stylesheet" href="css/core/themes.css">
+  <link rel="stylesheet" href="css/core/reset.css">
+  <link rel="stylesheet" href="css/core/layout.css">
+  <link rel="stylesheet" href="css/core/motion.css">
+
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/controls.css">
+  <link rel="stylesheet" href="css/components/badges.css">
+  <link rel="stylesheet" href="css/components/toasts.css">
+
+  <link rel="stylesheet" href="css/hud/topbar.css">
+  <link rel="stylesheet" href="css/hud/telemetry.css">
+  <link rel="stylesheet" href="css/hud/touchpad.css">
+  <link rel="stylesheet" href="css/hud/overlay.css">
+
+  <link rel="stylesheet" href="css/modals/dialog.css">
+  <link rel="stylesheet" href="css/modals/shop.css">
+  <link rel="stylesheet" href="css/modals/codex.css">
+  <link rel="stylesheet" href="css/modals/settings.css">
+  <link rel="stylesheet" href="css/modals/history.css">
+
+  <link rel="stylesheet" href="css/editor/workspace.css">
+  <link rel="stylesheet" href="css/editor/grid.css">
+  <link rel="stylesheet" href="css/editor/palette.css">
+  <link rel="stylesheet" href="css/editor/share.css">
+</head>
+<body>
+  <div class="appshell" id="appshell">
+    <header class="hudbar" aria-label="Game status and actions">
+      <div class="hudgroup">
+        <button type="button" class="hudpill" id="btnmenu" aria-label="Open main menu">
+          <span class="ico" style="--ico-url:url('svg/menu.svg')" aria-hidden="true"></span>
+          <span class="hudlevel" id="hudlevel">Lv 1 of 7</span>
+        </button>
+        <button type="button" class="btn ghost icononly sm" id="btnpause" aria-label="Pause game">
+          <span class="ico sm" style="--ico-url:url('svg/pause.svg')" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="hudgroup">
+        <button type="button" class="hudpill hudcombo" id="btncombo" aria-label="View active build and combo">
+          <span class="ico sm" style="--ico-url:url('svg/flame.svg')" aria-hidden="true"></span>
+          <span class="tabular" id="hudcomboval">x1</span>
+        </button>
+        <button type="button" class="hudpill hudscore" id="btnscore" aria-label="Inspect score and upgrades">
+          <span class="ico sm" style="--ico-url:url('svg/coin.svg')" aria-hidden="true"></span>
+          <span class="val" id="hudscoreval">0</span>
+        </button>
+        <button type="button" class="btn ghost icononly sm" id="btnbot" aria-label="Toggle auto-play bot" title="Auto-Play Bot">
+          <span class="ico sm" style="--ico-url:url('svg/bot.svg')" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn ghost icononly sm" id="btnfull" aria-label="Toggle fullscreen" title="Fullscreen">
+          <span class="ico sm" style="--ico-url:url('svg/fullscreen.svg')" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stagewrap" id="stagewrap">
+      <h1 class="visuallyhidden">Breakout Zero Playfield</h1>
+      <canvas id="gamecanvas" aria-label="Breakout Zero interactive game arena"></canvas>
+
+      <div class="telemetrybar" id="telemetrybar" aria-live="off"></div>
+      <div class="activeperksrail" id="activeperksrail" aria-hidden="true"></div>
+
+      <div class="stageprompt hidden" id="stageprompt">
+        <span class="ico sm" style="--ico-url:url('svg/play.svg')" aria-hidden="true"></span>
+        <span>Tap, click, or press Space to launch</span>
+      </div>
+
+      <div class="countdownring hidden" id="countdownring" aria-live="polite">3</div>
+
+      <div class="previewbanner hidden" id="previewbanner">
+        <button type="button" class="btn primary sm" id="btnexitpreview">
+          <span class="ico sm" style="--ico-url:url('svg/arrowleft.svg')" aria-hidden="true"></span>
+          <span>Return</span>
+        </button>
+      </div>
+    </main>
+
+    <div class="touchzone" id="touchzone" aria-label="Touch paddle control zone">
+      <div class="touchtrack">
+        <span>Slide thumb to steer</span>
+        <div class="touchthumb" id="touchthumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="m3dialog" id="maindialog" aria-labelledby="dlgheading"></dialog>
+  <div class="toastregion" id="toastregion" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
