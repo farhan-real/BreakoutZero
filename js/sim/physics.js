@@ -141,23 +141,30 @@ export function stepSimulation(run, rawDt, inputX, settings, sound) {
     ball.trail.push({ x: ball.x, y: ball.y });
     if (ball.trail.length > 36) ball.trail.shift();
 
-    if (ball.y - ball.r > ARENA_H + 0.02) {
+    const outBottom = ball.y - ball.r > ARENA_H + 0.02;
+    const outVoid = ball.x < -0.14 || ball.x > 1.14 || ball.y < -0.14;
+    if (outBottom || outVoid) {
       if (run.balls.length === 1 && run.lives > 0) {
         run.lives--;
-        ball.y = ARENA_H - 0.04;
-        ball.vy = -Math.abs(ball.vy);
+        if (outVoid) {
+          ball.x = pad.x;
+          ball.y = pad.y - pad.h - ball.r - 0.01;
+        } else {
+          ball.y = ARENA_H - 0.04;
+        }
+        ball.vy = -Math.abs(ball.vy || ball.speed);
         normalizeBallSpeed(ball, ball.speed);
-        sound?.lifeSave();
+        sound?.lifeSave(ball.x);
         addShake(run, settings, 0.012);
         triggerHaptic(settings, 20);
-        spawnShockwave(run, ball.x, ARENA_H - 0.02, 0.22, '#7de3ad', 0.36);
+        spawnShockwave(run, ball.x, ball.y, 0.22, '#7de3ad', 0.36);
         if (p.sacrifice) addCombo(run, 20 * p.sacrifice, ball.x, ARENA_H - 0.1, settings, sound);
       } else {
         run.balls.splice(bi, 1);
         run.stats.ballsLost++;
-        spawnBurst(run, settings, ball.x, ARENA_H - 0.02, '#ff8a96', 10, 0.4);
-        if (p.sacrifice && run.balls.length > 0) addCombo(run, 20 * p.sacrifice, ball.x, ARENA_H - 0.1, settings, sound);
-        if (p.happyfamily && run.balls.length > 0) resetCombo(run, ball.x, ARENA_H - 0.1, 'ball lost', settings, sound);
+        spawnBurst(run, settings, clamp(ball.x, 0.04, 0.96), clamp(ball.y, 0.04, ARENA_H - 0.02), '#ff8a96', 10, 0.4);
+        if (p.sacrifice && run.balls.length > 0) addCombo(run, 20 * p.sacrifice, pad.x, ARENA_H - 0.1, settings, sound);
+        if (p.happyfamily && run.balls.length > 0) resetCombo(run, pad.x, ARENA_H - 0.1, 'ball lost', settings, sound);
       }
     }
   }

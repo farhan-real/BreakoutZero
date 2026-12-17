@@ -23,7 +23,6 @@ export function createEffectPools() {
     shockwaves: [],
     popups: [],
     beams: [],
-    missTrails: [],
     flashes: [],
     lasers: []
   };
@@ -34,7 +33,6 @@ export function clearEffectPools(pools) {
   pools.shockwaves.length = 0;
   pools.popups.length = 0;
   pools.beams.length = 0;
-  pools.missTrails.length = 0;
   pools.flashes.length = 0;
   pools.lasers.length = 0;
 }
@@ -104,10 +102,5 @@ export function stepEffectPools(pools, dt) {
   for (let b = pools.beams.length - 1; b >= 0; b--) {
     pools.beams[b].age += dt;
     if (pools.beams[b].age >= pools.beams[b].dur) pools.beams.splice(b, 1);
-  }
-
-  for (let m = pools.missTrails.length - 1; m >= 0; m--) {
-    pools.missTrails[m].age += dt;
-    if (pools.missTrails[m].age >= pools.missTrails[m].dur) pools.missTrails.splice(m, 1);
   }
 }

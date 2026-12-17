@@ -52,6 +52,7 @@ export function createRun(options) {
     startedAt: Date.now(),
     starterPerkId: chosenStarter,
     perks,
+    offersCount: {},
     queue,
     levelIndex: 0,
     score: 0,
@@ -155,10 +156,10 @@ export function setupLevel(run, index, delayedStart = false) {
   run.paddle.hitBounce = 0;
 
   const ballCount = 1 + (p.multiball || 0);
-  const ballR = Math.min(0.042, 0.0175 * (1 + (p.biggerball || 0) * 0.22));
+  const ballR = Math.min(0.044, 0.02 * (1 + (p.biggerball || 0) * 0.22));
   const slowFactor = Math.pow(0.88, p.slowball || 0);
-  const baseSpeed = (0.86 + index * 0.045) * slowFactor;
-  run.maxBallSpeed = (1.42 + index * 0.045) * slowFactor;
+  const baseSpeed = (1.14 + index * 0.05) * slowFactor;
+  run.maxBallSpeed = (1.65 + index * 0.05) * slowFactor;
 
   /* Start ball with a color present in the level for color perks */
   let startColor = '#ffffff';
@@ -190,7 +191,7 @@ export function setupLevel(run, index, delayedStart = false) {
       colorPierceLeft: (p.piercecolor || 0) * 3,
       homingLeft: (p.brickmagnet || 0) * 3,
       softBrushLeft: p.softbrush || 0,
-      sapperReady: Boolean(p.sapper),
+      sapperLeft: p.sapper || 0,
       trail: []
     });
   }
@@ -205,6 +206,7 @@ export function serializeAutosave(run) {
     rerolls: run.rerolls,
     starterPerkId: run.starterPerkId,
     perks: { ...run.perks },
+    offersCount: { ...(run.offersCount || {}) },
     queueIds: run.queue.map((l) => l.id),
     stats: { ...run.stats },
     startedAt: run.startedAt

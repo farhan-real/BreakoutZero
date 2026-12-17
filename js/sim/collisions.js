@@ -47,7 +47,7 @@ export function resolveWallCollisions(run, ball, settings, sound) {
   const p = run.perks;
   const r = ball.r;
 
-  if (ball.x - r <= 0) {
+  if (ball.x - r <= 0 && (p.leftlava || 0) < 2) {
     if (p.wrapwalls) {
       spawnImplosionBurst(run, settings, r, ball.y, '#6262ea', 6);
       ball.x = 1 - r - 0.002;
@@ -62,7 +62,7 @@ export function resolveWallCollisions(run, ball, settings, sound) {
       if (p.leftlava) resetCombo(run, 0.06, ball.y, 'left wall', settings, sound);
       if (p.trampoline) addCombo(run, -p.trampoline, 0.06, ball.y, settings, sound);
     }
-  } else if (ball.x + r >= 1) {
+  } else if (ball.x + r >= 1 && (p.rightlava || 0) < 2) {
     if (p.wrapwalls) {
       spawnImplosionBurst(run, settings, 1 - r, ball.y, '#6262ea', 6);
       ball.x = r + 0.002;
@@ -79,7 +79,7 @@ export function resolveWallCollisions(run, ball, settings, sound) {
     }
   }
 
-  if (ball.y - r <= 0) {
+  if (ball.y - r <= 0 && (p.skylava || 0) < 2) {
     ball.hitTopThisVolley = true;
     if (p.wraptop) {
       spawnImplosionBurst(run, settings, ball.x, r, '#6262ea', 6);
@@ -104,6 +104,8 @@ export function resolvePaddleCollision(run, ball, settings, sound) {
   const pad = run.paddle;
   const p = run.perks;
   if (ball.vy <= 0) return;
+  /* Passive income Lv 2+: moving makes the paddle immaterial to balls too */
+  if (p.passiveincome >= 2 && Math.abs(pad.vx) > 0.36) return;
 
   const top = pad.y - pad.h * 0.5;
   const bot = pad.y + pad.h * 0.5;
@@ -147,7 +149,7 @@ export function resolvePaddleCollision(run, ball, settings, sound) {
   ball.colorPierceLeft = (p.piercecolor || 0) * 3;
   ball.homingLeft = (p.brickmagnet || 0) * 3;
   ball.softBrushLeft = p.softbrush || 0;
-  ball.sapperReady = Boolean(p.sapper);
+  ball.sapperLeft = p.sapper || 0;
 
   pad.hitBounce = 1;
   sound?.paddleHit(ball.x);
@@ -174,7 +176,11 @@ export function resolveBrickCollisions(run, ball, settings, sound) {
   const hitSide = horizontal ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'top' : 'bottom');
 
   const abovePaddle = Math.abs(cx - run.paddle.x) <= run.paddle.w * 0.55;
+  /* Soft touch Lv 2+: ball passes straight through bricks outside paddle column */
+  if (p.softtouch >= 2 && !abovePaddle) return;
+
   let dmg = 1;
+  if (p.softtouch === 1 && !abovePaddle) dmg = 0;
   if (p.opportunity && abovePaddle) dmg += p.opportunity;
   if (p.piercetop && hitSide === 'top') {
     dmg += p.piercetop;

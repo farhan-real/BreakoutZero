@@ -65,15 +65,20 @@ export function stepSpecials(run, dt, settings, sound) {
     }
   }
 
-  /* Pulse Turrets (laserpaddle) */
+  /* Side lasers: Lv 1 twin bolts, Lv 2 faster + pierce 2 bricks, Lv 3+ center heavy bolt */
   if (p.laserpaddle && run.launched) {
+    const rate = p.laserpaddle >= 2 ? 0.32 : 0.42;
     run.laserCharge += Math.abs(run.paddle.vx) * dt * (1.2 + p.laserpaddle * 0.7);
-    if (run.laserCharge >= 0.42) {
+    if (run.laserCharge >= rate) {
       run.laserCharge = 0;
       const half = run.paddle.w * 0.46;
-      run.pools.lasers.push({ x: run.paddle.x - half, y: run.paddle.y - 0.018, vy: -1.45 });
-      run.pools.lasers.push({ x: run.paddle.x + half, y: run.paddle.y - 0.018, vy: -1.45 });
-      sound?.laser();
+      const pierce = p.laserpaddle >= 2 ? 2 : 1;
+      run.pools.lasers.push({ x: run.paddle.x - half, y: run.paddle.y - 0.018, vy: -1.48, hp: pierce });
+      run.pools.lasers.push({ x: run.paddle.x + half, y: run.paddle.y - 0.018, vy: -1.48, hp: pierce });
+      if (p.laserpaddle >= 3) {
+        run.pools.lasers.push({ x: run.paddle.x, y: run.paddle.y - 0.022, vy: -1.55, hp: 3 });
+      }
+      sound?.laser(run.paddle.x);
     }
   }
 
@@ -84,20 +89,19 @@ export function stepSpecials(run, dt, settings, sound) {
       run.pools.lasers.splice(i, 1);
       continue;
     }
-    let hit = false;
     for (let k = 0; k < run.bricks.length; k++) {
       const br = run.bricks[k];
       if (!br.alive) continue;
       if (l.x >= br.x && l.x <= br.x + br.w && l.y >= br.y && l.y <= br.y + br.h) {
         damageBrick(run, br, 1, null, 'laser', false, settings, sound);
-        hit = true;
+        l.hp = (l.hp || 1) - 1;
         break;
       }
     }
-    if (hit) run.pools.lasers.splice(i, 1);
+    if ((l.hp || 0) <= 0) run.pools.lasers.splice(i, 1);
   }
 
-  /* Orbital Drones (orbitball) */
+  /* Paddle orbiters: Lv 1 breaks bricks, Lv 2+ also collects nearby coins */
   if (p.orbitball && run.launched) {
     run.orbitAngle += dt * (2.8 + p.orbitball * 0.45);
     const orbitRx = run.paddle.w * 0.62 + 0.03;
@@ -106,11 +110,20 @@ export function stepSpecials(run, dt, settings, sound) {
       const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
       const ox = run.paddle.x + Math.cos(a) * orbitRx;
       const oy = run.paddle.y - 0.03 + Math.sin(a) * orbitRy;
-      for (let c = run.coins.length - 1; c >= 0; c--) {
-        const coin = run.coins[c];
-        if (Math.hypot(coin.x - ox, coin.y - oy) < 0.042) {
-          collectCoin(run, coin, settings, sound);
-          run.coins.splice(c, 1);
+      for (let b = 0; b < run.bricks.length; b++) {
+        const br = run.bricks[b];
+        if (!br.alive) continue;
+        if (ox >= br.x && ox <= br.x + br.w && oy >= br.y && oy <= br.y + br.h) {
+          damageBrick(run, br, 1, null, 'orbit', false, settings, sound);
+        }
+      }
+      if (p.orbitball >= 2) {
+        for (let c = run.coins.length - 1; c >= 0; c--) {
+          const coin = run.coins[c];
+          if (Math.hypot(coin.x - ox, coin.y - oy) < 0.046) {
+            collectCoin(run, coin, settings, sound);
+            run.coins.splice(c, 1);
+          }
         }
       }
     }

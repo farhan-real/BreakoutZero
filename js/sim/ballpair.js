@@ -41,13 +41,14 @@ export function resolveBallToBall(run, settings, sound) {
         b.vy = ty;
         const mx = (a.x + b.x) * 0.5;
         const my = (a.y + b.y) * 0.5;
-        spawnShockwave(run, mx, my, 0.14 + p.shocks * 0.035, '#ff8a96', 0.3);
-        addShake(run, settings, 0.009);
+        const blastR = 0.14 + (p.shocks - 1) * 0.08;
+        spawnShockwave(run, mx, my, blastR, '#ff8a96', 0.3);
+        addShake(run, settings, 0.009 + (p.shocks - 1) * 0.004);
         sound?.explosion(mx);
         for (let k = 0; k < run.bricks.length; k++) {
           const br = run.bricks[k];
           if (!br.alive) continue;
-          if (Math.hypot((br.x + br.w * 0.5) - mx, (br.y + br.h * 0.5) - my) < 0.14) {
+          if (Math.hypot((br.x + br.w * 0.5) - mx, (br.y + br.h * 0.5) - my) < blastR) {
             damageBrick(run, br, 1, null, 'shock', true, settings, sound);
           }
         }

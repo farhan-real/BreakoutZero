@@ -1,6 +1,7 @@
 /* Single-column Upgrades list with starter selection and include/exclude toggles */
 
 import { ALL_UPGRADES, UPGRADE_BY_ID } from '../data/upgrades.js';
+import { getAllMilestones } from '../data/upgrades/levelinfo.js';
 import { UPGRADE_CATEGORIES, MIN_ENABLED_UPGRADES } from '../data/constants.js';
 import { updateProfile } from '../engine/state.js';
 import { iconMarkup, escapeHtml } from '../engine/format.js';
@@ -35,12 +36,17 @@ export function openUpgradeCodex(ctx) {
     const rowsHtml = filtered.map((u) => {
       const isExcl = excluded.has(u.id);
       const isStarter = starterId === u.id;
+      const notes = getAllMilestones(u.id);
+      const milestoneHtml = notes.length
+        ? `<span class="menuitemdesc" style="color:var(--md-primary)">${escapeHtml(notes.join(' '))}</span>`
+        : '';
       return `
         <div class="menuitem ${isExcl ? 'excluded' : ''}">
           <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
           <span class="menuitembody">
-            <span class="menuitemtitle">${escapeHtml(u.name)} <span class="cardsub">(Max ${u.max})</span></span>
+            <span class="menuitemtitle">${escapeHtml(u.name)} <span class="cardsub">(Max Lv ${u.max})</span></span>
             <span class="menuitemdesc">${escapeHtml(u.detail)}</span>
+            ${milestoneHtml}
           </span>
           <span class="rowactions">
             <button type="button" class="btn sm icononly ${isStarter ? 'primary' : 'ghost'}" data-starter="${u.id}" title="Use as starter">

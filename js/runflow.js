@@ -38,6 +38,7 @@ export function resumeAutosaveFlow(app) {
   run.score = snap.score || 0;
   run.combo = snap.combo || 1;
   run.rerolls = snap.rerolls ?? 1;
+  run.offersCount = { ...(snap.offersCount || {}) };
   run.starterPerkId = snap.starterPerkId || null;
   run.stats = { ...run.stats, ...(snap.stats || {}) };
   setupLevel(run, snap.levelIndex || 0, app.state.settings.delayedStart);

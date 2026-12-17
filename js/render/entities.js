@@ -2,11 +2,14 @@
 
 import { formatScore } from '../engine/format.js';
 
+const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
 export function drawEntities(ctx, rect, run, atlas, pal, settings) {
   if (!run) return;
   const { x, y, s } = rect;
   const p = run.perks;
-  const brickStyle = settings.brickStyle || 'solid';
+  /* Clairvoyant Lv 2+ switches bricks to outlined wireframes so coins behind them stay visible */
+  const brickStyle = p.clairvoyant >= 2 ? 'outlined' : (settings.brickStyle || 'solid');
   const roundMode = Boolean(p.roundbricks);
   const brickPx = Math.round(run.cellW * s);
 
@@ -35,9 +38,9 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
       ctx.fillRect(bx + 2, by + 2, brickPx - 4, brickPx - 4);
     }
 
-    if ((p.clairvoyant >= 2 || b.maxHp > 1) && b.hp > 1) {
-      ctx.fillStyle = b.isSteel ? '#0d1322' : '#ffffff';
-      ctx.font = `700 ${Math.max(10, Math.round(brickPx * 0.44))}px var(--font-mono)`;
+    if ((p.clairvoyant >= 1 || b.maxHp > 1) && b.hp > 1) {
+      ctx.fillStyle = (p.clairvoyant >= 2 || b.isSteel) ? b.color : '#ffffff';
+      ctx.font = `800 ${Math.max(11, Math.round(brickPx * 0.48))}px ${CANVAS_MONO}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(String(Math.ceil(b.hp)), bx + brickPx * 0.5, by + brickPx * 0.52);
@@ -97,7 +100,7 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
   if (run.combo > 1 && !passiveDim) {
     const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
     ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#10141c' : pal.paddleText;
-    ctx.font = `800 ${Math.max(12, Math.round(ph * 0.78))}px var(--font-mono)`;
+    ctx.font = `800 ${Math.max(13, Math.round(ph * 0.78))}px ${CANVAS_MONO}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, px + pw * 0.5, py + ph * 0.53);
@@ -119,8 +122,8 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
     }
   }
 
-  /* 6. Clairvoyant aim line */
-  if (!run.launched && p.clairvoyant >= 3 && run.balls.length > 0) {
+  /* 6. Clairvoyant aim line and Steering Lv 2+ / Clairvoyant Lv 3+ live ball direction lines */
+  if (!run.launched && p.clairvoyant >= 1 && run.balls.length > 0) {
     const b0 = run.balls[0];
     ctx.save();
     ctx.setLineDash([6, 6]);
@@ -134,6 +137,7 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
   }
 
   /* 7. Solid crisp balls (no fuzzy glow halos) */
+  const showDirVec = run.launched && (p.steering >= 2 || p.clairvoyant >= 3);
   for (let i = 0; i < run.balls.length; i++) {
     const ball = run.balls[i];
     let alpha = 1;
@@ -151,6 +155,14 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
 
     ctx.save();
     ctx.globalAlpha = alpha;
+    if (showDirVec) {
+      ctx.strokeStyle = fillCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + ball.vx * s * 0.14, by + ball.vy * s * 0.14);
+      ctx.stroke();
+    }
     ctx.fillStyle = fillCol;
     ctx.beginPath();
     ctx.arc(bx, by, r, 0, Math.PI * 2);

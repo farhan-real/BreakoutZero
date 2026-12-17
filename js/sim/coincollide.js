@@ -18,7 +18,7 @@ export function resolveCoinWalls(run, c, bounceDamp) {
   const pad = run.paddle;
   let hitWall = false;
 
-  if (c.x - c.r < 0) {
+  if (c.x - c.r < 0 && (p.leftlava || 0) < 2) {
     hitWall = true;
     if (p.wrapwalls >= 2) {
       c.x = 1 - c.r - 0.002;
@@ -26,7 +26,7 @@ export function resolveCoinWalls(run, c, bounceDamp) {
       c.x = c.r;
       c.vx = Math.abs(c.vx) * bounceDamp;
     }
-  } else if (c.x + c.r > 1) {
+  } else if (c.x + c.r > 1 && (p.rightlava || 0) < 2) {
     hitWall = true;
     if (p.wrapwalls >= 2) {
       c.x = c.r + 0.002;
@@ -36,7 +36,7 @@ export function resolveCoinWalls(run, c, bounceDamp) {
     }
   }
 
-  if (c.y - c.r < 0) {
+  if (c.y - c.r < 0 && (p.skylava || 0) < 2) {
     hitWall = true;
     if (p.wraptop >= 2) {
       c.x = pad.x;

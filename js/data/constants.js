@@ -10,10 +10,10 @@ export const MIN_ENABLED_LEVELS = 10;
 export const MIN_ENABLED_UPGRADES = 12;
 
 export const MEDAL_RULES = {
-  timeGoldMs: 25000,
-  timeSilverMs: 45000,
+  timeGoldMs: 28000,
+  timeSilverMs: 50000,
   catchGoldRate: 0.98,
-  catchSilverRate: 0.90,
+  catchSilverRate: 0.88,
   missesGoldMax: 0,
   missesSilverMax: 5
 };

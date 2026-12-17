@@ -16,7 +16,7 @@ import { spawnCoinsForBrick } from './coins.js';
 
 export function triggerExplosion(run, cx, cy, gx, gy, settings, sound) {
   const p = run.perks;
-  const radiusCells = p.kaboom ? 2 : 1;
+  const radiusCells = 1 + (p.kaboom || 0) + Math.max(0, (p.implosion || 0) - 1);
   const worldR = (radiusCells + 0.65) * run.cellW;
 
   sound?.explosion(cx);
@@ -78,15 +78,20 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
     return false;
   }
 
-  /* Sapper turns first hit brick into a bomb */
-  if (ball && p.sapper && ball.sapperReady && !brick.isBomb && !isExplosion) {
-    ball.sapperReady = false;
+  /* Sapper turns first N bricks per volley into bombs (Lv 2 plants 2 bombs) */
+  if (ball && p.sapper && (ball.sapperLeft || 0) > 0 && !brick.isBomb && !isExplosion) {
+    ball.sapperLeft--;
     brick.isBomb = true;
     brick.color = '#141720';
     brick.hp = 1;
     brick.maxHp = 1;
     brick.hitFlash = 1;
     spawnBurst(run, settings, cx, cy, '#ff7b29', 7, 0.38);
+    sound?.brickChip(cx);
+    return false;
+  }
+
+  if (dmg <= 0) {
     sound?.brickChip(cx);
     return false;
   }
@@ -168,6 +173,7 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
 
   if (p.lightning && !isExplosion) {
     let arcs = p.lightning;
+    const hitList = [];
     for (let i = 0; i < run.bricks.length && arcs > 0; i++) {
       const nb = run.bricks[i];
       if (!nb.alive) continue;
@@ -175,13 +181,29 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
       if (dist > 0 && dist <= 2.3) {
         spawnBeam(run, cx, cy, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
         sound?.lightning(cx);
+        hitList.push(nb);
         damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
         arcs--;
       }
     }
+    /* Lightning Lv 3+: forks to a second hop from the first hit brick */
+    if (p.lightning >= 3 && hitList.length > 0) {
+      const origin = hitList[0];
+      for (let i = 0; i < run.bricks.length; i++) {
+        const nb = run.bricks[i];
+        if (!nb.alive) continue;
+        const d2 = Math.hypot(nb.gx - origin.gx, nb.gy - origin.gy);
+        if (d2 > 0 && d2 <= 2.3) {
+          spawnBeam(run, origin.x + origin.w * 0.5, origin.y + origin.h * 0.5, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
+          damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
+          break;
+        }
+      }
+    }
   }
 
-  if (p.shockwave && run.novaCounter >= 12) {
+  const novaThresh = p.shockwave >= 2 ? 9 : 12;
+  if (p.shockwave && run.novaCounter >= novaThresh) {
     run.novaCounter = 0;
     const novaR = 0.16 + p.shockwave * 0.05;
     spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.34);
@@ -190,6 +212,13 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
       if (!nb.alive) continue;
       const d = Math.hypot((nb.x + nb.w * 0.5) - cx, (nb.y + nb.h * 0.5) - cy);
       if (d <= novaR) damageBrick(run, nb, 1, null, 'nova', true, settings, sound);
+    }
+    if (p.shockwave >= 2) {
+      for (let i = 0; i < run.coins.length; i++) {
+        const c = run.coins[i];
+        c.vx += (run.paddle.x - c.x) * 1.4;
+        c.vy += 0.35;
+      }
     }
   }
 

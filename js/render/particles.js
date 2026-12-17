@@ -1,14 +1,13 @@
-/* Crisp flat particle, coin streak, brick flash, ring, lightning, and miss trail renderer */
+/* Crisp flat particle, brick flash, ring, lightning, and laser renderer */
 
 export function drawEffects(ctx, rect, run) {
   if (!run) return;
   const { x, y, s } = rect;
   const pools = run.pools;
 
-  /* Brief flat brick chip and break echo squares */
   for (let i = 0; i < pools.flashes.length; i++) {
     const fl = pools.flashes[i];
-    const alpha = Math.max(0, 1 - fl.age / fl.dur) * 0.48;
+    const alpha = Math.max(0, 1 - fl.age / fl.dur) * 0.45;
     const sz = Math.round(fl.size * s);
     ctx.globalAlpha = alpha;
     ctx.fillStyle = fl.color;
@@ -16,29 +15,10 @@ export function drawEffects(ctx, rect, run) {
   }
   ctx.globalAlpha = 1;
 
-  for (let i = 0; i < pools.missTrails.length; i++) {
-    const tr = pools.missTrails[i];
-    const alpha = Math.max(0, 1 - tr.age / tr.dur) * 0.65;
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = tr.color || '#ef3340';
-    ctx.lineWidth = Math.max(2, s * 0.0045);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    for (let k = 0; k < tr.points.length; k++) {
-      const px = x + tr.points[k].x * s;
-      const py = y + tr.points[k].y * s;
-      if (k === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-    ctx.restore();
-  }
-
   if (pools.lasers.length > 0) {
     ctx.fillStyle = '#9ec5fe';
-    const lw = Math.max(3, s * 0.007);
-    const lh = Math.max(12, s * 0.028);
+    const lw = Math.max(3, s * 0.008);
+    const lh = Math.max(12, s * 0.03);
     for (let i = 0; i < pools.lasers.length; i++) {
       const l = pools.lasers[i];
       ctx.fillRect(x + l.x * s - lw * 0.5, y + l.y * s - lh * 0.5, lw, lh);
@@ -86,28 +66,15 @@ export function drawEffects(ctx, rect, run) {
     const frac = Math.max(0, p.life[i] / p.maxLife[i]);
     const px = x + p.x[i] * s;
     const py = y + p.y[i] * s;
-    ctx.globalAlpha = Math.min(1, frac * 1.45);
+    ctx.globalAlpha = Math.min(1, frac * 1.6);
+    ctx.fillStyle = p.color[i];
     if (p.ethereal[i]) {
-      const sp = Math.hypot(p.vx[i], p.vy[i]);
-      const rad = Math.max(2.5, p.size[i] * s * 0.55);
-      if (sp > 1.8) {
-        /* Crisp fast coin-catch streak flying toward score */
-        ctx.strokeStyle = p.color[i];
-        ctx.lineWidth = Math.max(2.5, rad * 1.15);
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px - p.vx[i] * s * 0.024, py - p.vy[i] * s * 0.024);
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = p.color[i];
-        ctx.beginPath();
-        ctx.arc(px, py, rad, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      const rad = Math.max(2.5, p.size[i] * s * 0.5);
+      ctx.beginPath();
+      ctx.arc(px, py, rad, 0, Math.PI * 2);
+      ctx.fill();
     } else {
-      const sz = Math.max(2.5, p.size[i] * s * (0.45 + frac * 0.75));
-      ctx.fillStyle = p.color[i];
+      const sz = Math.max(3, p.size[i] * s * (0.5 + frac * 0.65));
       ctx.fillRect(Math.round(px - sz * 0.5), Math.round(py - sz * 0.5), sz, sz);
     }
   }

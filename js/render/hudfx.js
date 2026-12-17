@@ -1,6 +1,8 @@
-/* Floating combo popups with crisp contrast outline and level thumbnails */
+/* Floating combo popups with real concrete Canvas font and level thumbnails */
 
 import { getSwatch } from '../data/palette.js';
+
+const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 export function drawPopups(ctx, rect, run, pal) {
   if (!run || run.pools.popups.length === 0) return;
@@ -13,14 +15,14 @@ export function drawPopups(ctx, rect, run, pal) {
     const pop = run.pools.popups[i];
     const t = Math.min(1, pop.age / pop.dur);
     const alpha = t < 0.65 ? 1 : (1 - t) / 0.35;
-    const fontPx = Math.max(15, Math.round(s * (pop.strong ? 0.048 : 0.038)));
+    const fontPx = Math.max(16, Math.round(s * (pop.strong ? 0.056 : 0.044)));
     const px = Math.round(x + pop.x * s);
     const py = Math.round(y + pop.y * s);
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
-    ctx.font = `800 ${fontPx}px var(--font-mono)`;
+    ctx.font = `800 ${fontPx}px ${CANVAS_MONO}`;
     ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(3, Math.round(fontPx * 0.22));
+    ctx.lineWidth = Math.max(3, Math.round(fontPx * 0.24));
     ctx.strokeStyle = outlineColor;
     ctx.strokeText(pop.text, px, py);
     ctx.fillStyle = pop.color;

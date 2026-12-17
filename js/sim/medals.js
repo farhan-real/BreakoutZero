@@ -38,7 +38,7 @@ export function evaluateMedals(run) {
       id: 'time',
       label: 'Time',
       valueText: `${Math.ceil(timeMs / 1000)}s`,
-      ruleText: 'Gold < 25s, Silver < 45s',
+      ruleText: 'Gold < 28s, Silver < 50s',
       tier: timeTier,
       reward: MEDAL_REWARDS[timeTier]
     },
@@ -46,7 +46,7 @@ export function evaluateMedals(run) {
       id: 'catch',
       label: 'Coins',
       valueText: `${Math.floor(catchRate * 100)}%`,
-      ruleText: 'Gold 98%+, Silver 90%+',
+      ruleText: 'Gold 98%+, Silver 88%+',
       tier: catchTier,
       reward: MEDAL_REWARDS[catchTier]
     },

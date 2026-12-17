@@ -1,4 +1,4 @@
-/* Master upgrade catalog and synergy weighted shop roller */
+/* Master upgrade catalog and Breakout 71-style weighted shop roller */
 
 import { CORE_UPGRADES } from './upgrades/core.js';
 import { COMBO_UPGRADES } from './upgrades/combo.js';
@@ -7,6 +7,7 @@ import { PIERCE_UPGRADES } from './upgrades/pierce.js';
 import { PHYSICS_UPGRADES } from './upgrades/physics.js';
 import { ALCHEMY_UPGRADES } from './upgrades/alchemy.js';
 import { SYNERGY_PAIRS, CONFLICT_PAIRS, buildRelationMap } from './upgrades/synergies.js';
+import { UPGRADE_REQUIRES, UPGRADE_HARD_LIMITS } from './upgrades/levelinfo.js';
 
 export const ALL_UPGRADES = [
   ...CORE_UPGRADES,
@@ -32,8 +33,15 @@ export function getConflicts(id) {
 }
 
 export function getUpgradeCap(upgrade, perks) {
-  const bonus = perks.limitless || 0;
-  return upgrade.max + bonus;
+  const bonus = perks?.limitless || 0;
+  const hard = UPGRADE_HARD_LIMITS[upgrade.id] ?? Infinity;
+  return Math.min(upgrade.max + bonus, hard);
+}
+
+export function meetsUpgradeRequires(id, perks) {
+  const reqs = UPGRADE_REQUIRES[id];
+  if (!reqs || reqs.length === 0) return true;
+  return reqs.some((r) => (perks[r] || 0) > 0);
 }
 
 export function createEmptyPerks() {
@@ -42,55 +50,47 @@ export function createEmptyPerks() {
   return map;
 }
 
-export function rollShopUpgrades(perks, excludedIds, count) {
+export function rollShopUpgrades(perks, excludedIds, count, offersCount = null) {
   const excluded = new Set(excludedIds || []);
   const ownedIds = Object.keys(perks).filter((k) => perks[k] > 0);
   const candidates = [];
 
   for (const u of ALL_UPGRADES) {
     if (excluded.has(u.id)) continue;
+    if (!meetsUpgradeRequires(u.id, perks)) continue;
+    const ownedLvl = perks[u.id] || 0;
     const cap = getUpgradeCap(u, perks);
-    if ((perks[u.id] || 0) >= cap) continue;
+    if (ownedLvl >= cap) continue;
 
-    let weight = 10;
     const syns = getSynergies(u.id);
     const cons = getConflicts(u.id);
     let synCount = 0;
+    let conflictCount = 0;
 
     for (const own of ownedIds) {
-      if (syns.includes(own)) {
-        weight += 8;
-        synCount++;
-      }
-      if (cons.includes(own)) {
-        weight *= 0.25;
-      }
+      if (syns.includes(own) && ownedLvl === 0) synCount++;
+      if (cons.includes(own) && ownedLvl === 0) conflictCount++;
     }
 
-    if ((perks[u.id] || 0) > 0) weight += 4;
-    if (u.id === 'chill' && ownedIds.length < 3) weight *= 0.2;
+    const reqBonus = (UPGRADE_REQUIRES[u.id]?.length || 0) > 0 && ownedLvl === 0 ? 1 : 0;
+    const seen = offersCount ? (offersCount[u.id] || 0) : 0;
+    let baseScore = (1 + synCount + ownedLvl + reqBonus) / (1 + seen + conflictCount * 1.5);
+    if (u.id === 'chill' && ownedIds.length < 3) baseScore *= 0.25;
 
-    candidates.push({ upgrade: u, weight: Math.max(1, weight), synCount });
+    candidates.push({
+      upgrade: u,
+      synCount,
+      score: Math.max(0.05, baseScore) * (0.35 + Math.random())
+    });
   }
 
-  const picked = [];
-  const pool = [...candidates];
-  while (picked.length < count && pool.length > 0) {
-    let total = 0;
-    for (const item of pool) total += item.weight;
-    let r = Math.random() * total;
-    let chosenIdx = pool.length - 1;
-    for (let i = 0; i < pool.length; i++) {
-      r -= pool[i].weight;
-      if (r <= 0) {
-        chosenIdx = i;
-        break;
-      }
+  candidates.sort((a, b) => b.score - a.score);
+  const chosen = candidates.slice(0, count);
+  if (offersCount) {
+    for (let i = 0; i < chosen.length; i++) {
+      const id = chosen[i].upgrade.id;
+      offersCount[id] = (offersCount[id] || 0) + 1;
     }
-    picked.push(pool[chosenIdx]);
-    pool.splice(chosenIdx, 1);
   }
-
-  picked.sort((a, b) => b.synCount - a.synCount);
-  return picked;
+  return chosen;
 }

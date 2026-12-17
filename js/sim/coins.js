@@ -35,8 +35,8 @@ export function spawnCoinsForBrick(run, brick, totalValue, settings, ball = null
       vx = (Math.random() - 0.5) * 0.24;
       vy = 0.08 + Math.random() * 0.14;
     } else if (ball) {
-      vx = ball.vx * (0.4 + Math.random() * 0.75) + (Math.random() - 0.5) * 0.34;
-      vy = ball.vy * (0.4 + Math.random() * 0.75) - 0.14 - Math.random() * 0.16;
+      vx = ball.vx * (0.28 + Math.random() * 0.45) + (Math.random() - 0.5) * 0.24;
+      vy = ball.vy * (0.32 + Math.random() * 0.55) - 0.12 - Math.random() * 0.12;
     } else {
       const a = Math.random() * Math.PI * 2;
       const sp = 0.2 + Math.random() * 0.34;
@@ -77,6 +77,7 @@ export function collectCoin(run, coin, settings, sound) {
     gain += bonus;
     run.levelSpawnedCoins += bonus;
     spawnBurst(run, settings, coin.x, coin.y, '#ffd43b', 4, 0.34);
+    if (p.midas >= 2) addCombo(run, 1, coin.x, coin.y - 0.04, settings, sound);
   }
 
   run.score += gain;
@@ -110,7 +111,9 @@ export function stepCoins(run, dt, settings, sound) {
     const prevY = c.y;
     let grav = baseGrav * c.weight;
     if (p.helium && c.y < ARENA_H - 0.04 && Math.abs(c.x - pad.x) >= pad.w * 0.5 + c.r) {
-      grav -= p.helium * 0.85 * c.weight;
+      /* Helium: Lv 1 slows fall, Lv 2 floats up gently, Lv 3+ rises quickly */
+      const lift = p.helium === 1 ? 0.65 : p.helium === 2 ? 1.24 : 1.55 + (p.helium - 3) * 0.3;
+      grav -= baseGrav * lift * c.weight;
     }
     c.vy += grav * dt;
     if (windForce !== 0) c.vx += windForce * dt;
@@ -187,10 +190,16 @@ export function stepCoins(run, dt, settings, sound) {
 
     c.collidedLast = Boolean(hitBrick || hitWall);
 
-    const catchHalf = pad.w * 0.5 + c.r + 0.016;
+    const catchHalf = pad.w * 0.5 + c.r + 0.022;
     if (!passiveBlocked && Math.abs(c.x - pad.x) <= catchHalf && c.y + c.r >= pad.y - pad.h * 0.7 && c.y - c.r <= pad.y + pad.h * 0.9) {
       collectCoin(run, c, settings, sound);
       run.coins.splice(i, 1);
+      continue;
+    }
+
+    if (c.x < -0.14 || c.x > 1.14 || c.y < -0.14) {
+      run.coins.splice(i, 1);
+      if (p.compound) resetCombo(run, Math.max(0.05, Math.min(0.95, c.x)), 0.1, 'lost coin', settings, sound);
       continue;
     }
 

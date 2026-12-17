@@ -43,8 +43,15 @@ export function drawArenaBackground(ctx, rect, run, pal, settings) {
     ctx.restore();
   };
 
-  drawEdge(x - 0.5, y, x - 0.5, y + h, leftLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftLava || wrapSides);
-  drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightLava || wrapSides);
-  drawEdge(x, y - 0.5, x + w, y - 0.5, topLava ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topLava || wrapTop);
+  /* Lava Lv 2 removes that wall completely (exact Breakout 71 rule) */
+  if (!run || (run.perks.leftlava || 0) < 2) {
+    drawEdge(x - 0.5, y, x - 0.5, y + h, leftLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftLava || wrapSides);
+  }
+  if (!run || (run.perks.rightlava || 0) < 2) {
+    drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightLava || wrapSides);
+  }
+  if (!run || (run.perks.skylava || 0) < 2) {
+    drawEdge(x, y - 0.5, x + w, y - 0.5, topLava ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topLava || wrapTop);
+  }
   drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
 }
