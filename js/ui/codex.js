@@ -1,6 +1,6 @@
-/* Upgrades browser with search, starter picker, and exclusion toggles */
+/* Single-column Upgrades list with starter selection and include/exclude toggles */
 
-import { ALL_UPGRADES, UPGRADE_BY_ID, getSynergies, getConflicts } from '../data/upgrades.js';
+import { ALL_UPGRADES, UPGRADE_BY_ID } from '../data/upgrades.js';
 import { UPGRADE_CATEGORIES, MIN_ENABLED_UPGRADES } from '../data/constants.js';
 import { updateProfile } from '../engine/state.js';
 import { iconMarkup, escapeHtml } from '../engine/format.js';
@@ -32,40 +32,24 @@ export function openUpgradeCodex(ctx) {
       </button>
     `).join('');
 
-    const cardsHtml = filtered.map((u) => {
+    const rowsHtml = filtered.map((u) => {
       const isExcl = excluded.has(u.id);
       const isStarter = starterId === u.id;
-      const pairs = getSynergies(u.id).slice(0, 3).map((id) => UPGRADE_BY_ID[id]?.name).filter(Boolean);
-      const cons = getConflicts(u.id).slice(0, 2).map((id) => UPGRADE_BY_ID[id]?.name).filter(Boolean);
-      const riskBadge = u.risk === 'extreme'
-        ? '<span class="badge error">High risk</span>'
-        : u.risk === 'challenge'
-          ? '<span class="badge warning">Combo rule</span>'
-          : u.risk === 'risky'
-            ? '<span class="badge tertiary">Risky</span>'
-            : '<span class="badge success">Bonus</span>';
-
       return `
-        <div class="card ${isExcl ? 'excluded' : ''}">
-          <div class="cardhead">
-            <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
-            <div>
-              <div class="cardtitle">${escapeHtml(u.name)}</div>
-              <div class="cardsub">Max ${u.max}</div>
-            </div>
-            ${riskBadge}
-          </div>
-          <div class="cardsub">${escapeHtml(u.detail)}</div>
-          ${pairs.length ? `<div class="cardsub">Pairs well with: ${escapeHtml(pairs.join(', '))}</div>` : ''}
-          ${cons.length ? `<div class="cardsub">Conflicts with: ${escapeHtml(cons.join(', '))}</div>` : ''}
-          <div class="codexactions">
-            <button type="button" class="btn sm ${isStarter ? 'primary' : 'tonal'}" data-starter="${u.id}">
-              ${iconMarkup('star', 'sm')} ${isStarter ? 'Starter' : 'Use as starter'}
+        <div class="menuitem ${isExcl ? 'excluded' : ''}">
+          <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
+          <span class="menuitembody">
+            <span class="menuitemtitle">${escapeHtml(u.name)} <span class="cardsub">(Max ${u.max})</span></span>
+            <span class="menuitemdesc">${escapeHtml(u.detail)}</span>
+          </span>
+          <span class="rowactions">
+            <button type="button" class="btn sm icononly ${isStarter ? 'primary' : 'ghost'}" data-starter="${u.id}" title="Use as starter">
+              ${iconMarkup('star', 'sm')}
             </button>
-            <button type="button" class="btn sm ${isExcl ? 'danger' : 'ghost'}" data-toggle="${u.id}">
-              ${iconMarkup(isExcl ? 'ban' : 'check', 'sm')} ${isExcl ? 'Excluded' : 'Included'}
+            <button type="button" class="btn sm icononly ${isExcl ? 'danger' : 'tonal'}" data-toggle="${u.id}" title="${isExcl ? 'Include upgrade' : 'Exclude upgrade'}">
+              ${iconMarkup(isExcl ? 'ban' : 'check', 'sm')}
             </button>
-          </div>
+          </span>
         </div>
       `;
     }).join('');
@@ -76,25 +60,22 @@ export function openUpgradeCodex(ctx) {
           ${iconMarkup('search', 'sm')}
           <input type="search" id="codexsearch" placeholder="Search upgrades..." value="${escapeHtml(query)}" aria-label="Search upgrades">
         </div>
-        <button type="button" class="btn sm ${starterId === 'random' ? 'primary' : 'tonal'}" id="codexrand">
-          ${iconMarkup('reroll', 'sm')} Random starter
-        </button>
-        <button type="button" class="btn sm ghost" id="codexenableall">Include all (${enabledCount}/${ALL_UPGRADES.length})</button>
+        <button type="button" class="btn sm ghost" id="codexenableall">Include all</button>
       </div>
       <div class="tabs">${tabsHtml}</div>
-      <div class="upgradegrid">${cardsHtml || '<div class="emptystate">No upgrades found.</div>'}</div>
+      <div class="menulist">${rowsHtml || '<div class="emptystate">No upgrades found.</div>'}</div>
     `;
 
     const footHtml = `
-      <button type="button" class="btn tonal" id="codexback">${iconMarkup('menu', 'sm')} Menu</button>
+      <button type="button" class="btn tonal" id="codexback">${iconMarkup('arrowleft', 'sm')} Menu</button>
       <button type="button" class="btn primary" id="codexplay">${iconMarkup('play', 'sm')} New Game</button>
     `;
 
     const { body, foot } = dialogs.open({
       title: 'Upgrades',
-      subtitle: `${enabledCount} of ${ALL_UPGRADES.length} included in runs`,
+      subtitle: `${enabledCount} of ${ALL_UPGRADES.length} included`,
       icon: 'upgrades',
-      size: 'wide',
+      size: 'normal',
       allowClose: true,
       bodyHtml,
       footHtml
@@ -115,13 +96,6 @@ export function openUpgradeCodex(ctx) {
       b.addEventListener('click', () => { sound.uiClick(); activeCat = b.dataset.cat; render(); });
     });
 
-    body.querySelector('#codexrand')?.addEventListener('click', () => {
-      sound.uiClick();
-      updateProfile(state, { starterPerk: 'random' });
-      toast('Starter set to random combo perk', 'success', 'star');
-      render();
-    });
-
     body.querySelector('#codexenableall')?.addEventListener('click', () => {
       sound.uiClick();
       updateProfile(state, { excludedUpgrades: [] });
@@ -133,8 +107,9 @@ export function openUpgradeCodex(ctx) {
       b.addEventListener('click', () => {
         sound.uiClick();
         const id = b.dataset.starter;
-        updateProfile(state, { starterPerk: id });
-        toast(`Starter set to ${UPGRADE_BY_ID[id]?.name}`, 'success', 'star');
+        const nextId = state.profile.starterPerk === id ? 'random' : id;
+        updateProfile(state, { starterPerk: nextId });
+        toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${UPGRADE_BY_ID[id]?.name}`, 'success', 'star');
         render();
       });
     });

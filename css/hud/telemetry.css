@@ -1,74 +1,42 @@
-/* Live medal telemetry chips and optional FPS readout */
+/* Inline live stats inside the top-right score pill */
 
-.telemetrybar {
-  position: absolute;
-  inset-block-start: 6px;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  gap: 6px;
-  pointer-events: none;
-  z-index: 10;
-  max-inline-size: calc(100% - 12px);
-}
-
-.telechip {
+.scorestats {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--shape-pill);
-  background: color-mix(in srgb, var(--md-surface-2) 84%, transparent);
-  border: 1px solid var(--md-outline-subtle);
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--md-on-surface-var);
-  font-variant-numeric: tabular-nums;
 }
 
-.telechip.gold {
-  color: var(--md-gold);
-  border-color: rgba(255, 212, 77, 0.36);
+.scorestats:empty {
+  display: none;
 }
 
-.telechip.silver {
-  color: var(--md-silver);
-  border-color: rgba(207, 217, 235, 0.3);
+.statitem {
+  color: var(--md-on-surface-var);
 }
 
-.telechip.warn {
-  color: var(--md-error);
-  border-color: rgba(255, 138, 150, 0.34);
-}
-
-.telechip.fps {
+.statitem.great {
   color: var(--md-success);
 }
 
-.activeperksrail {
-  position: absolute;
-  inset-block-end: 10px;
-  inset-inline-start: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  max-inline-size: 260px;
-  pointer-events: none;
-  z-index: 10;
+.statitem.good {
+  color: var(--md-on-surface);
 }
 
-.perkmini {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border-radius: var(--shape-pill);
-  background: color-mix(in srgb, var(--md-surface-2) 82%, transparent);
-  border: 1px solid var(--md-outline-subtle);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--md-on-surface);
+.statitem.warn {
+  color: var(--md-error);
+}
+
+.statitem.fps {
+  color: var(--md-primary);
+}
+
+@media (max-inline-size: 560px) {
+  .scorestats {
+    gap: 6px;
+    font-size: 0.72rem;
+  }
 }

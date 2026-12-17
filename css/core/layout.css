@@ -1,10 +1,10 @@
-/* Responsive viewport shell for portrait phones, tablets, and 1440p+ desktops */
+/* Fullscreen game stage shell for portrait phones, tablets, and 1440p+ desktops */
 
 .appshell {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   inline-size: 100%;
   max-inline-size: 100%;
   block-size: 100dvh;
@@ -34,27 +34,13 @@
   cursor: crosshair;
 }
 
-/* Landscape tablets and high resolution desktops */
+/* Landscape tablets and desktops */
 @media (orientation: landscape) and (min-inline-size: 840px) {
   .appshell {
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 1fr;
   }
 
   .touchzone {
     display: none;
-  }
-}
-
-/* High density 1440p and 4K desktop scaling */
-@media (min-inline-size: 1600px) and (min-block-size: 960px) {
-  :root {
-    --hud-height: 64px;
-  }
-}
-
-/* Compact phone portrait */
-@media (max-inline-size: 480px) {
-  :root {
-    --hud-height: 52px;
   }
 }

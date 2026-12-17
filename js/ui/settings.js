@@ -39,7 +39,7 @@ export function openSettingsDialog(ctx) {
     const { body, foot } = dialogs.open({
       title: 'Settings',
       icon: 'settings',
-      size: 'wide',
+      size: 'normal',
       allowClose: true,
       bodyHtml,
       footHtml

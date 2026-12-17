@@ -169,27 +169,22 @@
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
-  padding: 4px;
-  border-radius: var(--shape-pill);
+  padding: 6px;
+  border-radius: var(--shape-md);
   background: var(--md-surface-2);
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;
 }
 
 .tabbtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  min-block-size: 38px;
+  padding: 6px 12px;
+  min-block-size: 34px;
   border-radius: var(--shape-pill);
   font-family: var(--font-display);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--md-on-surface-var);
   white-space: nowrap;

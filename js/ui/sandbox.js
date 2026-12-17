@@ -1,4 +1,4 @@
-/* Creative Sandbox Lab for testing arbitrary upgrade stacks on any stage */
+/* Single-column Creative Mode for testing any upgrades on any level */
 
 import { ALL_UPGRADES, createEmptyPerks } from '../data/upgrades.js';
 import { getAllLevels } from '../data/levels.js';
@@ -22,44 +22,42 @@ export function openSandboxDialog(ctx) {
     `).join('');
 
     const rowsHtml = filtered.map((u) => `
-      <div class="sandboxrow">
-        <div class="cardhead">
-          <span class="cardicon ${u.category}" style="inline-size:34px;block-size:34px">${iconMarkup(u.icon, 'sm')}</span>
-          <div>
-            <div class="cardtitle" style="font-size:0.9rem">${escapeHtml(u.name)}</div>
-            <div class="cardsub">${escapeHtml(u.summary)}</div>
-          </div>
-        </div>
-        <div class="sandboxstepper">
+      <div class="menuitem">
+        <span class="cardicon ${u.category}">${iconMarkup(u.icon, 'sm')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">${escapeHtml(u.name)}</span>
+          <span class="menuitemdesc">${escapeHtml(u.summary)}</span>
+        </span>
+        <span class="sandboxstepper">
           <button type="button" class="btn sm icononly ghost" data-dec="${u.id}" aria-label="Decrease ${escapeHtml(u.name)}">${iconMarkup('minus', 'sm')}</button>
-          <span class="badge ${build[u.id] > 0 ? 'primary' : ''} tabular" style="min-inline-size:32px;justify-content:center">${build[u.id]}</span>
+          <span class="badge ${build[u.id] > 0 ? 'primary' : ''} tabular" style="min-inline-size:30px;justify-content:center">${build[u.id]}</span>
           <button type="button" class="btn sm icononly tonal" data-inc="${u.id}" aria-label="Increase ${escapeHtml(u.name)}">${iconMarkup('plus', 'sm')}</button>
-        </div>
+        </span>
       </div>
     `).join('');
 
     const bodyHtml = `
+      <select class="m3select" id="sblevel" aria-label="Select level">${lvlOptions}</select>
       <div class="filterbar">
-        <select class="m3select" id="sblevel" style="flex:1 1 220px" aria-label="Select level">${lvlOptions}</select>
-        <div class="searchbox" style="flex:1 1 200px">
+        <div class="searchbox">
           ${iconMarkup('search', 'sm')}
           <input type="search" id="sbsearch" placeholder="Filter upgrades..." value="${escapeHtml(query)}" aria-label="Filter upgrades">
         </div>
         <button type="button" class="btn sm ghost" id="sbreset">Reset (${totalStacks})</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:8px">${rowsHtml}</div>
+      <div class="menulist">${rowsHtml}</div>
     `;
 
     const footHtml = `
-      <button type="button" class="btn tonal" id="sbmenu">${iconMarkup('menu', 'sm')} Menu</button>
+      <button type="button" class="btn tonal" id="sbmenu">${iconMarkup('arrowleft', 'sm')} Menu</button>
       <button type="button" class="btn primary" id="sbplay">${iconMarkup('play', 'sm')} Play</button>
     `;
 
     const { body, foot } = dialogs.open({
       title: 'Creative Mode',
-      subtitle: 'Pick any upgrades and any level (unranked)',
+      subtitle: 'Pick any upgrades and level (unranked)',
       icon: 'sandbox',
-      size: 'wide',
+      size: 'normal',
       allowClose: true,
       bodyHtml,
       footHtml

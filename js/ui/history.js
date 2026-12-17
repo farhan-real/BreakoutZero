@@ -1,4 +1,4 @@
-/* Sortable Run History and Lifetime Statistics Modal */
+/* Single-column Run History and Lifetime Stats */
 
 import { UPGRADE_BY_ID } from '../data/upgrades.js';
 import { formatScore, formatDateShort, iconMarkup, escapeHtml } from '../engine/format.js';
@@ -6,74 +6,56 @@ import { formatScore, formatDateShort, iconMarkup, escapeHtml } from '../engine/
 export function openHistoryDialog(ctx) {
   const { dialogs, state, sound, actions } = ctx;
   let sortKey = 'score';
-  let sortDesc = true;
 
   function render() {
     const prof = state.profile;
-    const rows = [...prof.history].sort((a, b) => {
-      const av = a[sortKey] || 0;
-      const bv = b[sortKey] || 0;
-      return sortDesc ? bv - av : av - bv;
-    });
+    const shortNum = state.settings.shortNumbers;
+    const rows = [...prof.history].sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
 
-    const tableRows = rows.map((r) => `
-      <tr>
-        <td>${escapeHtml(formatDateShort(r.date))}</td>
-        <td>${escapeHtml(UPGRADE_BY_ID[r.starter]?.name || 'Random')}</td>
-        <td class="num"><strong>${formatScore(r.score, state.settings.shortNumbers)}</strong></td>
-        <td class="num">${r.levelReached}</td>
-        <td class="num">x${r.maxCombo}</td>
-        <td class="num">${r.goldMedals || 0}</td>
-        <td><span class="badge ${r.won ? 'success' : 'error'}">${r.won ? 'Cleared' : 'Ended'}</span></td>
-      </tr>
+    const listHtml = rows.map((r) => `
+      <div class="menuitem">
+        <span class="cardicon ${r.won ? 'alchemy' : 'combo'}">${iconMarkup(r.won ? 'trophy' : 'flame', 'sm')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">$${formatScore(r.score, shortNum)} <span class="cardsub">(${escapeHtml(UPGRADE_BY_ID[r.starter]?.name || 'Random')})</span></span>
+          <span class="menuitemdesc">${escapeHtml(formatDateShort(r.date))}, Lv ${r.levelReached}, max x${r.maxCombo}, ${r.goldMedals || 0} gold</span>
+        </span>
+        <span class="badge ${r.won ? 'success' : 'error'}">${r.won ? 'Won' : 'Ended'}</span>
+      </div>
     `).join('');
 
     const bodyHtml = `
-      <div class="statgrid">
-        <div class="stattile"><span class="statlabel">Best Score</span><span class="statval">${formatScore(prof.highScore, state.settings.shortNumbers)}</span></div>
-        <div class="stattile"><span class="statlabel">Total Coins</span><span class="statval">${formatScore(prof.totalScore, state.settings.shortNumbers)}</span></div>
-        <div class="stattile"><span class="statlabel">Runs Played</span><span class="statval">${prof.totalRuns}</span></div>
-        <div class="stattile"><span class="statlabel">Bricks Broken</span><span class="statval">${formatScore(prof.totalBricks, state.settings.shortNumbers)}</span></div>
-        <div class="stattile"><span class="statlabel">Gold Medals</span><span class="statval">${prof.totalGoldMedals}</span></div>
+      <div class="statstrip">
+        <span class="statpill">Best <strong>$${formatScore(prof.highScore, shortNum)}</strong></span>
+        <span class="statpill">Total <strong>$${formatScore(prof.totalScore, shortNum)}</strong></span>
+        <span class="statpill">Runs <strong>${prof.totalRuns}</strong></span>
+        <span class="statpill">Bricks <strong>${formatScore(prof.totalBricks, shortNum)}</strong></span>
       </div>
 
       ${rows.length ? `
-        <div class="tablewrap">
-          <table class="histtable">
-            <thead>
-              <tr>
-                <th data-sort="date">Date</th>
-                <th>Starter</th>
-                <th class="num" data-sort="score">Score</th>
-                <th class="num" data-sort="levelReached">Stage</th>
-                <th class="num" data-sort="maxCombo">Peak Combo</th>
-                <th class="num" data-sort="goldMedals">Golds</th>
-                <th>Outcome</th>
-              </tr>
-            </thead>
-            <tbody>${tableRows}</tbody>
-          </table>
+        <div class="chiprow">
+          <button type="button" class="chip ${sortKey === 'score' ? 'active' : ''}" data-sort="score">Top Score</button>
+          <button type="button" class="chip ${sortKey === 'date' ? 'active' : ''}" data-sort="date">Most Recent</button>
+          <button type="button" class="chip ${sortKey === 'maxCombo' ? 'active' : ''}" data-sort="maxCombo">Best Combo</button>
         </div>
-      ` : '<div class="emptystate">Complete your first run to record history and build stats here.</div>'}
+        <div class="menulist">${listHtml}</div>
+      ` : '<div class="emptystate">Finish a run to see your history here.</div>'}
     `;
 
-    const footHtml = `<button type="button" class="btn tonal" id="histback">${iconMarkup('menu', 'sm')} Menu</button>`;
+    const footHtml = `<button type="button" class="btn tonal" id="histback">${iconMarkup('arrowleft', 'sm')} Menu</button>`;
 
     const { body, foot } = dialogs.open({
       title: 'History',
       icon: 'history',
-      size: 'wide',
+      size: 'normal',
       allowClose: true,
       bodyHtml,
       footHtml
     });
 
-    body.querySelectorAll('[data-sort]').forEach((th) => {
-      th.addEventListener('click', () => {
+    body.querySelectorAll('[data-sort]').forEach((btn) => {
+      btn.addEventListener('click', () => {
         sound.uiClick();
-        const k = th.dataset.sort;
-        if (sortKey === k) sortDesc = !sortDesc;
-        else { sortKey = k; sortDesc = true; }
+        sortKey = btn.dataset.sort;
         render();
       });
     });

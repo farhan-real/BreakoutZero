@@ -1,4 +1,4 @@
-/* Native top-layer Material 3 Expressive modal dialogs */
+/* Native top-layer Material 3 Expressive game modal dialogs */
 
 dialog.m3dialog {
   margin: auto;
@@ -8,18 +8,18 @@ dialog.m3dialog {
   background: var(--md-surface-1);
   color: var(--md-on-surface);
   box-shadow: var(--elev-3);
-  inline-size: min(94dvw, 680px);
-  max-block-size: min(90dvh, 880px);
+  inline-size: min(94dvw, 520px);
+  max-block-size: min(90dvh, 860px);
   overflow: clip;
 }
 
 dialog.m3dialog.wide {
-  inline-size: min(96dvw, 1040px);
+  inline-size: min(95dvw, 600px);
 }
 
 dialog.m3dialog.full {
-  inline-size: min(98dvw, 1180px);
-  block-size: min(94dvh, 920px);
+  inline-size: min(98dvw, 1140px);
+  block-size: min(94dvh, 900px);
 }
 
 dialog.m3dialog[open] {
@@ -43,7 +43,7 @@ dialog.m3dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 22px 14px;
+  padding: 16px 20px 12px;
   border-block-end: 1px solid var(--md-outline-subtle);
   background: var(--md-surface-1);
   flex-shrink: 0;
@@ -58,22 +58,22 @@ dialog.m3dialog::backdrop {
 
 .dlgtitle {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.24rem;
   font-weight: 800;
   color: var(--md-on-surface);
   letter-spacing: -0.01em;
 }
 
 .dlgsub {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--md-on-surface-var);
 }
 
 .dlgbody {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px 22px 22px;
+  gap: 12px;
+  padding: 16px 20px 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
@@ -90,8 +90,8 @@ dialog.m3dialog::backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 14px 22px;
+  gap: 8px;
+  padding: 12px 20px;
   border-block-start: 1px solid var(--md-outline-subtle);
   background: var(--md-surface-0);
   flex-shrink: 0;
@@ -101,7 +101,7 @@ dialog.m3dialog::backdrop {
   dialog.m3dialog,
   dialog.m3dialog.wide,
   dialog.m3dialog.full {
-    inline-size: min(98dvw, 100%);
+    inline-size: min(96dvw, 100%);
     max-block-size: 94dvh;
     border-radius: var(--shape-lg);
   }

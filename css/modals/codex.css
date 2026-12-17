@@ -1,96 +1,36 @@
-/* Upgrade codex, level library, and sandbox builder grids */
+/* Single-column upgrade browser, level list, and creative mode styling */
 
 .filterbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .filterbar .searchbox {
-  flex: 1 1 220px;
-}
-
-.levelgrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
-  gap: 12px;
-}
-
-.levelcard {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: var(--shape-md);
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-outline-subtle);
-  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
-}
-
-.levelcard:hover {
-  border-color: var(--md-outline);
-  background: var(--md-surface-3);
-}
-
-.levelcard.excluded {
-  opacity: 0.5;
-  border-style: dashed;
+  flex: 1 1 200px;
 }
 
 .levelthumb {
-  inline-size: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--shape-sm);
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: var(--shape-xs);
   background: var(--md-surface-0);
   border: 1px solid var(--md-outline-subtle);
   image-rendering: pixelated;
+  flex-shrink: 0;
 }
 
-.levelname {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--md-on-surface);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.levelstats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: var(--md-on-surface-var);
-}
-
-.levelactions {
-  display: flex;
-  gap: 6px;
-  margin-block-start: auto;
-}
-
-.codexactions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-block-start: auto;
-}
-
-.sandboxrow {
-  display: flex;
+.rowactions {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--shape-sm);
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-outline-subtle);
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .sandboxstepper {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }

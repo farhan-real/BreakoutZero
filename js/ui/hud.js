@@ -1,18 +1,15 @@
-/* Zero-thrashing throttled HUD updater for score, combo, medals, and FPS */
+/* Minimal throttled HUD controller matching Breakout 71 corner layout */
 
 import { MEDAL_RULES } from '../data/constants.js';
-import { UPGRADE_BY_ID } from '../data/upgrades.js';
-import { formatScore, iconMarkup } from '../engine/format.js';
+import { formatScore } from '../engine/format.js';
 import { getTotalLevels } from '../sim/run.js';
 
 export class HudController {
   constructor(dom) {
     this.dom = dom;
     this.lastScore = -1;
-    this.lastCombo = -1;
     this.lastLevelKey = '';
-    this.lastTeleMs = 0;
-    this.lastPerkKey = '';
+    this.lastStatsMs = 0;
   }
 
   syncTouchZone(settings) {
@@ -34,38 +31,31 @@ export class HudController {
   update(run, settings, loop, nowMs) {
     if (!run) return;
 
-    /* Score pill */
+    /* Score number + B71 gold flash on coin catch */
     if (run.score !== this.lastScore) {
       this.lastScore = run.score;
-      this.dom.hudScoreVal.textContent = formatScore(run.score, settings.shortNumbers);
-      this.dom.btnScore.classList.remove('scorekick');
-      void this.dom.btnScore.offsetWidth;
-      this.dom.btnScore.classList.add('scorekick');
+      this.dom.hudScoreVal.textContent = `$${formatScore(run.score, settings.shortNumbers)}`;
     }
+    const recentScore = run.lastScoreMs >= 0 && (run.levelTimeMs - run.lastScoreMs) < 420;
+    this.dom.btnScore.classList.toggle('scoreflash', recentScore);
 
-    /* Combo pill */
-    if (run.combo !== this.lastCombo) {
-      this.lastCombo = run.combo;
-      this.dom.hudComboVal.textContent = `x${run.combo}`;
-      this.dom.btnCombo.classList.toggle('hot', run.combo >= 12 && run.combo < 35);
-      this.dom.btnCombo.classList.toggle('blazing', run.combo >= 35);
-    }
-
-    /* Level indicator */
+    /* Top-left menu / level label */
     const total = getTotalLevels(run);
     const totalLabel = total === Infinity ? 'Endless' : String(total);
-    const lvlKey = `${run.levelIndex}:${totalLabel}:${run.mode}`;
+    const started = run.levelIndex > 0 || run.levelTimeMs > 0;
+    const lvlKey = `${run.levelIndex}:${totalLabel}:${run.mode}:${started}`;
     if (lvlKey !== this.lastLevelKey) {
       this.lastLevelKey = lvlKey;
-      this.dom.hudLevel.textContent = run.mode === 'normal'
-        ? `Lv ${run.levelIndex + 1} of ${totalLabel}`
-        : run.currentLevel?.name || 'Custom';
+      if (run.mode !== 'normal') {
+        this.dom.hudLevel.textContent = run.currentLevel?.name || 'Custom';
+      } else {
+        this.dom.hudLevel.textContent = started
+          ? `Lv ${run.levelIndex + 1} / ${totalLabel}`
+          : 'Menu';
+      }
     }
 
-    /* Bot indicator */
-    this.dom.btnBot.classList.toggle('active', Boolean(settings.autoPlay));
-
-    /* Launch prompt & countdown */
+    /* Launch prompt and countdown */
     const showPrompt = run.status === 'playing' && !run.launched && run.countdownSec <= 0;
     this.dom.stagePrompt.classList.toggle('hidden', !showPrompt);
 
@@ -80,48 +70,34 @@ export class HudController {
     const isPreview = run.mode === 'preview' || run.mode === 'editor';
     this.dom.previewBanner.classList.toggle('hidden', !isPreview);
 
-    /* Active perks mini rail (only rebuild when perks change) */
-    const perkKey = Object.entries(run.perks)
-      .filter(([, v]) => v > 0)
-      .map(([k, v]) => `${k}:${v}`)
-      .join(',');
-    if (perkKey !== this.lastPerkKey) {
-      this.lastPerkKey = perkKey;
-      const owned = Object.entries(run.perks).filter(([, v]) => v > 0);
-      this.dom.activePerksRail.innerHTML = owned.slice(0, 8).map(([id, lvl]) => {
-        const u = UPGRADE_BY_ID[id];
-        return `<span class="perkmini">${iconMarkup(u?.icon || 'star', 'sm')}<span>${lvl}</span></span>`;
-      }).join('');
-    }
-
-    /* Throttled live telemetry chips (every 120ms) */
-    if (nowMs - this.lastTeleMs >= 120) {
-      this.lastTeleMs = nowMs;
-      const chips = [];
+    /* Compact inline stats inside top-right pill (catch %, time, misses, optional FPS) */
+    if (nowMs - this.lastStatsMs >= 120) {
+      this.lastStatsMs = nowMs;
+      const parts = [];
 
       if (settings.showFps) {
-        chips.push(`<span class="telechip fps">${loop.fps} FPS (${loop.frameMs.toFixed(1)}ms)</span>`);
+        parts.push(`<span class="statitem fps">${loop.fps} FPS</span>`);
       }
 
       if (settings.showStats) {
-        const sec = Math.ceil(run.levelTimeMs / 1000);
-        const tCls = run.levelTimeMs < MEDAL_RULES.timeGoldMs
-          ? 'gold'
-          : run.levelTimeMs < MEDAL_RULES.timeSilverMs ? 'silver' : '';
-        chips.push(`<span class="telechip ${tCls}">${iconMarkup('clock', 'sm')} ${sec}s</span>`);
-
         const rate = run.levelSpawnedCoins > 0 ? run.levelCaughtCoins / run.levelSpawnedCoins : 1;
         const cCls = rate >= MEDAL_RULES.catchGoldRate
-          ? 'gold'
-          : rate >= MEDAL_RULES.catchSilverRate ? 'silver' : '';
-        chips.push(`<span class="telechip ${cCls}">${iconMarkup('coin', 'sm')} ${Math.floor(rate * 100)}%</span>`);
+          ? 'great'
+          : rate >= MEDAL_RULES.catchSilverRate ? 'good' : '';
+        parts.push(`<span class="statitem ${cCls}">${Math.floor(rate * 100)}%</span>`);
+
+        const sec = Math.ceil(run.levelTimeMs / 1000);
+        const tCls = run.levelTimeMs < MEDAL_RULES.timeGoldMs
+          ? 'great'
+          : run.levelTimeMs < MEDAL_RULES.timeSilverMs ? 'good' : '';
+        parts.push(`<span class="statitem ${tCls}">${sec}s</span>`);
 
         const effMiss = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));
-        const mCls = effMiss === 0 ? 'gold' : effMiss <= MEDAL_RULES.missesSilverMax ? 'silver' : 'warn';
-        chips.push(`<span class="telechip ${mCls}">${iconMarkup('target', 'sm')} ${effMiss}M</span>`);
+        const mCls = effMiss === 0 ? 'great' : effMiss <= MEDAL_RULES.missesSilverMax ? 'good' : 'warn';
+        parts.push(`<span class="statitem ${mCls}">${effMiss}M</span>`);
       }
 
-      this.dom.telemetryBar.innerHTML = chips.join('');
+      this.dom.hudStats.innerHTML = parts.join('');
     }
   }
 }

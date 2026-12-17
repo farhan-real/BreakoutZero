@@ -1,81 +1,164 @@
-/* Material 3 Main Menu and Active Run Inspector */
+/* Single-column Material 3 Expressive Main Menu, Starter Picker, and Run Status */
 
-import { UPGRADE_BY_ID } from '../data/upgrades.js';
+import { ALL_UPGRADES, STARTER_UPGRADES, UPGRADE_BY_ID } from '../data/upgrades.js';
+import { getAllLevels } from '../data/levels.js';
+import { updateProfile } from '../engine/state.js';
 import { formatScore, iconMarkup, escapeHtml } from '../engine/format.js';
 import { loadAutosave } from '../engine/storage.js';
-import { getTotalLevels } from '../sim/run.js';
+export { openBuildInspector } from './runstatus.js';
+
+function openStarterPicker(ctx) {
+  const { dialogs, state, sound, toast, actions } = ctx;
+  const current = state.profile.starterPerk || 'random';
+
+  const rows = [
+    `<button type="button" class="menuitem ${current === 'random' ? 'primary' : ''}" data-pick="random">
+      <span class="cardicon">${iconMarkup('reroll')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">Random combo upgrade</span>
+        <span class="menuitemdesc">Start each run with a random combo rule.</span>
+      </span>
+    </button>`,
+    ...STARTER_UPGRADES.map((u) => `
+      <button type="button" class="menuitem ${current === u.id ? 'primary' : ''}" data-pick="${u.id}">
+        <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">${escapeHtml(u.name)}</span>
+          <span class="menuitemdesc">${escapeHtml(u.summary)}</span>
+        </span>
+      </button>
+    `)
+  ].join('');
+
+  const { body, foot } = dialogs.open({
+    title: 'Starting Upgrade',
+    subtitle: 'Pick what you begin a new run with',
+    icon: 'star',
+    size: 'normal',
+    allowClose: true,
+    bodyHtml: `<div class="menulist">${rows}</div>`,
+    footHtml: `<button type="button" class="btn tonal" id="spback">${iconMarkup('arrowleft', 'sm')} Back</button>`
+  });
+
+  body.querySelectorAll('[data-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sound.uiClick();
+      const id = btn.dataset.pick;
+      updateProfile(state, { starterPerk: id });
+      toast(id === 'random' ? 'Starter: Random' : `Starter: ${UPGRADE_BY_ID[id]?.name}`, 'success', 'star');
+      actions.startNewRun();
+    });
+  });
+
+  foot.querySelector('#spback')?.addEventListener('click', () => {
+    sound.uiClick();
+    actions.openMenu();
+  });
+}
 
 export function openMainMenu(ctx) {
   const { dialogs, state, actions, sound } = ctx;
   const prof = state.profile;
+  const shortNum = state.settings.shortNumbers;
   const starter = prof.starterPerk === 'random'
-    ? 'Random combo perk'
-    : (UPGRADE_BY_ID[prof.starterPerk]?.name || 'Random combo perk');
+    ? 'Random combo upgrade'
+    : (UPGRADE_BY_ID[prof.starterPerk]?.name || 'Random combo upgrade');
   const hasActiveRun = Boolean(state.run && state.run.status === 'playing' && state.run.mode === 'normal');
   const autosave = !hasActiveRun ? loadAutosave() : null;
+  const enabledUpg = ALL_UPGRADES.length - (prof.excludedUpgrades?.length || 0);
+  const allLvls = getAllLevels(state.customLevels);
+  const enabledLvls = allLvls.length - (prof.excludedLevels?.length || 0);
 
-  const bodyHtml = `
-    <div class="herohead">
-      <div class="herobrand">Breakout Zero</div>
-      <div class="herotag">Break bricks, catch coins, pick upgrades.</div>
-      <div class="chiprow">
-        <span class="badge primary">${iconMarkup('trophy', 'sm')} High score ${formatScore(prof.highScore, state.settings.shortNumbers)}</span>
-        <span class="badge">${iconMarkup('coin', 'sm')} Total ${formatScore(prof.totalScore, state.settings.shortNumbers)}</span>
-        <span class="badge">${iconMarkup('medal', 'sm')} ${prof.totalGoldMedals} gold</span>
-      </div>
-    </div>
+  const items = [];
+  if (hasActiveRun) {
+    items.push(`
+      <button type="button" class="menuitem primary" id="mnuresume">
+        <span class="cardicon">${iconMarkup('play')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Resume</span>
+          <span class="menuitemdesc">Level ${state.run.levelIndex + 1}, $${formatScore(state.run.score, shortNum)}</span>
+        </span>
+      </button>
+    `);
+  }
+  if (autosave) {
+    items.push(`
+      <button type="button" class="menuitem primary" id="mnuautosave">
+        <span class="cardicon">${iconMarkup('play')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Continue Level ${autosave.levelIndex + 1}</span>
+          <span class="menuitemdesc">Saved run ($${formatScore(autosave.score || 0, shortNum)})</span>
+        </span>
+      </button>
+    `);
+  }
 
-    <div class="btngroup">
-      ${hasActiveRun ? `<button type="button" class="btn primary lg" id="mnuresume">${iconMarkup('play')} Resume</button>` : ''}
-      ${autosave ? `<button type="button" class="btn tonal lg" id="mnuautosave">${iconMarkup('play')} Continue Level ${autosave.levelIndex + 1}</button>` : ''}
-      <button type="button" class="btn ${hasActiveRun ? 'tonal' : 'primary'} lg" id="mnunew">${iconMarkup('restart')} New Game</button>
-    </div>
-
-    <div class="card">
-      <div class="cardhead">
-        <span class="cardicon combo">${iconMarkup('flame')}</span>
-        <div>
-          <div class="cardtitle">Starting perk: ${escapeHtml(starter)}</div>
-          <div class="cardsub">Pick a random combo perk or choose any upgrade to start with.</div>
-        </div>
-        <button type="button" class="btn sm tonal" id="mnuchangestarter" style="margin-inline-start:auto">Change</button>
-      </div>
-    </div>
-
-    <div class="menugrid">
-      <button type="button" class="card interactive" id="mnucodex">
-        <div class="cardhead"><span class="cardicon">${iconMarkup('upgrades')}</span><span class="cardtitle">Upgrades</span></div>
-        <div class="cardsub">Browse all upgrades, choose a starter, or exclude perks.</div>
-      </button>
-      <button type="button" class="card interactive" id="mnulevels">
-        <div class="cardhead"><span class="cardicon alchemy">${iconMarkup('levels')}</span><span class="cardtitle">Levels</span></div>
-        <div class="cardsub">Play any stage, clone it to the editor, or exclude levels.</div>
-      </button>
-      <button type="button" class="card interactive" id="mnueditor">
-        <div class="cardhead"><span class="cardicon boost">${iconMarkup('editor')}</span><span class="cardtitle">Level Editor</span></div>
-        <div class="cardsub">Build custom stages and export or import readable JSON.</div>
-      </button>
-      <button type="button" class="card interactive" id="mnusandbox">
-        <div class="cardhead"><span class="cardicon physics">${iconMarkup('sandbox')}</span><span class="cardtitle">Creative Mode</span></div>
-        <div class="cardsub">Test any combination of upgrades on any level.</div>
-      </button>
-      <button type="button" class="card interactive" id="mnuhistory">
-        <div class="cardhead"><span class="cardicon combo">${iconMarkup('history')}</span><span class="cardtitle">History</span></div>
-        <div class="cardsub">See your best runs and overall statistics.</div>
-      </button>
-      <button type="button" class="card interactive" id="mnusettings">
-        <div class="cardhead"><span class="cardicon">${iconMarkup('settings')}</span><span class="cardtitle">Settings</span></div>
-        <div class="cardsub">Theme, graphics, controls, audio, and save backups.</div>
-      </button>
-    </div>
-  `;
+  items.push(`
+    <button type="button" class="menuitem ${!hasActiveRun && !autosave ? 'primary' : ''}" id="mnunew">
+      <span class="cardicon">${iconMarkup('restart')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">New Game</span>
+        <span class="menuitemdesc">${prof.highScore ? `High score $${formatScore(prof.highScore, shortNum)}` : 'Start a fresh 7-level run'}</span>
+      </span>
+    </button>
+    <button type="button" class="menuitem" id="mnustarter">
+      <span class="cardicon combo">${iconMarkup('flame')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">Starting Upgrade</span>
+        <span class="menuitemdesc">${escapeHtml(starter)}</span>
+      </span>
+    </button>
+    <button type="button" class="menuitem" id="mnucodex">
+      <span class="cardicon">${iconMarkup('upgrades')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">Upgrades</span>
+        <span class="menuitemdesc">${enabledUpg} of ${ALL_UPGRADES.length} included</span>
+      </span>
+    </button>
+    <button type="button" class="menuitem" id="mnulevels">
+      <span class="cardicon alchemy">${iconMarkup('levels')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">Levels</span>
+        <span class="menuitemdesc">${enabledLvls} of ${allLvls.length} included</span>
+      </span>
+    </button>
+    <button type="button" class="menuitem" id="mnueditor">
+      <span class="cardicon boost">${iconMarkup('editor')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">Level Editor</span>
+        <span class="menuitemdesc">Build custom levels and share readable JSON</span>
+      </span>
+    </button>
+    <button type="button" class="menuitem" id="mnusandbox">
+      <span class="cardicon physics">${iconMarkup('sandbox')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">Creative Mode</span>
+        <span class="menuitemdesc">Pick any upgrades and test any level</span>
+      </span>
+    </button>
+    <button type="button" class="menuitem" id="mnuhistory">
+      <span class="cardicon combo">${iconMarkup('history')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">History</span>
+        <span class="menuitemdesc">${prof.totalRuns ? `${prof.totalRuns} runs, total $${formatScore(prof.totalScore, shortNum)}` : 'Past runs and stats'}</span>
+      </span>
+    </button>
+    <button type="button" class="menuitem" id="mnusettings">
+      <span class="cardicon">${iconMarkup('settings')}</span>
+      <span class="menuitembody">
+        <span class="menuitemtitle">Settings</span>
+        <span class="menuitemdesc">Theme, visuals, controls, audio, saves</span>
+      </span>
+    </button>
+  `);
 
   const { body } = dialogs.open({
-    title: 'Menu',
+    title: 'Breakout Zero',
+    subtitle: prof.highScore ? `High score $${formatScore(prof.highScore, shortNum)}` : 'Brick breaker roguelite',
     icon: 'menu',
     size: 'normal',
     allowClose: hasActiveRun,
-    bodyHtml
+    bodyHtml: `<div class="menulist">${items.join('')}</div>`
   });
 
   const bind = (id, fn) => {
@@ -86,67 +169,11 @@ export function openMainMenu(ctx) {
   bind('mnuresume', () => dialogs.close());
   bind('mnuautosave', () => actions.resumeAutosave());
   bind('mnunew', () => actions.startNewRun());
-  bind('mnuchangestarter', () => actions.openCodex());
+  bind('mnustarter', () => openStarterPicker(ctx));
   bind('mnucodex', () => actions.openCodex());
   bind('mnulevels', () => actions.openLevelLib());
   bind('mnueditor', () => actions.openEditor());
   bind('mnusandbox', () => actions.openSandbox());
   bind('mnuhistory', () => actions.openHistory());
   bind('mnusettings', () => actions.openSettings());
-}
-
-export function openBuildInspector(ctx) {
-  const { dialogs, state, actions, sound } = ctx;
-  const run = state.run;
-  if (!run) return;
-  const owned = Object.entries(run.perks).filter(([, lvl]) => lvl > 0);
-  const total = getTotalLevels(run);
-  const totalTxt = total === Infinity ? 'Endless' : String(total);
-
-  const cardsHtml = owned.length
-    ? owned.map(([id, lvl]) => {
-      const u = UPGRADE_BY_ID[id];
-      return `
-        <div class="card">
-          <div class="cardhead">
-            <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
-            <div>
-              <div class="cardtitle">${escapeHtml(u.name)}</div>
-              <div class="cardsub">${escapeHtml(u.summary)}</div>
-            </div>
-            <span class="badge primary" style="margin-inline-start:auto">Lv ${lvl}</span>
-          </div>
-        </div>
-      `;
-    }).join('')
-    : '<div class="emptystate">No upgrades active yet.</div>';
-
-  const bodyHtml = `
-    <div class="statgrid">
-      <div class="stattile"><span class="statlabel">Score</span><span class="statval">${formatScore(run.score, state.settings.shortNumbers)}</span></div>
-      <div class="stattile"><span class="statlabel">Combo</span><span class="statval">x${run.combo}</span></div>
-      <div class="stattile"><span class="statlabel">Best Combo</span><span class="statval">x${run.stats.maxCombo}</span></div>
-      <div class="stattile"><span class="statlabel">Rerolls</span><span class="statval">${run.rerolls}</span></div>
-    </div>
-    <div class="sectionhead">Active Upgrades (${owned.length})</div>
-    <div class="upgradegrid">${cardsHtml}</div>
-  `;
-
-  const footHtml = `
-    <button type="button" class="btn tonal" id="inspmenu">${iconMarkup('menu', 'sm')} Menu</button>
-    <button type="button" class="btn primary" id="inspback">${iconMarkup('play', 'sm')} Resume</button>
-  `;
-
-  const { foot } = dialogs.open({
-    title: `Level ${run.levelIndex + 1} of ${totalTxt}`,
-    subtitle: run.currentLevel?.name || '',
-    icon: 'trophy',
-    size: 'wide',
-    allowClose: true,
-    bodyHtml,
-    footHtml
-  });
-
-  foot.querySelector('#inspmenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
-  foot.querySelector('#inspback')?.addEventListener('click', () => { sound.uiClick(); dialogs.close(); });
 }

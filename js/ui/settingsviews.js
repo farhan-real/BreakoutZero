@@ -1,4 +1,4 @@
-/* Settings tab templates in plain human wording */
+/* Single-column Settings tab templates in plain human wording */
 
 import { THEME_PRESETS } from '../data/themes.js';
 import { iconMarkup, escapeHtml } from '../engine/format.js';
@@ -46,10 +46,10 @@ function chipGroupHtml(key, title, options, current) {
 export function buildThemeTab(s) {
   const presets = THEME_PRESETS.map((t) => `
     <button type="button" class="themecard ${s.themeId === t.id ? 'active' : ''}" data-preset="${t.id}">
-      <div class="swatches">
+      <span class="cardtitle">${escapeHtml(t.name)}</span>
+      <span class="swatches">
         ${t.swatches.map((hex) => `<span class="swatchdot" style="background:${hex}"></span>`).join('')}
-      </div>
-      <div class="cardtitle">${escapeHtml(t.name)}</div>
+      </span>
     </button>
   `).join('');
 
@@ -57,7 +57,7 @@ export function buildThemeTab(s) {
     <div class="sectionhead">Themes</div>
     <div class="themegrid">${presets}</div>
     <div class="sectionhead">Colors and Shape</div>
-    <div class="settingsgrid">
+    <div class="settingslist">
       ${sliderHtml('customHue', 'Accent Hue', s.customHue, 0, 359, 1, ' deg', 'huebar')}
       ${sliderHtml('customChroma', 'Accent Strength', s.customChroma, 0, 22, 1, '')}
       ${chipGroupHtml('surfaceMode', 'Background', [
@@ -81,7 +81,7 @@ export function buildThemeTab(s) {
         { v: 'standard', l: 'Standard' },
         { v: 'bouncy', l: 'Springy' }
       ], s.motionMode)}
-      ${switchHtml('highContrast', 'High contrast borders', 'Draw clearer outlines on panels and controls.', s.highContrast)}
+      ${switchHtml('highContrast', 'High contrast borders', 'Draw clearer outlines on panels and buttons.', s.highContrast)}
       ${switchHtml('colorfulCoins', 'Brick-colored coins', 'Coins match the color of the brick that dropped them.', s.colorfulCoins)}
     </div>
   `;
@@ -89,7 +89,7 @@ export function buildThemeTab(s) {
 
 export function buildGraphicsTab(s) {
   return `
-    <div class="settingsgrid">
+    <div class="settingslist">
       ${chipGroupHtml('resolutionScale', 'Render Resolution', [
         { v: 'auto', l: 'Auto' },
         { v: '1x', l: '1x' },
@@ -100,11 +100,11 @@ export function buildGraphicsTab(s) {
       ${sliderHtml('particleDensity', 'Particles', s.particleDensity, 0, 150, 10, '%')}
       ${sliderHtml('maxVisibleCoins', 'Max coins on screen', s.maxVisibleCoins, 80, 1600, 40, '')}
       ${sliderHtml('screenShake', 'Screen shake', s.screenShake, 0, 150, 5, '%')}
-      ${switchHtml('comboPopups', 'Floating combo text', 'Show combo increases and resets on the field.', s.comboPopups)}
+      ${switchHtml('comboPopups', 'Floating combo text', 'Show combo numbers and resets on the playfield.', s.comboPopups)}
       ${switchHtml('missedTrail', 'Missed shot trails', 'Show a red line when a shot misses all bricks.', s.missedTrail)}
       ${switchHtml('paddleRails', 'Paddle guide lines', 'Show vertical lines above the paddle when needed.', s.paddleRails)}
-      ${switchHtml('showFps', 'FPS counter', 'Show frame rate and frame time on screen.', s.showFps)}
-      ${switchHtml('showStats', 'Live medal stats', 'Show time, coin catch rate, and misses.', s.showStats)}
+      ${switchHtml('showFps', 'FPS counter', 'Show frame rate next to the score.', s.showFps)}
+      ${switchHtml('showStats', 'Live stats', 'Show coin catch rate, time, and misses next to the score.', s.showStats)}
       ${switchHtml('shortNumbers', 'Shorten large numbers', 'Display large scores like 12.5k or 4.2M.', s.shortNumbers)}
     </div>
   `;
@@ -112,7 +112,7 @@ export function buildGraphicsTab(s) {
 
 export function buildControlsTab(s) {
   return `
-    <div class="settingsgrid">
+    <div class="settingslist">
       ${chipGroupHtml('touchZone', 'Bottom touch area', [
         { v: 'auto', l: 'Auto Portrait' },
         { v: 'always', l: 'Always On' },
@@ -128,7 +128,7 @@ export function buildControlsTab(s) {
       ${switchHtml('autoPlay', 'Auto-play', 'Let the computer move the paddle.', s.autoPlay)}
     </div>
     <div class="sectionhead">Audio</div>
-    <div class="settingsgrid">
+    <div class="settingslist">
       ${sliderHtml('masterVolume', 'Master volume', s.masterVolume, 0, 100, 5, '%')}
       ${sliderHtml('sfxVolume', 'Sound effects', s.sfxVolume, 0, 100, 5, '%')}
       ${switchHtml('comboPitch', 'Combo pitch climb', 'Raise hit note pitch as your combo grows.', s.comboPitch)}
@@ -139,22 +139,36 @@ export function buildControlsTab(s) {
 
 export function buildDataTab() {
   return `
-    <div class="card">
-      <div class="cardtitle">Save Data Backup</div>
-      <div class="cardsub">Export or import your settings, exclusions, custom levels, and run history as JSON.</div>
-      <div class="btngroup">
-        <button type="button" class="btn tonal" id="setexport">${iconMarkup('download', 'sm')} Export JSON</button>
-        <button type="button" class="btn tonal" id="setimport">${iconMarkup('upload', 'sm')} Import JSON</button>
-        <input type="file" id="setfileinput" accept="application/json,.json" class="hidden">
-      </div>
-    </div>
-    <div class="card">
-      <div class="cardtitle">Reset</div>
-      <div class="cardsub">Restore default settings or erase all saved progress.</div>
-      <div class="btngroup">
-        <button type="button" class="btn ghost" id="setdefaults">${iconMarkup('restart', 'sm')} Reset Settings</button>
-        <button type="button" class="btn danger" id="setwipe">${iconMarkup('trash', 'sm')} Erase All Data</button>
-      </div>
+    <div class="menulist">
+      <button type="button" class="menuitem" id="setexport">
+        <span class="cardicon">${iconMarkup('download')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Export Save File</span>
+          <span class="menuitemdesc">Download settings, custom levels, and run history as JSON.</span>
+        </span>
+      </button>
+      <button type="button" class="menuitem" id="setimport">
+        <span class="cardicon">${iconMarkup('upload')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Import Save File</span>
+          <span class="menuitemdesc">Restore from a previously exported JSON backup.</span>
+        </span>
+      </button>
+      <input type="file" id="setfileinput" accept="application/json,.json" class="hidden">
+      <button type="button" class="menuitem" id="setdefaults">
+        <span class="cardicon">${iconMarkup('restart')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Reset Settings</span>
+          <span class="menuitemdesc">Restore visual and control settings to defaults.</span>
+        </span>
+      </button>
+      <button type="button" class="menuitem" id="setwipe">
+        <span class="cardicon pierce">${iconMarkup('trash')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Erase All Data</span>
+          <span class="menuitemdesc">Clear high scores, custom levels, and saved settings.</span>
+        </span>
+      </button>
     </div>
   `;
 }

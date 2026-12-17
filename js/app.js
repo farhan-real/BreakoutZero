@@ -75,6 +75,14 @@ export class BreakoutZeroApp {
       openSandbox: () => openSandboxDialog(this.uiCtx),
       openHistory: () => openHistoryDialog(this.uiCtx),
       openEditor: (seed) => openLevelEditor(this.uiCtx, seed),
+      toggleBot: () => {
+        updateSettings(this.state, { autoPlay: !this.state.settings.autoPlay });
+        this.uiCtx.toast(this.state.settings.autoPlay ? 'Auto-play enabled' : 'Auto-play disabled', 'info', 'bot');
+      },
+      toggleFullscreen: () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      },
       startNewRun: () => startNewRunFlow(this, false),
       resumeAutosave: () => resumeAutosaveFlow(this),
       previewLevel: (lvl, mode) => startPreviewFlow(this, lvl, mode),
@@ -108,19 +116,7 @@ export class BreakoutZeroApp {
     };
 
     this.dom.btnMenu.addEventListener('click', () => { this.sound.uiClick(); this.actions().openMenu(); });
-    this.dom.btnPause.addEventListener('click', () => { this.sound.uiClick(); this.actions().openMenu(); });
     this.dom.btnScore.addEventListener('click', () => { this.sound.uiClick(); this.actions().openBuild(); });
-    this.dom.btnCombo.addEventListener('click', () => { this.sound.uiClick(); this.actions().openBuild(); });
-    this.dom.btnBot.addEventListener('click', () => {
-      this.sound.uiClick();
-      updateSettings(this.state, { autoPlay: !this.state.settings.autoPlay });
-      this.uiCtx.toast(this.state.settings.autoPlay ? 'Auto-Play Bot enabled' : 'Auto-Play Bot disabled', 'info', 'bot');
-    });
-    this.dom.btnFull.addEventListener('click', () => {
-      this.sound.uiClick();
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    });
     this.dom.btnExitPreview.addEventListener('click', () => {
       this.sound.uiClick();
       if (this.state.run?.mode === 'editor') this.actions().openEditor();

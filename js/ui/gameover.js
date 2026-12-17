@@ -1,55 +1,74 @@
-/* End-of-Run Debrief and Victory Summary Modal */
+/* Simple Game Over and Victory Summary Modal */
 
 import { UPGRADE_BY_ID } from '../data/upgrades.js';
 import { formatScore, formatSeconds, iconMarkup, escapeHtml } from '../engine/format.js';
 
 export function openGameOverDialog(ctx, run, won, isNewBest) {
   const { dialogs, state, sound, actions } = ctx;
-  const avgCombo = run.stats.comboSamples > 0
-    ? (run.stats.comboSum / run.stats.comboSamples).toFixed(1)
-    : '1.0';
+  const shortNum = state.settings.shortNumbers;
+  const rate = run.levelSpawnedCoins > 0 ? Math.floor((run.levelCaughtCoins / run.levelSpawnedCoins) * 100) : 100;
 
-  const ownedBadges = Object.entries(run.perks)
+  const ownedRows = Object.entries(run.perks)
     .filter(([, v]) => v > 0)
-    .map(([id, v]) => `<span class="badge primary">${escapeHtml(UPGRADE_BY_ID[id]?.name || id)} ${v}</span>`)
-    .join('');
+    .map(([id, v]) => {
+      const u = UPGRADE_BY_ID[id];
+      return `
+        <div class="menuitem">
+          <span class="cardicon ${u?.category || ''}">${iconMarkup(u?.icon || 'star', 'sm')}</span>
+          <span class="menuitembody">
+            <span class="menuitemtitle">${escapeHtml(u?.name || id)}</span>
+            <span class="menuitemdesc">${escapeHtml(u?.summary || '')}</span>
+          </span>
+          <span class="badge primary">Lv ${v}</span>
+        </div>
+      `;
+    }).join('');
 
   const bodyHtml = `
-    <div class="herohead">
-      <div class="herobrand">${won ? 'You Won' : 'Game Over'}</div>
-      <div class="herotag">${escapeHtml(won ? 'You cleared all levels.' : (run.gameOverReason || 'Run ended.'))}</div>
-      ${isNewBest ? `<div class="chiprow"><span class="badge gold">${iconMarkup('trophy', 'sm')} New High Score</span></div>` : ''}
+    <div class="card">
+      <div class="herobrand">$${formatScore(run.score, shortNum)}</div>
+      <div class="cardsub">${escapeHtml(won ? 'You cleared all levels.' : (run.gameOverReason || 'Run ended.'))}</div>
+      ${isNewBest ? `<div><span class="badge gold">${iconMarkup('trophy', 'sm')} New High Score</span></div>` : ''}
     </div>
 
-    <div class="statgrid">
-      <div class="stattile"><span class="statlabel">Final Score</span><span class="statval">${formatScore(run.score, state.settings.shortNumbers)}</span></div>
-      <div class="stattile"><span class="statlabel">Stages Cleared</span><span class="statval">${won ? run.levelIndex + 1 : run.levelIndex}</span></div>
-      <div class="stattile"><span class="statlabel">Peak Combo</span><span class="statval">x${run.stats.maxCombo}</span></div>
-      <div class="stattile"><span class="statlabel">Avg Combo</span><span class="statval">x${avgCombo}</span></div>
-      <div class="stattile"><span class="statlabel">Bricks Broken</span><span class="statval">${run.stats.bricksBroken}</span></div>
-      <div class="stattile"><span class="statlabel">Run Time</span><span class="statval">${formatSeconds(run.totalTimeMs)}</span></div>
-      <div class="stattile"><span class="statlabel">Gold Medals</span><span class="statval">${run.stats.goldMedals}</span></div>
-      <div class="stattile"><span class="statlabel">Upgrades Picked</span><span class="statval">${run.stats.upgradesPicked}</span></div>
+    <div class="statstrip">
+      <span class="statpill">Level <strong>${won ? run.levelIndex + 1 : run.levelIndex + 1}</strong></span>
+      <span class="statpill">Coins <strong>${rate}% (${run.levelCaughtCoins}/${run.levelSpawnedCoins})</strong></span>
+      <span class="statpill">Misses <strong>${run.levelMisses}</strong></span>
+      <span class="statpill">Best Combo <strong>x${run.stats.maxCombo}</strong></span>
+      <span class="statpill">Time <strong>${formatSeconds(run.totalTimeMs)}</strong></span>
+      <span class="statpill">Bricks <strong>${run.stats.bricksBroken}</strong></span>
     </div>
 
-    ${ownedBadges ? `<div class="sectionhead">Final Build</div><div class="buildchips">${ownedBadges}</div>` : ''}
+    <div class="menulist">
+      <button type="button" class="menuitem primary" id="goretry">
+        <span class="cardicon">${iconMarkup('restart')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Play Again</span>
+          <span class="menuitemdesc">Start a new run</span>
+        </span>
+      </button>
+      <button type="button" class="menuitem" id="gomenu">
+        <span class="cardicon">${iconMarkup('menu')}</span>
+        <span class="menuitembody">
+          <span class="menuitemtitle">Main Menu</span>
+          <span class="menuitemdesc">Upgrades, levels, editor, settings</span>
+        </span>
+      </button>
+    </div>
+
+    ${ownedRows ? `<div class="sectionhead">Upgrades Used</div><div class="menulist">${ownedRows}</div>` : ''}
   `;
 
-  const footHtml = `
-    <button type="button" class="btn tonal" id="gomenu">${iconMarkup('menu', 'sm')} Menu</button>
-    <button type="button" class="btn primary" id="goretry">${iconMarkup('restart', 'sm')} Play Again</button>
-  `;
-
-  const { foot } = dialogs.open({
+  const { body } = dialogs.open({
     title: won ? 'You Won' : 'Game Over',
-    subtitle: run.mode === 'normal' ? 'Saved to history' : 'Unranked session',
+    subtitle: run.mode === 'normal' ? `Level ${run.levelIndex + 1}` : 'Unranked session',
     icon: won ? 'trophy' : 'flame',
     size: 'normal',
     allowClose: false,
-    bodyHtml,
-    footHtml
+    bodyHtml
   });
 
-  foot.querySelector('#gomenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
-  foot.querySelector('#goretry')?.addEventListener('click', () => { sound.uiClick(); actions.startNewRun(); });
+  body.querySelector('#gomenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
+  body.querySelector('#goretry')?.addEventListener('click', () => { sound.uiClick(); actions.startNewRun(); });
 }

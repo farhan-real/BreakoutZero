@@ -1,4 +1,4 @@
-/* Level Library with thumbnail previews, playtest, clone to editor, and exclusions */
+/* Single-column Levels list with pixel thumbnails, play, clone, and exclusions */
 
 import { getAllLevels } from '../data/levels.js';
 import { LEVEL_CATEGORIES, MIN_ENABLED_LEVELS } from '../data/constants.js';
@@ -32,24 +32,23 @@ export function openLevelLibrary(ctx) {
       </button>
     `).join('');
 
-    const cardsHtml = filtered.map((l) => {
+    const rowsHtml = filtered.map((l) => {
       const isExcl = excluded.has(l.id);
+      const bombTxt = l.stats.bombs ? `, ${l.stats.bombs} bomb${l.stats.bombs === 1 ? '' : 's'}` : '';
       return `
-        <div class="levelcard ${isExcl ? 'excluded' : ''}">
+        <div class="menuitem ${isExcl ? 'excluded' : ''}">
           <canvas class="levelthumb" data-thumb="${escapeHtml(l.id)}"></canvas>
-          <div class="levelname" title="${escapeHtml(l.name)}">${escapeHtml(l.name)}</div>
-          <div class="levelstats">
-            <span>${l.size}x${l.size}</span>
-            <span>${l.stats.bricks} bricks</span>
-            ${l.stats.bombs ? `<span>${l.stats.bombs} bombs</span>` : ''}
-          </div>
-          <div class="levelactions">
-            <button type="button" class="btn sm tonal" data-play="${escapeHtml(l.id)}" title="Play stage">${iconMarkup('play', 'sm')}</button>
-            <button type="button" class="btn sm ghost" data-edit="${escapeHtml(l.id)}" title="Clone in editor">${iconMarkup('editor', 'sm')}</button>
-            <button type="button" class="btn sm ${isExcl ? 'danger' : 'ghost'}" data-toggle="${escapeHtml(l.id)}" title="Include or exclude">
+          <span class="menuitembody">
+            <span class="menuitemtitle">${escapeHtml(l.name)}</span>
+            <span class="menuitemdesc">${l.size}x${l.size}, ${l.stats.bricks} bricks${bombTxt}</span>
+          </span>
+          <span class="rowactions">
+            <button type="button" class="btn sm icononly tonal" data-play="${escapeHtml(l.id)}" title="Play level">${iconMarkup('play', 'sm')}</button>
+            <button type="button" class="btn sm icononly ghost" data-edit="${escapeHtml(l.id)}" title="Open in editor">${iconMarkup('editor', 'sm')}</button>
+            <button type="button" class="btn sm icononly ${isExcl ? 'danger' : 'ghost'}" data-toggle="${escapeHtml(l.id)}" title="${isExcl ? 'Include level' : 'Exclude level'}">
               ${iconMarkup(isExcl ? 'ban' : 'check', 'sm')}
             </button>
-          </div>
+          </span>
         </div>
       `;
     }).join('');
@@ -60,20 +59,20 @@ export function openLevelLibrary(ctx) {
           ${iconMarkup('search', 'sm')}
           <input type="search" id="lvlsearch" placeholder="Search levels..." value="${escapeHtml(query)}" aria-label="Search levels">
         </div>
-        <button type="button" class="btn sm ghost" id="lvlenableall">Include all (${enabledCount}/${allLevels.length})</button>
-        <button type="button" class="btn sm primary" id="lvlcreate">${iconMarkup('plus', 'sm')} New Level</button>
+        <button type="button" class="btn sm ghost" id="lvlenableall">Include all</button>
+        <button type="button" class="btn sm primary" id="lvlcreate">${iconMarkup('plus', 'sm')} New</button>
       </div>
       <div class="tabs">${tabsHtml}</div>
-      <div class="levelgrid">${cardsHtml || '<div class="emptystate">No levels match that filter.</div>'}</div>
+      <div class="menulist">${rowsHtml || '<div class="emptystate">No levels found.</div>'}</div>
     `;
 
-    const footHtml = `<button type="button" class="btn tonal" id="lvlback">${iconMarkup('menu', 'sm')} Menu</button>`;
+    const footHtml = `<button type="button" class="btn tonal" id="lvlback">${iconMarkup('arrowleft', 'sm')} Menu</button>`;
 
     const { body, foot } = dialogs.open({
       title: 'Levels',
       subtitle: `${enabledCount} of ${allLevels.length} included`,
       icon: 'levels',
-      size: 'wide',
+      size: 'normal',
       allowClose: true,
       bodyHtml,
       footHtml
@@ -102,7 +101,7 @@ export function openLevelLibrary(ctx) {
     body.querySelector('#lvlenableall')?.addEventListener('click', () => {
       sound.uiClick();
       updateProfile(state, { excludedLevels: [] });
-      toast('All levels enabled', 'success', 'check');
+      toast('All levels included', 'success', 'check');
       render();
     });
 
@@ -136,7 +135,7 @@ export function openLevelLibrary(ctx) {
           next.delete(id);
         } else {
           if (enabledCount <= MIN_ENABLED_LEVELS) {
-            toast(`Keep at least ${MIN_ENABLED_LEVELS} levels enabled`, 'error', 'ban');
+            toast(`Keep at least ${MIN_ENABLED_LEVELS} levels included`, 'error', 'ban');
             return;
           }
           next.add(id);

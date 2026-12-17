@@ -1,45 +1,121 @@
-/* Material 3 Expressive tonal cards and interactive tiles */
+/* Material 3 Expressive single-column game rows and tonal cards */
+
+.menulist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menuitem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 12px 14px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+  color: var(--md-on-surface);
+  text-align: start;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    border-radius var(--dur-fast) var(--ease-spring),
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+button.menuitem {
+  cursor: pointer;
+}
+
+button.menuitem:hover:not(:disabled) {
+  background: var(--md-surface-3);
+  border-color: var(--md-primary);
+}
+
+button.menuitem:active:not(:disabled) {
+  transform: scale(0.985);
+  border-radius: var(--shape-sm);
+}
+
+.menuitem.primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-color: transparent;
+}
+
+.menuitem.primary .menuitemtitle,
+.menuitem.primary .menuitemdesc {
+  color: var(--md-on-primary);
+}
+
+.menuitem.primary .menuitemdesc {
+  opacity: 0.86;
+}
+
+.menuitem.primary .cardicon {
+  background: rgba(0, 0, 0, 0.16);
+  color: var(--md-on-primary);
+}
+
+button.menuitem.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-primary) 90%, #ffffff);
+  border-color: transparent;
+}
+
+.menuitem.highlight {
+  border-color: var(--md-primary);
+}
+
+.menuitem.excluded {
+  opacity: 0.54;
+  background: var(--md-surface-1);
+  border-style: dashed;
+}
+
+.menuitem.picked,
+button.menuitem:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.menuitembody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.menuitemtitle {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  line-height: 1.25;
+}
+
+.menuitemdesc {
+  font-size: 0.82rem;
+  color: var(--md-on-surface-var);
+  line-height: 1.35;
+}
+
+.menuitemend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
 
 .card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px;
+  padding: 14px;
   border-radius: var(--shape-md);
   background: var(--md-surface-2);
   border: 1px solid var(--md-outline-subtle);
-  transition:
-    background-color var(--dur-fast) var(--ease-standard),
-    border-color var(--dur-fast) var(--ease-standard),
-    transform var(--dur-fast) var(--ease-spring),
-    border-radius var(--dur-fast) var(--ease-spring);
-}
-
-.card.elevated {
-  background: var(--md-surface-3);
-  box-shadow: var(--elev-1);
-}
-
-.card.interactive {
-  cursor: pointer;
-  text-align: start;
-}
-
-.card.interactive:hover {
-  background: var(--md-surface-3);
-  border-color: var(--md-primary);
-  transform: translateY(-2px);
-}
-
-.card.interactive:active {
-  transform: scale(0.985);
-  border-radius: var(--shape-sm);
-}
-
-.card.excluded {
-  opacity: 0.56;
-  background: var(--md-surface-1);
-  border-style: dashed;
 }
 
 .cardhead {
@@ -51,8 +127,8 @@
 .cardicon {
   display: grid;
   place-items: center;
-  inline-size: 42px;
-  block-size: 42px;
+  inline-size: 40px;
+  block-size: 40px;
   border-radius: var(--shape-sm);
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
@@ -86,54 +162,38 @@
 
 .cardtitle {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--md-on-surface);
   line-height: 1.25;
 }
 
 .cardsub {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--md-on-surface-var);
-  line-height: 1.4;
+  line-height: 1.38;
 }
 
-.cardmeta {
+.statstrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+}
+
+.statpill {
+  display: inline-flex;
   align-items: center;
-  margin-block-start: auto;
-}
-
-.statgrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  gap: 10px;
-}
-
-.stattile {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
+  gap: 6px;
+  padding: 8px 12px;
   border-radius: var(--shape-md);
   background: var(--md-surface-2);
   border: 1px solid var(--md-outline-subtle);
-}
-
-.statlabel {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.84rem;
   color: var(--md-on-surface-var);
 }
 
-.statval {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
+.statpill strong {
   color: var(--md-on-surface);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
