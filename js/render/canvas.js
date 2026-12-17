@@ -46,8 +46,8 @@ export class StageRenderer {
       this.canvas.height = backingH;
     }
 
-    /* Leave clean headroom for live stats strip when visible */
-    const topReserve = Math.round((settings.showStats || settings.showFps ? 36 : 8) * this.dpr);
+    /* Leave clean headroom for the two floating top corner game pills */
+    const topReserve = Math.round(56 * this.dpr);
     const padX = Math.round(Math.max(6, this.cssWidth * 0.015) * this.dpr);
     const padBottom = Math.round(Math.max(8, this.cssHeight * 0.015) * this.dpr);
     const availW = Math.max(80, backingW - padX * 2);
@@ -87,7 +87,7 @@ export class StageRenderer {
     drawArenaBackground(ctx, rect, run, pal, settings);
     drawEntities(ctx, rect, run, this.atlas, pal, settings);
     drawEffects(ctx, rect, run);
-    drawPopups(ctx, rect, run);
+    drawPopups(ctx, rect, run, pal);
 
     ctx.restore();
   }

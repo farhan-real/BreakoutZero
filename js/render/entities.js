@@ -70,16 +70,17 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
     }
   }
 
-  /* 4. Crisp solid paddle with curved top and live combo readout */
+  /* 4. Crisp solid paddle with tactile bounce, catch flash, and live combo */
   const px = x + (pad.x - pad.w * 0.5) * s;
-  const py = y + (pad.y - pad.h * 0.5) * s;
+  const bounceOff = (pad.hitBounce || 0) * Math.max(2, s * 0.008);
+  const py = y + (pad.y - pad.h * 0.5) * s + bounceOff;
   const pw = pad.w * s;
   const ph = Math.max(12, pad.h * s);
   const passiveDim = p.passiveincome > 0 && Math.abs(pad.vx) > 0.36;
 
   ctx.save();
   if (passiveDim) ctx.globalAlpha = 0.35;
-  ctx.fillStyle = pal.paddle;
+  ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#ffd43b' : pal.paddle;
   ctx.beginPath();
   if (p.concave) {
     ctx.moveTo(px, py + ph);
@@ -95,7 +96,7 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
   /* Live combo count printed cleanly inside the paddle */
   if (run.combo > 1 && !passiveDim) {
     const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
-    ctx.fillStyle = pal.paddleText;
+    ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#10141c' : pal.paddleText;
     ctx.font = `800 ${Math.max(12, Math.round(ph * 0.78))}px var(--font-mono)`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

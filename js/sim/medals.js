@@ -36,7 +36,7 @@ export function evaluateMedals(run) {
   const items = [
     {
       id: 'time',
-      label: 'Clear Speed',
+      label: 'Time',
       valueText: `${Math.ceil(timeMs / 1000)}s`,
       ruleText: 'Gold < 25s, Silver < 45s',
       tier: timeTier,
@@ -44,7 +44,7 @@ export function evaluateMedals(run) {
     },
     {
       id: 'catch',
-      label: 'Coin Catch',
+      label: 'Coins',
       valueText: `${Math.floor(catchRate * 100)}%`,
       ruleText: 'Gold 98%+, Silver 90%+',
       tier: catchTier,
@@ -52,8 +52,8 @@ export function evaluateMedals(run) {
     },
     {
       id: 'misses',
-      label: 'Shot Accuracy',
-      valueText: effectiveMisses === 0 ? 'Perfect' : `${effectiveMisses} miss`,
+      label: 'Misses',
+      valueText: effectiveMisses === 0 ? '0' : String(effectiveMisses),
       ruleText: 'Gold 0 misses, Silver < 6',
       tier: missTier,
       reward: MEDAL_REWARDS[missTier]

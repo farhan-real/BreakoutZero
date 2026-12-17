@@ -1,23 +1,30 @@
-/* Floating combo popups and crisp level thumbnail renderer */
+/* Floating combo popups with crisp contrast outline and level thumbnails */
 
 import { getSwatch } from '../data/palette.js';
 
-export function drawPopups(ctx, rect, run) {
+export function drawPopups(ctx, rect, run, pal) {
   if (!run || run.pools.popups.length === 0) return;
   const { x, y, s } = rect;
+  const outlineColor = pal?.bg || '#000000';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
   for (let i = 0; i < run.pools.popups.length; i++) {
     const pop = run.pools.popups[i];
     const t = Math.min(1, pop.age / pop.dur);
-    const alpha = t < 0.7 ? 1 : (1 - t) / 0.3;
-    const fontPx = Math.max(13, Math.round(s * (pop.strong ? 0.044 : 0.032)));
+    const alpha = t < 0.65 ? 1 : (1 - t) / 0.35;
+    const fontPx = Math.max(15, Math.round(s * (pop.strong ? 0.048 : 0.038)));
+    const px = Math.round(x + pop.x * s);
+    const py = Math.round(y + pop.y * s);
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
-    ctx.font = `800 ${fontPx}px var(--font-display)`;
+    ctx.font = `800 ${fontPx}px var(--font-mono)`;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(3, Math.round(fontPx * 0.22));
+    ctx.strokeStyle = outlineColor;
+    ctx.strokeText(pop.text, px, py);
     ctx.fillStyle = pop.color;
-    ctx.fillText(pop.text, x + pop.x * s, y + pop.y * s);
+    ctx.fillText(pop.text, px, py);
     ctx.restore();
   }
 }

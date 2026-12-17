@@ -4,7 +4,7 @@ import { SIM_LIMITS } from '../data/constants.js';
 import { clamp } from '../engine/format.js';
 import { ARENA_H } from './levelgen.js';
 import { stepEffectPools } from './pool.js';
-import { stepCoins } from './coins.js';
+import { stepCoins, collectCoin } from './coins.js';
 import { stepSpecials } from './specials.js';
 import { addCombo, resetCombo } from './combo.js';
 import { spawnBurst, spawnShockwave, addShake, triggerHaptic } from './effects.js';
@@ -97,7 +97,9 @@ export function stepSimulation(run, rawDt, inputX, settings, sound) {
     simDt = rawDt * moveFactor;
   }
 
-  if (run.shake > 0) run.shake = Math.max(0, run.shake - rawDt * 0.06);
+  if (run.shake > 0) run.shake = Math.max(0, run.shake - rawDt * 0.065);
+  if (pad.catchFlash > 0) pad.catchFlash = Math.max(0, pad.catchFlash - rawDt * 7.5);
+  if (pad.hitBounce > 0) pad.hitBounce = Math.max(0, pad.hitBounce - rawDt * 9);
 
   if (run.countdownSec > 0) {
     run.countdownSec = Math.max(0, run.countdownSec - rawDt);
@@ -137,7 +139,7 @@ export function stepSimulation(run, rawDt, inputX, settings, sound) {
     }
 
     ball.trail.push({ x: ball.x, y: ball.y });
-    if (ball.trail.length > 10) ball.trail.shift();
+    if (ball.trail.length > 36) ball.trail.shift();
 
     if (ball.y - ball.r > ARENA_H + 0.02) {
       if (run.balls.length === 1 && run.lives > 0) {
@@ -173,17 +175,18 @@ export function stepSimulation(run, rawDt, inputX, settings, sound) {
 
   if (run.aliveCount <= 0 && run.status === 'playing') {
     run.clearGraceSec += rawDt;
-    for (let i = 0; i < run.coins.length; i++) {
-      const c = run.coins[i];
-      c.stuckBrickId = -1;
-      c.vx += (pad.x - c.x) * 10 * rawDt;
-      c.vy += (pad.y - c.y) * 10 * rawDt;
+    if (run.clearGraceSec >= 0.22) {
+      for (let i = 0; i < run.coins.length; i++) {
+        const c = run.coins[i];
+        c.stuckBrickId = -1;
+        c.vx += (pad.x - c.x) * 14 * rawDt;
+        c.vy += (pad.y - c.y) * 14 * rawDt;
+      }
     }
-    if (run.coins.length === 0 || run.clearGraceSec >= 0.85) {
+    if (run.coins.length === 0 || run.clearGraceSec >= 1.05) {
       while (run.coins.length > 0) {
         const c = run.coins.pop();
-        run.score += c.value;
-        run.levelCaughtCoins += c.value;
+        collectCoin(run, c, settings, sound);
       }
       run.status = 'levelclear';
     }

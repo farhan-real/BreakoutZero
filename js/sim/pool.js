@@ -14,6 +14,7 @@ export function createEffectPools() {
     size: new Float32Array(maxP),
     life: new Float32Array(maxP),
     maxLife: new Float32Array(maxP),
+    ethereal: new Uint8Array(maxP),
     color: new Array(maxP).fill('#ffffff')
   };
 
@@ -23,6 +24,7 @@ export function createEffectPools() {
     popups: [],
     beams: [],
     missTrails: [],
+    flashes: [],
     lasers: []
   };
 }
@@ -33,10 +35,11 @@ export function clearEffectPools(pools) {
   pools.popups.length = 0;
   pools.beams.length = 0;
   pools.missTrails.length = 0;
+  pools.flashes.length = 0;
   pools.lasers.length = 0;
 }
 
-export function pushParticle(pools, x, y, vx, vy, size, life, color) {
+export function pushParticle(pools, x, y, vx, vy, size, life, color, ethereal = false) {
   const p = pools.particles;
   const idx = p.count < p.max ? p.count++ : Math.floor(Math.random() * p.max);
   p.x[idx] = x;
@@ -46,6 +49,7 @@ export function pushParticle(pools, x, y, vx, vy, size, life, color) {
   p.size[idx] = size;
   p.life[idx] = life;
   p.maxLife[idx] = life;
+  p.ethereal[idx] = ethereal ? 1 : 0;
   p.color[idx] = color;
 }
 
@@ -64,29 +68,37 @@ export function stepEffectPools(pools, dt) {
         p.size[i] = p.size[last];
         p.life[i] = p.life[last];
         p.maxLife[i] = p.maxLife[last];
+        p.ethereal[i] = p.ethereal[last];
         p.color[i] = p.color[last];
       }
       p.count--;
     } else {
       p.x[i] += p.vx[i] * dt;
       p.y[i] += p.vy[i] * dt;
-      p.vy[i] += 0.55 * dt;
-      p.vx[i] *= 1 - 1.2 * dt;
+      if (!p.ethereal[i]) {
+        p.vy[i] += 0.95 * dt;
+        p.vx[i] *= Math.max(0.2, 1 - 1.1 * dt);
+      }
       i++;
     }
   }
 
   for (let s = pools.shockwaves.length - 1; s >= 0; s--) {
-    const sw = pools.shockwaves[s];
-    sw.age += dt;
-    if (sw.age >= sw.dur) pools.shockwaves.splice(s, 1);
+    pools.shockwaves[s].age += dt;
+    if (pools.shockwaves[s].age >= pools.shockwaves[s].dur) pools.shockwaves.splice(s, 1);
   }
 
   for (let k = pools.popups.length - 1; k >= 0; k--) {
     const pop = pools.popups[k];
     pop.age += dt;
-    pop.y -= 0.065 * dt;
+    pop.x += (pop.vx || 0) * dt;
+    pop.y += (pop.vy ?? -0.09) * dt;
     if (pop.age >= pop.dur) pools.popups.splice(k, 1);
+  }
+
+  for (let f = pools.flashes.length - 1; f >= 0; f--) {
+    pools.flashes[f].age += dt;
+    if (pools.flashes[f].age >= pools.flashes[f].dur) pools.flashes.splice(f, 1);
   }
 
   for (let b = pools.beams.length - 1; b >= 0; b--) {

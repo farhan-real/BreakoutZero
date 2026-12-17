@@ -3,7 +3,15 @@
 import { RAINBOW_HEXES } from '../data/palette.js';
 import { resetCombo, getCoinMultiplier } from './combo.js';
 import { applyBrickComboEffects } from './brickcombo.js';
-import { spawnBurst, spawnShockwave, spawnBeam, addShake, triggerHaptic } from './effects.js';
+import {
+  spawnBurst,
+  spawnImplosionBurst,
+  spawnBrickFlash,
+  spawnShockwave,
+  spawnBeam,
+  addShake,
+  triggerHaptic
+} from './effects.js';
 import { spawnCoinsForBrick } from './coins.js';
 
 export function triggerExplosion(run, cx, cy, gx, gy, settings, sound) {
@@ -11,23 +19,27 @@ export function triggerExplosion(run, cx, cy, gx, gy, settings, sound) {
   const radiusCells = p.kaboom ? 2 : 1;
   const worldR = (radiusCells + 0.65) * run.cellW;
 
-  sound?.explosion();
-  addShake(run, settings, p.kaboom ? 0.018 : 0.011);
+  sound?.explosion(cx);
+  addShake(run, settings, p.kaboom ? 0.022 : 0.014);
   triggerHaptic(settings, 24);
-  spawnShockwave(run, cx, cy, worldR * 1.25, '#ff7b29', 0.38);
-  spawnBurst(run, settings, cx, cy, '#ffd43b', p.kaboom ? 22 : 14, 0.85);
+  spawnShockwave(run, cx, cy, worldR * 1.25, '#ff7b29', 0.34);
+  if (p.implosion) {
+    spawnImplosionBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 24 : 16);
+  } else {
+    spawnBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 24 : 16, 0.92);
+  }
   if (p.zen) resetCombo(run, cx, cy, 'explosion', settings, sound);
 
   const forceSign = p.implosion ? -1 : 1;
-  const blastForce = (p.kaboom ? 1.45 : 0.95) * forceSign;
+  const blastForce = (p.kaboom ? 1.55 : 1.05) * forceSign;
   for (let i = 0; i < run.coins.length; i++) {
     const c = run.coins[i];
     c.stuckBrickId = -1;
     const dx = c.x - cx;
     const dy = c.y - cy;
     const dist = Math.hypot(dx, dy);
-    if (dist > 0.001 && dist < worldR * 2.5) {
-      const falloff = 1 - dist / (worldR * 2.5);
+    if (dist > 0.001 && dist < worldR * 2.6) {
+      const falloff = 1 - dist / (worldR * 2.6);
       c.vx += (dx / dist) * blastForce * falloff;
       c.vy += (dy / dist) * blastForce * falloff;
     }
@@ -42,7 +54,7 @@ export function triggerExplosion(run, cx, cy, gx, gy, settings, sound) {
       const nb = run.grid[ny * run.gridSize + nx];
       if (!nb || !nb.alive) continue;
       if (nb.isBomb && !p.instantblast) {
-        run.pendingBlasts.push({ brick: nb, delay: 0.085 });
+        run.pendingBlasts.push({ brick: nb, delay: 0.08 });
       } else {
         damageBrick(run, nb, 99, null, 'blast', true, settings, sound);
       }
@@ -61,7 +73,8 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
     ball.softBrushLeft--;
     brick.color = ball.color;
     brick.hitFlash = 1;
-    sound?.brickChip();
+    spawnBrickFlash(run, cx, cy, brick.w, ball.color, 0.14);
+    sound?.colorChange(cx);
     return false;
   }
 
@@ -73,8 +86,8 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
     brick.hp = 1;
     brick.maxHp = 1;
     brick.hitFlash = 1;
-    spawnBurst(run, settings, cx, cy, '#ff7b29', 6, 0.35);
-    sound?.brickChip();
+    spawnBurst(run, settings, cx, cy, '#ff7b29', 7, 0.38);
+    sound?.brickChip(cx);
     return false;
   }
 
@@ -82,8 +95,9 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
   brick.hitFlash = 1;
 
   if (brick.hp > 0) {
-    sound?.brickChip();
-    spawnBurst(run, settings, cx, cy, brick.color, 4, 0.28);
+    sound?.brickChip(cx);
+    spawnBrickFlash(run, cx, cy, brick.w, brick.color === '#ffffff' ? '#999999' : '#ffffff', 0.14);
+    spawnBurst(run, settings, cx, cy, brick.color, 5, 0.32);
     return false;
   }
 
@@ -110,6 +124,7 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
           nb.color = brick.color;
           nb.hp = 1 + (p.sturdybricks || 0);
           nb.maxHp = nb.hp;
+          sound?.colorChange(nb.x + nb.w * 0.5);
           disarms--;
         }
       }
@@ -131,6 +146,9 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
   }
 
   if (ball && !wasBomb && !brick.isSteel && !p.discoball) {
+    if (ball.color !== brick.color && (p.pickyeater || p.piercecolor || p.varieddiet)) {
+      spawnBurst(run, settings, ball.x, ball.y, brick.color, 6, 0.34);
+    }
     ball.color = brick.color;
   }
 
@@ -138,9 +156,11 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
   const coinCount = Math.max(1, Math.round(run.combo * mult));
   spawnCoinsForBrick(run, brick, coinCount, settings, ball);
 
-  spawnBurst(run, settings, cx, cy, brick.color, wasBomb ? 14 : 8, wasBomb ? 0.65 : 0.45);
-  sound?.brickBreak(run.combo);
-  addShake(run, settings, 0.0022);
+  const shardCount = wasBomb ? 14 : 6 + Math.min(run.combo, 26);
+  spawnBurst(run, settings, cx, cy, brick.color, shardCount, wasBomb ? 0.68 : 0.52);
+  spawnBrickFlash(run, cx, cy, brick.w, brick.color, 0.14);
+  sound?.brickBreak(run.combo, cx);
+  addShake(run, settings, 0.0024);
 
   if (wasBomb) {
     triggerExplosion(run, cx, cy, brick.gx, brick.gy, settings, sound);
@@ -154,7 +174,7 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
       const dist = Math.hypot(nb.gx - brick.gx, nb.gy - brick.gy);
       if (dist > 0 && dist <= 2.3) {
         spawnBeam(run, cx, cy, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
-        sound?.lightning();
+        sound?.lightning(cx);
         damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
         arcs--;
       }
@@ -164,7 +184,7 @@ export function damageBrick(run, brick, dmg, ball, hitSide, isExplosion, setting
   if (p.shockwave && run.novaCounter >= 12) {
     run.novaCounter = 0;
     const novaR = 0.16 + p.shockwave * 0.05;
-    spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.36);
+    spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.34);
     for (let i = 0; i < run.bricks.length; i++) {
       const nb = run.bricks[i];
       if (!nb.alive) continue;

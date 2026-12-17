@@ -1,5 +1,6 @@
 /* Combo scaling, multiplier stacking, soft reset, and Double or Nothing */
 
+import { formatScore } from '../engine/format.js';
 import { spawnPopup } from './effects.js';
 
 export function getMinCombo(perks) {
@@ -28,12 +29,17 @@ export function addCombo(run, rawDelta, x, y, settings, sound) {
     run.stats.comboSamples++;
     run.stats.comboSum += run.combo;
     if (settings.comboPopups && x !== undefined) {
-      spawnPopup(run, x, y, `+${scaled}`, '#7de3ad', false);
+      const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
+      spawnPopup(run, x, y, label, '#ffd43b', false, -0.11);
     }
   } else {
+    const prev = run.combo;
     run.combo = Math.max(minC, run.combo + rawDelta);
-    if (settings.comboPopups && x !== undefined) {
-      spawnPopup(run, x, y, `${rawDelta}`, '#ffd269', false);
+    if (run.combo < prev) {
+      sound?.comboReset(prev - run.combo, x ?? 0.5);
+      if (settings.comboPopups && x !== undefined) {
+        spawnPopup(run, x, y, `x${formatScore(run.combo, settings.shortNumbers)}`, '#ef3340', false, 0.06);
+      }
     }
   }
 }
@@ -41,24 +47,29 @@ export function addCombo(run, rawDelta, x, y, settings, sound) {
 export function resetCombo(run, x, y, reason, settings, sound) {
   const perks = run.perks;
   const minC = getMinCombo(perks);
-  if (run.combo <= minC) return;
+  if (run.combo <= minC) return 0;
 
   if (perks.doubleornothing && run.mode === 'normal') {
+    const lost = run.combo - minC;
     run.combo = minC;
     run.gameOverReason = `Combo reset (${reason}) triggered Double or Nothing.`;
     run.status = 'lost';
-    sound?.comboReset();
-    return;
+    sound?.comboReset(lost, x ?? 0.5);
+    return lost;
   }
 
+  const prev = run.combo;
   const keepRatio = Math.min(0.85, (perks.softreset || 0) * 0.25);
   const nextCombo = Math.max(minC, Math.floor(minC + (run.combo - minC) * keepRatio));
+  const lost = Math.max(0, prev - nextCombo);
   run.combo = nextCombo;
-  sound?.comboReset();
+  sound?.comboReset(lost, x ?? 0.5);
 
-  if (settings.comboPopups) {
-    spawnPopup(run, x ?? 0.5, y ?? 0.5, keepRatio > 0 ? `SOFT ${nextCombo}` : 'RESET', '#ff8a96', true);
+  if (settings.comboPopups && lost > 0) {
+    const label = keepRatio > 0 ? `Soft x${formatScore(nextCombo, settings.shortNumbers)}` : 'Combo reset';
+    spawnPopup(run, x ?? 0.5, y ?? 0.5, label, '#ef3340', true, 0.055);
   }
+  return lost;
 }
 
 export function getCoinMultiplier(run) {

@@ -76,7 +76,7 @@ export function createRun(options) {
     hotDecayAccum: 0,
     zenTimer: 0,
     addictionTimer: 0,
-    paddle: { x: 0.5, y: ARENA_H - 0.032, w: 0.25, h: 0.032, vx: 0 },
+    paddle: { x: 0.5, y: ARENA_H - 0.032, w: 0.25, h: 0.032, vx: 0, catchFlash: 0, hitBounce: 0 },
     balls: [],
     bricks: [],
     grid: [],
@@ -151,12 +151,14 @@ export function setupLevel(run, index, delayedStart = false) {
   run.paddle.y = ARENA_H - 0.032;
   run.paddle.x = 0.5;
   run.paddle.vx = 0;
+  run.paddle.catchFlash = 0;
+  run.paddle.hitBounce = 0;
 
   const ballCount = 1 + (p.multiball || 0);
   const ballR = Math.min(0.042, 0.0175 * (1 + (p.biggerball || 0) * 0.22));
   const slowFactor = Math.pow(0.88, p.slowball || 0);
-  const baseSpeed = (0.76 + index * 0.045) * slowFactor;
-  run.maxBallSpeed = (1.35 + index * 0.045) * slowFactor;
+  const baseSpeed = (0.86 + index * 0.045) * slowFactor;
+  run.maxBallSpeed = (1.42 + index * 0.045) * slowFactor;
 
   /* Start ball with a color present in the level for color perks */
   let startColor = '#ffffff';
@@ -181,6 +183,7 @@ export function setupLevel(run, index, delayedStart = false) {
       color: startColor,
       discoIdx: i % 8,
       hitBrickThisVolley: true,
+      hitTopThisVolley: false,
       bricksSinceBounce: 0,
       wallBouncesSinceHit: 0,
       pierceLeft: (p.pierce || 0) * 2 + (p.refill || 0),

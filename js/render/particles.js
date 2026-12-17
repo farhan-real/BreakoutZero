@@ -1,15 +1,28 @@
-/* Crisp flat particle, ring, lightning, laser, and miss trail rendering */
+/* Crisp flat particle, coin streak, brick flash, ring, lightning, and miss trail renderer */
 
 export function drawEffects(ctx, rect, run) {
   if (!run) return;
   const { x, y, s } = rect;
   const pools = run.pools;
 
+  /* Brief flat brick chip and break echo squares */
+  for (let i = 0; i < pools.flashes.length; i++) {
+    const fl = pools.flashes[i];
+    const alpha = Math.max(0, 1 - fl.age / fl.dur) * 0.48;
+    const sz = Math.round(fl.size * s);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = fl.color;
+    ctx.fillRect(Math.round(x + fl.x * s - sz * 0.5), Math.round(y + fl.y * s - sz * 0.5), sz, sz);
+  }
+  ctx.globalAlpha = 1;
+
   for (let i = 0; i < pools.missTrails.length; i++) {
     const tr = pools.missTrails[i];
-    const alpha = Math.max(0, 1 - tr.age / tr.dur) * 0.55;
-    ctx.strokeStyle = `rgba(239, 51, 64, ${alpha.toFixed(2)})`;
-    ctx.lineWidth = Math.max(2, s * 0.004);
+    const alpha = Math.max(0, 1 - tr.age / tr.dur) * 0.65;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = tr.color || '#ef3340';
+    ctx.lineWidth = Math.max(2, s * 0.0045);
     ctx.lineCap = 'round';
     ctx.beginPath();
     for (let k = 0; k < tr.points.length; k++) {
@@ -19,6 +32,7 @@ export function drawEffects(ctx, rect, run) {
       else ctx.lineTo(px, py);
     }
     ctx.stroke();
+    ctx.restore();
   }
 
   if (pools.lasers.length > 0) {
@@ -70,10 +84,32 @@ export function drawEffects(ctx, rect, run) {
   const p = pools.particles;
   for (let i = 0; i < p.count; i++) {
     const frac = Math.max(0, p.life[i] / p.maxLife[i]);
-    const sz = Math.max(2, p.size[i] * s * (0.45 + frac * 0.7));
-    ctx.globalAlpha = frac;
-    ctx.fillStyle = p.color[i];
-    ctx.fillRect(Math.round(x + p.x[i] * s - sz * 0.5), Math.round(y + p.y[i] * s - sz * 0.5), sz, sz);
+    const px = x + p.x[i] * s;
+    const py = y + p.y[i] * s;
+    ctx.globalAlpha = Math.min(1, frac * 1.45);
+    if (p.ethereal[i]) {
+      const sp = Math.hypot(p.vx[i], p.vy[i]);
+      const rad = Math.max(2.5, p.size[i] * s * 0.55);
+      if (sp > 1.8) {
+        /* Crisp fast coin-catch streak flying toward score */
+        ctx.strokeStyle = p.color[i];
+        ctx.lineWidth = Math.max(2.5, rad * 1.15);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px - p.vx[i] * s * 0.024, py - p.vy[i] * s * 0.024);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = p.color[i];
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      const sz = Math.max(2.5, p.size[i] * s * (0.45 + frac * 0.75));
+      ctx.fillStyle = p.color[i];
+      ctx.fillRect(Math.round(px - sz * 0.5), Math.round(py - sz * 0.5), sz, sz);
+    }
   }
   ctx.globalAlpha = 1;
 }
