@@ -6,3 +6,5 @@
 !README.md
 !readme.md
 *_secret*
+*.html
+!index.html
