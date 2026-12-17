@@ -87,6 +87,7 @@
   .hudbar {
     padding-inline: 6px;
     gap: 4px;
+    min-inline-size: 0;
   }
 
   .hudgroup {
@@ -94,13 +95,17 @@
   }
 
   .hudpill {
-    padding-inline: 9px;
+    padding-inline: 8px;
     min-block-size: 36px;
-    font-size: 0.8rem;
-    gap: 5px;
+    font-size: 0.78rem;
+    gap: 4px;
   }
 
-  .hudbar .btn.icononly.sm {
+  #btnpause {
+    display: none;
+  }
+
+  .hudbar .btn.icononly {
     inline-size: 34px;
     min-block-size: 34px;
   }
