@@ -136,6 +136,7 @@ export class BreakoutZeroApp {
   }
 
   handleResize() {
+    this.hud.syncTouchZone(this.state.settings);
     this.renderer.resize(this.state.settings);
     this.input.updateBounds(this.renderer.clientPlayRect);
   }
