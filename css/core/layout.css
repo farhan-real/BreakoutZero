@@ -4,7 +4,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr;
   inline-size: 100%;
   max-inline-size: 100%;
   block-size: 100dvh;
@@ -32,15 +32,4 @@
   block-size: 100%;
   touch-action: none;
   cursor: crosshair;
-}
-
-/* Landscape tablets and desktops */
-@media (orientation: landscape) and (min-inline-size: 840px) {
-  .appshell {
-    grid-template-rows: 1fr;
-  }
-
-  .touchzone {
-    display: none;
-  }
 }

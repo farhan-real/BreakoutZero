@@ -1,96 +1,106 @@
 /* Master upgrade catalog and Breakout 71-style weighted shop roller */
 
-import { CORE_UPGRADES } from './upgrades/core.js';
-import { COMBO_UPGRADES } from './upgrades/combo.js';
-import { BOOSTER_UPGRADES } from './upgrades/boosters.js';
-import { PIERCE_UPGRADES } from './upgrades/pierce.js';
-import { PHYSICS_UPGRADES } from './upgrades/physics.js';
-import { ALCHEMY_UPGRADES } from './upgrades/alchemy.js';
-import { SYNERGY_PAIRS, CONFLICT_PAIRS, buildRelationMap } from './upgrades/synergies.js';
-import { UPGRADE_REQUIRES, UPGRADE_HARD_LIMITS } from './upgrades/levelinfo.js';
+(() => {
+  const BZ = (window.BZ = window.BZ || {});
+  const {
+    CORE_UPGRADES,
+    COMBO_UPGRADES,
+    BOOSTER_UPGRADES,
+    PIERCE_UPGRADES,
+    PHYSICS_UPGRADES,
+    ALCHEMY_UPGRADES,
+    SYNERGY_PAIRS,
+    CONFLICT_PAIRS,
+    buildRelationMap,
+    UPGRADE_REQUIRES,
+    UPGRADE_HARD_LIMITS
+  } = BZ;
 
-export const ALL_UPGRADES = [
-  ...CORE_UPGRADES,
-  ...COMBO_UPGRADES,
-  ...BOOSTER_UPGRADES,
-  ...PIERCE_UPGRADES,
-  ...PHYSICS_UPGRADES,
-  ...ALCHEMY_UPGRADES
-];
+  const ALL_UPGRADES = [
+    ...CORE_UPGRADES,
+    ...COMBO_UPGRADES,
+    ...BOOSTER_UPGRADES,
+    ...PIERCE_UPGRADES,
+    ...PHYSICS_UPGRADES,
+    ...ALCHEMY_UPGRADES
+  ];
 
-export const UPGRADE_BY_ID = Object.fromEntries(ALL_UPGRADES.map((u) => [u.id, u]));
-export const STARTER_UPGRADES = ALL_UPGRADES.filter((u) => u.starter);
+  const UPGRADE_BY_ID = Object.fromEntries(ALL_UPGRADES.map((u) => [u.id, u]));
+  const STARTER_UPGRADES = ALL_UPGRADES.filter((u) => u.starter);
 
-const SYN_MAP = buildRelationMap(SYNERGY_PAIRS);
-const CON_MAP = buildRelationMap(CONFLICT_PAIRS);
+  const SYN_MAP = buildRelationMap(SYNERGY_PAIRS);
+  const CON_MAP = buildRelationMap(CONFLICT_PAIRS);
 
-export function getSynergies(id) {
-  return SYN_MAP.get(id) || [];
-}
-
-export function getConflicts(id) {
-  return CON_MAP.get(id) || [];
-}
-
-export function getUpgradeCap(upgrade, perks) {
-  const bonus = perks?.limitless || 0;
-  const hard = UPGRADE_HARD_LIMITS[upgrade.id] ?? Infinity;
-  return Math.min(upgrade.max + bonus, hard);
-}
-
-export function meetsUpgradeRequires(id, perks) {
-  const reqs = UPGRADE_REQUIRES[id];
-  if (!reqs || reqs.length === 0) return true;
-  return reqs.some((r) => (perks[r] || 0) > 0);
-}
-
-export function createEmptyPerks() {
-  const map = {};
-  for (const u of ALL_UPGRADES) map[u.id] = 0;
-  return map;
-}
-
-export function rollShopUpgrades(perks, excludedIds, count, offersCount = null) {
-  const excluded = new Set(excludedIds || []);
-  const ownedIds = Object.keys(perks).filter((k) => perks[k] > 0);
-  const candidates = [];
-
-  for (const u of ALL_UPGRADES) {
-    if (excluded.has(u.id)) continue;
-    if (!meetsUpgradeRequires(u.id, perks)) continue;
-    const ownedLvl = perks[u.id] || 0;
-    const cap = getUpgradeCap(u, perks);
-    if (ownedLvl >= cap) continue;
-
-    const syns = getSynergies(u.id);
-    const cons = getConflicts(u.id);
-    let synCount = 0;
-    let conflictCount = 0;
-
-    for (const own of ownedIds) {
-      if (syns.includes(own) && ownedLvl === 0) synCount++;
-      if (cons.includes(own) && ownedLvl === 0) conflictCount++;
-    }
-
-    const reqBonus = (UPGRADE_REQUIRES[u.id]?.length || 0) > 0 && ownedLvl === 0 ? 1 : 0;
-    const seen = offersCount ? (offersCount[u.id] || 0) : 0;
-    let baseScore = (1 + synCount + ownedLvl + reqBonus) / (1 + seen + conflictCount * 1.5);
-    if (u.id === 'chill' && ownedIds.length < 3) baseScore *= 0.25;
-
-    candidates.push({
-      upgrade: u,
-      synCount,
-      score: Math.max(0.05, baseScore) * (0.35 + Math.random())
-    });
+  function getSynergies(id) {
+    return SYN_MAP.get(id) || [];
   }
 
-  candidates.sort((a, b) => b.score - a.score);
-  const chosen = candidates.slice(0, count);
-  if (offersCount) {
-    for (let i = 0; i < chosen.length; i++) {
-      const id = chosen[i].upgrade.id;
-      offersCount[id] = (offersCount[id] || 0) + 1;
-    }
+  function getConflicts(id) {
+    return CON_MAP.get(id) || [];
   }
-  return chosen;
-}
+
+  function getUpgradeCap(upgrade, perks) {
+    const bonus = perks?.limitless || 0;
+    const hard = UPGRADE_HARD_LIMITS[upgrade.id] ?? Infinity;
+    return Math.min(upgrade.max + bonus, hard);
+  }
+
+  function meetsUpgradeRequires(id, perks) {
+    const reqs = UPGRADE_REQUIRES[id];
+    if (!reqs || reqs.length === 0) return true;
+    return reqs.some((r) => (perks[r] || 0) > 0);
+  }
+
+  function createEmptyPerks() {
+    const map = {};
+    for (const u of ALL_UPGRADES) map[u.id] = 0;
+    return map;
+  }
+
+  function rollShopUpgrades(perks, excludedIds, count, offersCount = null) {
+    const excluded = new Set(excludedIds || []);
+    const ownedIds = Object.keys(perks).filter((k) => perks[k] > 0);
+    const candidates = [];
+
+    for (const u of ALL_UPGRADES) {
+      if (excluded.has(u.id)) continue;
+      if (!meetsUpgradeRequires(u.id, perks)) continue;
+      const ownedLvl = perks[u.id] || 0;
+      const cap = getUpgradeCap(u, perks);
+      if (ownedLvl >= cap) continue;
+
+      const syns = getSynergies(u.id);
+      const cons = getConflicts(u.id);
+      let synCount = 0;
+      let conflictCount = 0;
+
+      for (const own of ownedIds) {
+        if (syns.includes(own) && ownedLvl === 0) synCount++;
+        if (cons.includes(own) && ownedLvl === 0) conflictCount++;
+      }
+
+      const reqBonus = (UPGRADE_REQUIRES[u.id]?.length || 0) > 0 && ownedLvl === 0 ? 1 : 0;
+      const seen = offersCount ? (offersCount[u.id] || 0) : 0;
+      let baseScore = (1 + synCount + ownedLvl + reqBonus) / (1 + seen + conflictCount * 1.5);
+      if (u.id === 'chill' && ownedIds.length < 3) baseScore *= 0.25;
+
+      candidates.push({
+        upgrade: u,
+        synCount,
+        score: Math.max(0.05, baseScore) * (0.35 + Math.random())
+      });
+    }
+
+    candidates.sort((a, b) => b.score - a.score);
+    const chosen = candidates.slice(0, count);
+    if (offersCount) {
+      for (let i = 0; i < chosen.length; i++) {
+        const id = chosen[i].upgrade.id;
+        offersCount[id] = (offersCount[id] || 0) + 1;
+      }
+    }
+    return chosen;
+  }
+
+  Object.assign(BZ, { ALL_UPGRADES, UPGRADE_BY_ID, STARTER_UPGRADES, getSynergies, getConflicts, getUpgradeCap, meetsUpgradeRequires, createEmptyPerks, rollShopUpgrades });
+})();

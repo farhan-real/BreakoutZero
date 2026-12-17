@@ -1,68 +1,73 @@
 /* Floating combo popups with real concrete Canvas font and level thumbnails */
 
-import { getSwatch } from '../data/palette.js';
+(() => {
+  const BZ = (window.BZ = window.BZ || {});
+  const { getSwatch } = BZ;
 
-const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-export function drawPopups(ctx, rect, run, pal) {
-  if (!run || run.pools.popups.length === 0) return;
-  const { x, y, s } = rect;
-  const outlineColor = pal?.bg || '#000000';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  function drawPopups(ctx, rect, run, pal) {
+    if (!run || run.pools.popups.length === 0) return;
+    const { x, y, s } = rect;
+    const outlineColor = pal?.bg || '#000000';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
 
-  for (let i = 0; i < run.pools.popups.length; i++) {
-    const pop = run.pools.popups[i];
-    const t = Math.min(1, pop.age / pop.dur);
-    const alpha = t < 0.65 ? 1 : (1 - t) / 0.35;
-    const fontPx = Math.max(16, Math.round(s * (pop.strong ? 0.056 : 0.044)));
-    const px = Math.round(x + pop.x * s);
-    const py = Math.round(y + pop.y * s);
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, alpha);
-    ctx.font = `800 ${fontPx}px ${CANVAS_MONO}`;
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(3, Math.round(fontPx * 0.24));
-    ctx.strokeStyle = outlineColor;
-    ctx.strokeText(pop.text, px, py);
-    ctx.fillStyle = pop.color;
-    ctx.fillText(pop.text, px, py);
-    ctx.restore();
+    for (let i = 0; i < run.pools.popups.length; i++) {
+      const pop = run.pools.popups[i];
+      const t = Math.min(1, pop.age / pop.dur);
+      const alpha = t < 0.65 ? 1 : (1 - t) / 0.35;
+      const fontPx = Math.max(16, Math.round(s * (pop.strong ? 0.056 : 0.044)));
+      const px = Math.round(x + pop.x * s);
+      const py = Math.round(y + pop.y * s);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.font = `800 ${fontPx}px ${CANVAS_MONO}`;
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(3, Math.round(fontPx * 0.24));
+      ctx.strokeStyle = outlineColor;
+      ctx.strokeText(pop.text, px, py);
+      ctx.fillStyle = pop.color;
+      ctx.fillText(pop.text, px, py);
+      ctx.restore();
+    }
   }
-}
 
-export function renderLevelThumb(canvas, level) {
-  if (!canvas || !level) return;
-  const size = level.size || 8;
-  const px = 96;
-  canvas.width = px;
-  canvas.height = px;
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, px, px);
+  function renderLevelThumb(canvas, level) {
+    if (!canvas || !level) return;
+    const size = level.size || 8;
+    const px = 96;
+    canvas.width = px;
+    canvas.height = px;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, px, px);
 
-  const pad = 6;
-  const cell = (px - pad * 2) / size;
-  const gap = Math.max(1, cell * 0.1);
+    const pad = 6;
+    const cell = (px - pad * 2) / size;
+    const gap = Math.max(1, cell * 0.1);
 
-  for (let gy = 0; gy < size; gy++) {
-    const row = level.rows[gy] || '';
-    for (let gx = 0; gx < size; gx++) {
-      const ch = row[gx] || '.';
-      const sw = getSwatch(ch);
-      if (!sw) continue;
-      const bx = pad + gx * cell + gap * 0.5;
-      const by = pad + gy * cell + gap * 0.5;
-      const bw = Math.max(2, cell - gap);
+    for (let gy = 0; gy < size; gy++) {
+      const row = level.rows[gy] || '';
+      for (let gx = 0; gx < size; gx++) {
+        const ch = row[gx] || '.';
+        const sw = getSwatch(ch);
+        if (!sw) continue;
+        const bx = pad + gx * cell + gap * 0.5;
+        const by = pad + gy * cell + gap * 0.5;
+        const bw = Math.max(2, cell - gap);
 
-      if (sw.special === 'bomb') {
-        ctx.fillStyle = '#ff6b35';
-        ctx.fillRect(bx, by, bw, bw);
-        ctx.fillStyle = '#181a24';
-        ctx.fillRect(bx + 1.5, by + 1.5, Math.max(1, bw - 3), Math.max(1, bw - 3));
-      } else {
-        ctx.fillStyle = sw.hex;
-        ctx.fillRect(bx, by, bw, bw);
+        if (sw.special === 'bomb') {
+          ctx.fillStyle = '#ff6b35';
+          ctx.fillRect(bx, by, bw, bw);
+          ctx.fillStyle = '#181a24';
+          ctx.fillRect(bx + 1.5, by + 1.5, Math.max(1, bw - 3), Math.max(1, bw - 3));
+        } else {
+          ctx.fillStyle = sw.hex;
+          ctx.fillRect(bx, by, bw, bw);
+        }
       }
     }
   }
-}
+
+  Object.assign(BZ, { drawPopups, renderLevelThumb });
+})();

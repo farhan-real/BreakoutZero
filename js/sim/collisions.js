@@ -1,227 +1,232 @@
 /* Swept ball collisions in isotropic square-grid space (1.0 x ARENA_H) */
 
-import { clamp } from '../engine/format.js';
-import { findCollidingBrick } from './levelgen.js';
-import { addCombo, resetCombo } from './combo.js';
-import { damageBrick, cycleRainbowColor } from './bricks.js';
-import {
-  spawnBurst,
-  spawnImplosionBurst,
-  spawnShockwave,
-  spawnMissTrail,
-  spawnPopup,
-  addShake,
-  triggerHaptic
-} from './effects.js';
+(() => {
+  const BZ = (window.BZ = window.BZ || {});
+  const {
+    clamp,
+    findCollidingBrick,
+    addCombo,
+    resetCombo,
+    damageBrick,
+    cycleRainbowColor,
+    spawnBurst,
+    spawnImplosionBurst,
+    spawnShockwave,
+    spawnMissTrail,
+    spawnPopup,
+    addShake,
+    triggerHaptic
+  } = BZ;
 
-export function normalizeBallSpeed(ball, targetSpeed) {
-  const cur = Math.hypot(ball.vx, ball.vy) || 0.001;
-  let vx = (ball.vx / cur) * targetSpeed;
-  let vy = (ball.vy / cur) * targetSpeed;
-  const minVy = targetSpeed * 0.22;
-  if (Math.abs(vy) < minVy) {
-    const signY = vy >= 0 ? 1 : -1;
-    vy = signY * minVy;
-    const remX = Math.sqrt(Math.max(0.0001, targetSpeed * targetSpeed - vy * vy));
-    vx = (vx >= 0 ? 1 : -1) * remX;
-  }
-  ball.vx = vx;
-  ball.vy = vy;
-}
-
-function rechargeBallOnWall(run, ball) {
-  const p = run.perks;
-  ball.wallBouncesSinceHit++;
-  ball.bricksSinceBounce = 0;
-  if (p.refill) {
-    ball.pierceLeft = (p.pierce || 0) * 2 + p.refill;
-    ball.colorPierceLeft = (p.piercecolor || 0) * 3;
-  }
-  if (p.discoball) {
-    ball.discoIdx = (ball.discoIdx + 1) % 8;
-    ball.color = cycleRainbowColor(ball.discoIdx);
-  }
-}
-
-export function resolveWallCollisions(run, ball, settings, sound) {
-  const p = run.perks;
-  const r = ball.r;
-
-  if (ball.x - r <= 0 && (p.leftlava || 0) < 2) {
-    if (p.wrapwalls) {
-      spawnImplosionBurst(run, settings, r, ball.y, '#6262ea', 6);
-      ball.x = 1 - r - 0.002;
-      spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
-      rechargeBallOnWall(run, ball);
-      sound?.wallHit(ball.x);
-    } else {
-      ball.x = r;
-      ball.vx = Math.abs(ball.vx);
-      rechargeBallOnWall(run, ball);
-      sound?.wallHit(0.05);
-      if (p.leftlava) resetCombo(run, 0.06, ball.y, 'left wall', settings, sound);
-      if (p.trampoline) addCombo(run, -p.trampoline, 0.06, ball.y, settings, sound);
+  function normalizeBallSpeed(ball, targetSpeed) {
+    const cur = Math.hypot(ball.vx, ball.vy) || 0.001;
+    let vx = (ball.vx / cur) * targetSpeed;
+    let vy = (ball.vy / cur) * targetSpeed;
+    const minVy = targetSpeed * 0.22;
+    if (Math.abs(vy) < minVy) {
+      const signY = vy >= 0 ? 1 : -1;
+      vy = signY * minVy;
+      const remX = Math.sqrt(Math.max(0.0001, targetSpeed * targetSpeed - vy * vy));
+      vx = (vx >= 0 ? 1 : -1) * remX;
     }
-  } else if (ball.x + r >= 1 && (p.rightlava || 0) < 2) {
-    if (p.wrapwalls) {
-      spawnImplosionBurst(run, settings, 1 - r, ball.y, '#6262ea', 6);
-      ball.x = r + 0.002;
-      spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
-      rechargeBallOnWall(run, ball);
-      sound?.wallHit(ball.x);
-    } else {
-      ball.x = 1 - r;
-      ball.vx = -Math.abs(ball.vx);
-      rechargeBallOnWall(run, ball);
-      sound?.wallHit(0.95);
-      if (p.rightlava) resetCombo(run, 0.94, ball.y, 'right wall', settings, sound);
-      if (p.trampoline) addCombo(run, -p.trampoline, 0.94, ball.y, settings, sound);
+    ball.vx = vx;
+    ball.vy = vy;
+  }
+
+  function rechargeBallOnWall(run, ball) {
+    const p = run.perks;
+    ball.wallBouncesSinceHit++;
+    ball.bricksSinceBounce = 0;
+    if (p.refill) {
+      ball.pierceLeft = (p.pierce || 0) * 2 + p.refill;
+      ball.colorPierceLeft = (p.piercecolor || 0) * 3;
+    }
+    if (p.discoball) {
+      ball.discoIdx = (ball.discoIdx + 1) % 8;
+      ball.color = cycleRainbowColor(ball.discoIdx);
     }
   }
 
-  if (ball.y - r <= 0 && (p.skylava || 0) < 2) {
-    ball.hitTopThisVolley = true;
-    if (p.wraptop) {
-      spawnImplosionBurst(run, settings, ball.x, r, '#6262ea', 6);
-      ball.y = run.paddle.y - run.paddle.h - r - 0.015;
-      ball.x = clamp(run.paddle.x, r + 0.02, 1 - r - 0.02);
-      ball.vy = -Math.abs(ball.vy);
-      rechargeBallOnWall(run, ball);
-      spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 7, 0.36);
-      sound?.wallHit(ball.x);
-    } else {
-      ball.y = r;
-      ball.vy = Math.abs(ball.vy);
-      rechargeBallOnWall(run, ball);
-      sound?.wallHit(ball.x);
-      if (p.skylava) resetCombo(run, ball.x, 0.06, 'top wall', settings, sound);
-      if (p.trampoline) addCombo(run, -p.trampoline, ball.x, 0.06, settings, sound);
+  function resolveWallCollisions(run, ball, settings, sound) {
+    const p = run.perks;
+    const r = ball.r;
+
+    if (ball.x - r <= 0 && (p.leftlava || 0) < 2) {
+      if (p.wrapwalls) {
+        spawnImplosionBurst(run, settings, r, ball.y, '#6262ea', 6);
+        ball.x = 1 - r - 0.002;
+        spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
+        rechargeBallOnWall(run, ball);
+        sound?.wallHit(ball.x);
+      } else {
+        ball.x = r;
+        ball.vx = Math.abs(ball.vx);
+        rechargeBallOnWall(run, ball);
+        sound?.wallHit(0.05);
+        if (p.leftlava) resetCombo(run, 0.06, ball.y, 'left wall', settings, sound);
+        if (p.trampoline) addCombo(run, -p.trampoline, 0.06, ball.y, settings, sound);
+      }
+    } else if (ball.x + r >= 1 && (p.rightlava || 0) < 2) {
+      if (p.wrapwalls) {
+        spawnImplosionBurst(run, settings, 1 - r, ball.y, '#6262ea', 6);
+        ball.x = r + 0.002;
+        spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
+        rechargeBallOnWall(run, ball);
+        sound?.wallHit(ball.x);
+      } else {
+        ball.x = 1 - r;
+        ball.vx = -Math.abs(ball.vx);
+        rechargeBallOnWall(run, ball);
+        sound?.wallHit(0.95);
+        if (p.rightlava) resetCombo(run, 0.94, ball.y, 'right wall', settings, sound);
+        if (p.trampoline) addCombo(run, -p.trampoline, 0.94, ball.y, settings, sound);
+      }
     }
-  }
-}
 
-export function resolvePaddleCollision(run, ball, settings, sound) {
-  const pad = run.paddle;
-  const p = run.perks;
-  if (ball.vy <= 0) return;
-  /* Passive income Lv 2+: moving makes the paddle immaterial to balls too */
-  if (p.passiveincome >= 2 && Math.abs(pad.vx) > 0.36) return;
-
-  const top = pad.y - pad.h * 0.5;
-  const bot = pad.y + pad.h * 0.5;
-  const left = pad.x - pad.w * 0.5;
-  const right = pad.x + pad.w * 0.5;
-
-  if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
-  if (ball.x + ball.r < left || ball.x - ball.r > right) return;
-
-  /* Breakout 71 miss rule: volley hit top without touching any brick -> miss & combo reset */
-  if (!ball.hitBrickThisVolley && ball.hitTopThisVolley && run.aliveCount > 0) {
-    run.levelMisses++;
-    if (run.levelMisses <= (p.forgiving || 0)) {
-      spawnMissTrail(run, settings, ball.trail, '#38d9ff');
-      if (settings.comboPopups) spawnPopup(run, pad.x, top - 0.06, 'Forgiven', '#38d9ff', false, -0.09);
-    } else {
-      spawnMissTrail(run, settings, ball.trail, '#ef3340');
-      const lost = resetCombo(run, ball.x, top - 0.06, 'missed shot', settings, sound);
-      if (!lost && settings.comboPopups) {
-        spawnPopup(run, ball.x, top - 0.06, 'Missed', '#ef3340', true, 0.04);
+    if (ball.y - r <= 0 && (p.skylava || 0) < 2) {
+      ball.hitTopThisVolley = true;
+      if (p.wraptop) {
+        spawnImplosionBurst(run, settings, ball.x, r, '#6262ea', 6);
+        ball.y = run.paddle.y - run.paddle.h - r - 0.015;
+        ball.x = clamp(run.paddle.x, r + 0.02, 1 - r - 0.02);
+        ball.vy = -Math.abs(ball.vy);
+        rechargeBallOnWall(run, ball);
+        spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 7, 0.36);
+        sound?.wallHit(ball.x);
+      } else {
+        ball.y = r;
+        ball.vy = Math.abs(ball.vy);
+        rechargeBallOnWall(run, ball);
+        sound?.wallHit(ball.x);
+        if (p.skylava) resetCombo(run, ball.x, 0.06, 'top wall', settings, sound);
+        if (p.trampoline) addCombo(run, -p.trampoline, ball.x, 0.06, settings, sound);
       }
     }
   }
 
-  const offset = clamp((ball.x - pad.x) / Math.max(0.02, pad.w * 0.5), -1, 1);
-  const directed = p.concave ? (-offset / (1 + p.concave)) : offset;
-  const angle = directed * 1.16;
+  function resolvePaddleCollision(run, ball, settings, sound) {
+    const pad = run.paddle;
+    const p = run.perks;
+    if (ball.vy <= 0) return;
+    /* Passive income Lv 2+: moving makes the paddle immaterial to balls too */
+    if (p.passiveincome >= 2 && Math.abs(pad.vx) > 0.36) return;
 
-  const accel = p.chill ? 0.005 : p.slowball ? Math.max(0.008, 0.018 - p.slowball * 0.003) : 0.018;
-  ball.speed = Math.min(run.maxBallSpeed, ball.speed + accel);
-  ball.vx = Math.sin(angle) * ball.speed;
-  ball.vy = -Math.cos(angle) * ball.speed;
-  ball.y = top - ball.r - 0.001;
+    const top = pad.y - pad.h * 0.5;
+    const bot = pad.y + pad.h * 0.5;
+    const left = pad.x - pad.w * 0.5;
+    const right = pad.x + pad.w * 0.5;
 
-  ball.hitBrickThisVolley = false;
-  ball.hitTopThisVolley = false;
-  ball.bricksSinceBounce = 0;
-  ball.wallBouncesSinceHit = 0;
-  ball.trail.length = 0;
-  ball.pierceLeft = (p.pierce || 0) * 2 + (p.refill || 0);
-  ball.colorPierceLeft = (p.piercecolor || 0) * 3;
-  ball.homingLeft = (p.brickmagnet || 0) * 3;
-  ball.softBrushLeft = p.softbrush || 0;
-  ball.sapperLeft = p.sapper || 0;
+    if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
+    if (ball.x + ball.r < left || ball.x - ball.r > right) return;
 
-  pad.hitBounce = 1;
-  sound?.paddleHit(ball.x);
-  triggerHaptic(settings, 8);
-  spawnBurst(run, settings, ball.x, top, ball.color, 5, 0.3);
-
-  if (p.hitstreak) resetCombo(run, ball.x, top - 0.04, 'paddle hit', settings, sound);
-  if (p.trampoline) addCombo(run, p.trampoline, ball.x, top - 0.05, settings, sound);
-  if (p.happyfamily && run.balls.length > 1) {
-    addCombo(run, (run.balls.length - 1) * p.happyfamily, ball.x, top - 0.05, settings, sound);
-  }
-}
-
-export function resolveBrickCollisions(run, ball, settings, sound) {
-  const p = run.perks;
-  const br = findCollidingBrick(run, ball.x, ball.y, ball.r);
-  if (!br) return;
-
-  const cx = br.x + br.w * 0.5;
-  const cy = br.y + br.h * 0.5;
-  const dx = ball.x - cx;
-  const dy = ball.y - cy;
-  const horizontal = Math.abs(dx) > Math.abs(dy);
-  const hitSide = horizontal ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'top' : 'bottom');
-
-  const abovePaddle = Math.abs(cx - run.paddle.x) <= run.paddle.w * 0.55;
-  /* Soft touch Lv 2+: ball passes straight through bricks outside paddle column */
-  if (p.softtouch >= 2 && !abovePaddle) return;
-
-  let dmg = 1;
-  if (p.softtouch === 1 && !abovePaddle) dmg = 0;
-  if (p.opportunity && abovePaddle) dmg += p.opportunity;
-  if (p.piercetop && hitSide === 'top') {
-    dmg += p.piercetop;
-    ball.speed = Math.min(run.maxBallSpeed, ball.speed + 0.035);
-  }
-  if (p.hardhat && hitSide === 'top' && !br.isBomb) {
-    dmg /= Math.pow(2, p.hardhat);
-  }
-
-  let shouldPierce = false;
-  if (ball.pierceLeft > 0) {
-    ball.pierceLeft--;
-    shouldPierce = true;
-  } else if (ball.colorPierceLeft > 0 && ball.color === br.color && !br.isBomb) {
-    ball.colorPierceLeft--;
-    shouldPierce = true;
-  } else if (p.opportunity && abovePaddle && br.hp <= dmg) {
-    shouldPierce = true;
-  }
-
-  ball.hitBrickThisVolley = true;
-  if (ball.homingLeft > 0) ball.homingLeft--;
-
-  damageBrick(run, br, dmg, ball, hitSide, false, settings, sound);
-  ball.wallBouncesSinceHit = 0;
-
-  if (!shouldPierce) {
-    if (p.roundbricks) {
-      const len = Math.hypot(dx, dy) || 1;
-      const nx = dx / len;
-      const ny = dy / len;
-      const dot = ball.vx * nx + ball.vy * ny;
-      ball.vx -= 2 * dot * nx;
-      ball.vy -= 2 * dot * ny;
-    } else if (horizontal) {
-      ball.vx = dx < 0 ? -Math.abs(ball.vx) : Math.abs(ball.vx);
-    } else {
-      ball.vy = dy < 0 ? -Math.abs(ball.vy) : Math.abs(ball.vy);
+    /* Breakout 71 miss rule: volley hit top without touching any brick -> miss & combo reset */
+    if (!ball.hitBrickThisVolley && ball.hitTopThisVolley && run.aliveCount > 0) {
+      run.levelMisses++;
+      if (run.levelMisses <= (p.forgiving || 0)) {
+        spawnMissTrail(run, settings, ball.trail, '#38d9ff');
+        if (settings.comboPopups) spawnPopup(run, pad.x, top - 0.06, 'Forgiven', '#38d9ff', false, -0.09);
+      } else {
+        spawnMissTrail(run, settings, ball.trail, '#ef3340');
+        const lost = resetCombo(run, ball.x, top - 0.06, 'missed shot', settings, sound);
+        if (!lost && settings.comboPopups) {
+          spawnPopup(run, ball.x, top - 0.06, 'Missed', '#ef3340', true, 0.04);
+        }
+      }
     }
-    normalizeBallSpeed(ball, ball.speed);
-  }
-}
 
-export { resolveBallToBall } from './ballpair.js';
+    const offset = clamp((ball.x - pad.x) / Math.max(0.02, pad.w * 0.5), -1, 1);
+    const directed = p.concave ? (-offset / (1 + p.concave)) : offset;
+    const angle = directed * 1.16;
+
+    const accel = p.chill ? 0.005 : p.slowball ? Math.max(0.008, 0.018 - p.slowball * 0.003) : 0.018;
+    ball.speed = Math.min(run.maxBallSpeed, ball.speed + accel);
+    ball.vx = Math.sin(angle) * ball.speed;
+    ball.vy = -Math.cos(angle) * ball.speed;
+    ball.y = top - ball.r - 0.001;
+
+    ball.hitBrickThisVolley = false;
+    ball.hitTopThisVolley = false;
+    ball.bricksSinceBounce = 0;
+    ball.wallBouncesSinceHit = 0;
+    ball.trail.length = 0;
+    ball.pierceLeft = (p.pierce || 0) * 2 + (p.refill || 0);
+    ball.colorPierceLeft = (p.piercecolor || 0) * 3;
+    ball.homingLeft = (p.brickmagnet || 0) * 3;
+    ball.softBrushLeft = p.softbrush || 0;
+    ball.sapperLeft = p.sapper || 0;
+
+    pad.hitBounce = 1;
+    sound?.paddleHit(ball.x);
+    triggerHaptic(settings, 8);
+    spawnBurst(run, settings, ball.x, top, ball.color, 5, 0.3);
+
+    if (p.hitstreak) resetCombo(run, ball.x, top - 0.04, 'paddle hit', settings, sound);
+    if (p.trampoline) addCombo(run, p.trampoline, ball.x, top - 0.05, settings, sound);
+    if (p.happyfamily && run.balls.length > 1) {
+      addCombo(run, (run.balls.length - 1) * p.happyfamily, ball.x, top - 0.05, settings, sound);
+    }
+  }
+
+  function resolveBrickCollisions(run, ball, settings, sound) {
+    const p = run.perks;
+    const br = findCollidingBrick(run, ball.x, ball.y, ball.r);
+    if (!br) return;
+
+    const cx = br.x + br.w * 0.5;
+    const cy = br.y + br.h * 0.5;
+    const dx = ball.x - cx;
+    const dy = ball.y - cy;
+    const horizontal = Math.abs(dx) > Math.abs(dy);
+    const hitSide = horizontal ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'top' : 'bottom');
+
+    const abovePaddle = Math.abs(cx - run.paddle.x) <= run.paddle.w * 0.55;
+    /* Soft touch Lv 2+: ball passes straight through bricks outside paddle column */
+    if (p.softtouch >= 2 && !abovePaddle) return;
+
+    let dmg = 1;
+    if (p.softtouch === 1 && !abovePaddle) dmg = 0;
+    if (p.opportunity && abovePaddle) dmg += p.opportunity;
+    if (p.piercetop && hitSide === 'top') {
+      dmg += p.piercetop;
+      ball.speed = Math.min(run.maxBallSpeed, ball.speed + 0.035);
+    }
+    if (p.hardhat && hitSide === 'top' && !br.isBomb) {
+      dmg /= Math.pow(2, p.hardhat);
+    }
+
+    let shouldPierce = false;
+    if (ball.pierceLeft > 0) {
+      ball.pierceLeft--;
+      shouldPierce = true;
+    } else if (ball.colorPierceLeft > 0 && ball.color === br.color && !br.isBomb) {
+      ball.colorPierceLeft--;
+      shouldPierce = true;
+    } else if (p.opportunity && abovePaddle && br.hp <= dmg) {
+      shouldPierce = true;
+    }
+
+    ball.hitBrickThisVolley = true;
+    if (ball.homingLeft > 0) ball.homingLeft--;
+
+    damageBrick(run, br, dmg, ball, hitSide, false, settings, sound);
+    ball.wallBouncesSinceHit = 0;
+
+    if (!shouldPierce) {
+      if (p.roundbricks) {
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = dx / len;
+        const ny = dy / len;
+        const dot = ball.vx * nx + ball.vy * ny;
+        ball.vx -= 2 * dot * nx;
+        ball.vy -= 2 * dot * ny;
+      } else if (horizontal) {
+        ball.vx = dx < 0 ? -Math.abs(ball.vx) : Math.abs(ball.vx);
+      } else {
+        ball.vy = dy < 0 ? -Math.abs(ball.vy) : Math.abs(ball.vy);
+      }
+      normalizeBallSpeed(ball, ball.speed);
+    }
+  }
+
+  Object.assign(BZ, { normalizeBallSpeed, resolveWallCollisions, resolvePaddleCollision, resolveBrickCollisions });
+})();

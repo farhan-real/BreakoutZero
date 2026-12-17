@@ -1,149 +1,162 @@
 /* Extensive Settings Modal controller */
 
-import { THEME_PRESETS, DEFAULT_SETTINGS } from '../data/themes.js';
-import { updateSettings } from '../engine/state.js';
-import { exportFullBackup, importFullBackup, wipeAllData } from '../engine/storage.js';
-import { iconMarkup } from '../engine/format.js';
-import { buildThemeTab, buildGraphicsTab, buildControlsTab, buildDataTab } from './settingsviews.js';
+(() => {
+  const BZ = (window.BZ = window.BZ || {});
+  const {
+    THEME_PRESETS,
+    DEFAULT_SETTINGS,
+    updateSettings,
+    exportFullBackup,
+    importFullBackup,
+    wipeAllData,
+    iconMarkup,
+    buildThemeTab,
+    buildGraphicsTab,
+    buildControlsTab,
+    buildDataTab
+  } = BZ;
 
-export function openSettingsDialog(ctx) {
-  const { dialogs, state, sound, toast, actions } = ctx;
-  let tab = 'theme';
+  function openSettingsDialog(ctx) {
+    const { dialogs, state, sound, toast, actions } = ctx;
+    let tab = 'theme';
 
-  function render() {
-    const s = state.settings;
-    const tabs = [
-      { id: 'theme', label: 'Theme', icon: 'palette' },
-      { id: 'graphics', label: 'Graphics', icon: 'bolt' },
-      { id: 'controls', label: 'Controls & Audio', icon: 'sliders' },
-      { id: 'data', label: 'Data', icon: 'download' }
-    ];
+    function render() {
+      const s = state.settings;
+      const tabs = [
+        { id: 'theme', label: 'Theme', icon: 'palette' },
+        { id: 'graphics', label: 'Graphics', icon: 'bolt' },
+        { id: 'controls', label: 'Controls & Audio', icon: 'sliders' },
+        { id: 'data', label: 'Data', icon: 'download' }
+      ];
 
-    const tabNav = tabs.map((t) => `
-      <button type="button" class="tabbtn ${tab === t.id ? 'active' : ''}" data-tab="${t.id}">
-        ${iconMarkup(t.icon, 'sm')} ${t.label}
-      </button>
-    `).join('');
+      const tabNav = tabs.map((t) => `
+        <button type="button" class="tabbtn ${tab === t.id ? 'active' : ''}" data-tab="${t.id}">
+          ${iconMarkup(t.icon, 'sm')} ${t.label}
+        </button>
+      `).join('');
 
-    const content = tab === 'theme'
-      ? buildThemeTab(s)
-      : tab === 'graphics'
-        ? buildGraphicsTab(s)
-        : tab === 'controls'
-          ? buildControlsTab(s)
-          : buildDataTab();
+      const content = tab === 'theme'
+        ? buildThemeTab(s)
+        : tab === 'graphics'
+          ? buildGraphicsTab(s)
+          : tab === 'controls'
+            ? buildControlsTab(s)
+            : buildDataTab();
 
-    const bodyHtml = `<div class="tabs">${tabNav}</div>${content}`;
-    const footHtml = `<button type="button" class="btn primary" id="setdone">${iconMarkup('check', 'sm')} Done</button>`;
+      const bodyHtml = `<div class="tabs">${tabNav}</div>${content}`;
+      const footHtml = `<button type="button" class="btn primary" id="setdone">${iconMarkup('check', 'sm')} Done</button>`;
 
-    const { body, foot } = dialogs.open({
-      title: 'Settings',
-      icon: 'settings',
-      size: 'normal',
-      allowClose: true,
-      bodyHtml,
-      footHtml
-    });
+      const { body, foot } = dialogs.open({
+        title: 'Settings',
+        icon: 'settings',
+        size: 'normal',
+        allowClose: true,
+        bodyHtml,
+        footHtml
+      });
 
-    body.querySelectorAll('[data-tab]').forEach((b) => {
-      b.addEventListener('click', () => { sound.uiClick(); tab = b.dataset.tab; render(); });
-    });
+      body.querySelectorAll('[data-tab]').forEach((b) => {
+        b.addEventListener('click', () => { sound.uiClick(); tab = b.dataset.tab; render(); });
+      });
 
-    body.querySelectorAll('[data-preset]').forEach((b) => {
-      b.addEventListener('click', () => {
-        sound.uiClick();
-        const preset = THEME_PRESETS.find((t) => t.id === b.dataset.preset);
-        if (!preset) return;
-        updateSettings(state, {
-          themeId: preset.id,
-          customHue: preset.hue,
-          customChroma: Math.round(preset.chroma * 100),
-          surfaceMode: preset.surface,
-          shapeStyle: preset.shape
+      body.querySelectorAll('[data-preset]').forEach((b) => {
+        b.addEventListener('click', () => {
+          sound.uiClick();
+          const preset = THEME_PRESETS.find((t) => t.id === b.dataset.preset);
+          if (!preset) return;
+          updateSettings(state, {
+            themeId: preset.id,
+            customHue: preset.hue,
+            customChroma: Math.round(preset.chroma * 100),
+            surfaceMode: preset.surface,
+            shapeStyle: preset.shape
+          });
+          render();
         });
+      });
+
+      body.querySelectorAll('[data-chip-key]').forEach((b) => {
+        b.addEventListener('click', () => {
+          sound.uiClick();
+          updateSettings(state, { [b.dataset.chipKey]: b.dataset.chipVal });
+          render();
+        });
+      });
+
+      body.querySelectorAll('input.m3switch').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          sound.uiClick();
+          updateSettings(state, { [inp.dataset.key]: inp.checked });
+        });
+      });
+
+      body.querySelectorAll('input.m3slider').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const val = Number(inp.value);
+          const key = inp.dataset.key;
+          const badge = body.querySelector(`#val_${key}`);
+          if (badge) badge.textContent = `${val}${inp.dataset.unit || ''}`;
+          const patch = { [key]: val };
+          if (key === 'customHue' || key === 'customChroma') patch.themeId = 'custom';
+          updateSettings(state, patch);
+        });
+      });
+
+      /* Data tab handlers */
+      body.querySelector('#setexport')?.addEventListener('click', () => {
+        sound.uiClick();
+        const json = exportFullBackup(state.settings, state.profile, state.customLevels);
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'breakoutzero-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        toast('Backup JSON downloaded', 'success', 'download');
+      });
+
+      const fileInput = body.querySelector('#setfileinput');
+      body.querySelector('#setimport')?.addEventListener('click', () => {
+        sound.uiClick();
+        fileInput?.click();
+      });
+      fileInput?.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        try {
+          const txt = await file.text();
+          importFullBackup(txt);
+          toast('Backup restored, reloading...', 'success', 'check');
+          setTimeout(() => window.location.reload(), 650);
+        } catch (err) {
+          toast(err.message || 'Invalid backup file', 'error', 'ban');
+        }
+      });
+
+      body.querySelector('#setdefaults')?.addEventListener('click', () => {
+        sound.uiClick();
+        updateSettings(state, { ...DEFAULT_SETTINGS });
+        toast('Default settings restored', 'success', 'restart');
         render();
       });
-    });
 
-    body.querySelectorAll('[data-chip-key]').forEach((b) => {
-      b.addEventListener('click', () => {
+      body.querySelector('#setwipe')?.addEventListener('click', () => {
         sound.uiClick();
-        updateSettings(state, { [b.dataset.chipKey]: b.dataset.chipVal });
-        render();
+        if (!window.confirm('Erase all Breakout Zero scores, custom levels, and settings?')) return;
+        wipeAllData();
+        window.location.reload();
       });
-    });
 
-    body.querySelectorAll('input.m3switch').forEach((inp) => {
-      inp.addEventListener('change', () => {
+      foot.querySelector('#setdone')?.addEventListener('click', () => {
         sound.uiClick();
-        updateSettings(state, { [inp.dataset.key]: inp.checked });
+        dialogs.close();
+        if (!state.run) actions.openMenu();
       });
-    });
+    }
 
-    body.querySelectorAll('input.m3slider').forEach((inp) => {
-      inp.addEventListener('input', () => {
-        const val = Number(inp.value);
-        const key = inp.dataset.key;
-        const badge = body.querySelector(`#val_${key}`);
-        if (badge) badge.textContent = `${val}${inp.dataset.unit || ''}`;
-        const patch = { [key]: val };
-        if (key === 'customHue' || key === 'customChroma') patch.themeId = 'custom';
-        updateSettings(state, patch);
-      });
-    });
-
-    /* Data tab handlers */
-    body.querySelector('#setexport')?.addEventListener('click', () => {
-      sound.uiClick();
-      const json = exportFullBackup(state.settings, state.profile, state.customLevels);
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'breakoutzero-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      toast('Backup JSON downloaded', 'success', 'download');
-    });
-
-    const fileInput = body.querySelector('#setfileinput');
-    body.querySelector('#setimport')?.addEventListener('click', () => {
-      sound.uiClick();
-      fileInput?.click();
-    });
-    fileInput?.addEventListener('change', async () => {
-      const file = fileInput.files?.[0];
-      if (!file) return;
-      try {
-        const txt = await file.text();
-        importFullBackup(txt);
-        toast('Backup restored, reloading...', 'success', 'check');
-        setTimeout(() => window.location.reload(), 650);
-      } catch (err) {
-        toast(err.message || 'Invalid backup file', 'error', 'ban');
-      }
-    });
-
-    body.querySelector('#setdefaults')?.addEventListener('click', () => {
-      sound.uiClick();
-      updateSettings(state, { ...DEFAULT_SETTINGS });
-      toast('Default settings restored', 'success', 'restart');
-      render();
-    });
-
-    body.querySelector('#setwipe')?.addEventListener('click', () => {
-      sound.uiClick();
-      if (!window.confirm('Erase all Breakout Zero scores, custom levels, and settings?')) return;
-      wipeAllData();
-      window.location.reload();
-    });
-
-    foot.querySelector('#setdone')?.addEventListener('click', () => {
-      sound.uiClick();
-      dialogs.close();
-      if (!state.run) actions.openMenu();
-    });
+    render();
   }
 
-  render();
-}
+  Object.assign(BZ, { openSettingsDialog });
+})();

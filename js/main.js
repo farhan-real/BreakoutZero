@@ -1,10 +1,12 @@
 /* Application bootstrap */
 
-import { registerPwa } from './engine/pwa.js';
-import { BreakoutZeroApp } from './app.js';
+(() => {
+  const BZ = (window.BZ = window.BZ || {});
+  const { registerPwa, BreakoutZeroApp } = BZ;
 
-registerPwa();
+  registerPwa();
 
-window.addEventListener('DOMContentLoaded', () => {
-  window.breakoutZero = new BreakoutZeroApp();
-}, { once: true });
+  window.addEventListener('DOMContentLoaded', () => {
+    window.breakoutZero = new BreakoutZeroApp();
+  }, { once: true });
+})();

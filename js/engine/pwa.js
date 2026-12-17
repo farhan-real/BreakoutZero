@@ -1,23 +1,38 @@
-/* Offline PWA Service Worker registration and seamless update handling */
+/* Offline PWA manifest link and Service Worker registration (HTTP/HTTPS only) */
 
-export function registerPwa() {
-  if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
-  const proto = window.location.protocol;
-  if (proto !== 'http:' && proto !== 'https:') return;
+(() => {
+  const BZ = (window.BZ = window.BZ || {});
 
-  let refreshing = false;
-  const hadController = Boolean(navigator.serviceWorker.controller);
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || refreshing) return;
-    refreshing = true;
-    window.location.reload();
-  });
+  function registerPwa() {
+    if (typeof window === 'undefined') return;
+    const proto = window.location.protocol;
+    if (proto !== 'http:' && proto !== 'https:') return;
 
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
-      .then((reg) => {
-        if (navigator.onLine) reg.update().catch(() => {});
-      })
-      .catch(() => {});
-  }, { once: true });
-}
+    if (!document.querySelector('link[rel="manifest"]')) {
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'manifest.webmanifest';
+      document.head.appendChild(link);
+    }
+
+    if (!('serviceWorker' in navigator)) return;
+
+    let refreshing = false;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+        .then((reg) => {
+          if (navigator.onLine) reg.update().catch(() => {});
+        })
+        .catch(() => {});
+    }, { once: true });
+  }
+
+  Object.assign(BZ, { registerPwa });
+})();

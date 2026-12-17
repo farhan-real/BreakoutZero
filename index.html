@@ -9,7 +9,6 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Breakout Zero is a zero-dependency, offline roguelite brick breaker PWA with Material 3 Expressive visuals, 92 upgrades, 64 levels, and a JSON level creator.">
   <title>Breakout Zero</title>
-  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="svg/appicon.svg">
   <link rel="apple-touch-icon" href="svg/appicon.svg">
 
@@ -27,7 +26,6 @@
 
   <link rel="stylesheet" href="css/hud/topbar.css">
   <link rel="stylesheet" href="css/hud/telemetry.css">
-  <link rel="stylesheet" href="css/hud/touchpad.css">
   <link rel="stylesheet" href="css/hud/overlay.css">
 
   <link rel="stylesheet" href="css/modals/dialog.css">
@@ -49,7 +47,7 @@
 
       <div class="hudfloat" aria-label="Game controls and score">
         <button type="button" class="gamepill" id="btnmenu" aria-label="Open menu">
-          <span class="ico sm" style="mask-image:url('svg/menu.svg');-webkit-mask-image:url('svg/menu.svg')" aria-hidden="true"></span>
+          <img class="ico sm" src="svg/menu.svg" alt="" aria-hidden="true" draggable="false">
           <span id="hudlevel">Menu</span>
         </button>
 
@@ -60,31 +58,100 @@
       </div>
 
       <div class="stageprompt hidden" id="stageprompt">
-        <span class="ico sm" style="mask-image:url('svg/play.svg');-webkit-mask-image:url('svg/play.svg')" aria-hidden="true"></span>
-        <span>Click, tap, or press Space to launch</span>
+        <img class="ico sm" src="svg/play.svg" alt="" aria-hidden="true" draggable="false">
+        <span id="stageprompttext">Swipe, click, or press Space to play</span>
       </div>
 
       <div class="countdownring hidden" id="countdownring" aria-live="polite">3</div>
 
       <div class="previewbanner hidden" id="previewbanner">
         <button type="button" class="btn primary sm" id="btnexitpreview">
-          <span class="ico sm" style="mask-image:url('svg/arrowleft.svg');-webkit-mask-image:url('svg/arrowleft.svg')" aria-hidden="true"></span>
+          <img class="ico sm" src="svg/arrowleft.svg" alt="" aria-hidden="true" draggable="false">
           <span>Return</span>
         </button>
       </div>
     </main>
-
-    <div class="touchzone" id="touchzone" aria-label="Touch paddle control zone">
-      <div class="touchtrack">
-        <span>Slide thumb to steer</span>
-        <div class="touchthumb" id="touchthumb"></div>
-      </div>
-    </div>
   </div>
 
   <dialog class="m3dialog" id="maindialog" aria-labelledby="dlgheading"></dialog>
   <div class="toastregion" id="toastregion" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js"></script>
+  <script defer src="js/data/constants.js"></script>
+  <script defer src="js/data/palette.js"></script>
+  <script defer src="js/data/themes.js"></script>
+  <script defer src="js/data/levels/abstract.js"></script>
+  <script defer src="js/data/levels/animals.js"></script>
+  <script defer src="js/data/levels/symbols.js"></script>
+  <script defer src="js/data/levels/arcade.js"></script>
+  <script defer src="js/data/levels/landscapes.js"></script>
+  <script defer src="js/data/levels/objects.js"></script>
+  <script defer src="js/data/levels/flags.js"></script>
+  <script defer src="js/data/levels/space.js"></script>
+  <script defer src="js/data/levels.js"></script>
+  <script defer src="js/data/upgrades/core.js"></script>
+  <script defer src="js/data/upgrades/combo.js"></script>
+  <script defer src="js/data/upgrades/boosters.js"></script>
+  <script defer src="js/data/upgrades/pierce.js"></script>
+  <script defer src="js/data/upgrades/physics.js"></script>
+  <script defer src="js/data/upgrades/alchemy.js"></script>
+  <script defer src="js/data/upgrades/synergies.js"></script>
+  <script defer src="js/data/upgrades/levelinfo.js"></script>
+  <script defer src="js/data/upgrades.js"></script>
+
+  <script defer src="js/engine/format.js"></script>
+  <script defer src="js/engine/storage.js"></script>
+  <script defer src="js/engine/state.js"></script>
+  <script defer src="js/engine/themeengine.js"></script>
+  <script defer src="js/engine/audio.js"></script>
+  <script defer src="js/engine/input.js"></script>
+  <script defer src="js/engine/loop.js"></script>
+  <script defer src="js/engine/pwa.js"></script>
+
+  <script defer src="js/sim/levelgen.js"></script>
+  <script defer src="js/sim/pool.js"></script>
+  <script defer src="js/sim/effects.js"></script>
+  <script defer src="js/sim/combo.js"></script>
+  <script defer src="js/sim/coincollide.js"></script>
+  <script defer src="js/sim/coins.js"></script>
+  <script defer src="js/sim/brickcombo.js"></script>
+  <script defer src="js/sim/bricks.js"></script>
+  <script defer src="js/sim/specials.js"></script>
+  <script defer src="js/sim/ballpair.js"></script>
+  <script defer src="js/sim/collisions.js"></script>
+  <script defer src="js/sim/bot.js"></script>
+  <script defer src="js/sim/physics.js"></script>
+  <script defer src="js/sim/medals.js"></script>
+  <script defer src="js/sim/run.js"></script>
+
+  <script defer src="js/render/atlas.js"></script>
+  <script defer src="js/render/background.js"></script>
+  <script defer src="js/render/entities.js"></script>
+  <script defer src="js/render/particles.js"></script>
+  <script defer src="js/render/hudfx.js"></script>
+  <script defer src="js/render/canvas.js"></script>
+
+  <script defer src="js/ui/dom.js"></script>
+  <script defer src="js/ui/toast.js"></script>
+  <script defer src="js/ui/dialogs.js"></script>
+  <script defer src="js/ui/hud.js"></script>
+  <script defer src="js/ui/runstatus.js"></script>
+  <script defer src="js/ui/mainmenu.js"></script>
+  <script defer src="js/ui/codex.js"></script>
+  <script defer src="js/ui/levellib.js"></script>
+  <script defer src="js/ui/settingsviews.js"></script>
+  <script defer src="js/ui/settings.js"></script>
+  <script defer src="js/ui/sandbox.js"></script>
+  <script defer src="js/ui/history.js"></script>
+  <script defer src="js/ui/editor/tools.js"></script>
+  <script defer src="js/ui/editor/gridview.js"></script>
+  <script defer src="js/ui/editor/codec.js"></script>
+  <script defer src="js/ui/editor/template.js"></script>
+  <script defer src="js/ui/editor/controller.js"></script>
+  <script defer src="js/ui/shop.js"></script>
+  <script defer src="js/ui/gameover.js"></script>
+
+  <script defer src="js/runflow.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>

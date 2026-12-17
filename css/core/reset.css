@@ -82,20 +82,33 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* External SVG masked icon utility supporting dynamic M3 recoloring */
+/* External SVG img icons that work locally and over HTTP without CORS */
 .ico {
   display: inline-block;
   inline-size: var(--ico-size, 20px);
   block-size: var(--ico-size, 20px);
-  background-color: currentColor;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
+  object-fit: contain;
   flex-shrink: 0;
   pointer-events: none;
+  filter: var(--ico-filter, none);
+}
+
+.btn.primary .ico,
+.menuitem.primary .ico,
+.tabbtn.active .ico,
+.tabbtn[aria-selected="true"] .ico {
+  filter: invert(1);
+}
+
+:root[data-surface="light"] .ico {
+  filter: invert(1);
+}
+
+:root[data-surface="light"] .btn.primary .ico,
+:root[data-surface="light"] .menuitem.primary .ico,
+:root[data-surface="light"] .tabbtn.active .ico,
+:root[data-surface="light"] .tabbtn[aria-selected="true"] .ico {
+  filter: none;
 }
 
 .ico.sm {

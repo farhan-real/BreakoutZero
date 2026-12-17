@@ -1,57 +1,63 @@
 /* Flat Material 3 arena background and crisp boundary rail indicators */
 
-export function drawArenaBackground(ctx, rect, run, pal, settings) {
-  const { x, y, w, h } = rect;
+(() => {
+  const BZ = (window.BZ = window.BZ || {});
 
-  /* Clean flat solid background (no grids, no glows, no gradients) */
-  ctx.fillStyle = pal.bg;
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  function drawArenaBackground(ctx, rect, run, pal, settings) {
+    const { x, y, w, h } = rect;
 
-  /* Paddle column rails when Aura, Opportunity window, or Helium is active */
-  if (run && settings.paddleRails && (run.perks.aura || run.perks.opportunity || run.perks.helium)) {
-    const px = Math.round(x + (run.paddle.x - run.paddle.w * 0.5) * w);
-    const pw = Math.round(run.paddle.w * w);
-    ctx.fillStyle = pal.isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.035)';
-    ctx.fillRect(px, y, pw, h);
-    ctx.strokeStyle = pal.rail;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(px + 0.5, y);
-    ctx.lineTo(px + 0.5, y + h);
-    ctx.moveTo(px + pw - 0.5, y);
-    ctx.lineTo(px + pw - 0.5, y + h);
-    ctx.stroke();
+    /* Clean flat solid background (no grids, no glows, no gradients) */
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+    /* Paddle column rails when Aura, Opportunity window, or Helium is active */
+    if (run && settings.paddleRails && (run.perks.aura || run.perks.opportunity || run.perks.helium)) {
+      const px = Math.round(x + (run.paddle.x - run.paddle.w * 0.5) * w);
+      const pw = Math.round(run.paddle.w * w);
+      ctx.fillStyle = pal.isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.035)';
+      ctx.fillRect(px, y, pw, h);
+      ctx.strokeStyle = pal.rail;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(px + 0.5, y);
+      ctx.lineTo(px + 0.5, y + h);
+      ctx.moveTo(px + pw - 0.5, y);
+      ctx.lineTo(px + pw - 0.5, y + h);
+      ctx.stroke();
+    }
+
+    /* Crisp 1px vertical boundary rails */
+    const leftLava = Boolean(run && run.perks.leftlava && run.combo > 1);
+    const rightLava = Boolean(run && run.perks.rightlava && run.combo > 1);
+    const topLava = Boolean(run && run.perks.skylava && run.combo > 1);
+    const floorRisk = Boolean(run && run.perks.compound && run.combo > 1);
+    const wrapSides = Boolean(run && run.perks.wrapwalls);
+    const wrapTop = Boolean(run && run.perks.wraptop);
+
+    const drawEdge = (x1, y1, x2, y2, color, dashed = false) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = dashed ? 2 : 1;
+      if (dashed) ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    /* Lava Lv 2 removes that wall completely (exact Breakout 71 rule) */
+    if (!run || (run.perks.leftlava || 0) < 2) {
+      drawEdge(x - 0.5, y, x - 0.5, y + h, leftLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftLava || wrapSides);
+    }
+    if (!run || (run.perks.rightlava || 0) < 2) {
+      drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightLava || wrapSides);
+    }
+    if (!run || (run.perks.skylava || 0) < 2) {
+      drawEdge(x, y - 0.5, x + w, y - 0.5, topLava ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topLava || wrapTop);
+    }
+    drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
   }
 
-  /* Crisp 1px vertical boundary rails */
-  const leftLava = Boolean(run && run.perks.leftlava && run.combo > 1);
-  const rightLava = Boolean(run && run.perks.rightlava && run.combo > 1);
-  const topLava = Boolean(run && run.perks.skylava && run.combo > 1);
-  const floorRisk = Boolean(run && run.perks.compound && run.combo > 1);
-  const wrapSides = Boolean(run && run.perks.wrapwalls);
-  const wrapTop = Boolean(run && run.perks.wraptop);
-
-  const drawEdge = (x1, y1, x2, y2, color, dashed = false) => {
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = dashed ? 2 : 1;
-    if (dashed) ctx.setLineDash([7, 5]);
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.restore();
-  };
-
-  /* Lava Lv 2 removes that wall completely (exact Breakout 71 rule) */
-  if (!run || (run.perks.leftlava || 0) < 2) {
-    drawEdge(x - 0.5, y, x - 0.5, y + h, leftLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftLava || wrapSides);
-  }
-  if (!run || (run.perks.rightlava || 0) < 2) {
-    drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightLava || wrapSides);
-  }
-  if (!run || (run.perks.skylava || 0) < 2) {
-    drawEdge(x, y - 0.5, x + w, y - 0.5, topLava ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topLava || wrapTop);
-  }
-  drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
-}
+  Object.assign(BZ, { drawArenaBackground });
+})();
