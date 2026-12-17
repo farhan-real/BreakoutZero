@@ -1,0 +1,54 @@
+/* Dedicated touch thumb-zone for Android phones and portrait tablets */
+
+.touchzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--touch-zone-height);
+  background: var(--md-surface-1);
+  border-block-start: 1px solid var(--md-outline-subtle);
+  touch-action: none;
+  overflow: clip;
+}
+
+.touchzone.off {
+  display: none;
+}
+
+.touchtrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: min(92%, 480px);
+  block-size: 56px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+  color: var(--md-on-surface-muted);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.touchthumb {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 68px;
+  block-size: 36px;
+  border-radius: var(--shape-pill);
+  background: var(--md-primary-container);
+  border: 2px solid var(--md-primary);
+  transform: translate(-50%, -50%);
+  opacity: 0.72;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.touchzone.active .touchthumb {
+  opacity: 1;
+}

@@ -1,0 +1,112 @@
+/* Material 3 Expressive buttons with active shape morphing */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: var(--target-min);
+  padding-inline: 18px;
+  padding-block: 8px;
+  border-radius: var(--shape-pill);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--md-surface-3);
+  color: var(--md-on-surface);
+  border: 1px solid var(--md-outline-subtle);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    border-radius var(--dur-fast) var(--ease-spring),
+    transform var(--dur-fast) var(--ease-spring),
+    border-color var(--dur-fast) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--md-surface-4);
+  border-color: var(--md-outline);
+}
+
+.btn:active:not(:disabled) {
+  border-radius: var(--shape-active-morph);
+  transform: scale(0.96);
+}
+
+.btn.primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-color: transparent;
+}
+
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn.tonal {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: transparent;
+}
+
+.btn.tonal:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.btn.tertiary {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  border-color: transparent;
+}
+
+.btn.danger {
+  background: var(--md-error-container);
+  color: var(--md-error);
+  border-color: rgba(255, 138, 150, 0.25);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--md-on-surface-var);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--md-surface-2);
+  color: var(--md-on-surface);
+}
+
+.btn.icononly {
+  inline-size: var(--target-min);
+  padding: 0;
+}
+
+.btn.lg {
+  min-block-size: 52px;
+  padding-inline: 26px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.btn.sm {
+  min-block-size: 34px;
+  padding-inline: 12px;
+  font-size: 0.82rem;
+}
+
+.btn.active,
+.btn[aria-pressed="true"] {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: var(--md-primary);
+  border-radius: var(--shape-active-morph);
+}
+
+.btngroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}

@@ -1,0 +1,55 @@
+/* Curated 32-color palette grid with per-level distinct color cap indicator */
+
+.palettesection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.palettehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.palettegrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.palbtn {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-block-size: 30px;
+  border-radius: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) var(--ease-standard);
+}
+
+.palbtn:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.palbtn.selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--md-primary);
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+.palbtn.capped {
+  opacity: 0.24;
+  cursor: not-allowed;
+}

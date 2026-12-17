@@ -1,0 +1,72 @@
+/* Surface modes, shape expressiveness, contrast, and motion overrides */
+
+[data-shape="sharp"] {
+  --shape-xs: 4px;
+  --shape-sm: 6px;
+  --shape-md: 10px;
+  --shape-lg: 14px;
+  --shape-xl: 18px;
+  --shape-pill: 10px;
+  --shape-active-morph: 6px;
+}
+
+[data-shape="balanced"] {
+  --shape-xs: 6px;
+  --shape-sm: 10px;
+  --shape-md: 16px;
+  --shape-lg: 22px;
+  --shape-xl: 28px;
+  --shape-pill: 999px;
+  --shape-active-morph: 12px;
+}
+
+[data-shape="expressive"] {
+  --shape-xs: 10px;
+  --shape-sm: 16px;
+  --shape-md: 24px;
+  --shape-lg: 32px;
+  --shape-xl: 42px;
+  --shape-pill: 999px;
+  --shape-active-morph: 14px;
+}
+
+[data-shape="pill"] {
+  --shape-xs: 14px;
+  --shape-sm: 20px;
+  --shape-md: 28px;
+  --shape-lg: 38px;
+  --shape-xl: 48px;
+  --shape-pill: 999px;
+  --shape-active-morph: 18px;
+}
+
+[data-contrast="high"] {
+  --md-outline: rgba(255, 255, 255, 0.45);
+  --md-outline-subtle: rgba(255, 255, 255, 0.24);
+}
+
+[data-surface="light"][data-contrast="high"] {
+  --md-outline: rgba(0, 0, 0, 0.45);
+  --md-outline-subtle: rgba(0, 0, 0, 0.24);
+}
+
+[data-motion="reduced"] {
+  --dur-fast: 1ms;
+  --dur-med: 1ms;
+  --dur-slow: 1ms;
+  --ease-spring: linear;
+}
+
+[data-motion="bouncy"] {
+  --ease-spring: cubic-bezier(0.3, 1.72, 0.52, 1);
+  --dur-med: 290ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-med: 1ms;
+    --dur-slow: 1ms;
+    --ease-spring: linear;
+  }
+}

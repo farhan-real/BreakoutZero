@@ -1,0 +1,77 @@
+/* Badges, stack counters, category pills, and medal indicators */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--shape-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--md-surface-4);
+  color: var(--md-on-surface-var);
+}
+
+.badge.primary {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.badge.tertiary {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+.badge.success {
+  background: var(--md-success-container);
+  color: var(--md-success);
+}
+
+.badge.warning {
+  background: var(--md-warning-container);
+  color: var(--md-warning);
+}
+
+.badge.error {
+  background: var(--md-error-container);
+  color: var(--md-error);
+}
+
+.badge.gold {
+  background: rgba(255, 212, 77, 0.18);
+  color: var(--md-gold);
+}
+
+.badge.silver {
+  background: rgba(207, 217, 235, 0.16);
+  color: var(--md-silver);
+}
+
+.stackpill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--shape-pill);
+  overflow: clip;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--md-outline);
+}
+
+.stackpill .cur {
+  padding: 2px 7px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.stackpill .cap {
+  padding: 2px 7px;
+  background: var(--md-surface-3);
+  color: var(--md-on-surface-var);
+}
+
+.stackpill.maxed .cur {
+  background: var(--md-surface-4);
+  color: var(--md-on-surface-muted);
+}

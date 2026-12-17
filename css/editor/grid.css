@@ -1,0 +1,65 @@
+/* Interactive touch and mouse drag-paint level editor grid */
+
+.editorgridwrap {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  padding: 12px;
+  border-radius: var(--shape-lg);
+  background: var(--md-surface-0);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.editorgrid {
+  display: grid;
+  grid-template-columns: repeat(var(--ed-size, 10), 1fr);
+  gap: 2px;
+  inline-size: min(100%, 460px, 52dvh);
+  aspect-ratio: 1 / 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.edcell {
+  position: relative;
+  border-radius: 5px;
+  background: var(--md-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: crosshair;
+  transition: transform 80ms var(--ease-standard);
+}
+
+.edcell:hover {
+  outline: 2px solid var(--md-primary);
+  z-index: 2;
+}
+
+.edcell.filled {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.22);
+}
+
+.edcell.bomb::after {
+  content: "B";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 1.8vw, 13px);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.edcell.steel::after {
+  content: "S";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 1.8vw, 13px);
+  font-weight: 900;
+  color: #0b1020;
+}

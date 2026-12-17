@@ -1,0 +1,117 @@
+/* Base reset, focus rings, scrollbars, and external SVG mask icons */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  block-size: 100%;
+  background: var(--md-surface-bg);
+  color: var(--md-on-surface);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--md-surface-5) transparent;
+}
+
+body {
+  min-block-size: 100%;
+  min-block-size: 100dvh;
+  background: var(--md-surface-bg);
+  color: var(--md-on-surface);
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas,
+img,
+svg {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus {
+  outline: none;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.visuallyhidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* External SVG masked icon utility supporting dynamic M3 recoloring */
+.ico {
+  display: inline-block;
+  inline-size: var(--ico-size, 20px);
+  block-size: var(--ico-size, 20px);
+  background-color: currentColor;
+  mask-image: var(--ico-url);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-image: var(--ico-url);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ico.sm {
+  --ico-size: 16px;
+}
+
+.ico.lg {
+  --ico-size: 26px;
+}
+
+.ico.xl {
+  --ico-size: 34px;
+}
+
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,104 @@
+/* Material 3 Expressive design tokens and dynamic tonal hierarchy */
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--md-primary);
+  interpolate-size: allow-keywords;
+
+  /* Dynamic seed parameters updated by themeengine.js */
+  --seed-hue: 224;
+  --seed-chroma: 0.16;
+
+  /* Surface hierarchy (default AMOLED Expressive Dark) */
+  --md-surface-bg: #000000;
+  --md-surface-0: #05070c;
+  --md-surface-1: #0c1018;
+  --md-surface-2: #131926;
+  --md-surface-3: #1b2334;
+  --md-surface-4: #242e44;
+  --md-surface-5: #2e3b56;
+  --md-scrim: rgba(2, 4, 10, 0.78);
+
+  /* Ink and outline tokens */
+  --md-on-surface: #eef2ff;
+  --md-on-surface-var: #a7b4ce;
+  --md-on-surface-muted: #6e7b96;
+  --md-outline: rgba(168, 199, 250, 0.22);
+  --md-outline-subtle: rgba(168, 199, 250, 0.1);
+
+  /* Primary tonal roles */
+  --md-primary: #a8c7fa;
+  --md-on-primary: #062552;
+  --md-primary-container: #1b3664;
+  --md-on-primary-container: #dbe8ff;
+
+  /* Secondary tonal roles */
+  --md-secondary: #b9c8e6;
+  --md-on-secondary: #1e2d45;
+  --md-secondary-container: #222e42;
+  --md-on-secondary-container: #d8e3f8;
+
+  /* Tertiary expressive accent */
+  --md-tertiary: #dfbcff;
+  --md-on-tertiary: #371059;
+  --md-tertiary-container: #3a2154;
+  --md-on-tertiary-container: #f2e2ff;
+
+  /* Semantic roles */
+  --md-success: #7de3ad;
+  --md-on-success: #04321c;
+  --md-success-container: #113524;
+  --md-warning: #ffd269;
+  --md-on-warning: #3b2600;
+  --md-warning-container: #3b2b0a;
+  --md-error: #ff8a96;
+  --md-on-error: #4d0914;
+  --md-error-container: #47131e;
+
+  /* Medal and coin tokens */
+  --md-gold: #ffd44d;
+  --md-silver: #cfd9eb;
+  --md-bronze: #e09f70;
+
+  /* Expressive shape system */
+  --shape-xs: 8px;
+  --shape-sm: 14px;
+  --shape-md: 20px;
+  --shape-lg: 28px;
+  --shape-xl: 36px;
+  --shape-pill: 999px;
+  --shape-active-morph: 14px;
+
+  /* Expressive spring motion curves */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+  --dur-slow: 380ms;
+
+  /* Typography */
+  --font-display: "Segoe UI Variable Display", "SF Pro Display", "Roboto Flex", system-ui, -apple-system, sans-serif;
+  --font-sans: "Segoe UI Variable Text", "SF Pro Text", "Roboto", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+  /* Elevation shadows */
+  --elev-1: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --elev-2: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --elev-3: 0 18px 48px rgba(0, 0, 0, 0.68);
+
+  /* Touch sizing and safe areas */
+  --target-min: 40px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --hud-height: 58px;
+  --touch-zone-height: 92px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-min: 48px;
+  }
+}

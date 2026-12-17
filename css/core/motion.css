@@ -1,0 +1,59 @@
+/* Material 3 Expressive motion keyframes and top-layer transitions */
+
+@keyframes m3PopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes m3ScoreKick {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.13);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes m3ComboPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes m3ToastSlide {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animpop {
+  animation: m3PopIn var(--dur-med) var(--ease-spring) both;
+}
+
+.scorekick {
+  animation: m3ScoreKick 180ms var(--ease-spring);
+}
+
+.combopulse {
+  animation: m3ComboPulse 220ms var(--ease-spring);
+}

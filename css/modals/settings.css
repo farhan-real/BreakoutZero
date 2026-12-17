@@ -1,0 +1,79 @@
+/* Settings modal panels and Material 3 theme swatch picker */
+
+.settingsgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.settingssection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionhead {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-primary);
+  margin-block-start: 4px;
+}
+
+.themegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.themecard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-2);
+  border: 2px solid var(--md-outline-subtle);
+  text-align: start;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) var(--ease-standard);
+}
+
+.themecard:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-outline);
+}
+
+.themecard.active {
+  border-color: var(--md-primary);
+  background: var(--md-surface-3);
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.swatchdot {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.huebar {
+  block-size: 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    hsl(0 85% 60%),
+    hsl(60 85% 58%),
+    hsl(120 75% 55%),
+    hsl(180 80% 55%),
+    hsl(240 85% 65%),
+    hsl(300 80% 62%),
+    hsl(360 85% 60%)
+  );
+}

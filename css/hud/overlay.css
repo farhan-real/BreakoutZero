@@ -1,0 +1,53 @@
+/* In-stage overlays for launch prompt, countdown, and preview exit */
+
+.stageprompt {
+  position: absolute;
+  inset-block-end: 18%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: var(--shape-pill);
+  background: color-mix(in srgb, var(--md-surface-3) 90%, transparent);
+  border: 1px solid var(--md-outline);
+  color: var(--md-on-surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  box-shadow: var(--elev-2);
+  pointer-events: none;
+  z-index: 12;
+  animation: m3PopIn var(--dur-med) var(--ease-spring) both;
+}
+
+.countdownring {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  inline-size: 96px;
+  block-size: 96px;
+  border-radius: 999px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: 3px solid var(--md-primary);
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  box-shadow: var(--elev-3);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.previewbanner {
+  position: absolute;
+  inset-block-end: 14px;
+  inset-inline-end: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 18;
+}

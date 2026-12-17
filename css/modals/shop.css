@@ -1,0 +1,161 @@
+/* Upgrade shop, medal breakdown, and main menu hero layout */
+
+.herohead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--shape-lg);
+  background: linear-gradient(135deg, var(--md-primary-container), var(--md-surface-2) 70%);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.herobrand {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--md-on-surface);
+}
+
+.herotag {
+  font-size: 0.92rem;
+  color: var(--md-on-primary-container);
+}
+
+.menugrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.medalstrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+}
+
+.medalcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.medalcard.gold {
+  border-color: rgba(255, 212, 77, 0.45);
+  background: color-mix(in srgb, var(--md-gold) 10%, var(--md-surface-2));
+}
+
+.medalcard.silver {
+  border-color: rgba(207, 217, 235, 0.36);
+  background: color-mix(in srgb, var(--md-silver) 8%, var(--md-surface-2));
+}
+
+.medalorb {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 999px;
+  background: var(--md-surface-4);
+  color: var(--md-on-surface-muted);
+  flex-shrink: 0;
+}
+
+.medalcard.gold .medalorb {
+  background: rgba(255, 212, 77, 0.22);
+  color: var(--md-gold);
+}
+
+.medalcard.silver .medalorb {
+  background: rgba(207, 217, 235, 0.2);
+  color: var(--md-silver);
+}
+
+.shopbanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--shape-md);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.shoppicks {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.upgradegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 12px;
+}
+
+.upgradecard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+  text-align: start;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.upgradecard.pickable {
+  cursor: pointer;
+}
+
+.upgradecard.pickable:hover {
+  background: var(--md-surface-3);
+  border-color: var(--md-primary);
+  transform: translateY(-2px);
+}
+
+.upgradecard.synergy {
+  border-color: var(--md-tertiary);
+}
+
+.upgradecard.picked {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.upcomingstrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 4px;
+}
+
+.upcomingitem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: var(--shape-sm);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+  flex-shrink: 0;
+}
+
+.upcomingitem.current {
+  border-color: var(--md-primary);
+}
