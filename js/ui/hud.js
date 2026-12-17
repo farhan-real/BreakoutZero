@@ -94,7 +94,7 @@ export class HudController {
 
         const effMiss = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));
         const mCls = effMiss === 0 ? 'great' : effMiss <= MEDAL_RULES.missesSilverMax ? 'good' : 'warn';
-        parts.push(`<span class="statitem ${mCls}">${effMiss}M</span>`);
+        parts.push(`<span class="statitem ${mCls}">${effMiss} M</span>`);
       }
 
       this.dom.hudStats.innerHTML = parts.join('');

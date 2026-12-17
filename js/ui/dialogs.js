@@ -1,4 +1,4 @@
-/* Native top-layer modal dialog controller with light-dismiss progressive fallback */
+/* Full-page Material 3 view controller backed by top-layer native dialog */
 
 import { iconMarkup, escapeHtml } from '../engine/format.js';
 
@@ -7,10 +7,10 @@ export class DialogController {
     this.el = dialogEl;
     this.onOpenChange = onOpenChange;
     this.allowClose = true;
-    this.setupFallback();
+    this.setupEvents();
   }
 
-  setupFallback() {
+  setupEvents() {
     this.el.addEventListener('cancel', (e) => {
       if (!this.allowClose) {
         e.preventDefault();
@@ -21,23 +21,6 @@ export class DialogController {
       this.el.returnValue = '';
       if (this.onOpenChange) this.onOpenChange(false);
     });
-
-    /* Light-dismiss fallback when closedBy is not supported natively */
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      let pressedOutside = false;
-      const isOutside = (e) => {
-        const r = this.el.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      this.el.addEventListener('pointerdown', (e) => {
-        pressedOutside = isOutside(e);
-      });
-      this.el.addEventListener('pointerup', (e) => {
-        if (this.allowClose && pressedOutside && isOutside(e)) {
-          this.close();
-        }
-      });
-    }
   }
 
   open(options) {
@@ -59,26 +42,30 @@ export class DialogController {
         : 'm3dialog';
 
     if ('closedBy' in HTMLDialogElement.prototype) {
-      this.el.setAttribute('closedby', allowClose ? 'any' : 'none');
+      this.el.setAttribute('closedby', allowClose ? 'closerequest' : 'none');
     }
 
     const closeBtn = allowClose
-      ? `<button type="button" class="btn ghost icononly" id="dlgclosebtn" aria-label="Close dialog">${iconMarkup('close')}</button>`
+      ? `<button type="button" class="btn ghost icononly" id="dlgclosebtn" aria-label="Back to game">${iconMarkup('close')}</button>`
       : '';
 
     this.el.innerHTML = `
       <header class="dlghead">
-        <div class="dlgtitlewrap">
-          <span class="cardicon">${iconMarkup(icon)}</span>
-          <div>
-            <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
-            ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
+        <div class="dlgheadinner">
+          <div class="dlgtitlewrap">
+            <span class="cardicon">${iconMarkup(icon)}</span>
+            <div>
+              <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
+              ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
+            </div>
           </div>
+          ${closeBtn}
         </div>
-        ${closeBtn}
       </header>
-      <div class="dlgbody" id="dlgbody">${bodyHtml}</div>
-      ${footHtml ? `<footer class="dlgfoot" id="dlgfoot">${footHtml}</footer>` : ''}
+      <div class="dlgbody">
+        <div class="dlgbodyinner" id="dlgbody">${bodyHtml}</div>
+      </div>
+      ${footHtml ? `<footer class="dlgfoot"><div class="dlgfootinner" id="dlgfoot">${footHtml}</div></footer>` : ''}
     `;
 
     const cbtn = this.el.querySelector('#dlgclosebtn');

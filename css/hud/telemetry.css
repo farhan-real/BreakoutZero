@@ -1,9 +1,8 @@
-/* Inline live stats inside the top-right score pill */
+/* Cleanly separated stat segments inside the top-right score pill */
 
 .scorestats {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
@@ -15,6 +14,11 @@
 }
 
 .statitem {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 9px;
+  border-inline-end: 1px solid var(--md-outline);
+  line-height: 1.25;
   color: var(--md-on-surface-var);
 }
 
@@ -36,7 +40,10 @@
 
 @media (max-inline-size: 560px) {
   .scorestats {
-    gap: 6px;
     font-size: 0.72rem;
+  }
+
+  .statitem {
+    padding-inline: 6px;
   }
 }
