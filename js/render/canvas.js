@@ -33,7 +33,8 @@ export class StageRenderer {
 
   resize(settings, gridSize = this.gridSize) {
     this.gridSize = Math.max(4, gridSize || 9);
-    const rect = this.canvas.getBoundingClientRect();
+    const host = this.canvas.parentElement || this.canvas;
+    const rect = host.getBoundingClientRect();
     this.cssWidth = Math.max(1, rect.width);
     this.cssHeight = Math.max(1, rect.height);
     this.dpr = this.resolveDpr(settings);
@@ -45,11 +46,12 @@ export class StageRenderer {
       this.canvas.height = backingH;
     }
 
-    /* Pixel-snapped isotropic square grid filling the stage cleanly */
-    const padX = Math.round(Math.max(4, this.cssWidth * 0.015) * this.dpr);
-    const padY = Math.round(Math.max(4, this.cssHeight * 0.015) * this.dpr);
+    /* Leave clean headroom for live stats strip when visible */
+    const topReserve = Math.round((settings.showStats || settings.showFps ? 36 : 8) * this.dpr);
+    const padX = Math.round(Math.max(6, this.cssWidth * 0.015) * this.dpr);
+    const padBottom = Math.round(Math.max(8, this.cssHeight * 0.015) * this.dpr);
     const availW = Math.max(80, backingW - padX * 2);
-    const availH = Math.max(80, backingH - padY * 2);
+    const availH = Math.max(80, backingH - topReserve - padBottom);
 
     const maxZoneW = Math.min(availW, availH / ARENA_H);
     const brickPx = Math.max(6, Math.floor(maxZoneW / this.gridSize));
@@ -57,7 +59,7 @@ export class StageRenderer {
     const zoneH = Math.round(zoneW * ARENA_H);
 
     const zoneX = Math.floor((backingW - zoneW) * 0.5);
-    const zoneY = Math.floor((backingH - zoneH) * 0.5);
+    const zoneY = topReserve + Math.floor((availH - zoneH) * 0.5);
 
     this.playRect = { x: zoneX, y: zoneY, w: zoneW, h: zoneH, s: zoneW };
     this.clientPlayRect = {

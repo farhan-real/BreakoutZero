@@ -96,10 +96,10 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
   if (run.combo > 1 && !passiveDim) {
     const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
     ctx.fillStyle = pal.paddleText;
-    ctx.font = `800 ${Math.max(10, Math.round(ph * 0.66))}px var(--font-mono)`;
+    ctx.font = `800 ${Math.max(12, Math.round(ph * 0.78))}px var(--font-mono)`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, px + pw * 0.5, py + ph * 0.54);
+    ctx.fillText(label, px + pw * 0.5, py + ph * 0.53);
   }
   ctx.restore();
 

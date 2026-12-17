@@ -85,15 +85,24 @@
 
 @media (max-inline-size: 560px) {
   .hudbar {
-    padding-inline: 8px;
-    gap: 5px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+
+  .hudgroup {
+    gap: 4px;
   }
 
   .hudpill {
-    padding-inline: 10px;
+    padding-inline: 9px;
     min-block-size: 36px;
-    font-size: 0.82rem;
-    gap: 6px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+
+  .hudbar .btn.icononly.sm {
+    inline-size: 34px;
+    min-block-size: 34px;
   }
 
   .hudlabeltext {

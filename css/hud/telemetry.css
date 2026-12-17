@@ -2,16 +2,16 @@
 
 .telemetrybar {
   position: absolute;
-  inset-block-start: 10px;
+  inset-block-start: 6px;
   inset-inline-start: 50%;
   transform: translateX(-50%);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 6px;
   pointer-events: none;
   z-index: 10;
-  max-inline-size: calc(100% - 20px);
+  max-inline-size: calc(100% - 12px);
 }
 
 .telechip {
