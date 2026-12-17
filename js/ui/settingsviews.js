@@ -1,4 +1,4 @@
-/* Tab HTML builders for the customizable Material 3 Expressive settings dialog */
+/* Settings tab templates in plain human wording */
 
 import { THEME_PRESETS } from '../data/themes.js';
 import { iconMarkup, escapeHtml } from '../engine/format.js';
@@ -54,36 +54,35 @@ export function buildThemeTab(s) {
   `).join('');
 
   return `
-    <div class="sectionhead">Material 3 Expressive Presets</div>
+    <div class="sectionhead">Themes</div>
     <div class="themegrid">${presets}</div>
-    <div class="sectionhead">Dynamic Seed & Shape</div>
+    <div class="sectionhead">Colors and Shape</div>
     <div class="settingsgrid">
-      ${sliderHtml('customHue', 'Seed Hue', s.customHue, 0, 359, 1, ' deg', 'huebar')}
-      ${sliderHtml('customChroma', 'Color Vibrance (Chroma)', s.customChroma, 0, 26, 1, '')}
-      ${chipGroupHtml('surfaceMode', 'Surface Mode', [
+      ${sliderHtml('customHue', 'Accent Hue', s.customHue, 0, 359, 1, ' deg', 'huebar')}
+      ${sliderHtml('customChroma', 'Accent Strength', s.customChroma, 0, 22, 1, '')}
+      ${chipGroupHtml('surfaceMode', 'Background', [
         { v: 'amoled', l: 'AMOLED Black' },
-        { v: 'dark', l: 'Tonal Dark' },
-        { v: 'light', l: 'Daylight' }
+        { v: 'dark', l: 'Dark' },
+        { v: 'light', l: 'Light' }
       ], s.surfaceMode)}
-      ${chipGroupHtml('shapeStyle', 'Corner Expressiveness', [
+      ${chipGroupHtml('shapeStyle', 'Corner Radius', [
         { v: 'sharp', l: 'Sharp' },
-        { v: 'balanced', l: 'Balanced' },
+        { v: 'balanced', l: 'Medium' },
         { v: 'expressive', l: 'Expressive' },
-        { v: 'pill', l: 'Pill' }
+        { v: 'pill', l: 'Extra Round' }
       ], s.shapeStyle)}
-      ${chipGroupHtml('brickStyle', 'Brick Finish', [
-        { v: 'bevel', l: 'Beveled M3' },
-        { v: 'tonal', l: 'Flat Tonal' },
-        { v: 'glass', l: 'Glass Gem' },
-        { v: 'neon', l: 'Outline Frame' }
+      ${chipGroupHtml('brickStyle', 'Brick Style', [
+        { v: 'solid', l: 'Solid' },
+        { v: 'rounded', l: 'Rounded' },
+        { v: 'outlined', l: 'Outlined' }
       ], s.brickStyle)}
       ${chipGroupHtml('motionMode', 'UI Motion', [
         { v: 'reduced', l: 'Reduced' },
         { v: 'standard', l: 'Standard' },
         { v: 'bouncy', l: 'Springy' }
       ], s.motionMode)}
-      ${switchHtml('highContrast', 'High Contrast Outlines', 'Stronger borders on cards and controls.', s.highContrast)}
-      ${switchHtml('colorfulCoins', 'Brick-Colored Coins', 'Coins inherit the hue of the brick they drop from.', s.colorfulCoins)}
+      ${switchHtml('highContrast', 'High contrast borders', 'Draw clearer outlines on panels and controls.', s.highContrast)}
+      ${switchHtml('colorfulCoins', 'Brick-colored coins', 'Coins match the color of the brick that dropped them.', s.colorfulCoins)}
     </div>
   `;
 }
@@ -91,28 +90,22 @@ export function buildThemeTab(s) {
 export function buildGraphicsTab(s) {
   return `
     <div class="settingsgrid">
-      ${chipGroupHtml('graphicsPreset', 'Performance Preset', [
-        { v: 'ultra', l: 'Ultra Visuals' },
-        { v: 'balanced', l: 'Balanced' },
-        { v: 'performance', l: '240fps Max' }
-      ], s.graphicsPreset)}
-      ${chipGroupHtml('resolutionScale', 'HiDPI Resolution Scale', [
-        { v: 'auto', l: 'Auto (1440p)' },
-        { v: '1x', l: '1x Fast' },
+      ${chipGroupHtml('resolutionScale', 'Render Resolution', [
+        { v: 'auto', l: 'Auto' },
+        { v: '1x', l: '1x' },
         { v: '1.5x', l: '1.5x' },
-        { v: '2x', l: '2x Sharp' },
+        { v: '2x', l: '2x' },
         { v: 'max', l: 'Native Max' }
       ], s.resolutionScale)}
-      ${sliderHtml('particleDensity', 'Particle Density', s.particleDensity, 0, 150, 10, '%')}
-      ${sliderHtml('maxVisibleCoins', 'Max Visible Coins (Cosmetic)', s.maxVisibleCoins, 80, 1600, 40, '')}
-      ${sliderHtml('screenShake', 'Screen Shake Intensity', s.screenShake, 0, 150, 5, '%')}
-      ${switchHtml('dynamicGlow', 'Ambient Glow Lightmap', 'GPU-upscaled real-time glow behind bricks and balls.', s.dynamicGlow)}
-      ${switchHtml('comboPopups', 'Floating Combo Text', 'Show +combo and reset popups on the arena.', s.comboPopups)}
-      ${switchHtml('missedTrail', 'Missed Shot Trails', 'Highlight empty volleys with a subtle red path.', s.missedTrail)}
-      ${switchHtml('paddleRails', 'Paddle Vertical Rails', 'Guide lines when column perks are active.', s.paddleRails)}
-      ${switchHtml('showFps', 'Live FPS & Frame Time', 'Show uncapped frame rate and ms timing.', s.showFps)}
-      ${switchHtml('showStats', 'Live Medal Telemetry', 'Display Time, Catch%, and Misses on screen.', s.showStats)}
-      ${switchHtml('shortNumbers', 'Shorten Large Scores', 'Format large numbers like 12.5k or 4.2M.', s.shortNumbers)}
+      ${sliderHtml('particleDensity', 'Particles', s.particleDensity, 0, 150, 10, '%')}
+      ${sliderHtml('maxVisibleCoins', 'Max coins on screen', s.maxVisibleCoins, 80, 1600, 40, '')}
+      ${sliderHtml('screenShake', 'Screen shake', s.screenShake, 0, 150, 5, '%')}
+      ${switchHtml('comboPopups', 'Floating combo text', 'Show combo increases and resets on the field.', s.comboPopups)}
+      ${switchHtml('missedTrail', 'Missed shot trails', 'Show a red line when a shot misses all bricks.', s.missedTrail)}
+      ${switchHtml('paddleRails', 'Paddle guide lines', 'Show vertical lines above the paddle when needed.', s.paddleRails)}
+      ${switchHtml('showFps', 'FPS counter', 'Show frame rate and frame time on screen.', s.showFps)}
+      ${switchHtml('showStats', 'Live medal stats', 'Show time, coin catch rate, and misses.', s.showStats)}
+      ${switchHtml('shortNumbers', 'Shorten large numbers', 'Display large scores like 12.5k or 4.2M.', s.shortNumbers)}
     </div>
   `;
 }
@@ -120,26 +113,26 @@ export function buildGraphicsTab(s) {
 export function buildControlsTab(s) {
   return `
     <div class="settingsgrid">
-      ${chipGroupHtml('touchZone', 'Mobile Touch Thumb-Zone', [
+      ${chipGroupHtml('touchZone', 'Bottom touch area', [
         { v: 'auto', l: 'Auto Portrait' },
         { v: 'always', l: 'Always On' },
-        { v: 'off', l: 'Hidden' }
+        { v: 'off', l: 'Off' }
       ], s.touchZone)}
-      ${sliderHtml('touchZoneHeight', 'Thumb-Zone Height', s.touchZoneHeight, 64, 150, 4, 'px')}
-      ${sliderHtml('paddleSmoothness', 'Paddle Smoothing', s.paddleSmoothness, 0, 80, 5, '%')}
-      ${sliderHtml('mouseSensitivity', 'Pointer Lock Sensitivity', s.mouseSensitivity, 40, 200, 10, '%')}
-      ${switchHtml('pointerLock', 'Mouse Pointer Lock', 'Lock desktop cursor while playing for pure horizontal control.', s.pointerLock)}
-      ${switchHtml('delayedStart', '3s Delayed Launch', 'Automatic 3 second countdown at stage start.', s.delayedStart)}
-      ${switchHtml('haptics', 'Touch Haptics', 'Subtle vibration feedback on Android devices.', s.haptics)}
-      ${switchHtml('autosave', 'Auto-Save Runs', 'Save progress between every stage automatically.', s.autosave)}
-      ${switchHtml('autoPlay', 'Auto-Play Bot Mode', 'Let the built-in bot drive the paddle for testing.', s.autoPlay)}
+      ${sliderHtml('touchZoneHeight', 'Touch area height', s.touchZoneHeight, 64, 150, 4, 'px')}
+      ${sliderHtml('paddleSmoothness', 'Paddle smoothing', s.paddleSmoothness, 0, 80, 5, '%')}
+      ${sliderHtml('mouseSensitivity', 'Pointer lock speed', s.mouseSensitivity, 40, 200, 10, '%')}
+      ${switchHtml('pointerLock', 'Mouse pointer lock', 'Lock the cursor while playing on desktop.', s.pointerLock)}
+      ${switchHtml('delayedStart', 'Delayed start', 'Wait 3 seconds before launching the ball.', s.delayedStart)}
+      ${switchHtml('haptics', 'Vibration feedback', 'Short haptics on hits when supported.', s.haptics)}
+      ${switchHtml('autosave', 'Autosave', 'Save run progress between levels.', s.autosave)}
+      ${switchHtml('autoPlay', 'Auto-play', 'Let the computer move the paddle.', s.autoPlay)}
     </div>
-    <div class="sectionhead">Procedural Web Audio</div>
+    <div class="sectionhead">Audio</div>
     <div class="settingsgrid">
-      ${sliderHtml('masterVolume', 'Master Volume', s.masterVolume, 0, 100, 5, '%')}
-      ${sliderHtml('sfxVolume', 'Game SFX Volume', s.sfxVolume, 0, 100, 5, '%')}
-      ${switchHtml('comboPitch', 'Combo Pitch Scale', 'Climb musical scale harmonics as combo grows.', s.comboPitch)}
-      ${switchHtml('uiSounds', 'Interface Clicks', 'Subtle audio confirmation on menu actions.', s.uiSounds)}
+      ${sliderHtml('masterVolume', 'Master volume', s.masterVolume, 0, 100, 5, '%')}
+      ${sliderHtml('sfxVolume', 'Sound effects', s.sfxVolume, 0, 100, 5, '%')}
+      ${switchHtml('comboPitch', 'Combo pitch climb', 'Raise hit note pitch as your combo grows.', s.comboPitch)}
+      ${switchHtml('uiSounds', 'Menu clicks', 'Play a quiet click on menu buttons.', s.uiSounds)}
     </div>
   `;
 }
@@ -147,20 +140,20 @@ export function buildControlsTab(s) {
 export function buildDataTab() {
   return `
     <div class="card">
-      <div class="cardtitle">Backup & Restore Full Profile</div>
-      <div class="cardsub">Export settings, exclusions, custom levels, and run history as readable JSON.</div>
+      <div class="cardtitle">Save Data Backup</div>
+      <div class="cardsub">Export or import your settings, exclusions, custom levels, and run history as JSON.</div>
       <div class="btngroup">
-        <button type="button" class="btn tonal" id="setexport">${iconMarkup('download', 'sm')} Download Backup JSON</button>
-        <button type="button" class="btn tonal" id="setimport">${iconMarkup('upload', 'sm')} Import Backup JSON</button>
+        <button type="button" class="btn tonal" id="setexport">${iconMarkup('download', 'sm')} Export JSON</button>
+        <button type="button" class="btn tonal" id="setimport">${iconMarkup('upload', 'sm')} Import JSON</button>
         <input type="file" id="setfileinput" accept="application/json,.json" class="hidden">
       </div>
     </div>
     <div class="card">
-      <div class="cardtitle">Reset Settings or Wipe Profile</div>
-      <div class="cardsub">Restore default Material 3 settings or clear all saved records completely.</div>
+      <div class="cardtitle">Reset</div>
+      <div class="cardsub">Restore default settings or erase all saved progress.</div>
       <div class="btngroup">
-        <button type="button" class="btn ghost" id="setdefaults">${iconMarkup('restart', 'sm')} Restore Default Settings</button>
-        <button type="button" class="btn danger" id="setwipe">${iconMarkup('trash', 'sm')} Erase All Local Data</button>
+        <button type="button" class="btn ghost" id="setdefaults">${iconMarkup('restart', 'sm')} Reset Settings</button>
+        <button type="button" class="btn danger" id="setwipe">${iconMarkup('trash', 'sm')} Erase All Data</button>
       </div>
     </div>
   `;

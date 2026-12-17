@@ -3,7 +3,7 @@
 export const ANIMAL_LEVELS = [
   {
     id: 'aniturtle',
-    name: 'Emerald Turtle',
+    name: 'Turtle',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [
@@ -21,7 +21,7 @@ export const ANIMAL_LEVELS = [
   },
   {
     id: 'anibutterfly',
-    name: 'Monarch Wing',
+    name: 'Butterfly',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [
@@ -38,7 +38,7 @@ export const ANIMAL_LEVELS = [
   },
   {
     id: 'anioctopus',
-    name: 'Coral Octopus',
+    name: 'Octopus',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [
@@ -56,7 +56,7 @@ export const ANIMAL_LEVELS = [
   },
   {
     id: 'aniowl',
-    name: 'Arctic Owl',
+    name: 'Owl',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [
@@ -74,7 +74,7 @@ export const ANIMAL_LEVELS = [
   },
   {
     id: 'anifox',
-    name: 'Crimson Fox',
+    name: 'Fox',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [
@@ -91,7 +91,7 @@ export const ANIMAL_LEVELS = [
   },
   {
     id: 'aniwhale',
-    name: 'Ocean Whale',
+    name: 'Whale',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [
@@ -109,7 +109,7 @@ export const ANIMAL_LEVELS = [
   },
   {
     id: 'anibee',
-    name: 'Golden Bee',
+    name: 'Bee',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [
@@ -127,7 +127,7 @@ export const ANIMAL_LEVELS = [
   },
   {
     id: 'anifrog',
-    name: 'Emerald Frog',
+    name: 'Frog',
     category: 'animals',
     author: 'Breakout Zero',
     rows: [

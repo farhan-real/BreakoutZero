@@ -1,71 +1,71 @@
-/* High-risk combo engine upgrades that grow coins per brick with a reset rule */
+/* Combo upgrades that grow coins per brick and add a reset rule */
 
 export const COMBO_UPGRADES = [
   {
     id: 'compound',
-    name: 'Compound Interest',
+    name: 'Compound interest',
     category: 'combo',
     risk: 'challenge',
     icon: 'coin',
     max: 3,
     starter: true,
-    summary: '+1 combo per brick, resets if you miss a coin.',
-    detail: 'Each brick adds +1 per stack to your combo. Dropping even a single coin off the bottom resets the combo.'
+    summary: '+1 combo per brick broken. Resets if you miss a coin.',
+    detail: 'Every brick raises your combo and drops more coins. Missing any coin resets the combo.'
   },
   {
     id: 'hitstreak',
-    name: 'Hit Streak',
+    name: 'Hit streak',
     category: 'combo',
     risk: 'challenge',
     icon: 'flame',
     max: 3,
     starter: true,
-    summary: '+1 combo per brick, resets on paddle bounce.',
-    detail: 'Rewards sending the ball deep behind formations for long chain rallies.'
+    summary: '+1 combo per brick broken. Resets on paddle bounce.',
+    detail: 'Rewards sending the ball above the bricks to break long chains before it returns.'
   },
   {
     id: 'skylava',
-    name: 'Sky Is The Limit',
+    name: 'Sky is the limit',
     category: 'combo',
     risk: 'challenge',
     icon: 'arrowup',
     max: 3,
     starter: true,
-    summary: '+1 combo per brick, resets on top wall hit.',
-    detail: 'Carve levels cleanly from underneath without letting the ball touch the ceiling.'
+    summary: '+1 combo per brick broken. Resets if ball hits top.',
+    detail: 'Break bricks without letting the ball touch the ceiling.'
   },
   {
     id: 'leftlava',
-    name: 'Avoid Left Wall',
+    name: 'Avoid left side',
     category: 'combo',
     risk: 'challenge',
     icon: 'arrowleft',
     max: 3,
     starter: true,
-    summary: '+1 combo per brick, resets on left wall hit.',
-    detail: 'Steer rallies toward the center and right side to preserve a climbing combo.'
+    summary: '+1 combo per brick broken. Resets on left wall hit.',
+    detail: 'Keep the ball off the left wall to keep your combo climbing.'
   },
   {
     id: 'rightlava',
-    name: 'Avoid Right Wall',
+    name: 'Avoid right side',
     category: 'combo',
     risk: 'challenge',
     icon: 'arrowright',
     max: 3,
     starter: true,
-    summary: '+1 combo per brick, resets on right wall hit.',
-    detail: 'Keep shots banked off bricks and the left boundary to scale coin output.'
+    summary: '+1 combo per brick broken. Resets on right wall hit.',
+    detail: 'Keep the ball off the right wall to keep your combo climbing.'
   },
   {
     id: 'topdown',
-    name: 'Top Down',
+    name: 'Top down',
     category: 'combo',
     risk: 'challenge',
     icon: 'arrowdown',
     max: 3,
     starter: true,
-    summary: 'Big combo above bottom row, resets on lowest row.',
-    detail: 'Breaking upper bricks gains combo equal to the bottom row size. Touching the lowest row resets.'
+    summary: 'More coins if you avoid the lowest row of bricks.',
+    detail: 'Touching the lowest row resets the combo. Breaking any brick above it adds the lowest row count to combo.'
   },
   {
     id: 'addiction',
@@ -75,8 +75,8 @@ export const COMBO_UPGRADES = [
     icon: 'bolt',
     max: 3,
     starter: true,
-    summary: '+1 combo per brick, resets after 2.8s idle.',
-    detail: 'Maintain nonstop brick breaks. Pause longer than 2.8 seconds and the combo resets.'
+    summary: '+1 combo per brick broken. Resets after 3s without breaking.',
+    detail: 'Keep breaking bricks steadily. Countdown starts after your first break.'
   },
   {
     id: 'asceticism',
@@ -86,95 +86,106 @@ export const COMBO_UPGRADES = [
     icon: 'ban',
     max: 3,
     starter: true,
-    summary: '+2 combo per brick, -1 combo per coin caught.',
-    detail: 'Hold coins aloft while stacking combo, then cash them in at peak value.'
+    summary: '+3 combo per brick broken, -1 combo per coin caught.',
+    detail: 'Hold coins up on bricks or in the air while your combo climbs, then catch them.'
   },
   {
     id: 'hotstart',
-    name: 'Hot Start',
+    name: 'Hot start',
     category: 'combo',
     risk: 'challenge',
     icon: 'clock',
     max: 4,
     starter: true,
-    summary: 'Start each level at +25 combo, decays over time.',
-    detail: 'Adds +25 per stack at level start and drains 1 combo each second. Blitz fast for massive payouts.'
+    summary: 'Start every level with +25 combo, decreasing by 1 per second.',
+    detail: 'Clear levels fast to cash in while the starting combo is still high.'
   },
   {
     id: 'babysteps',
-    name: 'Baby Steps',
+    name: 'Baby steps',
     category: 'combo',
     risk: 'challenge',
     icon: 'target',
     max: 3,
     starter: true,
-    summary: '+2 combo per brick, resets past 3 bricks per bounce.',
-    detail: 'Break at most 3 bricks between wall or paddle bounces to stay disciplined.'
+    summary: '+2 combo per brick. Resets if ball breaks over 3 bricks per bounce.',
+    detail: 'Rewards controlled single hits instead of wide chains.'
   },
   {
     id: 'pickyeater',
-    name: 'Picky Eater',
+    name: 'Picky eater',
     category: 'combo',
     risk: 'challenge',
     icon: 'palette',
     max: 3,
     starter: true,
-    summary: 'Match ball color to brick color for huge combo.',
-    detail: 'Matching color adds combo equal to remaining colors minus one. Mismatching resets combo.'
+    summary: 'More coins if you break bricks matching the ball color.',
+    detail: 'Breaking a matching color adds (colors on screen - 1) to combo. Breaking another color resets it.'
   },
   {
     id: 'aura',
-    name: 'Aura Column',
+    name: 'Aura',
     category: 'combo',
     risk: 'challenge',
     icon: 'paddle',
     max: 3,
     starter: true,
-    summary: '+1 combo for bricks broken above the paddle.',
-    detail: 'Track the ball directly underneath with your paddle. Breaking outside your span resets.'
+    summary: '+1 combo per brick broken directly above the paddle.',
+    detail: 'Keep your paddle positioned beneath every brick the ball breaks, or the combo resets.'
   },
   {
     id: 'threecushion',
-    name: 'Three Cushion',
+    name: 'Three cushion',
     category: 'combo',
     risk: 'challenge',
     icon: 'reroll',
     max: 3,
     starter: true,
-    summary: 'Gain combo from bank shots off walls first.',
-    detail: 'Adds +1 combo per wall bounce before hitting a brick (up to 3 per stack). Direct shots reset.'
+    summary: 'More coins for bank shots off walls before hitting bricks.',
+    detail: '+1 combo per wall bounce before a brick hit (up to 3 per stack). Direct hits reset the combo.'
   },
   {
     id: 'righthanded',
-    name: 'Right Handed',
+    name: 'Right handed',
     category: 'combo',
     risk: 'challenge',
     icon: 'pierce',
     max: 3,
     starter: true,
-    summary: '+1 combo per brick, resets if hit from left face.',
-    detail: 'Attack bricks from below, above, or the right side to keep the combo alive.'
+    summary: '+1 combo per brick. Resets if you hit a brick from its left side.',
+    detail: 'Only break bricks from their right, top, or bottom faces.'
+  },
+  {
+    id: 'lefthanded',
+    name: 'Left handed',
+    category: 'combo',
+    risk: 'challenge',
+    icon: 'pierce',
+    max: 3,
+    starter: true,
+    summary: '+1 combo per brick. Resets if you hit a brick from its right side.',
+    detail: 'Only break bricks from their left, top, or bottom faces.'
   },
   {
     id: 'zen',
-    name: 'Zen Garden',
+    name: 'Zen',
     category: 'combo',
     risk: 'challenge',
     icon: 'sparkles',
     max: 3,
     starter: true,
-    summary: '+1 combo every 2.5s, resets on any explosion.',
-    detail: 'Rewards calm, surgical play that avoids setting off bomb bricks.'
+    summary: '+1 combo every 3 seconds. Resets if any bomb explodes.',
+    detail: 'Avoid triggering bombs while letting your combo build steadily.'
   },
   {
     id: 'passiveincome',
-    name: 'Passive Income',
+    name: 'Passive income',
     category: 'combo',
     risk: 'challenge',
     icon: 'lock',
     max: 3,
     starter: true,
-    summary: '+2 combo per brick, moving paddle phases coins.',
-    detail: 'Paddle must be still to catch coins, turning every catch into a crisp stop-and-hold timing game.'
+    summary: '+2 combo per brick, but a moving paddle cannot catch coins.',
+    detail: 'Stop moving the paddle right before coins arrive so it becomes solid again.'
   }
 ];

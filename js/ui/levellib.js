@@ -60,18 +60,18 @@ export function openLevelLibrary(ctx) {
           ${iconMarkup('search', 'sm')}
           <input type="search" id="lvlsearch" placeholder="Search levels..." value="${escapeHtml(query)}" aria-label="Search levels">
         </div>
-        <button type="button" class="btn sm ghost" id="lvlenableall">Enable All (${enabledCount}/${allLevels.length})</button>
-        <button type="button" class="btn sm primary" id="lvlcreate">${iconMarkup('plus', 'sm')} Create Level</button>
+        <button type="button" class="btn sm ghost" id="lvlenableall">Include all (${enabledCount}/${allLevels.length})</button>
+        <button type="button" class="btn sm primary" id="lvlcreate">${iconMarkup('plus', 'sm')} New Level</button>
       </div>
       <div class="tabs">${tabsHtml}</div>
       <div class="levelgrid">${cardsHtml || '<div class="emptystate">No levels match that filter.</div>'}</div>
     `;
 
-    const footHtml = `<button type="button" class="btn tonal" id="lvlback">${iconMarkup('menu', 'sm')} Main Menu</button>`;
+    const footHtml = `<button type="button" class="btn tonal" id="lvlback">${iconMarkup('menu', 'sm')} Menu</button>`;
 
     const { body, foot } = dialogs.open({
-      title: 'Level Library',
-      subtitle: `${enabledCount} of ${allLevels.length} stages active in rotation`,
+      title: 'Levels',
+      subtitle: `${enabledCount} of ${allLevels.length} included`,
       icon: 'levels',
       size: 'wide',
       allowClose: true,

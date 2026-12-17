@@ -16,7 +16,7 @@ export function computeBotTargetX(run) {
     }
   }
 
-  if (dangerBall && dangerBall.vy > 0 && dangerBall.y > 0.45) {
+  if (dangerBall && dangerBall.vy > 0 && dangerBall.y > run.arenaH * 0.45) {
     const timeToPad = Math.max(0, (run.paddle.y - dangerBall.y) / Math.max(0.05, dangerBall.vy));
     let predX = dangerBall.x + dangerBall.vx * timeToPad;
     while (predX < 0 || predX > 1) {
@@ -32,7 +32,7 @@ export function computeBotTargetX(run) {
   let bestY = -1;
   for (let i = 0; i < run.coins.length; i++) {
     const c = run.coins[i];
-    if (c.y > bestY && c.y < 0.97) {
+    if (c.y > bestY && c.y < run.arenaH - 0.02) {
       bestY = c.y;
       bestCoin = c;
     }

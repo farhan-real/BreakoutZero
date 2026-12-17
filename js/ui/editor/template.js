@@ -46,7 +46,7 @@ export function buildEditorMarkup(ed, customLevels, jsonText) {
 
         <div class="sharebox" style="inline-size:100%">
           <div class="palettehead">
-            <span class="fieldlabel">Readable Level JSON (Share or Paste to Import)</span>
+            <span class="fieldlabel">Level JSON</span>
             <div class="btngroup">
               <button type="button" class="btn sm tonal" id="edcopy">${iconMarkup('copy', 'sm')} Copy</button>
               <button type="button" class="btn sm tonal" id="eddl">${iconMarkup('download', 'sm')} Export File</button>
@@ -77,7 +77,7 @@ export function buildEditorMarkup(ed, customLevels, jsonText) {
 
         <div class="palettesection">
           <div class="palettehead">
-            <span class="fieldlabel">Curated 32-Swatch Palette</span>
+            <span class="fieldlabel">Colors</span>
             <span class="badge primary tabular" id="edpalcount">0 / 10 colors</span>
           </div>
           <div class="palettegrid" id="edpal"></div>
@@ -95,9 +95,9 @@ export function buildEditorMarkup(ed, customLevels, jsonText) {
   `;
 
   const footHtml = `
-    <button type="button" class="btn ghost" id="edmenu">${iconMarkup('menu', 'sm')} Main Menu</button>
-    <button type="button" class="btn tonal" id="edsave">${iconMarkup('check', 'sm')} Save Level</button>
-    <button type="button" class="btn primary" id="edplay">${iconMarkup('play', 'sm')} Playtest</button>
+    <button type="button" class="btn ghost" id="edmenu">${iconMarkup('menu', 'sm')} Menu</button>
+    <button type="button" class="btn tonal" id="edsave">${iconMarkup('check', 'sm')} Save</button>
+    <button type="button" class="btn primary" id="edplay">${iconMarkup('play', 'sm')} Play</button>
   `;
 
   return { bodyHtml, footHtml };

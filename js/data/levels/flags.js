@@ -3,7 +3,7 @@
 export const FLAG_LEVELS = [
   {
     id: 'flgalpine',
-    name: 'Alpine Cross',
+    name: 'Switzerland',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [
@@ -18,7 +18,7 @@ export const FLAG_LEVELS = [
   },
   {
     id: 'flgnordic',
-    name: 'Nordic Sky',
+    name: 'Sweden',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [
@@ -35,7 +35,7 @@ export const FLAG_LEVELS = [
   },
   {
     id: 'flgsun',
-    name: 'Rising Sun',
+    name: 'Japan',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [
@@ -52,7 +52,7 @@ export const FLAG_LEVELS = [
   },
   {
     id: 'flgtricolor',
-    name: 'Tricolor Banner',
+    name: 'France',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [
@@ -69,7 +69,7 @@ export const FLAG_LEVELS = [
   },
   {
     id: 'flgcrescent',
-    name: 'Emerald Crescent',
+    name: 'Crescent',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [
@@ -86,7 +86,7 @@ export const FLAG_LEVELS = [
   },
   {
     id: 'flgprism',
-    name: 'Spectrum Banner',
+    name: 'Rainbow',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [
@@ -103,7 +103,7 @@ export const FLAG_LEVELS = [
   },
   {
     id: 'flghorizon',
-    name: 'Gold Horizon',
+    name: 'Ukraine',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [
@@ -120,7 +120,7 @@ export const FLAG_LEVELS = [
   },
   {
     id: 'flgmaritime',
-    name: 'Signal Pennant',
+    name: 'Signal Flag',
     category: 'flags',
     author: 'Breakout Zero',
     rows: [

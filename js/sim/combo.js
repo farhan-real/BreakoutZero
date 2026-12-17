@@ -8,9 +8,10 @@ export function getMinCombo(perks) {
 
 export function getComboMultiplier(perks) {
   let mult = 1;
-  if (perks.smallpaddle) mult *= 1 + 0.35 * perks.smallpaddle;
-  if (perks.sturdybricks) mult *= 1 + 0.45 * perks.sturdybricks;
-  if (perks.transparency) mult *= 1 + 0.35 * perks.transparency;
+  if (perks.smallpaddle) mult *= 1 + 0.4 * perks.smallpaddle;
+  if (perks.sturdybricks) mult *= 1 + 0.5 * perks.sturdybricks;
+  if (perks.transparency) mult *= 1 + 0.4 * perks.transparency;
+  if (perks.hardhat) mult *= 1 + 0.35 * perks.hardhat;
   if (perks.doubleornothing) mult *= 2;
   return mult;
 }

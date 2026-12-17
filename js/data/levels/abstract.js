@@ -3,7 +3,7 @@
 export const ABSTRACT_LEVELS = [
   {
     id: 'absstairs',
-    name: 'Prism Stairs',
+    name: 'Stairs',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [
@@ -19,7 +19,7 @@ export const ABSTRACT_LEVELS = [
   },
   {
     id: 'abshelix',
-    name: 'Twin Helix',
+    name: 'Helix',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [
@@ -37,7 +37,7 @@ export const ABSTRACT_LEVELS = [
   },
   {
     id: 'absdiamond',
-    name: 'Diamond Lattice',
+    name: 'Diamond',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [
@@ -54,7 +54,7 @@ export const ABSTRACT_LEVELS = [
   },
   {
     id: 'abschecker',
-    name: 'Checker Wave',
+    name: 'Checkerboard',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [
@@ -71,7 +71,7 @@ export const ABSTRACT_LEVELS = [
   },
   {
     id: 'absvortex',
-    name: 'Color Vortex',
+    name: 'Spiral',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [
@@ -88,7 +88,7 @@ export const ABSTRACT_LEVELS = [
   },
   {
     id: 'abssignal',
-    name: 'Signal Bars',
+    name: 'Bars',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [
@@ -105,7 +105,7 @@ export const ABSTRACT_LEVELS = [
   },
   {
     id: 'abscross',
-    name: 'Mosaic Cross',
+    name: 'Cross',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [
@@ -122,7 +122,7 @@ export const ABSTRACT_LEVELS = [
   },
   {
     id: 'absvault',
-    name: 'Steel Vault',
+    name: 'Vault',
     category: 'abstract',
     author: 'Breakout Zero',
     rows: [

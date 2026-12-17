@@ -1,8 +1,8 @@
-/* Run lifecycle manager: initialization, stage loading, perk upgrades, and autosave */
+/* Run lifecycle manager in isotropic square-grid space (1.0 x ARENA_H) */
 
 import { BASE_LEVELS } from '../data/constants.js';
 import { createEmptyPerks, STARTER_UPGRADES } from '../data/upgrades.js';
-import { buildRunQueue, instantiateBricks } from './levelgen.js';
+import { ARENA_H, buildRunQueue, instantiateBricks } from './levelgen.js';
 import { createEffectPools, clearEffectPools } from './pool.js';
 import { getMinCombo } from './combo.js';
 
@@ -48,6 +48,7 @@ export function createRun(options) {
 
   const run = {
     mode,
+    arenaH: ARENA_H,
     startedAt: Date.now(),
     starterPerkId: chosenStarter,
     perks,
@@ -75,19 +76,19 @@ export function createRun(options) {
     hotDecayAccum: 0,
     zenTimer: 0,
     addictionTimer: 0,
-    paddle: { x: 0.5, y: 0.915, w: 0.19, h: 0.022, vx: 0 },
+    paddle: { x: 0.5, y: ARENA_H - 0.032, w: 0.25, h: 0.032, vx: 0 },
     balls: [],
     bricks: [],
     grid: [],
     gridSize: 8,
-    cellW: 0.1,
-    cellH: 0.06,
+    cellW: 0.125,
+    cellH: 0.125,
     aliveCount: 0,
     coins: [],
     pendingBlasts: [],
     respawnQueue: [],
     pools: createEffectPools(),
-    maxBallSpeed: 1.05,
+    maxBallSpeed: 1.32,
     stats: {
       bricksBroken: 0,
       ballsLost: 0,
@@ -136,26 +137,37 @@ export function setupLevel(run, index, delayedStart = false) {
   run.addictionTimer = 0;
   run.lives = p.extralife || 0;
 
-  /* Carry over combo with Shunt + add Hot Start */
   const minC = getMinCombo(p);
   const carry = index > 0 && p.shunt ? Math.floor(run.combo * Math.min(0.9, p.shunt * 0.3)) : 0;
   const hot = (p.hotstart || 0) * 25;
   run.combo = Math.max(minC, carry) + hot;
   if (run.combo > run.stats.maxCombo) run.stats.maxCombo = run.combo;
 
-  /* Paddle sizing */
-  const grow = 1 + (p.biggerpaddle || 0) * 0.2;
-  const shrink = Math.pow(0.82, p.smallpaddle || 0);
-  run.paddle.w = Math.max(0.08, Math.min(0.42, 0.19 * grow * shrink));
+  /* Proportional paddle matching Breakout 71 feel (3/12 of zone width base) */
+  const grow = 1 + (p.biggerpaddle || 0) * 0.24;
+  const shrink = Math.pow(0.8, p.smallpaddle || 0);
+  run.paddle.w = Math.max(0.09, Math.min(0.55, 0.25 * grow * shrink));
+  run.paddle.h = 0.032;
+  run.paddle.y = ARENA_H - 0.032;
   run.paddle.x = 0.5;
   run.paddle.vx = 0;
 
-  /* Balls */
   const ballCount = 1 + (p.multiball || 0);
-  const ballR = Math.min(0.028, 0.0125 * (1 + (p.biggerball || 0) * 0.18));
-  const slowFactor = Math.pow(0.89, p.slowball || 0);
-  const baseSpeed = (0.56 + index * 0.032) * slowFactor;
-  run.maxBallSpeed = (1.02 + index * 0.035) * slowFactor;
+  const ballR = Math.min(0.042, 0.0175 * (1 + (p.biggerball || 0) * 0.22));
+  const slowFactor = Math.pow(0.88, p.slowball || 0);
+  const baseSpeed = (0.76 + index * 0.045) * slowFactor;
+  run.maxBallSpeed = (1.35 + index * 0.045) * slowFactor;
+
+  /* Start ball with a color present in the level for color perks */
+  let startColor = '#ffffff';
+  if (p.pickyeater || p.piercecolor || p.varieddiet) {
+    for (let i = run.bricks.length - 1; i >= 0; i--) {
+      if (!run.bricks[i].isBomb && !run.bricks[i].isSteel) {
+        startColor = run.bricks[i].color;
+        break;
+      }
+    }
+  }
 
   run.balls.length = 0;
   for (let i = 0; i < ballCount; i++) {
@@ -166,7 +178,7 @@ export function setupLevel(run, index, delayedStart = false) {
       vy: 0,
       r: ballR,
       speed: baseSpeed,
-      color: '#ffffff',
+      color: startColor,
       discoIdx: i % 8,
       hitBrickThisVolley: true,
       bricksSinceBounce: 0,
@@ -174,6 +186,7 @@ export function setupLevel(run, index, delayedStart = false) {
       pierceLeft: (p.pierce || 0) * 2 + (p.refill || 0),
       colorPierceLeft: (p.piercecolor || 0) * 3,
       homingLeft: (p.brickmagnet || 0) * 3,
+      softBrushLeft: p.softbrush || 0,
       sapperReady: Boolean(p.sapper),
       trail: []
     });

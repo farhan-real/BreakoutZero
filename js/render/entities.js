@@ -1,114 +1,124 @@
-/* Fast entity rendering for bricks, coins, paddle, drones, and balls */
+/* Crisp pixel-snapped square bricks, rotating coins, solid paddle, and balls */
+
+import { formatScore } from '../engine/format.js';
 
 export function drawEntities(ctx, rect, run, atlas, pal, settings) {
   if (!run) return;
-  const { x, y, w, h } = rect;
+  const { x, y, s } = rect;
   const p = run.perks;
-  const brickStyle = settings.brickStyle || 'bevel';
-  const sampleW = run.cellW * w;
-  const sampleH = run.cellH * h;
-  atlas.ensure(sampleW, sampleH, brickStyle, pal.isLight);
+  const brickStyle = settings.brickStyle || 'solid';
+  const roundMode = Boolean(p.roundbricks);
+  const brickPx = Math.round(run.cellW * s);
 
-  /* 1. Bricks */
+  atlas.ensure(brickPx, brickStyle, pal.isLight, roundMode);
+
+  /* 1. Square grid bricks (exact pixel-aligned cells) */
   for (let i = 0; i < run.bricks.length; i++) {
     const b = run.bricks[i];
     if (!b.alive) continue;
-    const bx = x + b.x * w;
-    const by = y + b.y * h;
-    const bw = b.w * w;
-    const bh = b.h * h;
-    const scale = b.spawnAnim > 0 ? 1 - b.spawnAnim * 0.35 : 1;
-    const dx = bx + bw * (1 - scale) * 0.5;
-    const dy = by + bh * (1 - scale) * 0.5;
-    const dw = bw * scale;
-    const dh = bh * scale;
+    const bx = Math.round(x + b.gx * brickPx);
+    const by = Math.round(y + b.gy * brickPx);
+    const dmgSteps = Math.max(0, Math.round(b.maxHp - b.hp));
 
-    const spr = atlas.getBrick(b.color, b.isBomb, b.isSteel, bw, bh, brickStyle, pal.isLight);
-    ctx.drawImage(spr, dx, dy, dw, dh);
+    const spr = atlas.getBrick(b.color, b.isBomb, b.isSteel, brickPx, brickStyle, pal.isLight, roundMode, dmgSteps);
+    if (b.spawnAnim > 0.02) {
+      const sc = 1 - b.spawnAnim * 0.25;
+      const d = Math.round(brickPx * sc);
+      const off = Math.round((brickPx - d) * 0.5);
+      ctx.drawImage(spr, bx + off, by + off, d, d);
+    } else {
+      ctx.drawImage(spr, bx, by, brickPx, brickPx);
+    }
 
-    if (b.hitFlash > 0.02) {
-      ctx.fillStyle = `rgba(255,255,255,${(b.hitFlash * 0.65).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.roundRect(dx, dy, dw, dh, Math.max(3, Math.min(dw, dh) * 0.24));
-      ctx.fill();
+    if (b.hitFlash > 0.04) {
+      ctx.fillStyle = `rgba(255,255,255,${(b.hitFlash * 0.55).toFixed(2)})`;
+      ctx.fillRect(bx + 2, by + 2, brickPx - 4, brickPx - 4);
     }
 
     if ((p.clairvoyant >= 2 || b.maxHp > 1) && b.hp > 1) {
       ctx.fillStyle = b.isSteel ? '#0d1322' : '#ffffff';
-      ctx.font = `700 ${Math.max(10, Math.round(Math.min(dw, dh) * 0.48))}px var(--font-mono)`;
+      ctx.font = `700 ${Math.max(10, Math.round(brickPx * 0.44))}px var(--font-mono)`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(String(b.hp), dx + dw * 0.5, dy + dh * 0.52);
+      ctx.fillText(String(Math.ceil(b.hp)), bx + brickPx * 0.5, by + brickPx * 0.52);
     }
   }
 
-  /* 2. Coins */
-  const coinBasePx = Math.max(10, Math.min(w, h) * 0.024);
+  /* 2. Rotating solid coins */
+  const coinPx = Math.max(12, Math.round(s * 0.026));
+  const halfCoin = coinPx * 0.5;
   for (let i = 0; i < run.coins.length; i++) {
     const c = run.coins[i];
-    const spr = atlas.getCoin(c.color, coinBasePx);
-    const sz = coinBasePx * (c.value > 5 ? 1.25 : 1.0);
-    ctx.drawImage(spr, x + c.x * w - sz * 0.5, y + c.y * h - sz * 0.5, sz, sz);
+    const spr = atlas.getCoin(c.color, coinPx, pal.isLight);
+    const cx = x + c.x * s;
+    const cy = y + c.y * s;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(c.a);
+    ctx.drawImage(spr, -halfCoin, -halfCoin, coinPx, coinPx);
+    ctx.restore();
   }
 
-  /* 3. Extra life shield ribbons under paddle */
+  /* 3. Extra life bars under paddle */
+  const pad = run.paddle;
   if (run.lives > 0) {
-    const pad = run.paddle;
-    const pw = pad.w * w;
+    const pw = pad.w * s;
     for (let l = 0; l < run.lives; l++) {
-      const ly = y + (pad.y + 0.028 + l * 0.011) * h;
-      ctx.strokeStyle = 'rgba(125, 227, 173, 0.72)';
-      ctx.lineWidth = Math.max(2, h * 0.004);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(x + pad.x * w - pw * 0.42, ly);
-      ctx.lineTo(x + pad.x * w + pw * 0.42, ly);
-      ctx.stroke();
+      const ly = Math.round(y + (pad.y + pad.h * 0.5 + 0.01 + l * 0.01) * s);
+      ctx.fillStyle = pal.paddle;
+      ctx.fillRect(Math.round(x + pad.x * s - pw * 0.45), ly, Math.round(pw * 0.9), Math.max(2, Math.round(s * 0.004)));
     }
   }
 
-  /* 4. Paddle */
-  const pad = run.paddle;
-  const px = x + (pad.x - pad.w * 0.5) * w;
-  const py = y + (pad.y - pad.h * 0.5) * h;
-  const pw = pad.w * w;
-  const ph = Math.max(10, pad.h * h);
-  const passiveDim = p.passiveincome > 0 && Math.abs(pad.vx) > 0.32;
+  /* 4. Crisp solid paddle with curved top and live combo readout */
+  const px = x + (pad.x - pad.w * 0.5) * s;
+  const py = y + (pad.y - pad.h * 0.5) * s;
+  const pw = pad.w * s;
+  const ph = Math.max(12, pad.h * s);
+  const passiveDim = p.passiveincome > 0 && Math.abs(pad.vx) > 0.36;
 
   ctx.save();
-  if (passiveDim) ctx.globalAlpha = 0.42;
-  const pGrad = ctx.createLinearGradient(px, py, px + pw, py);
-  pGrad.addColorStop(0, pal.paddleEdge);
-  pGrad.addColorStop(0.5, pal.paddle);
-  pGrad.addColorStop(1, pal.paddleEdge);
-  ctx.fillStyle = pGrad;
+  if (passiveDim) ctx.globalAlpha = 0.35;
+  ctx.fillStyle = pal.paddle;
   ctx.beginPath();
-  ctx.roundRect(px, py, pw, ph, ph * 0.5);
+  if (p.concave) {
+    ctx.moveTo(px, py + ph);
+    ctx.lineTo(px, py);
+    ctx.quadraticCurveTo(px + pw * 0.5, py + ph * 0.42, px + pw, py);
+    ctx.lineTo(px + pw, py + ph);
+    ctx.closePath();
+  } else {
+    ctx.roundRect(px, py, pw, ph, ph * 0.48);
+  }
   ctx.fill();
 
-  /* Specular highlight strip */
-  ctx.fillStyle = 'rgba(255,255,255,0.34)';
-  ctx.beginPath();
-  ctx.roundRect(px + pw * 0.08, py + ph * 0.16, pw * 0.84, ph * 0.26, ph * 0.2);
-  ctx.fill();
+  /* Live combo count printed cleanly inside the paddle */
+  if (run.combo > 1 && !passiveDim) {
+    const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
+    ctx.fillStyle = pal.paddleText;
+    ctx.font = `800 ${Math.max(10, Math.round(ph * 0.66))}px var(--font-mono)`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, px + pw * 0.5, py + ph * 0.54);
+  }
   ctx.restore();
 
-  /* 5. Orbital Drones */
+  /* 5. Paddle helper orbiters */
   if (p.orbitball && run.launched) {
     const orbitRx = pad.w * 0.62 + 0.03;
     const orbitRy = 0.055;
     for (let d = 0; d < p.orbitball; d++) {
       const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
-      const ox = x + (pad.x + Math.cos(a) * orbitRx) * w;
-      const oy = y + (pad.y - 0.03 + Math.sin(a) * orbitRy) * h;
-      ctx.fillStyle = pal.paddleEdge;
+      const ox = x + (pad.x + Math.cos(a) * orbitRx) * s;
+      const oy = y + (pad.y - 0.03 + Math.sin(a) * orbitRy) * s;
+      ctx.fillStyle = pal.paddle;
       ctx.beginPath();
-      ctx.arc(ox, oy, Math.max(5, w * 0.011), 0, Math.PI * 2);
+      ctx.arc(ox, oy, Math.max(4, s * 0.011), 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
-  /* 6. Clairvoyant launch trajectory preview */
+  /* 6. Clairvoyant aim line */
   if (!run.launched && p.clairvoyant >= 3 && run.balls.length > 0) {
     const b0 = run.balls[0];
     ctx.save();
@@ -116,65 +126,38 @@ export function drawEntities(ctx, rect, run, atlas, pal, settings) {
     ctx.strokeStyle = pal.paddle;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(x + b0.x * w, y + b0.y * h);
-    ctx.lineTo(x + b0.x * w, y + Math.max(0.12, b0.y - 0.34) * h);
+    ctx.moveTo(x + b0.x * s, y + b0.y * s);
+    ctx.lineTo(x + b0.x * s, y + Math.max(0.08, b0.y - 0.42) * s);
     ctx.stroke();
     ctx.restore();
   }
 
-  /* 7. Balls and ribbon trails */
+  /* 7. Solid crisp balls (no fuzzy glow halos) */
   for (let i = 0; i < run.balls.length; i++) {
     const ball = run.balls[i];
     let alpha = 1;
     if (p.transparency) {
-      const fadeStart = 0.72 - p.transparency * 0.12;
+      const fadeStart = 0.95 - p.transparency * 0.16;
       if (ball.y < fadeStart) {
-        alpha = Math.max(0.05, ball.y / Math.max(0.1, fadeStart));
+        alpha = Math.max(0.06, ball.y / Math.max(0.1, fadeStart));
       }
     }
+
+    const r = Math.max(5, ball.r * s);
+    const bx = x + ball.x * s;
+    const by = y + ball.y * s;
+    const fillCol = ball.color === '#ffffff' ? pal.ball : ball.color;
 
     ctx.save();
     ctx.globalAlpha = alpha;
-    const r = Math.max(4.5, ball.r * Math.min(w, h));
-    const bx = x + ball.x * w;
-    const by = y + ball.y * h;
-    const ballColor = ball.color === '#ffffff' ? pal.ball : ball.color;
-
-    /* Velocity ribbon */
-    if (ball.trail.length > 2 && settings.graphicsPreset !== 'performance') {
-      for (let t = 1; t < ball.trail.length; t++) {
-        const pt = ball.trail[t];
-        const frac = t / ball.trail.length;
-        ctx.fillStyle = ballColor;
-        ctx.globalAlpha = alpha * frac * 0.24;
-        ctx.beginPath();
-        ctx.arc(x + pt.x * w, y + pt.y * h, r * (0.35 + frac * 0.55), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = alpha;
-    }
-
-    /* Soft pre-baked glow halo */
-    if (atlas.glowSprite && !pal.isLight) {
-      ctx.globalAlpha = alpha * 0.45;
-      ctx.drawImage(atlas.glowSprite, bx - r * 2.4, by - r * 2.4, r * 4.8, r * 4.8);
-      ctx.globalAlpha = alpha;
-    }
-
-    ctx.fillStyle = ballColor;
+    ctx.fillStyle = fillCol;
     ctx.beginPath();
     ctx.arc(bx, by, r, 0, Math.PI * 2);
     ctx.fill();
 
-    /* Pierce aura ring */
-    if (ball.pierceLeft > 0 || ball.colorPierceLeft > 0) {
-      ctx.strokeStyle = '#ffd43b';
-      ctx.lineWidth = Math.max(1.5, r * 0.25);
-      ctx.beginPath();
-      ctx.arc(bx, by, r * 1.35, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
+    ctx.strokeStyle = ball.pierceLeft > 0 || ball.colorPierceLeft > 0 ? '#ffd43b' : pal.ballStroke;
+    ctx.lineWidth = Math.max(1.5, r * 0.22);
+    ctx.stroke();
     ctx.restore();
   }
 }

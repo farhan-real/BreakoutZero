@@ -111,33 +111,29 @@ export function applyTheme(settings) {
 }
 
 export function getCanvasPalette(settings) {
-  const h = Number(settings.customHue) || 222;
+  const h = Number(settings.customHue) || 218;
   const surface = settings.surfaceMode || 'amoled';
   if (surface === 'light') {
     return {
-      bg: hsl(h, 18, 95),
-      arena: hsl(h, 22, 91),
-      grid: hsla(h, 25, 35, 0.08),
-      border: hsla(h, 40, 35, 0.26),
-      paddle: hsl(h, 76, 42),
-      paddleEdge: hsl((h + 62) % 360, 72, 46),
-      ball: '#161b2a',
-      ballGlow: hsl(h, 80, 52),
+      bg: hsl(h, 14, 95),
+      rail: hsla(h, 25, 25, 0.2),
+      paddle: hsl(h, 68, 38),
+      paddleText: '#ffffff',
+      ball: '#141824',
+      ballStroke: hsl(h, 68, 38),
       text: '#101524',
       isLight: true
     };
   }
   const isAmoled = surface === 'amoled';
   return {
-    bg: isAmoled ? '#000000' : hsl(h, 20, 6),
-    arena: isAmoled ? '#04060b' : hsl(h, 22, 9),
-    grid: hsla(h, 35, 70, 0.05),
-    border: hsla(h, 58, 76, 0.24),
-    paddle: hsl(h, 85, 78),
-    paddleEdge: hsl((h + 62) % 360, 82, 80),
+    bg: isAmoled ? '#000000' : hsl(h, 16, 7),
+    rail: hsla(h, 24, 72, 0.22),
+    paddle: '#f2f5fa',
+    paddleText: '#0a0d14',
     ball: '#ffffff',
-    ballGlow: hsl(h, 88, 76),
-    text: '#eef2ff',
+    ballStroke: hsl(h, 55, 76),
+    text: '#eef2f9',
     isLight: false
   };
 }

@@ -1,13 +1,13 @@
 # Breakout Zero
 
-Breakout Zero is a zero-dependency, fully offline Progressive Web App roguelite brick breaker built with customizable Material 3 Expressive visuals, a high-refresh 200fps+ Canvas 2D engine, 84 gameplay upgrades, 64 handcrafted stages, and a readable JSON level creator.
+Breakout Zero is a zero-dependency offline Progressive Web App brick breaker inspired by Breakout 71. Break bricks, catch bouncing coins, earn medals, and pick upgrades between levels.
 
-## Key Features
+## Features
 
-- **84 Roguelite Upgrades**: Six categories covering Core utilities, high-risk Combo engines, Combo boosters, Pierce and explosive weapons (including Chain Lightning, Pulse Turrets, and Nova Ring), Field physics, and Coin Alchemy.
-- **Medal-Driven Upgrade Shop**: Clear Speed, Coin Catch Rate, and Shot Accuracy medals expand both your upgrade choices (3 up to 12+) and picks (min 1, max 4), plus rerolls and synergy-weighted rolls.
-- **Full Exclusion Control**: Exclude or re-enable any upgrade from the shop pool and any level from run rotation, or set any upgrade as your run starter.
-- **Customizable Material 3 Expressive UI**: 10 curated theme presets plus live Seed Hue and Chroma sliders, AMOLED Black / Tonal Dark / Daylight surfaces, four corner expressiveness styles, four brick finishes, and spring motion controls.
-- **200fps+ HiDPI Engine**: Pre-baked offscreen brick and coin sprite atlases, zero-allocation typed-array particle pools, low-resolution GPU-upscaled dynamic lightmap, and adaptive continuous substepping for crisp 1440p+ and 4K play.
-- **Level Creator with Readable JSON**: Drag-to-paint grid (5x5 to 16x16), 32 curated swatches (up to 10 distinct colors per stage plus Bomb and Steel bricks), flood fill, mirror symmetry, undo/redo, live playtest, and clean row-by-row JSON export and import (including legacy Breakout 71 level codes).
-- **Offline PWA & Procedural Audio**: Service worker manifest caching for instant offline play across Android phones, tablets, and desktops in both portrait and landscape orientations, paired with a zero-dependency Web Audio synthesizer.
+- **92 Upgrades**: Helper perks, combo rules with reset conditions, combo boosters, pierce and explosive perks, ball physics modifiers, and coin physics upgrades. Any upgrade can be excluded from runs or picked as your starter.
+- **Medal-Based Upgrade Picker**: Clear Speed, Coin Catch, and Shot Accuracy medals reward 1 to 4 picks from 3 to 12+ upgrade options, plus rerolls.
+- **Rigid Coin Physics**: Coins inherit ball momentum, spin, bounce off intact bricks, roll off brick corners, pile up on ledges, and cascade down when bricks break.
+- **64 Built-In Levels**: Eight categories of square-grid pixel stages with full include/exclude control, individual playtesting, and cloning into the editor.
+- **Level Editor**: 5x5 to 16x16 grid with drag-paint, flood fill, X/Y mirror, shift, undo/redo, 32 curated swatches (up to 10 colors per level plus Bomb and Steel bricks), and readable row-by-row JSON export and import (including Breakout 71 level codes).
+- **Customizable Material 3 UI**: 10 flat tonal themes plus live Accent Hue, Accent Strength, Background (AMOLED Black, Dark, Light), Corner Radius, and Brick Style settings.
+- **High-Refresh Canvas & Offline PWA**: Pixel-snapped square-grid rendering with pre-baked sprites, zero-allocation particle pools, procedural Web Audio sound effects, and service worker offline caching.

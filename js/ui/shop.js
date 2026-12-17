@@ -1,4 +1,4 @@
-/* Medal-driven Upgrade Shop (min 1 to max 4 picks, 3 to 12+ choices) */
+/* Post-level medal summary and upgrade picker (1 to 4 picks, 3 to 12+ choices) */
 
 import { rollShopUpgrades, getUpgradeCap, UPGRADE_BY_ID } from '../data/upgrades.js';
 import { evaluateMedals } from '../sim/medals.js';
@@ -48,14 +48,14 @@ export function openUpgradeShop(ctx, onComplete) {
       const isPicked = pickedIds.has(u.id);
       const isMaxed = cur >= cap;
       const riskBadge = u.risk === 'extreme'
-        ? '<span class="badge error">Extreme Risk</span>'
+        ? '<span class="badge error">High risk</span>'
         : u.risk === 'challenge'
-          ? '<span class="badge warning">Combo Rule</span>'
+          ? '<span class="badge warning">Combo rule</span>'
           : u.risk === 'risky'
             ? '<span class="badge tertiary">Risky</span>'
-            : '<span class="badge success">Benefit</span>';
-      const synBadge = item.synCount > 0
-        ? `<span class="badge primary">Synergy x${item.synCount}</span>`
+            : '<span class="badge success">Bonus</span>';
+      const pairBadge = item.synCount > 0
+        ? '<span class="badge primary">Good pair</span>'
         : '';
 
       return `
@@ -77,14 +77,14 @@ export function openUpgradeShop(ctx, onComplete) {
               <span class="cap">${cap}</span>
             </span>
             ${riskBadge}
-            ${synBadge}
+            ${pairBadge}
           </div>
         </button>
       `;
     }).join('');
 
     const upcomingHtml = run.perks.clairvoyant
-      ? `<div class="sectionhead">Upcoming Stages</div><div class="upcomingstrip" id="shopupcoming"></div>`
+      ? '<div class="sectionhead">Upcoming Levels</div><div class="upcomingstrip" id="shopupcoming"></div>'
       : '';
 
     const ownedBadges = Object.entries(run.perks)
@@ -96,24 +96,24 @@ export function openUpgradeShop(ctx, onComplete) {
       <div class="medalstrip">${medalsHtml}</div>
       <div class="shopbanner">
         <div>
-          <div class="shoppicks">Choose ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} (${offers.length} options offered)</div>
-          <div class="cardsub">Caught ${formatScore(run.levelCaughtCoins, state.settings.shortNumbers)} coins this stage. Total ${formatScore(run.score, state.settings.shortNumbers)}.</div>
+          <div class="shoppicks">Pick ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} (${offers.length} choices)</div>
+          <div class="cardsub">Caught ${formatScore(run.levelCaughtCoins, state.settings.shortNumbers)} coins. Total ${formatScore(run.score, state.settings.shortNumbers)}.</div>
         </div>
         <div class="btngroup">
           <button type="button" class="btn tonal sm" id="shopreroll" ${run.rerolls <= 0 ? 'disabled' : ''}>
             ${iconMarkup('reroll', 'sm')} Reroll (${run.rerolls})
           </button>
-          <button type="button" class="btn ghost sm" id="shopskip">Skip Remaining</button>
+          <button type="button" class="btn ghost sm" id="shopskip">Skip</button>
         </div>
       </div>
-      <div class="upgradegrid">${cardsHtml || '<div class="emptystate">No eligible upgrades remaining.</div>'}</div>
+      <div class="upgradegrid">${cardsHtml || '<div class="emptystate">No upgrades available.</div>'}</div>
       ${upcomingHtml}
-      ${ownedBadges ? `<div class="sectionhead">Current Build</div><div class="buildchips">${ownedBadges}</div>` : ''}
+      ${ownedBadges ? `<div class="sectionhead">Current Upgrades</div><div class="buildchips">${ownedBadges}</div>` : ''}
     `;
 
     const { body } = dialogs.open({
-      title: `Stage ${run.levelIndex + 1} of ${totalLabel} Cleared`,
-      subtitle: `${evalRes.goldCount} Gold, ${evalRes.silverCount} Silver medals earned`,
+      title: `Level ${run.levelIndex + 1} of ${totalLabel} cleared`,
+      subtitle: `${evalRes.goldCount} gold, ${evalRes.silverCount} silver`,
       icon: 'upgrades',
       size: 'wide',
       allowClose: false,

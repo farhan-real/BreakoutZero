@@ -13,10 +13,10 @@ export function openSettingsDialog(ctx) {
   function render() {
     const s = state.settings;
     const tabs = [
-      { id: 'theme', label: 'Material 3 Theme', icon: 'palette' },
-      { id: 'graphics', label: 'Graphics & 200fps', icon: 'bolt' },
+      { id: 'theme', label: 'Theme', icon: 'palette' },
+      { id: 'graphics', label: 'Graphics', icon: 'bolt' },
       { id: 'controls', label: 'Controls & Audio', icon: 'sliders' },
-      { id: 'data', label: 'Data & Backup', icon: 'download' }
+      { id: 'data', label: 'Data', icon: 'download' }
     ];
 
     const tabNav = tabs.map((t) => `
@@ -38,7 +38,6 @@ export function openSettingsDialog(ctx) {
 
     const { body, foot } = dialogs.open({
       title: 'Settings',
-      subtitle: 'Customize Material 3 Expressive visuals, high-refresh rendering, and controls',
       icon: 'settings',
       size: 'wide',
       allowClose: true,

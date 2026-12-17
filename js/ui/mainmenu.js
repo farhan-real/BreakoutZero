@@ -1,4 +1,4 @@
-/* Expressive Material 3 Main Menu and Run Build Inspector */
+/* Material 3 Main Menu and Active Run Inspector */
 
 import { UPGRADE_BY_ID } from '../data/upgrades.js';
 import { formatScore, iconMarkup, escapeHtml } from '../engine/format.js';
@@ -9,34 +9,34 @@ export function openMainMenu(ctx) {
   const { dialogs, state, actions, sound } = ctx;
   const prof = state.profile;
   const starter = prof.starterPerk === 'random'
-    ? 'Random Combo Engine'
-    : (UPGRADE_BY_ID[prof.starterPerk]?.name || 'Random Combo Engine');
+    ? 'Random combo perk'
+    : (UPGRADE_BY_ID[prof.starterPerk]?.name || 'Random combo perk');
   const hasActiveRun = Boolean(state.run && state.run.status === 'playing' && state.run.mode === 'normal');
   const autosave = !hasActiveRun ? loadAutosave() : null;
 
   const bodyHtml = `
     <div class="herohead">
       <div class="herobrand">Breakout Zero</div>
-      <div class="herotag">High-speed roguelite brick breaker with 84 upgrades, 64 levels, and Material 3 Expressive controls.</div>
+      <div class="herotag">Break bricks, catch coins, pick upgrades.</div>
       <div class="chiprow">
-        <span class="badge primary">${iconMarkup('trophy', 'sm')} Best ${formatScore(prof.highScore, state.settings.shortNumbers)}</span>
-        <span class="badge">${iconMarkup('coin', 'sm')} Lifetime ${formatScore(prof.totalScore, state.settings.shortNumbers)}</span>
-        <span class="badge tertiary">${iconMarkup('medal', 'sm')} ${prof.totalGoldMedals} Gold Medals</span>
+        <span class="badge primary">${iconMarkup('trophy', 'sm')} High score ${formatScore(prof.highScore, state.settings.shortNumbers)}</span>
+        <span class="badge">${iconMarkup('coin', 'sm')} Total ${formatScore(prof.totalScore, state.settings.shortNumbers)}</span>
+        <span class="badge">${iconMarkup('medal', 'sm')} ${prof.totalGoldMedals} gold</span>
       </div>
     </div>
 
     <div class="btngroup">
-      ${hasActiveRun ? `<button type="button" class="btn primary lg" id="mnuresume">${iconMarkup('play')} Resume Run</button>` : ''}
-      ${autosave ? `<button type="button" class="btn tonal lg" id="mnuautosave">${iconMarkup('play')} Resume Saved Lv ${autosave.levelIndex + 1}</button>` : ''}
-      <button type="button" class="btn ${hasActiveRun ? 'tonal' : 'primary'} lg" id="mnunew">${iconMarkup('restart')} New Run</button>
+      ${hasActiveRun ? `<button type="button" class="btn primary lg" id="mnuresume">${iconMarkup('play')} Resume</button>` : ''}
+      ${autosave ? `<button type="button" class="btn tonal lg" id="mnuautosave">${iconMarkup('play')} Continue Level ${autosave.levelIndex + 1}</button>` : ''}
+      <button type="button" class="btn ${hasActiveRun ? 'tonal' : 'primary'} lg" id="mnunew">${iconMarkup('restart')} New Game</button>
     </div>
 
     <div class="card">
       <div class="cardhead">
         <span class="cardicon combo">${iconMarkup('flame')}</span>
         <div>
-          <div class="cardtitle">Starting Upgrade: ${escapeHtml(starter)}</div>
-          <div class="cardsub">Pick Random Combo Engine or lock any upgrade from the Upgrade Codex.</div>
+          <div class="cardtitle">Starting perk: ${escapeHtml(starter)}</div>
+          <div class="cardsub">Pick a random combo perk or choose any upgrade to start with.</div>
         </div>
         <button type="button" class="btn sm tonal" id="mnuchangestarter" style="margin-inline-start:auto">Change</button>
       </div>
@@ -45,34 +45,33 @@ export function openMainMenu(ctx) {
     <div class="menugrid">
       <button type="button" class="card interactive" id="mnucodex">
         <div class="cardhead"><span class="cardicon">${iconMarkup('upgrades')}</span><span class="cardtitle">Upgrades</span></div>
-        <div class="cardsub">Browse all 84 upgrades, inspect synergies, and exclude perks.</div>
+        <div class="cardsub">Browse all upgrades, choose a starter, or exclude perks.</div>
       </button>
       <button type="button" class="card interactive" id="mnulevels">
         <div class="cardhead"><span class="cardicon alchemy">${iconMarkup('levels')}</span><span class="cardtitle">Levels</span></div>
-        <div class="cardsub">Explore 64+ stages, play any level, or curate your run pool.</div>
+        <div class="cardsub">Play any stage, clone it to the editor, or exclude levels.</div>
       </button>
       <button type="button" class="card interactive" id="mnueditor">
-        <div class="cardhead"><span class="cardicon boost">${iconMarkup('editor')}</span><span class="cardtitle">Level Creator</span></div>
-        <div class="cardsub">Design stages with 32 curated swatches and readable JSON share.</div>
+        <div class="cardhead"><span class="cardicon boost">${iconMarkup('editor')}</span><span class="cardtitle">Level Editor</span></div>
+        <div class="cardsub">Build custom stages and export or import readable JSON.</div>
       </button>
       <button type="button" class="card interactive" id="mnusandbox">
-        <div class="cardhead"><span class="cardicon physics">${iconMarkup('sandbox')}</span><span class="cardtitle">Sandbox Lab</span></div>
-        <div class="cardsub">Stack any upgrades on any level to test wild synergies.</div>
+        <div class="cardhead"><span class="cardicon physics">${iconMarkup('sandbox')}</span><span class="cardtitle">Creative Mode</span></div>
+        <div class="cardsub">Test any combination of upgrades on any level.</div>
       </button>
       <button type="button" class="card interactive" id="mnuhistory">
-        <div class="cardhead"><span class="cardicon combo">${iconMarkup('history')}</span><span class="cardtitle">Run History</span></div>
-        <div class="cardsub">Inspect your top runs, combo peaks, and lifetime statistics.</div>
+        <div class="cardhead"><span class="cardicon combo">${iconMarkup('history')}</span><span class="cardtitle">History</span></div>
+        <div class="cardsub">See your best runs and overall statistics.</div>
       </button>
       <button type="button" class="card interactive" id="mnusettings">
         <div class="cardhead"><span class="cardicon">${iconMarkup('settings')}</span><span class="cardtitle">Settings</span></div>
-        <div class="cardsub">Customize Material 3 Expressive visuals, 200fps graphics, and audio.</div>
+        <div class="cardsub">Theme, graphics, controls, audio, and save backups.</div>
       </button>
     </div>
   `;
 
   const { body } = dialogs.open({
-    title: 'Main Menu',
-    subtitle: 'Select a mode or jump straight back into action',
+    title: 'Menu',
     icon: 'menu',
     size: 'normal',
     allowClose: hasActiveRun,
@@ -120,27 +119,27 @@ export function openBuildInspector(ctx) {
         </div>
       `;
     }).join('')
-    : '<div class="emptystate">No upgrades active yet. Clear levels to build your synergy engine.</div>';
+    : '<div class="emptystate">No upgrades active yet.</div>';
 
   const bodyHtml = `
     <div class="statgrid">
       <div class="stattile"><span class="statlabel">Score</span><span class="statval">${formatScore(run.score, state.settings.shortNumbers)}</span></div>
       <div class="stattile"><span class="statlabel">Combo</span><span class="statval">x${run.combo}</span></div>
-      <div class="stattile"><span class="statlabel">Max Combo</span><span class="statval">x${run.stats.maxCombo}</span></div>
+      <div class="stattile"><span class="statlabel">Best Combo</span><span class="statval">x${run.stats.maxCombo}</span></div>
       <div class="stattile"><span class="statlabel">Rerolls</span><span class="statval">${run.rerolls}</span></div>
     </div>
-    <div class="sectionhead">Active Build (${owned.length} Upgrades)</div>
+    <div class="sectionhead">Active Upgrades (${owned.length})</div>
     <div class="upgradegrid">${cardsHtml}</div>
   `;
 
   const footHtml = `
-    <button type="button" class="btn tonal" id="inspmenu">${iconMarkup('menu', 'sm')} Main Menu</button>
+    <button type="button" class="btn tonal" id="inspmenu">${iconMarkup('menu', 'sm')} Menu</button>
     <button type="button" class="btn primary" id="inspback">${iconMarkup('play', 'sm')} Resume</button>
   `;
 
   const { foot } = dialogs.open({
     title: `Level ${run.levelIndex + 1} of ${totalTxt}`,
-    subtitle: `${run.currentLevel?.name || 'Stage'} active build`,
+    subtitle: run.currentLevel?.name || '',
     icon: 'trophy',
     size: 'wide',
     allowClose: true,

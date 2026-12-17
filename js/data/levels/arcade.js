@@ -3,7 +3,7 @@
 export const ARCADE_LEVELS = [
   {
     id: 'arcinvader',
-    name: 'Sky Invader',
+    name: 'Invader',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [
@@ -22,7 +22,7 @@ export const ARCADE_LEVELS = [
   },
   {
     id: 'arcghost',
-    name: 'Arcade Phantom',
+    name: 'Ghost',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [
@@ -40,7 +40,7 @@ export const ARCADE_LEVELS = [
   },
   {
     id: 'arcmushroom',
-    name: 'Power Cap',
+    name: 'Mushroom',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [
@@ -58,7 +58,7 @@ export const ARCADE_LEVELS = [
   },
   {
     id: 'arcsword',
-    name: 'Pixel Blade',
+    name: 'Sword',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [
@@ -75,7 +75,7 @@ export const ARCADE_LEVELS = [
   },
   {
     id: 'arcpotion',
-    name: 'Mana Flask',
+    name: 'Potion',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [
@@ -92,7 +92,7 @@ export const ARCADE_LEVELS = [
   },
   {
     id: 'arcpad',
-    name: 'Retro Pad',
+    name: 'Controller',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [
@@ -110,7 +110,7 @@ export const ARCADE_LEVELS = [
   },
   {
     id: 'arcchest',
-    name: 'Gold Chest',
+    name: 'Chest',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [
@@ -128,7 +128,7 @@ export const ARCADE_LEVELS = [
   },
   {
     id: 'arcbombcore',
-    name: 'Blast Core',
+    name: 'Minefield',
     category: 'arcade',
     author: 'Breakout Zero',
     rows: [

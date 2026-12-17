@@ -1,8 +1,8 @@
-/* HiDPI 1440p+ responsive canvas viewport and master render pipeline */
+/* HiDPI 1440p+ isotropic square-grid viewport and flat render pipeline */
 
 import { getCanvasPalette } from '../engine/themeengine.js';
+import { ARENA_H } from '../sim/levelgen.js';
 import { SpriteAtlas } from './atlas.js';
-import { DynamicLightmap } from './lightmap.js';
 import { drawArenaBackground } from './background.js';
 import { drawEntities } from './entities.js';
 import { drawEffects } from './particles.js';
@@ -13,11 +13,11 @@ export class StageRenderer {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
     this.atlas = new SpriteAtlas();
-    this.lightmap = new DynamicLightmap();
     this.dpr = 1;
     this.cssWidth = 1;
     this.cssHeight = 1;
-    this.playRect = { x: 0, y: 0, w: 1, h: 1 };
+    this.gridSize = 9;
+    this.playRect = { x: 0, y: 0, w: 1, h: 1, s: 1 };
     this.clientPlayRect = { left: 0, top: 0, width: 1, height: 1 };
   }
 
@@ -28,11 +28,11 @@ export class StageRenderer {
     if (mode === '1.5x') return Math.min(native, 1.5);
     if (mode === '2x') return Math.min(native, 2);
     if (mode === 'max') return Math.min(native, 4);
-    /* Auto balances 1440p sharpness with 200fps+ throughput */
     return Math.min(native, 2.5);
   }
 
-  resize(settings) {
+  resize(settings, gridSize = this.gridSize) {
+    this.gridSize = Math.max(4, gridSize || 9);
     const rect = this.canvas.getBoundingClientRect();
     this.cssWidth = Math.max(1, rect.width);
     this.cssHeight = Math.max(1, rect.height);
@@ -45,50 +45,44 @@ export class StageRenderer {
       this.canvas.height = backingH;
     }
 
-    /* Compute ideal centered playfield aspect ratio for portrait and landscape */
-    const padX = Math.max(10, this.cssWidth * 0.025);
-    const padY = Math.max(10, this.cssHeight * 0.025);
-    const availW = Math.max(100, this.cssWidth - padX * 2);
-    const availH = Math.max(100, this.cssHeight - padY * 2);
-    const targetAspect = this.cssWidth >= this.cssHeight ? 0.88 : 0.78;
+    /* Pixel-snapped isotropic square grid filling the stage cleanly */
+    const padX = Math.round(Math.max(4, this.cssWidth * 0.015) * this.dpr);
+    const padY = Math.round(Math.max(4, this.cssHeight * 0.015) * this.dpr);
+    const availW = Math.max(80, backingW - padX * 2);
+    const availH = Math.max(80, backingH - padY * 2);
 
-    let pw = availW;
-    let ph = pw / targetAspect;
-    if (ph > availH) {
-      ph = availH;
-      pw = ph * targetAspect;
-    }
-    const px = (this.cssWidth - pw) * 0.5;
-    const py = (this.cssHeight - ph) * 0.5;
+    const maxZoneW = Math.min(availW, availH / ARENA_H);
+    const brickPx = Math.max(6, Math.floor(maxZoneW / this.gridSize));
+    const zoneW = brickPx * this.gridSize;
+    const zoneH = Math.round(zoneW * ARENA_H);
 
-    this.playRect = {
-      x: px * this.dpr,
-      y: py * this.dpr,
-      w: pw * this.dpr,
-      h: ph * this.dpr
-    };
+    const zoneX = Math.floor((backingW - zoneW) * 0.5);
+    const zoneY = Math.floor((backingH - zoneH) * 0.5);
 
+    this.playRect = { x: zoneX, y: zoneY, w: zoneW, h: zoneH, s: zoneW };
     this.clientPlayRect = {
-      left: rect.left + px,
-      top: rect.top + py,
-      width: pw,
-      height: ph
+      left: rect.left + zoneX / this.dpr,
+      top: rect.top + zoneY / this.dpr,
+      width: zoneW / this.dpr,
+      height: zoneH / this.dpr
     };
   }
 
   render(run, settings) {
+    if (run && run.gridSize !== this.gridSize) {
+      this.resize(settings, run.gridSize);
+    }
     const ctx = this.ctx;
     const pal = getCanvasPalette(settings);
     const rect = this.playRect;
 
     ctx.save();
     if (run && run.shake > 0.0005) {
-      const mag = run.shake * Math.min(rect.w, rect.h);
-      ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
+      const mag = run.shake * rect.s;
+      ctx.translate(Math.round((Math.random() - 0.5) * mag * 2), Math.round((Math.random() - 0.5) * mag * 2));
     }
 
     drawArenaBackground(ctx, rect, run, pal, settings);
-    this.lightmap.render(ctx, rect, run, settings, pal.isLight);
     drawEntities(ctx, rect, run, this.atlas, pal, settings);
     drawEffects(ctx, rect, run);
     drawPopups(ctx, rect, run);

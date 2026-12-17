@@ -6,22 +6,22 @@
   gap: 8px;
   padding: 20px;
   border-radius: var(--shape-lg);
-  background: linear-gradient(135deg, var(--md-primary-container), var(--md-surface-2) 70%);
+  background: var(--md-surface-2);
   border: 1px solid var(--md-outline-subtle);
 }
 
 .herobrand {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   color: var(--md-on-surface);
 }
 
 .herotag {
   font-size: 0.92rem;
-  color: var(--md-on-primary-container);
+  color: var(--md-on-surface-var);
 }
 
 .menugrid {

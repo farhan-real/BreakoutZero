@@ -16,9 +16,9 @@ export function openGameOverDialog(ctx, run, won, isNewBest) {
 
   const bodyHtml = `
     <div class="herohead">
-      <div class="herobrand">${won ? 'Run Complete' : 'Run Ended'}</div>
-      <div class="herotag">${escapeHtml(won ? 'You cleared every stage in the sequence.' : (run.gameOverReason || 'Better luck on the next climb.'))}</div>
-      ${isNewBest ? `<div class="chiprow"><span class="badge gold">${iconMarkup('trophy', 'sm')} New Personal Best!</span></div>` : ''}
+      <div class="herobrand">${won ? 'You Won' : 'Game Over'}</div>
+      <div class="herotag">${escapeHtml(won ? 'You cleared all levels.' : (run.gameOverReason || 'Run ended.'))}</div>
+      ${isNewBest ? `<div class="chiprow"><span class="badge gold">${iconMarkup('trophy', 'sm')} New High Score</span></div>` : ''}
     </div>
 
     <div class="statgrid">
@@ -36,13 +36,13 @@ export function openGameOverDialog(ctx, run, won, isNewBest) {
   `;
 
   const footHtml = `
-    <button type="button" class="btn tonal" id="gomenu">${iconMarkup('menu', 'sm')} Main Menu</button>
+    <button type="button" class="btn tonal" id="gomenu">${iconMarkup('menu', 'sm')} Menu</button>
     <button type="button" class="btn primary" id="goretry">${iconMarkup('restart', 'sm')} Play Again</button>
   `;
 
   const { foot } = dialogs.open({
-    title: won ? 'Victory Debrief' : 'Game Over',
-    subtitle: run.mode === 'normal' ? 'Recorded in run history' : 'Sandbox or preview session (unranked)',
+    title: won ? 'You Won' : 'Game Over',
+    subtitle: run.mode === 'normal' ? 'Saved to history' : 'Unranked session',
     icon: won ? 'trophy' : 'flame',
     size: 'normal',
     allowClose: false,

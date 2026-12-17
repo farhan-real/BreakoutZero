@@ -3,7 +3,7 @@
 export const SPACE_LEVELS = [
   {
     id: 'spcsaturn',
-    name: 'Ringed Saturn',
+    name: 'Saturn',
     category: 'space',
     author: 'Breakout Zero',
     rows: [
@@ -20,7 +20,7 @@ export const SPACE_LEVELS = [
   },
   {
     id: 'spclunar',
-    name: 'Lunar Crater',
+    name: 'Moon',
     category: 'space',
     author: 'Breakout Zero',
     rows: [
@@ -37,7 +37,7 @@ export const SPACE_LEVELS = [
   },
   {
     id: 'spccomet',
-    name: 'Azure Comet',
+    name: 'Comet',
     category: 'space',
     author: 'Breakout Zero',
     rows: [
@@ -54,7 +54,7 @@ export const SPACE_LEVELS = [
   },
   {
     id: 'spcnebula',
-    name: 'Nebula Spiral',
+    name: 'Galaxy',
     category: 'space',
     author: 'Breakout Zero',
     rows: [
@@ -71,7 +71,7 @@ export const SPACE_LEVELS = [
   },
   {
     id: 'spcstation',
-    name: 'Orbital Array',
+    name: 'Satellite',
     category: 'space',
     author: 'Breakout Zero',
     rows: [
@@ -88,7 +88,7 @@ export const SPACE_LEVELS = [
   },
   {
     id: 'spcbinary',
-    name: 'Binary Suns',
+    name: 'Twin Suns',
     category: 'space',
     author: 'Breakout Zero',
     rows: [
@@ -105,7 +105,7 @@ export const SPACE_LEVELS = [
   },
   {
     id: 'spcsaucer',
-    name: 'Scout Saucer',
+    name: 'UFO',
     category: 'space',
     author: 'Breakout Zero',
     rows: [
@@ -122,7 +122,7 @@ export const SPACE_LEVELS = [
   },
   {
     id: 'spcvortex',
-    name: 'Event Horizon',
+    name: 'Black Hole',
     category: 'space',
     author: 'Breakout Zero',
     rows: [

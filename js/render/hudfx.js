@@ -4,8 +4,7 @@ import { getSwatch } from '../data/palette.js';
 
 export function drawPopups(ctx, rect, run) {
   if (!run || run.pools.popups.length === 0) return;
-  const { x, y, w, h } = rect;
-  const scaleMin = Math.min(w, h);
+  const { x, y, s } = rect;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -13,12 +12,12 @@ export function drawPopups(ctx, rect, run) {
     const pop = run.pools.popups[i];
     const t = Math.min(1, pop.age / pop.dur);
     const alpha = t < 0.7 ? 1 : (1 - t) / 0.3;
-    const fontPx = Math.max(12, Math.round(scaleMin * (pop.strong ? 0.038 : 0.028)));
+    const fontPx = Math.max(13, Math.round(s * (pop.strong ? 0.044 : 0.032)));
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
     ctx.font = `800 ${fontPx}px var(--font-display)`;
     ctx.fillStyle = pop.color;
-    ctx.fillText(pop.text, x + pop.x * w, y + pop.y * h);
+    ctx.fillText(pop.text, x + pop.x * s, y + pop.y * s);
     ctx.restore();
   }
 }
@@ -34,7 +33,7 @@ export function renderLevelThumb(canvas, level) {
 
   const pad = 6;
   const cell = (px - pad * 2) / size;
-  const gap = Math.max(1, cell * 0.12);
+  const gap = Math.max(1, cell * 0.1);
 
   for (let gy = 0; gy < size; gy++) {
     const row = level.rows[gy] || '';
@@ -49,7 +48,7 @@ export function renderLevelThumb(canvas, level) {
       if (sw.special === 'bomb') {
         ctx.fillStyle = '#ff6b35';
         ctx.fillRect(bx, by, bw, bw);
-        ctx.fillStyle = '#141720';
+        ctx.fillStyle = '#181a24';
         ctx.fillRect(bx + 1.5, by + 1.5, Math.max(1, bw - 3), Math.max(1, bw - 3));
       } else {
         ctx.fillStyle = sw.hex;

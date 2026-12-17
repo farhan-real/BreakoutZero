@@ -21,6 +21,7 @@ export function startNewRunFlow(app, silent = false) {
     app.dialogs.close();
     app.state.paused = false;
   }
+  app.handleResize();
 }
 
 export function resumeAutosaveFlow(app) {
@@ -50,12 +51,14 @@ export function startPreviewFlow(app, level, mode) {
   app.state.run = createRun({ mode, singleLevel: level, delayedStart: false });
   app.dialogs.close();
   app.state.paused = false;
+  app.handleResize();
 }
 
 export function startSandboxFlow(app, level, perks) {
   app.state.run = createRun({ mode: 'sandbox', singleLevel: level, presetPerks: perks, delayedStart: false });
   app.dialogs.close();
   app.state.paused = false;
+  app.handleResize();
 }
 
 export function recordRunEndFlow(app, run, won) {

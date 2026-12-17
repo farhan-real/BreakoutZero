@@ -1,22 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1020"/>
-      <stop offset="100%" stop-color="#172440"/>
-    </linearGradient>
-    <linearGradient id="pad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#76b8ff"/>
-      <stop offset="100%" stop-color="#d0bcff"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <rect x="64" y="88" width="116" height="52" rx="18" fill="#5da3ff"/>
-  <rect x="198" y="88" width="116" height="52" rx="18" fill="#a8c7fa"/>
-  <rect x="332" y="88" width="116" height="52" rx="18" fill="#d0bcff"/>
-  <rect x="64" y="158" width="116" height="52" rx="18" fill="#7cdca6"/>
-  <rect x="198" y="158" width="116" height="52" rx="18" fill="#ffd359"/>
-  <rect x="332" y="158" width="116" height="52" rx="18" fill="#ff7d91"/>
-  <circle cx="294" cy="298" r="28" fill="#ffffff"/>
-  <circle cx="294" cy="298" r="46" fill="#a8c7fa" fill-opacity="0.22"/>
-  <rect x="128" y="388" width="256" height="44" rx="22" fill="url(#pad)"/>
+  <rect width="512" height="512" rx="112" fill="#0d1118"/>
+  <rect x="64" y="88" width="116" height="54" rx="14" fill="#4d96ff"/>
+  <rect x="198" y="88" width="116" height="54" rx="14" fill="#9ec5fe"/>
+  <rect x="332" y="88" width="116" height="54" rx="14" fill="#ffd43b"/>
+  <rect x="64" y="160" width="116" height="54" rx="14" fill="#38d982"/>
+  <rect x="198" y="160" width="116" height="54" rx="14" fill="#ff7b29"/>
+  <rect x="332" y="160" width="116" height="54" rx="14" fill="#ef3340"/>
+  <circle cx="294" cy="300" r="26" fill="#ffffff"/>
+  <rect x="128" y="388" width="256" height="40" rx="20" fill="#9ec5fe"/>
 </svg>

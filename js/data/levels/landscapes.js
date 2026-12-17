@@ -3,7 +3,7 @@
 export const LANDSCAPE_LEVELS = [
   {
     id: 'lanpeaks',
-    name: 'Sunset Peaks',
+    name: 'Mountains',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [
@@ -21,7 +21,7 @@ export const LANDSCAPE_LEVELS = [
   },
   {
     id: 'lancastle',
-    name: 'Stone Keep',
+    name: 'Castle',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [
@@ -38,7 +38,7 @@ export const LANDSCAPE_LEVELS = [
   },
   {
     id: 'lanlighthouse',
-    name: 'Harbor Beacon',
+    name: 'Lighthouse',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [
@@ -55,7 +55,7 @@ export const LANDSCAPE_LEVELS = [
   },
   {
     id: 'lanpyramid',
-    name: 'Sun Pyramid',
+    name: 'Pyramid',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [
@@ -72,7 +72,7 @@ export const LANDSCAPE_LEVELS = [
   },
   {
     id: 'lansakura',
-    name: 'Sakura Tree',
+    name: 'Blossom Tree',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [
@@ -89,7 +89,7 @@ export const LANDSCAPE_LEVELS = [
   },
   {
     id: 'lanvolcano',
-    name: 'Caldera Ridge',
+    name: 'Volcano',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [
@@ -106,7 +106,7 @@ export const LANDSCAPE_LEVELS = [
   },
   {
     id: 'lanaurora',
-    name: 'Aurora Arch',
+    name: 'Aurora',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [
@@ -123,7 +123,7 @@ export const LANDSCAPE_LEVELS = [
   },
   {
     id: 'lanisland',
-    name: 'Sky Island',
+    name: 'Island',
     category: 'landscapes',
     author: 'Breakout Zero',
     rows: [

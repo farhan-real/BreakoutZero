@@ -51,13 +51,13 @@ export function openSandboxDialog(ctx) {
     `;
 
     const footHtml = `
-      <button type="button" class="btn tonal" id="sbmenu">${iconMarkup('menu', 'sm')} Main Menu</button>
-      <button type="button" class="btn primary" id="sbplay">${iconMarkup('play', 'sm')} Launch Sandbox</button>
+      <button type="button" class="btn tonal" id="sbmenu">${iconMarkup('menu', 'sm')} Menu</button>
+      <button type="button" class="btn primary" id="sbplay">${iconMarkup('play', 'sm')} Play</button>
     `;
 
     const { body, foot } = dialogs.open({
-      title: 'Sandbox Lab',
-      subtitle: 'Combine any upgrades and test builds on any level (unranked)',
+      title: 'Creative Mode',
+      subtitle: 'Pick any upgrades and any level (unranked)',
       icon: 'sandbox',
       size: 'wide',
       allowClose: true,

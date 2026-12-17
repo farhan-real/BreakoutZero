@@ -1,75 +1,85 @@
-/* Coin physics, color alchemy, and special game rule modifiers */
+/* Coin physics, color tricks, and special rule upgrades */
 
 export const ALCHEMY_UPGRADES = [
   {
     id: 'spacecoins',
-    name: 'Coins in Space',
+    name: 'Coins, in Space',
     category: 'alchemy',
     risk: 'risky',
     icon: 'orbit',
     max: 2,
-    summary: 'Coins float in zero gravity and bounce softly.',
-    detail: 'Eliminates downward gravity on coins so they drift and ricochet across the stage.'
+    summary: 'Coins have no gravity and keep bouncing off bricks and walls.',
+    detail: 'Coins drift through the arena without falling until magnet or bounces bring them down.'
   },
   {
     id: 'ghostcoins',
-    name: 'Ghost Coins',
+    name: 'Ghost coins',
     category: 'alchemy',
     risk: 'benefit',
     icon: 'eye',
     max: 3,
-    summary: 'Coins glide smoothly through intact bricks.',
-    detail: 'Prevents coins from getting trapped above solid rows and speeds up coin collection.'
+    summary: 'Coins pass slowly through bricks instead of bouncing off them.',
+    detail: 'Prevents coins from getting stuck on top of solid rows. Higher stacks move faster.'
+  },
+  {
+    id: 'stickycoins',
+    name: 'Sticky coins',
+    category: 'alchemy',
+    risk: 'risky',
+    icon: 'lock',
+    max: 2,
+    summary: 'Coins stick to bricks of the same color.',
+    detail: 'Level 1 sticks to matching bricks; level 2 sticks to any brick until that brick breaks.'
   },
   {
     id: 'ballcoins',
-    name: 'Ball Coin Orbit',
+    name: 'Balls attract coins',
     category: 'alchemy',
     risk: 'risky',
     icon: 'coin',
     max: 3,
-    summary: 'Coins are drawn toward the nearest active ball.',
-    detail: 'Creates swirling coin comets around balls that pair wildly with Metamorphosis.'
+    summary: 'Coins follow the nearest ball.',
+    detail: 'Pulls loose coins into trails around moving balls.'
   },
   {
     id: 'brickcoins',
-    name: 'Brick Coin Hold',
+    name: 'Bricks attract coins',
     category: 'alchemy',
     risk: 'risky',
     icon: 'layers',
     max: 3,
-    summary: 'Coins cling near intact bricks before falling.',
-    detail: 'Stores coins high up while Asceticism or Compound builds combo, then drops them in a wave.'
+    summary: 'Coins are pulled toward intact bricks.',
+    detail: 'Helps keep coins up in the grid while you build combo with Asceticism.'
   },
   {
     id: 'goldengoose',
-    name: 'Golden Goose',
+    name: 'Golden goose',
     category: 'alchemy',
     risk: 'risky',
     icon: 'sparkles',
     max: 2,
-    summary: 'Coins hitting bricks warp to the nearest ball.',
-    detail: 'Level 2 warps coins on wall impacts too, concentrating payouts near active plays.'
+    summary: 'Coins teleport to the nearest ball after hitting a brick.',
+    detail: 'At level 2, coins also teleport after bouncing off a wall.'
   },
   {
     id: 'trickledown',
-    name: 'Trickle Down',
+    name: 'Trickle down',
     category: 'alchemy',
     risk: 'risky',
     icon: 'arrowdown',
     max: 1,
-    summary: 'Coins spawn from the top rim instead of bricks.',
-    detail: 'Creates dramatic cascading coin rains that delay pickup until formations crack open.'
+    summary: 'Coins spawn at the top of the screen.',
+    detail: 'Coins land on top of the upper bricks and cascade down as you open holes.'
   },
   {
     id: 'helium',
-    name: 'Helium Uplift',
+    name: 'Helium',
     category: 'alchemy',
     risk: 'benefit',
     icon: 'wind',
     max: 3,
-    summary: 'Coins outside paddle width lose gravity and rise.',
-    detail: 'Keeps off-center coins suspended aloft until you slide underneath to bring them down.'
+    summary: 'Reduced or reversed gravity left and right of the paddle.',
+    detail: 'Coins outside your paddle width slow down or float up until you move underneath.'
   },
   {
     id: 'metamorphosis',
@@ -78,57 +88,77 @@ export const ALCHEMY_UPGRADES = [
     risk: 'benefit',
     icon: 'palette',
     max: 3,
-    summary: 'Colored coins stain bricks they touch.',
-    detail: 'Lets you repaint sections of the board to fuel Color Pierce and Picky Eater builds.'
+    summary: 'Each coin stains 1 brick per stack with its color.',
+    detail: 'Coins take their brick color and repaint the first intact brick they bounce off.'
+  },
+  {
+    id: 'fumes',
+    name: 'Fumes',
+    category: 'alchemy',
+    risk: 'benefit',
+    icon: 'wind',
+    max: 2,
+    summary: 'Breaking a brick paints all bricks above it with its color.',
+    detail: 'At level 2, paints bricks in the same row as well.'
+  },
+  {
+    id: 'softbrush',
+    name: 'Soft brush',
+    category: 'alchemy',
+    risk: 'benefit',
+    icon: 'editor',
+    max: 2,
+    summary: 'Hitting a different-colored brick paints it instead of breaking it.',
+    detail: 'Happens once per stack after each paddle bounce. Useful with Picky eater.'
   },
   {
     id: 'rainbow',
-    name: 'Prismatic Mint',
+    name: 'Rainbow',
     category: 'alchemy',
     risk: 'benefit',
     icon: 'star',
     max: 3,
-    summary: 'Spawn prismatic coins worth +25% bonus value.',
-    detail: 'Higher stacks spawn gleaming multi-hue coins that directly multiply score income.'
+    summary: 'Spawns rainbow coins worth +25% bonus value.',
+    detail: 'Higher stacks spawn more rainbow coins and shift colors over time.'
   },
   {
     id: 'discoball',
-    name: 'Disco Ball',
+    name: 'Disco ball',
     category: 'alchemy',
     risk: 'benefit',
     icon: 'sparkles',
     max: 1,
-    summary: 'Wall bounces shift the ball through spectrum colors.',
-    detail: 'Cycles ball color continuously so you can tune Color Pierce and Picky Eater targets.'
+    summary: 'Every wall bounce changes the ball color.',
+    detail: 'Cycles ball color through the palette so you can match targets for Color pierce.'
   },
   {
     id: 'respawn',
-    name: 'Echo Bricks',
+    name: 'Respawn',
     category: 'alchemy',
     risk: 'risky',
     icon: 'restart',
     max: 3,
-    summary: '15% per stack of bricks regenerate after 5s.',
-    detail: 'Extends stages with fresh glowing bricks so high-combo engines can farm extra coins.'
+    summary: '15% per stack of broken bricks respawn after 4 seconds.',
+    detail: 'Gives extra bricks to break when your combo is already high.'
   },
   {
     id: 'midas',
-    name: 'Midas Split',
+    name: 'Coin split',
     category: 'alchemy',
     risk: 'benefit',
     icon: 'coin',
     max: 3,
-    summary: 'Caught coins can burst into bonus coins.',
-    detail: 'Each stack grants an 18% chance on catch to mint a bonus golden payout immediately.'
+    summary: 'Caught coins have an 18% chance per stack to give bonus coins.',
+    detail: 'Triggers extra coin value directly when caught by the paddle.'
   },
   {
     id: 'chill',
-    name: 'Endless Chill',
+    name: 'Chill',
     category: 'alchemy',
     risk: 'benefit',
     icon: 'clock',
     max: 1,
-    summary: 'Unlimited levels, gentler speed, no more shops.',
-    detail: 'Locks in your current build and turns the run into an infinite relaxing arcade loop.'
+    summary: 'Unlimited levels, slower ball speed, no more upgrade menus.',
+    detail: 'Locks in your build and lets you play endlessly.'
   }
 ];

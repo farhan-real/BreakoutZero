@@ -89,8 +89,8 @@ export function openLevelEditor(ctx, seedLevel = null) {
   function render() {
     const { bodyHtml, footHtml } = buildEditorMarkup(ed, state.customLevels, exportReadableLevelJson(buildCurrent()));
     const { body, foot } = dialogs.open({
-      title: 'Level Creator',
-      subtitle: 'Paint stages with 32 curated swatches (up to 10 colors per level) and share clean JSON',
+      title: 'Level Editor',
+      subtitle: '32 colors available (max 10 colors per level)',
       icon: 'editor',
       size: 'full',
       allowClose: true,

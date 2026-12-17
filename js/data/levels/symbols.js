@@ -3,7 +3,7 @@
 export const SYMBOL_LEVELS = [
   {
     id: 'symheart',
-    name: 'Ruby Heart',
+    name: 'Heart',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [
@@ -22,7 +22,7 @@ export const SYMBOL_LEVELS = [
   },
   {
     id: 'symcrown',
-    name: 'Solar Crown',
+    name: 'Crown',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [
@@ -39,7 +39,7 @@ export const SYMBOL_LEVELS = [
   },
   {
     id: 'symbolt',
-    name: 'Storm Bolt',
+    name: 'Lightning',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [
@@ -56,7 +56,7 @@ export const SYMBOL_LEVELS = [
   },
   {
     id: 'syminfinity',
-    name: 'Infinity Loop',
+    name: 'Infinity',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [
@@ -74,7 +74,7 @@ export const SYMBOL_LEVELS = [
   },
   {
     id: 'symstar',
-    name: 'Compass Star',
+    name: 'Star',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [
@@ -91,7 +91,7 @@ export const SYMBOL_LEVELS = [
   },
   {
     id: 'symanchor',
-    name: 'Harbor Anchor',
+    name: 'Anchor',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [
@@ -108,7 +108,7 @@ export const SYMBOL_LEVELS = [
   },
   {
     id: 'symclover',
-    name: 'Four Leaf',
+    name: 'Clover',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [
@@ -125,7 +125,7 @@ export const SYMBOL_LEVELS = [
   },
   {
     id: 'symhourglass',
-    name: 'Sand Glass',
+    name: 'Hourglass',
     category: 'symbols',
     author: 'Breakout Zero',
     rows: [

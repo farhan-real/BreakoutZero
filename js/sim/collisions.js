@@ -1,6 +1,7 @@
-/* Swept ball collisions against walls, paddle, bricks, and sibling balls */
+/* Swept ball collisions in isotropic square-grid space (1.0 x ARENA_H) */
 
 import { clamp } from '../engine/format.js';
+import { findCollidingBrick } from './levelgen.js';
 import { addCombo, resetCombo } from './combo.js';
 import { damageBrick, cycleRainbowColor } from './bricks.js';
 import { spawnBurst, spawnShockwave, spawnMissTrail, addShake, triggerHaptic } from './effects.js';
@@ -70,7 +71,7 @@ export function resolveWallCollisions(run, ball, settings, sound) {
       ball.x = clamp(run.paddle.x, r + 0.02, 1 - r - 0.02);
       ball.vy = -Math.abs(ball.vy);
       rechargeBallOnWall(run, ball);
-      spawnBurst(run, settings, ball.x, ball.y, '#7ce3f8', 6, 0.25);
+      spawnBurst(run, settings, ball.x, ball.y, '#9ec5fe', 6, 0.28);
     } else {
       ball.y = r;
       ball.vy = Math.abs(ball.vy);
@@ -95,17 +96,16 @@ export function resolvePaddleCollision(run, ball, settings, sound) {
   if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
   if (ball.x + ball.r < left || ball.x - ball.r > right) return;
 
-  /* Check missed shot (ball returned to paddle without hitting any brick) */
   if (!ball.hitBrickThisVolley) {
     run.levelMisses++;
     spawnMissTrail(run, settings, ball.trail);
   }
 
   const offset = clamp((ball.x - pad.x) / Math.max(0.02, pad.w * 0.5), -1, 1);
-  const maxAngle = (p.concave ? Math.max(0.55, 1.12 - p.concave * 0.17) : 1.15);
+  const maxAngle = p.concave ? Math.max(0.52, 1.12 - p.concave * 0.18) : 1.16;
   const angle = offset * maxAngle;
 
-  const accel = p.chill ? 0.004 : p.slowball ? Math.max(0.006, 0.015 - p.slowball * 0.0025) : 0.015;
+  const accel = p.chill ? 0.005 : p.slowball ? Math.max(0.008, 0.018 - p.slowball * 0.003) : 0.018;
   ball.speed = Math.min(run.maxBallSpeed, ball.speed + accel);
   ball.vx = Math.sin(angle) * ball.speed;
   ball.vy = -Math.cos(angle) * ball.speed;
@@ -117,74 +117,74 @@ export function resolvePaddleCollision(run, ball, settings, sound) {
   ball.pierceLeft = (p.pierce || 0) * 2 + (p.refill || 0);
   ball.colorPierceLeft = (p.piercecolor || 0) * 3;
   ball.homingLeft = (p.brickmagnet || 0) * 3;
+  ball.softBrushLeft = p.softbrush || 0;
   ball.sapperReady = Boolean(p.sapper);
 
   sound?.paddleHit();
   triggerHaptic(settings, 8);
-  spawnBurst(run, settings, ball.x, top, ball.color, 5, 0.24);
+  spawnBurst(run, settings, ball.x, top, ball.color, 5, 0.28);
 
   if (p.hitstreak) resetCombo(run, ball.x, top, 'paddle hit', settings, sound);
-  if (p.trampoline) addCombo(run, p.trampoline, ball.x, top - 0.03, settings, sound);
+  if (p.trampoline) addCombo(run, p.trampoline, ball.x, top - 0.04, settings, sound);
   if (p.happyfamily && run.balls.length > 1) {
-    addCombo(run, (run.balls.length - 1) * p.happyfamily, ball.x, top - 0.04, settings, sound);
+    addCombo(run, (run.balls.length - 1) * p.happyfamily, ball.x, top - 0.05, settings, sound);
   }
 }
 
 export function resolveBrickCollisions(run, ball, settings, sound) {
   const p = run.perks;
-  const r = ball.r;
+  const br = findCollidingBrick(run, ball.x, ball.y, ball.r);
+  if (!br) return;
 
-  for (let i = 0; i < run.bricks.length; i++) {
-    const br = run.bricks[i];
-    if (!br.alive) continue;
+  const cx = br.x + br.w * 0.5;
+  const cy = br.y + br.h * 0.5;
+  const dx = ball.x - cx;
+  const dy = ball.y - cy;
+  const horizontal = Math.abs(dx) > Math.abs(dy);
+  const hitSide = horizontal ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'top' : 'bottom');
 
-    const closestX = clamp(ball.x, br.x, br.x + br.w);
-    const closestY = clamp(ball.y, br.y, br.y + br.h);
-    const dx = ball.x - closestX;
-    const dy = ball.y - closestY;
-    if (dx * dx + dy * dy > r * r) continue;
+  const abovePaddle = Math.abs(cx - run.paddle.x) <= run.paddle.w * 0.55;
+  let dmg = 1;
+  if (p.opportunity && abovePaddle) dmg += p.opportunity;
+  if (p.piercetop && hitSide === 'top') {
+    dmg += p.piercetop;
+    ball.speed = Math.min(run.maxBallSpeed, ball.speed + 0.035);
+  }
+  if (p.hardhat && hitSide === 'top' && !br.isBomb) {
+    dmg /= Math.pow(2, p.hardhat);
+  }
 
-    const cx = br.x + br.w * 0.5;
-    const cy = br.y + br.h * 0.5;
-    const relX = (ball.x - cx) / (br.w * 0.5);
-    const relY = (ball.y - cy) / (br.h * 0.5);
-    const horizontal = Math.abs(relX) > Math.abs(relY);
-    const hitSide = horizontal ? (relX < 0 ? 'left' : 'right') : (relY < 0 ? 'top' : 'bottom');
+  let shouldPierce = false;
+  if (ball.pierceLeft > 0) {
+    ball.pierceLeft--;
+    shouldPierce = true;
+  } else if (ball.colorPierceLeft > 0 && ball.color === br.color && !br.isBomb) {
+    ball.colorPierceLeft--;
+    shouldPierce = true;
+  } else if (p.opportunity && abovePaddle && br.hp <= dmg) {
+    shouldPierce = true;
+  }
 
-    const abovePaddle = Math.abs(cx - run.paddle.x) <= run.paddle.w * 0.55;
-    let dmg = 1;
-    if (p.opportunity && abovePaddle) dmg += p.opportunity;
-    if (p.piercetop && hitSide === 'top') {
-      dmg += p.piercetop;
-      ball.speed = Math.min(run.maxBallSpeed, ball.speed + 0.03);
+  ball.hitBrickThisVolley = true;
+  if (ball.homingLeft > 0) ball.homingLeft--;
+
+  damageBrick(run, br, dmg, ball, hitSide, false, settings, sound);
+  ball.wallBouncesSinceHit = 0;
+
+  if (!shouldPierce) {
+    if (p.roundbricks) {
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = dx / len;
+      const ny = dy / len;
+      const dot = ball.vx * nx + ball.vy * ny;
+      ball.vx -= 2 * dot * nx;
+      ball.vy -= 2 * dot * ny;
+    } else if (horizontal) {
+      ball.vx = dx < 0 ? -Math.abs(ball.vx) : Math.abs(ball.vx);
+    } else {
+      ball.vy = dy < 0 ? -Math.abs(ball.vy) : Math.abs(ball.vy);
     }
-
-    let shouldPierce = false;
-    if (ball.pierceLeft > 0) {
-      ball.pierceLeft--;
-      shouldPierce = true;
-    } else if (ball.colorPierceLeft > 0 && ball.color === br.color && !br.isBomb) {
-      ball.colorPierceLeft--;
-      shouldPierce = true;
-    } else if (p.opportunity && abovePaddle && br.hp <= dmg) {
-      shouldPierce = true;
-    }
-
-    ball.hitBrickThisVolley = true;
-    if (ball.homingLeft > 0) ball.homingLeft--;
-
-    damageBrick(run, br, dmg, ball, hitSide, false, settings, sound);
-    ball.wallBouncesSinceHit = 0;
-
-    if (!shouldPierce) {
-      if (horizontal) {
-        ball.vx = relX < 0 ? -Math.abs(ball.vx) : Math.abs(ball.vx);
-      } else {
-        ball.vy = relY < 0 ? -Math.abs(ball.vy) : Math.abs(ball.vy);
-      }
-      normalizeBallSpeed(ball, ball.speed);
-      break;
-    }
+    normalizeBallSpeed(ball, ball.speed);
   }
 }
 
@@ -202,15 +202,15 @@ export function resolveBallToBall(run, settings, sound) {
       const dist = Math.hypot(dx, dy);
       if (dist < 0.0001) continue;
 
-      if (p.groupproject && dist > 0.55) {
-        const pull = 0.08 * p.groupproject;
+      if (p.groupproject && dist > 0.65) {
+        const pull = 0.1 * p.groupproject;
         a.vx += (dx / dist) * pull * 0.016;
         a.vy += (dy / dist) * pull * 0.016;
         b.vx -= (dx / dist) * pull * 0.016;
         b.vy -= (dy / dist) * pull * 0.016;
       }
-      if (p.personalspace && dist < 0.24) {
-        const push = 0.14 * p.personalspace;
+      if (p.personalspace && dist < 0.28) {
+        const push = 0.16 * p.personalspace;
         a.vx -= (dx / dist) * push * 0.016;
         a.vy -= (dy / dist) * push * 0.016;
         b.vx += (dx / dist) * push * 0.016;
@@ -226,13 +226,13 @@ export function resolveBallToBall(run, settings, sound) {
         b.vy = ty;
         const mx = (a.x + b.x) * 0.5;
         const my = (a.y + b.y) * 0.5;
-        spawnShockwave(run, mx, my, 0.12 + p.shocks * 0.03, '#ff8a96', 0.3);
+        spawnShockwave(run, mx, my, 0.14 + p.shocks * 0.035, '#ff8a96', 0.3);
         addShake(run, settings, 0.008);
         sound?.explosion();
         for (let k = 0; k < run.bricks.length; k++) {
           const br = run.bricks[k];
           if (!br.alive) continue;
-          if (Math.hypot((br.x + br.w * 0.5) - mx, (br.y + br.h * 0.5) - my) < 0.12) {
+          if (Math.hypot((br.x + br.w * 0.5) - mx, (br.y + br.h * 0.5) - my) < 0.14) {
             damageBrick(run, br, 1, null, 'shock', true, settings, sound);
           }
         }

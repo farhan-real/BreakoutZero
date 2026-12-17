@@ -1,7 +1,9 @@
-/* Run level sequence generator and brick field builder */
+/* Isotropic square-grid brick field builder (1.0 wide x 1.38 tall playfield) */
 
 import { getAllLevels } from '../data/levels.js';
 import { getSwatch } from '../data/palette.js';
+
+export const ARENA_H = 1.38;
 
 export function buildRunQueue(customLevels, excludedIds, count = 24) {
   const excluded = new Set(excludedIds || []);
@@ -24,14 +26,7 @@ export function buildRunQueue(customLevels, excludedIds, count = 24) {
 
 export function instantiateBricks(level, perks) {
   const size = level.size;
-  const marginX = 0.04;
-  const topY = 0.075;
-  const fieldW = 1 - marginX * 2;
-  const fieldH = 0.56;
-  const cellW = fieldW / size;
-  const cellH = Math.min(cellW, fieldH / size);
-  const offsetX = (1 - cellW * size) * 0.5;
-  const gap = Math.min(cellW, cellH) * 0.075;
+  const cell = 1 / size;
   const extraHp = perks.sturdybricks || 0;
 
   const bricks = [];
@@ -52,10 +47,10 @@ export function instantiateBricks(level, perks) {
         id: gy * size + gx,
         gx,
         gy,
-        x: offsetX + gx * cellW + gap * 0.5,
-        y: topY + gy * cellH + gap * 0.5,
-        w: cellW - gap,
-        h: cellH - gap,
+        x: gx * cell,
+        y: gy * cell,
+        w: cell,
+        h: cell,
         code: ch,
         color: sw.hex,
         isBomb,
@@ -76,8 +71,58 @@ export function instantiateBricks(level, perks) {
     bricks,
     grid,
     size,
-    cellW,
-    cellH,
+    cellW: cell,
+    cellH: cell,
     aliveCount
   };
+}
+
+export function getBrickAtCell(run, gx, gy) {
+  if (gx < 0 || gy < 0 || gx >= run.gridSize || gy >= run.gridSize) return null;
+  const b = run.grid[gy * run.gridSize + gx];
+  return b && b.alive ? b : null;
+}
+
+export function findCollidingBrick(run, x, y, r) {
+  const n = run.gridSize;
+  const cell = run.cellW;
+  const minX = Math.max(0, Math.floor((x - r) / cell));
+  const maxX = Math.min(n - 1, Math.floor((x + r) / cell));
+  const minY = Math.max(0, Math.floor((y - r) / cell));
+  const maxY = Math.min(n - 1, Math.floor((y + r) / cell));
+  const roundMode = Boolean(run.perks.roundbricks);
+
+  let hit = null;
+  let bestDistSq = Infinity;
+
+  for (let gy = minY; gy <= maxY; gy++) {
+    for (let gx = minX; gx <= maxX; gx++) {
+      const br = run.grid[gy * n + gx];
+      if (!br || !br.alive) continue;
+
+      if (roundMode) {
+        const cx = br.x + cell * 0.5;
+        const cy = br.y + cell * 0.5;
+        const dx = x - cx;
+        const dy = y - cy;
+        const rad = cell * 0.42 + r;
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= rad * rad && d2 < bestDistSq) {
+          bestDistSq = d2;
+          hit = br;
+        }
+      } else {
+        const clX = x < br.x ? br.x : x > br.x + cell ? br.x + cell : x;
+        const clY = y < br.y ? br.y : y > br.y + cell ? br.y + cell : y;
+        const dx = x - clX;
+        const dy = y - clY;
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= r * r && d2 < bestDistSq) {
+          bestDistSq = d2;
+          hit = br;
+        }
+      }
+    }
+  }
+  return hit;
 }

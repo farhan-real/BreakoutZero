@@ -1,65 +1,65 @@
-/* Combo boosters and high-stakes risk multipliers */
+/* Combo boosters and risk multipliers */
 
 export const BOOSTER_UPGRADES = [
   {
     id: 'foundations',
-    name: 'Strong Foundations',
+    name: 'Strong foundations',
     category: 'boost',
     risk: 'benefit',
     icon: 'layers',
     max: 5,
-    summary: '+3 minimum base combo per stack.',
-    detail: 'Raises the floor that combo starts at and resets to, guaranteeing richer brick payouts.'
+    summary: '+3 base coins per brick broken.',
+    detail: 'Raises the starting and reset floor of your combo by 3 per stack.'
   },
   {
     id: 'softreset',
-    name: 'Soft Reset',
+    name: 'Soft reset',
     category: 'boost',
     risk: 'benefit',
     icon: 'shield',
     max: 3,
-    summary: 'Retain 25% per stack of combo on reset.',
-    detail: 'Cushions harsh reset conditions so one slip never wipes out a huge run.'
+    summary: 'Keep 25% per stack of your combo on reset.',
+    detail: 'Reduces how much combo you lose whenever a reset triggers.'
   },
   {
     id: 'shunt',
-    name: 'Combo Shunt',
+    name: 'Shunt',
     category: 'boost',
     risk: 'benefit',
     icon: 'bolt',
     max: 3,
-    summary: 'Carry 30% per stack of combo to next level.',
-    detail: 'Turns momentum from one level directly into opening coin bursts on the next.'
+    summary: 'Keep 30% per stack of your combo between levels.',
+    detail: 'Carries part of your ending combo straight into the next stage.'
   },
   {
     id: 'doubleornothing',
-    name: 'Double or Nothing',
+    name: 'Double or nothing',
     category: 'boost',
     risk: 'extreme',
     icon: 'crown',
     max: 1,
-    summary: 'Combo climbs 2x faster, any reset ends the run.',
-    detail: 'Extreme risk multiplier. Doubles every combo gain, but resetting above minimum combo triggers game over.'
+    summary: 'Combo climbs twice as fast, but any combo reset ends the run.',
+    detail: 'Only triggers when your combo was above the minimum floor.'
   },
   {
     id: 'smallpaddle',
-    name: 'Smaller Paddle',
+    name: 'Smaller paddle',
     category: 'boost',
     risk: 'risky',
     icon: 'minus',
     max: 3,
-    summary: 'Shrink paddle 18%, +35% faster combo rise.',
-    detail: 'Trades comfort for explosive combo scaling on every gain trigger.'
+    summary: 'Shrinks paddle 18%, +40% faster combo rise.',
+    detail: 'Harder catches and rebounds in exchange for much faster combo scaling.'
   },
   {
     id: 'sturdybricks',
-    name: 'Sturdy Bricks',
+    name: 'Sturdy bricks',
     category: 'boost',
     risk: 'risky',
     icon: 'lock',
     max: 3,
-    summary: '+1 brick HP, +45% faster combo rise.',
-    detail: 'Makes levels tougher and longer while dramatically boosting combo generation.'
+    summary: '+1 brick HP, +50% faster combo rise.',
+    detail: 'Bricks take extra hits to break and show cracks as they take damage.'
   },
   {
     id: 'minefield',
@@ -68,28 +68,28 @@ export const BOOSTER_UPGRADES = [
     risk: 'risky',
     icon: 'bomb',
     max: 3,
-    summary: '+18% coins per stack for every intact bomb.',
-    detail: 'Leave bomb bricks alive as long as possible to multiply every coin drop.'
+    summary: '+18% coins per stack for every bomb brick on screen.',
+    detail: 'Leave bomb bricks intact as long as you can to multiply coin drops.'
   },
   {
     id: 'vibrant',
-    name: 'Vibrant Cluster',
+    name: 'Vibrant neighborhood',
     category: 'boost',
     risk: 'benefit',
     icon: 'palette',
     max: 3,
-    summary: 'Gain combo from adjacent differing brick colors.',
-    detail: 'Counts distinct-color neighbors in a 3x3 box around every broken brick.'
+    summary: 'Gain combo from adjacent bricks of different colors.',
+    detail: 'Breaking a brick adds combo for each different-colored neighbor in its 3x3 box.'
   },
   {
     id: 'varieddiet',
-    name: 'Varied Diet',
+    name: 'Varied diet',
     category: 'boost',
     risk: 'risky',
     icon: 'sparkles',
     max: 3,
-    summary: '+2 combo on color switch, -1 on same color.',
-    detail: 'Encourages weaving across multi-color bands without adding a hard reset condition.'
+    summary: '+2 combo on a different color than the ball, -1 on same color.',
+    detail: 'Rewards alternating colors without adding a full combo reset.'
   },
   {
     id: 'trampoline',
@@ -98,18 +98,18 @@ export const BOOSTER_UPGRADES = [
     risk: 'risky',
     icon: 'arrowup',
     max: 3,
-    summary: '+1 combo on paddle bounce, -1 on wall bounce.',
-    detail: 'Rewards clean central volleys while gently penalizing wall ricochets.'
+    summary: '+1 combo per paddle bounce, -1 per wall bounce.',
+    detail: 'Avoid side and top walls to slowly grow your combo on every volley.'
   },
   {
     id: 'fountaintoss',
-    name: 'Fountain Toss',
+    name: 'Fountain toss',
     category: 'boost',
     risk: 'benefit',
     icon: 'coin',
     max: 3,
-    summary: 'Missed coins can randomly boost combo.',
-    detail: 'While combo is below 30 per stack, missed coins have a chance to raise combo by +1.'
+    summary: 'Chance to gain combo whenever you miss coins.',
+    detail: 'While your combo is under 30 per stack, dropped coins can raise it by +1.'
   },
   {
     id: 'sacrifice',
@@ -118,27 +118,37 @@ export const BOOSTER_UPGRADES = [
     risk: 'risky',
     icon: 'heart',
     max: 3,
-    summary: 'Losing a ball or life grants +15 combo per stack.',
-    detail: 'Pairs brilliantly with Multi Ball and Extra Life to fuel huge mid-level spikes.'
+    summary: 'Losing a ball or extra life adds +20 combo per stack.',
+    detail: 'Turns spare balls and extra lives into big combo jumps.'
   },
   {
     id: 'transparency',
-    name: 'Phantom Ball',
+    name: 'Transparency',
     category: 'boost',
     risk: 'risky',
     icon: 'eye',
     max: 3,
-    summary: 'Ball fades at top of arena, +35% coins and combo.',
-    detail: 'Tests your mental tracking of ball trajectories in exchange for massive payout scaling.'
+    summary: 'Ball fades at the top of the screen. +40% combo and coins.',
+    detail: 'Higher stacks fade the ball earlier in exchange for bigger payouts.'
   },
   {
     id: 'happyfamily',
-    name: 'Happy Family',
+    name: 'Happy family',
     category: 'boost',
     risk: 'challenge',
     icon: 'multiball',
     max: 3,
-    summary: '+1 combo per extra ball on bounce, resets on drop.',
-    detail: 'Juggle multiple balls cleanly to build rapid combo; dropping any ball resets it.'
+    summary: '+1 combo per extra ball on paddle bounce. Resets if a ball drops.',
+    detail: 'Keep all your balls alive together to grow combo steadily.'
+  },
+  {
+    id: 'hardhat',
+    name: 'Hard hat',
+    category: 'boost',
+    risk: 'risky',
+    icon: 'shield',
+    max: 2,
+    summary: 'Bricks take half damage from above, +35% faster combo rise.',
+    detail: 'Keeps balls bouncing above the formation longer while boosting combo gains.'
   }
 ];

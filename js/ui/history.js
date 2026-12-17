@@ -57,11 +57,10 @@ export function openHistoryDialog(ctx) {
       ` : '<div class="emptystate">Complete your first run to record history and build stats here.</div>'}
     `;
 
-    const footHtml = `<button type="button" class="btn tonal" id="histback">${iconMarkup('menu', 'sm')} Main Menu</button>`;
+    const footHtml = `<button type="button" class="btn tonal" id="histback">${iconMarkup('menu', 'sm')} Menu</button>`;
 
     const { body, foot } = dialogs.open({
-      title: 'Run History',
-      subtitle: 'Top recorded runs sorted by performance',
+      title: 'History',
       icon: 'history',
       size: 'wide',
       allowClose: true,

@@ -1,4 +1,4 @@
-/* Brick-break combo condition evaluator for all combo and cluster upgrades */
+/* Brick-break combo condition evaluator */
 
 import { addCombo, resetCombo } from './combo.js';
 
@@ -41,9 +41,9 @@ export function applyBrickComboEffects(run, brick, ball, hitSide, isExplosion, s
   if (p.rightlava) addCombo(run, p.rightlava, cx, cy, settings, sound);
   if (p.addiction) {
     addCombo(run, p.addiction, cx, cy, settings, sound);
-    run.addictionTimer = 2.8;
+    run.addictionTimer = 3.0;
   }
-  if (p.asceticism) addCombo(run, p.asceticism * 2, cx, cy, settings, sound);
+  if (p.asceticism) addCombo(run, p.asceticism * 3, cx, cy, settings, sound);
   if (p.passiveincome) addCombo(run, p.passiveincome * 2, cx, cy, settings, sound);
 
   if (p.topdown && !isExplosion) {
@@ -57,20 +57,14 @@ export function applyBrickComboEffects(run, brick, ball, hitSide, isExplosion, s
 
   if (p.babysteps && ball && !isExplosion) {
     ball.bricksSinceBounce++;
-    if (ball.bricksSinceBounce > 3) {
-      resetCombo(run, cx, cy, 'too many bricks', settings, sound);
-    } else {
-      addCombo(run, p.babysteps * 2, cx, cy, settings, sound);
-    }
+    if (ball.bricksSinceBounce > 3) resetCombo(run, cx, cy, 'too many bricks', settings, sound);
+    else addCombo(run, p.babysteps * 2, cx, cy, settings, sound);
   }
 
   if (p.pickyeater && ball && !isExplosion && !brick.isBomb) {
     const colors = countDistinctColors(run);
-    if (ball.color === brick.color) {
-      addCombo(run, Math.max(1, colors - 1) * p.pickyeater, cx, cy, settings, sound);
-    } else if (colors > 1) {
-      resetCombo(run, cx, cy, 'wrong color', settings, sound);
-    }
+    if (ball.color === brick.color) addCombo(run, Math.max(1, colors - 1) * p.pickyeater, cx, cy, settings, sound);
+    else if (colors > 1) resetCombo(run, cx, cy, 'wrong color', settings, sound);
   }
 
   if (p.varieddiet && ball && !isExplosion && !brick.isBomb) {
@@ -79,25 +73,23 @@ export function applyBrickComboEffects(run, brick, ball, hitSide, isExplosion, s
   }
 
   if (p.aura && !isExplosion) {
-    const padHalf = run.paddle.w * 0.5;
-    if (Math.abs(cx - run.paddle.x) <= padHalf) {
-      addCombo(run, p.aura, cx, cy, settings, sound);
-    } else {
-      resetCombo(run, cx, cy, 'outside paddle column', settings, sound);
-    }
+    if (Math.abs(cx - run.paddle.x) <= run.paddle.w * 0.5) addCombo(run, p.aura, cx, cy, settings, sound);
+    else resetCombo(run, cx, cy, 'outside paddle column', settings, sound);
   }
 
   if (p.threecushion && ball && !isExplosion) {
-    if (ball.wallBouncesSinceHit > 0) {
-      addCombo(run, Math.min(3 * p.threecushion, ball.wallBouncesSinceHit), cx, cy, settings, sound);
-    } else {
-      resetCombo(run, cx, cy, 'direct shot', settings, sound);
-    }
+    if (ball.wallBouncesSinceHit > 0) addCombo(run, Math.min(3 * p.threecushion, ball.wallBouncesSinceHit), cx, cy, settings, sound);
+    else resetCombo(run, cx, cy, 'direct shot', settings, sound);
   }
 
   if (p.righthanded && !isExplosion) {
     if (hitSide === 'left') resetCombo(run, cx, cy, 'left face hit', settings, sound);
     else addCombo(run, p.righthanded, cx, cy, settings, sound);
+  }
+
+  if (p.lefthanded && !isExplosion) {
+    if (hitSide === 'right') resetCombo(run, cx, cy, 'right face hit', settings, sound);
+    else addCombo(run, p.lefthanded, cx, cy, settings, sound);
   }
 
   if (p.vibrant) {

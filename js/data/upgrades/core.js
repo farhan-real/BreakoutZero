@@ -1,75 +1,75 @@
-/* Core and utility upgrades that reliably help almost any build */
+/* Helper upgrades that work well in almost any run */
 
 export const CORE_UPGRADES = [
   {
     id: 'biggerpaddle',
-    name: 'Bigger Paddle',
+    name: 'Bigger paddle',
     category: 'core',
     risk: 'benefit',
     icon: 'paddle',
     max: 4,
-    summary: 'Widen the paddle by 20% per stack.',
-    detail: 'Makes catching coins and angling return shots significantly easier without adding any penalty.'
+    summary: 'Wider paddle for catching coins and aiming.',
+    detail: 'Widens your paddle so catching balls and coins is easier, with finer bounce angle control.'
   },
   {
     id: 'biggerball',
-    name: 'Bigger Ball',
+    name: 'Bigger ball',
     category: 'core',
     risk: 'benefit',
     icon: 'target',
     max: 4,
-    summary: 'Increase ball radius by 18% per stack.',
-    detail: 'Larger balls sweep through tight brick clusters and clip edges more reliably.'
+    summary: 'Increases ball diameter.',
+    detail: 'A larger ball clips neighboring bricks more easily and sweeps narrow gaps.'
   },
   {
     id: 'slowball',
-    name: 'Slower Ball',
+    name: 'Slower ball',
     category: 'core',
     risk: 'benefit',
     icon: 'clock',
     max: 4,
-    summary: 'Lower ball speed and gentler acceleration.',
-    detail: 'Gives more reaction time on late levels and keeps fast rallies under control.'
+    summary: 'Ball moves and accelerates more slowly.',
+    detail: 'Reduces base ball speed and slows down speed buildup over long rallies.'
   },
   {
     id: 'extralife',
-    name: 'Extra Life',
+    name: 'Extra life',
     category: 'core',
     risk: 'benefit',
     icon: 'heart',
     max: 3,
-    summary: 'Saves your final ball once per stack.',
-    detail: 'When your last ball drops past the paddle, a safety barrier launches it back up and consumes one life.'
+    summary: 'Saves your last ball if it drops.',
+    detail: 'Bounces your final ball back up from the floor once per stack. Extra lives show as lines under the paddle.'
   },
   {
     id: 'multiball',
-    name: 'Multi Ball',
+    name: 'Multi ball',
     category: 'core',
     risk: 'benefit',
     icon: 'multiball',
     max: 4,
     summary: 'Start every level with an extra ball.',
-    detail: 'Clears formations faster and lets you lose spare balls without ending the run.'
+    detail: 'Clears levels faster and lets you lose spare balls without ending the run.'
   },
   {
     id: 'coinmagnet',
-    name: 'Coin Magnet',
+    name: 'Coins magnet',
     category: 'core',
     risk: 'benefit',
     icon: 'magnet',
     max: 4,
-    summary: 'Paddle pulls nearby falling coins inward.',
-    detail: 'Stronger stacks pull coins from higher up, making 98% Gold catch medals much easier.'
+    summary: 'Paddle attracts nearby coins.',
+    detail: 'Pulls falling coins toward your paddle. Effect gets stronger the closer coins get.'
   },
   {
     id: 'buoy',
-    name: 'Buoy Line',
+    name: 'Buoy',
     category: 'core',
     risk: 'benefit',
     icon: 'shield',
     max: 3,
-    summary: 'Coins float along the bottom for 2.5s per stack.',
-    detail: 'Gives extra time to sweep across the bottom rim and scoop up stray coins.'
+    summary: 'Coins float on the bottom line for 2.5s per stack.',
+    detail: 'Instead of dropping off immediately, coins bob along the bottom edge so you can sweep them up.'
   },
   {
     id: 'viscosity',
@@ -78,38 +78,38 @@ export const CORE_UPGRADES = [
     risk: 'benefit',
     icon: 'wind',
     max: 4,
-    summary: 'Air drag slows falling coins.',
-    detail: 'Tames explosive coin showers so you can collect dense streams cleanly.'
+    summary: 'Slower coin fall.',
+    detail: 'Applies air drag to coins so fast showers and explosions are much easier to catch.'
   },
   {
     id: 'cleanup',
-    name: 'Easy Cleanup',
+    name: 'Easy cleanup',
     category: 'core',
     risk: 'benefit',
     icon: 'sparkles',
     max: 3,
-    summary: 'Final brick(s) self-destruct automatically.',
-    detail: 'Eliminates frustrating final-brick chases and helps secure Speed medals.'
+    summary: 'The last brick(s) self-destruct.',
+    detail: 'When only a few bricks remain, they break automatically so you do not have to chase stragglers.'
   },
   {
     id: 'extrachoice',
-    name: 'Extra Choice',
+    name: 'Extra choice',
     category: 'core',
     risk: 'benefit',
     icon: 'plus',
     max: 4,
-    summary: 'Offer +1 additional upgrade option every shop.',
-    detail: 'Increases choice count without changing pick count, letting you hunt specific synergies.'
+    summary: 'One more upgrade option after each level.',
+    detail: 'Adds one more option to the upgrade picker without changing how many you can take.'
   },
   {
     id: 'morelevels',
-    name: 'Extended Run',
+    name: '5 min more',
     category: 'core',
     risk: 'benefit',
     icon: 'layers',
     max: 5,
-    summary: 'Add +1 level to the run length.',
-    detail: 'More levels mean more upgrade shops and exponentially bigger late-run scores.'
+    summary: 'Adds 1 more level to the run.',
+    detail: 'Extends the default 7-level run by one stage per stack for more upgrades and higher scores.'
   },
   {
     id: 'limitless',
@@ -118,8 +118,8 @@ export const CORE_UPGRADES = [
     risk: 'benefit',
     icon: 'crown',
     max: 1,
-    summary: 'Raise every upgrade max stack by +1.',
-    detail: 'Also raises its own cap by one, allowing unbounded stacking on deep runs.'
+    summary: 'Raises every upgrade max level by 1.',
+    detail: 'Also raises its own cap by 1, letting you pick it again.'
   },
   {
     id: 'clairvoyant',
@@ -128,8 +128,8 @@ export const CORE_UPGRADES = [
     risk: 'benefit',
     icon: 'eye',
     max: 3,
-    summary: 'Reveal upcoming levels, brick HP, and aim guide.',
-    detail: 'Level 1 previews upcoming stages, level 2 shows brick HP numbers, level 3 draws launch trajectory.'
+    summary: 'See upcoming levels, brick HP, and ball direction.',
+    detail: 'Level 1 previews upcoming stages, level 2 displays brick HP, level 3 shows launch aim line.'
   },
   {
     id: 'forgiving',
@@ -138,27 +138,27 @@ export const CORE_UPGRADES = [
     risk: 'benefit',
     icon: 'check',
     max: 3,
-    summary: 'Ignore your first missed shot(s) each level.',
-    detail: 'Protects your precision medal and prevents accidental early-level slipups.'
+    summary: 'First missed shot(s) in a level are ignored.',
+    detail: 'Keeps you eligible for the gold accuracy medal even if you miss once.'
   },
   {
     id: 'rerollstock',
-    name: 'Reroll Reserve',
+    name: 'Extra rerolls',
     category: 'core',
     risk: 'benefit',
     icon: 'reroll',
     max: 3,
-    summary: 'Gain +2 shop rerolls after every level.',
-    detail: 'Lets you cycle the upgrade shop repeatedly until key build pieces appear.'
+    summary: 'Gain +2 rerolls after every level.',
+    detail: 'Lets you refresh the upgrade choices if none of the current options fit your run.'
   },
   {
     id: 'cornershot',
-    name: 'Corner Shot',
+    name: 'Corner shot',
     category: 'core',
     risk: 'benefit',
     icon: 'arrowright',
     max: 3,
-    summary: 'Paddle can slide past the left and right edges.',
-    detail: 'Unlocks extreme edge bounce angles to reach tucked-away corner bricks.'
+    summary: 'Paddle can move past the left and right walls.',
+    detail: 'Makes sharp corner shots easier by letting the paddle overlap the borders.'
   }
 ];

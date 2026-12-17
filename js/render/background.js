@@ -1,89 +1,50 @@
-/* Framed Material 3 arena backdrop, portal/lava wall indicators, and paddle rails */
+/* Flat Material 3 arena background and crisp boundary rail indicators */
 
 export function drawArenaBackground(ctx, rect, run, pal, settings) {
   const { x, y, w, h } = rect;
-  const rad = Math.max(14, Math.min(w, h) * 0.032);
 
-  /* Outer canvas fill */
+  /* Clean flat solid background (no grids, no glows, no gradients) */
   ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-  /* Arena tonal card surface */
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, rad);
-  ctx.fillStyle = pal.arena;
-  ctx.fill();
-  ctx.clip();
-
-  /* Subtle precision grid */
-  if (settings.graphicsPreset !== 'performance') {
-    ctx.strokeStyle = pal.grid;
-    ctx.lineWidth = 1;
-    const step = w / 12;
-    ctx.beginPath();
-    for (let i = 1; i < 12; i++) {
-      const gx = x + i * step;
-      ctx.moveTo(gx, y);
-      ctx.lineTo(gx, y + h);
-    }
-    const rows = Math.floor(h / step);
-    for (let j = 1; j <= rows; j++) {
-      const gy = y + j * step;
-      ctx.moveTo(x, gy);
-      ctx.lineTo(x + w, gy);
-    }
-    ctx.stroke();
-  }
-
-  /* Paddle vertical alignment rails for Aura or Opportunity Window */
+  /* Paddle column rails when Aura, Opportunity window, or Helium is active */
   if (run && settings.paddleRails && (run.perks.aura || run.perks.opportunity || run.perks.helium)) {
-    const px = x + (run.paddle.x - run.paddle.w * 0.5) * w;
-    const pw = run.paddle.w * w;
-    ctx.fillStyle = pal.isLight ? 'rgba(43, 89, 195, 0.06)' : 'rgba(168, 199, 250, 0.065)';
+    const px = Math.round(x + (run.paddle.x - run.paddle.w * 0.5) * w);
+    const pw = Math.round(run.paddle.w * w);
+    ctx.fillStyle = pal.isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.035)';
     ctx.fillRect(px, y, pw, h);
-    ctx.strokeStyle = pal.isLight ? 'rgba(43, 89, 195, 0.2)' : 'rgba(168, 199, 250, 0.18)';
+    ctx.strokeStyle = pal.rail;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(px, y);
-    ctx.lineTo(px, y + h);
-    ctx.moveTo(px + pw, y);
-    ctx.lineTo(px + pw, y + h);
+    ctx.moveTo(px + 0.5, y);
+    ctx.lineTo(px + 0.5, y + h);
+    ctx.moveTo(px + pw - 0.5, y);
+    ctx.lineTo(px + pw - 0.5, y + h);
     ctx.stroke();
   }
 
-  /* Hazard wall indicators for lava perks and portal perks */
-  if (run) {
-    const edgeThick = Math.max(3, w * 0.006);
-    if (run.perks.skylava) {
-      ctx.fillStyle = 'rgba(255, 100, 110, 0.78)';
-      ctx.fillRect(x, y, w, edgeThick);
-    } else if (run.perks.wraptop) {
-      ctx.fillStyle = 'rgba(124, 227, 248, 0.72)';
-      ctx.fillRect(x, y, w, edgeThick);
-    }
-    if (run.perks.leftlava) {
-      ctx.fillStyle = 'rgba(255, 100, 110, 0.78)';
-      ctx.fillRect(x, y, edgeThick, h);
-    } else if (run.perks.wrapwalls) {
-      ctx.fillStyle = 'rgba(180, 140, 255, 0.7)';
-      ctx.fillRect(x, y, edgeThick, h);
-    }
-    if (run.perks.rightlava) {
-      ctx.fillStyle = 'rgba(255, 100, 110, 0.78)';
-      ctx.fillRect(x + w - edgeThick, y, edgeThick, h);
-    } else if (run.perks.wrapwalls) {
-      ctx.fillStyle = 'rgba(180, 140, 255, 0.7)';
-      ctx.fillRect(x + w - edgeThick, y, edgeThick, h);
-    }
-  }
+  /* Crisp 1px vertical boundary rails */
+  const leftLava = Boolean(run && run.perks.leftlava && run.combo > 1);
+  const rightLava = Boolean(run && run.perks.rightlava && run.combo > 1);
+  const topLava = Boolean(run && run.perks.skylava && run.combo > 1);
+  const floorRisk = Boolean(run && run.perks.compound && run.combo > 1);
+  const wrapSides = Boolean(run && run.perks.wrapwalls);
+  const wrapTop = Boolean(run && run.perks.wraptop);
 
-  ctx.restore();
+  const drawEdge = (x1, y1, x2, y2, color, dashed = false) => {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = dashed ? 2 : 1;
+    if (dashed) ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.restore();
+  };
 
-  /* Crisp Material 3 outline stroke */
-  ctx.strokeStyle = pal.border;
-  ctx.lineWidth = Math.max(1.5, Math.min(w, h) * 0.0025);
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, rad);
-  ctx.stroke();
+  drawEdge(x - 0.5, y, x - 0.5, y + h, leftLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftLava || wrapSides);
+  drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightLava || wrapSides);
+  drawEdge(x, y - 0.5, x + w, y - 0.5, topLava ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topLava || wrapTop);
+  drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
 }

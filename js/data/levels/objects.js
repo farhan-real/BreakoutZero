@@ -3,7 +3,7 @@
 export const OBJECT_LEVELS = [
   {
     id: 'objgem',
-    name: 'Prism Diamond',
+    name: 'Gem',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [
@@ -20,7 +20,7 @@ export const OBJECT_LEVELS = [
   },
   {
     id: 'objwatch',
-    name: 'Pocket Clock',
+    name: 'Watch',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [
@@ -37,7 +37,7 @@ export const OBJECT_LEVELS = [
   },
   {
     id: 'objrocket',
-    name: 'Star Rocket',
+    name: 'Rocket',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [
@@ -54,7 +54,7 @@ export const OBJECT_LEVELS = [
   },
   {
     id: 'objcamera',
-    name: 'Field Camera',
+    name: 'Camera',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [
@@ -71,7 +71,7 @@ export const OBJECT_LEVELS = [
   },
   {
     id: 'objchalice',
-    name: 'Gilded Cup',
+    name: 'Cup',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [
@@ -88,7 +88,7 @@ export const OBJECT_LEVELS = [
   },
   {
     id: 'objyoyo',
-    name: 'Classic Yo-Yo',
+    name: 'Yo-yo',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [
@@ -105,7 +105,7 @@ export const OBJECT_LEVELS = [
   },
   {
     id: 'objguitar',
-    name: 'Timber Guitar',
+    name: 'Guitar',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [
@@ -122,7 +122,7 @@ export const OBJECT_LEVELS = [
   },
   {
     id: 'objplane',
-    name: 'Paper Glider',
+    name: 'Paper Plane',
     category: 'objects',
     author: 'Breakout Zero',
     rows: [

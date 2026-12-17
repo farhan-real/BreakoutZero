@@ -1,8 +1,14 @@
-/* Offline-first Service Worker driven by asset-manifest.json */
+/* Offline-first Service Worker with localhost network-first dev handling */
 
-const CACHE_NAME = 'breakout-zero-v1';
+const CACHE_NAME = 'breakout-zero-v2';
 const MANIFEST_KEY = './__bz_manifest__';
 const FALLBACK_SHELL = ['./', './index.html', './manifest.webmanifest', './asset-manifest.json'];
+
+const HOST = self.location.hostname;
+const IS_LOCAL_DEV = HOST === 'localhost'
+  || HOST === '127.0.0.1'
+  || HOST === '[::1]'
+  || HOST.endsWith('.local');
 
 function cleanResponse(res) {
   if (!res || !res.redirected) return res;
@@ -62,7 +68,7 @@ async function precacheFromManifest(cache) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await precacheFromManifest(cache);
+    if (!IS_LOCAL_DEV) await precacheFromManifest(cache);
     await self.skipWaiting();
   })());
 });
@@ -91,7 +97,7 @@ self.addEventListener('fetch', (event) => {
           const clean = cleanResponse(res);
           await cache.put('./', clean.clone());
           await cache.put('./index.html', clean.clone());
-          precacheFromManifest(cache);
+          if (!IS_LOCAL_DEV) precacheFromManifest(cache);
           return clean;
         }
       } catch (_) {}
@@ -102,17 +108,21 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(req);
-    if (cached) return cached;
+    if (!IS_LOCAL_DEV) {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+    }
     try {
-      const res = await fetch(req);
+      const res = await fetch(req, IS_LOCAL_DEV ? { cache: 'no-cache' } : undefined);
       if (res && res.ok) {
         await cache.put(req, res.clone());
         return res;
       }
-      return res;
+      const fallback = await cache.match(req);
+      return fallback || res;
     } catch (_) {
-      return new Response('Offline resource unavailable', { status: 503 });
+      const fallback = await cache.match(req);
+      return fallback || new Response('Offline resource unavailable', { status: 503 });
     }
   })());
 });
