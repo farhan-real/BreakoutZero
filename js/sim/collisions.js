@@ -125,14 +125,14 @@
     if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
       run.levelMisses++;
       if (run.levelMisses <= (p.forgiving || 0)) {
-        spawnMissTrail(run, settings, ball.trail, '#38d9ff');
-        if (settings.comboPopups) spawnPopup(run, pad.x, top - 0.06, 'Forgiven', '#38d9ff', false, -0.09);
+        spawnMissTrail(run, settings, ball.trail, '#00b2ff');
+        if (settings.comboPopups) spawnPopup(run, pad.x, top - 0.06, 'Forgiven', '#00b2ff', false, -0.09);
       } else {
         run.stats.totalMisses++;
-        spawnMissTrail(run, settings, ball.trail, '#ef3340');
+        spawnMissTrail(run, settings, ball.trail, '#ff2b3a');
         const lost = resetCombo(run, ball.x, top - 0.06, 'missed shot', settings, sound);
         if (!lost && settings.comboPopups) {
-          spawnPopup(run, ball.x, top - 0.06, 'Missed', '#ef3340', true, 0.04);
+          spawnPopup(run, ball.x, top - 0.06, 'Missed', '#ff2b3a', true, 0.04);
         }
       }
     }
@@ -153,7 +153,7 @@
     ball.bricksSinceBounce = 0;
     ball.wallBouncesSinceHit = 0;
     ball.trail.length = 0;
-    if (ball.missTrail) ball.missTrail.length = 0;
+    ball.trailDist = 0;
     ball.pierceLeft = (p.pierce || 0) * 2 + (p.refill || 0);
     ball.colorPierceLeft = (p.piercecolor || 0) * 3;
     ball.oppPierceLeft = (p.opportunity || 0) * 2;
@@ -210,7 +210,8 @@
     }
 
     ball.hitBrickThisVolley = true;
-    if (ball.missTrail) ball.missTrail.length = 0;
+    ball.trail.length = 0;
+    ball.trailDist = 0;
     if (ball.homingLeft > 0) ball.homingLeft--;
 
     damageBrick(run, br, dmg, ball, hitSide, false, settings, sound);

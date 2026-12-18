@@ -195,21 +195,21 @@
     run.pools.beams.push({ x1, y1, x2, y2, color, age: 0, dur: 0.2 });
   }
 
-  function spawnMissTrail(run, settings, points, color = '#ef3340') {
-    if (!settings?.missedTrail || points.length < 2) return;
+  function spawnMissTrail(run, settings, points, color = '#ff2b3a') {
+    if (settings?.missedTrail === false || !points || points.length < 2) return;
     const density = (settings?.particleDensity ?? 100) / 100;
     if (density <= 0) return;
-    const slice = points.slice(-28);
-    for (let i = 0; i < slice.length; i += 2) {
-      const pt = slice[i];
+    const stride = density < 0.65 ? 2 : 1;
+    for (let i = 0; i < points.length; i += stride) {
+      const pt = points[i];
       pushParticle(
         run.pools,
         pt.x,
         pt.y,
-        (Math.random() - 0.5) * 0.05,
-        (Math.random() - 0.5) * 0.05,
-        0.01,
-        0.38,
+        (pt.vx || 0) * 0.16,
+        (pt.vy || 0) * 0.16,
+        0.0085,
+        0.4,
         color,
         true
       );

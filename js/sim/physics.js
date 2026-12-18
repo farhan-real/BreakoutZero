@@ -157,35 +157,49 @@
       const steps = Math.max(1, Math.min(SIM_LIMITS.maxSubsteps, Math.ceil(dist / maxStep)));
       const subDt = simDt / steps;
 
+      const canRecordTrail = settings?.missedTrail !== false && (settings?.particleDensity ?? 100) > 0;
+      const stepDist = dist / steps;
       for (let s = 0; s < steps; s++) {
         ball.x += ball.vx * subDt;
         ball.y += ball.vy * subDt;
+        if (canRecordTrail && !ball.hitBrickThisVolley) {
+          ball.trailDist = (ball.trailDist || 0) + stepDist;
+          if (ball.trail.length === 0 || ball.trailDist >= 0.018) {
+            ball.trailDist = 0;
+            const sample = { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy };
+            if (ball.trail.length < 260) {
+              ball.trail.push(sample);
+            } else {
+              ball.trail[Math.floor(Math.random() * 260)] = sample;
+            }
+          }
+        }
         resolveWallCollisions(run, ball, settings, sound);
         resolvePaddleCollision(run, ball, settings, sound);
         resolveBrickCollisions(run, ball, settings, sound);
         if (run.status !== 'playing') return;
       }
 
-      ball.trail.push({ x: ball.x, y: ball.y });
-      if (ball.trail.length > 36) ball.trail.shift();
-
-      /* Live potential-miss trail & Sapper sparks while ball is in flight */
+      /* B71-style short ethereal sparks when pierce or sapper is armed */
       const density = (settings?.particleDensity ?? 100) / 100;
-      const potentialMiss = ball.vy > 0 && !ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0;
-      if (potentialMiss && settings?.missedTrail !== false) {
-        const missCol = run.levelMisses < (p.forgiving || 0) ? '#38d9ff' : '#ef3340';
-        if (!ball.missTrail) ball.missTrail = [];
-        ball.missTrail.push({ x: ball.x, y: ball.y, color: missCol });
-        if (ball.missTrail.length > 26) ball.missTrail.shift();
-        if (density > 0 && Math.random() < Math.min(1, simDt * 45 * density)) {
-          pushParticle(run.pools, ball.x, ball.y, -ball.vx * 0.12 + (Math.random() - 0.5) * 0.14, -ball.vy * 0.12 + (Math.random() - 0.5) * 0.14, 0.007, 0.18, missCol, true);
-        }
-      } else if (ball.missTrail && ball.missTrail.length > 0) {
-        ball.missTrail.length = 0;
-      }
-      if ((ball.sapperLeft || 0) > 0 && density > 0 && Math.random() < Math.min(1, simDt * 28 * density)) {
-        const sCol = Math.random() > 0.5 ? '#ffb92a' : '#ef3340';
-        pushParticle(run.pools, ball.x, ball.y, (Math.random() - 0.5) * 0.18, (Math.random() - 0.5) * 0.18, 0.006, 0.14, sCol, true);
+      const hasSapper = (ball.sapperLeft || 0) > 0;
+      const hasPierce = (ball.pierceLeft || 0) > 0 || (ball.colorPierceLeft || 0) > 0;
+      if ((hasSapper || hasPierce) && density > 0 && Math.random() < Math.min(1, simDt * 32 * density)) {
+        const sparkCol = hasSapper
+          ? (Math.random() > 0.5 ? '#ffb92a' : '#ff2b3a')
+          : (ball.color && ball.color !== '#ffffff' ? ball.color : '#ffffff');
+        const jitter = ball.speed * 0.22;
+        pushParticle(
+          run.pools,
+          ball.x,
+          ball.y,
+          -ball.vx * 0.25 + (Math.random() - 0.5) * jitter,
+          -ball.vy * 0.25 + (Math.random() - 0.5) * jitter,
+          0.0065,
+          0.11,
+          sparkCol,
+          true
+        );
       }
 
       const outBottom = ball.y - ball.r > ARENA_H + 0.02;
@@ -201,6 +215,8 @@
           }
           ball.vy = -Math.abs(ball.vy || ball.speed);
           normalizeBallSpeed(ball, ball.speed);
+          ball.trail.length = 0;
+          ball.trailDist = 0;
           sound?.lifeSave(ball.x);
           addShake(run, settings, 0.01);
           triggerHaptic(settings, 18);
@@ -263,6 +279,8 @@
       b.vx = Math.sin(angle) * b.speed;
       b.vy = -Math.cos(angle) * b.speed;
       b.bouncedToEmptyLevel = run.aliveCount < run.balls.length;
+      b.trail.length = 0;
+      b.trailDist = 0;
     }
   }
 

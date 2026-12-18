@@ -234,7 +234,7 @@
         softBrushLeft: p.softbrush || 0,
         sapperLeft: p.sapper || 0,
         trail: [],
-        missTrail: []
+        trailDist: 0
       });
     }
   }
