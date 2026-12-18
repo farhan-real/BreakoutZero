@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'paddle',
       max: 4,
-      summary: 'Wider paddle for catching coins and aiming.',
-      detail: 'Widens your paddle so catching balls and coins is easier, with finer bounce angle control.'
+      summary: 'Widens paddle by 1/12 of the playfield per level.',
+      detail: 'Widens your paddle by 1/12 of the playfield width per level (base 3/12), making ball rebounds and coin catches easier.'
     },
     {
       id: 'biggerball',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 4,
-      summary: 'Increases ball diameter.',
-      detail: 'A larger ball clips neighboring bricks more easily and sweeps narrow gaps.'
+      summary: 'Increases ball diameter by +25% per level.',
+      detail: 'Increases ball diameter by +25% per level, helping you clip neighboring bricks and hit tight gaps.'
     },
     {
       id: 'slowball',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'clock',
       max: 4,
-      summary: 'Ball moves and accelerates more slowly.',
-      detail: 'Reduces base ball speed and slows down speed buildup over long rallies.'
+      summary: 'Reduces ball speed by ~18% per level.',
+      detail: 'Lowers ball speed by 0.13 arena-widths per second per level, keeping fast late-stage rallies controllable.'
     },
     {
       id: 'extralife',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'heart',
       max: 3,
-      summary: 'Saves your last ball if it drops.',
-      detail: 'Bounces your final ball back up from the floor once per stack. Extra lives show as lines under the paddle.'
+      summary: 'Saves your final ball once per level per stack.',
+      detail: 'Bounces your last ball back up from the floor once per level per stack (also protects against Double or Nothing resets). Shows as bars under the paddle.'
     },
     {
       id: 'multiball',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'multiball',
       max: 4,
-      summary: 'Start every level with an extra ball.',
-      detail: 'Clears levels faster and lets you lose spare balls without ending the run.'
+      summary: 'Start every level with +1 extra ball.',
+      detail: 'Adds one extra ball at the start of every level (2 at Lv 1, 3 at Lv 2). Lost balls return on the next level.'
     },
     {
       id: 'coinmagnet',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'magnet',
       max: 4,
-      summary: 'Paddle attracts nearby coins.',
-      detail: 'Pulls falling coins toward your paddle. Effect gets stronger the closer coins get.'
+      summary: 'Paddle pulls nearby falling coins toward itself.',
+      detail: 'Attracts coins within range toward your paddle. Pull strength and capture radius grow with each level.'
     },
     {
       id: 'buoy',
@@ -71,8 +71,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 3,
-      summary: 'Coins float on the bottom line for 2.5s per stack.',
-      detail: 'Instead of dropping off immediately, coins bob along the bottom edge so you can sweep them up.'
+      summary: 'Coins float along the bottom edge for 2.5s per level.',
+      detail: 'Instead of falling off immediately, coins bounce and bob along the bottom line for 2.5 seconds per level so you can sweep them up.'
     },
     {
       id: 'viscosity',
@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'wind',
       max: 4,
-      summary: 'Slower coin fall.',
-      detail: 'Applies air drag to coins so fast showers and explosions are much easier to catch.'
+      summary: 'Adds air drag so coins fall more slowly.',
+      detail: 'Slows falling and exploding coins with air resistance, making big coin showers much easier to catch.'
     },
     {
       id: 'cleanup',
@@ -91,8 +91,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
-      summary: 'The last brick(s) self-destruct.',
-      detail: 'When only a few bricks remain, they break automatically so you do not have to chase stragglers.'
+      summary: 'Auto-destroys the last 1 brick per level per stack.',
+      detail: 'When only 1 brick remains per level of this upgrade (1 at Lv 1, 2 at Lv 2, 3 at Lv 3), it self-destructs immediately.'
     },
     {
       id: 'extrachoice',
@@ -101,8 +101,8 @@
       risk: 'benefit',
       icon: 'plus',
       max: 4,
-      summary: 'One more upgrade option after each level.',
-      detail: 'Adds one more option to the upgrade picker without changing how many you can take.'
+      summary: '+1 extra upgrade choice after each level.',
+      detail: 'Adds 1 more option to every post-level upgrade menu without changing how many upgrades you can pick.'
     },
     {
       id: 'morelevels',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'layers',
       max: 5,
-      summary: 'Adds 1 more level to the run.',
-      detail: 'Extends the default 7-level run by one stage per stack for more upgrades and higher scores.'
+      summary: 'Adds +1 level to the default 7-level run.',
+      detail: 'Extends a normal 7-level run by +1 level per stack (8, 9, 10...), giving more upgrades and bigger late-run scores.'
     },
     {
       id: 'limitless',
@@ -121,8 +121,8 @@
       risk: 'benefit',
       icon: 'crown',
       max: 1,
-      summary: 'Raises every upgrade max level by 1.',
-      detail: 'Also raises its own cap by 1, letting you pick it again.'
+      summary: 'Raises every upgrade max level by +1.',
+      detail: 'Increases the maximum level cap of every upgrade by +1, including Limitless itself so you can pick it again.'
     },
     {
       id: 'clairvoyant',
@@ -131,8 +131,8 @@
       risk: 'benefit',
       icon: 'eye',
       max: 3,
-      summary: 'See upcoming levels, brick HP, and ball direction.',
-      detail: 'Level 1 previews upcoming stages, level 2 displays brick HP, level 3 shows launch aim line.'
+      summary: 'Previews upcoming levels, brick HP, and launch aim line.',
+      detail: 'Lv 1 previews upcoming levels in the shop, shows brick HP numbers, and draws a launch aim line. Lv 2 outlines bricks; Lv 3 shows live ball direction lines.'
     },
     {
       id: 'forgiving',
@@ -141,8 +141,8 @@
       risk: 'benefit',
       icon: 'check',
       max: 3,
-      summary: 'First missed shot(s) in a level are ignored.',
-      detail: 'Keeps you eligible for the gold accuracy medal even if you miss once.'
+      summary: 'Ignores your first missed shot per level per stack.',
+      detail: 'Forgives your first missed shot(s) each level without resetting combo or costing you the gold accuracy medal.'
     },
     {
       id: 'rerollstock',
@@ -151,8 +151,8 @@
       risk: 'benefit',
       icon: 'reroll',
       max: 3,
-      summary: 'Gain +2 rerolls after every level.',
-      detail: 'Lets you refresh the upgrade choices if none of the current options fit your run.'
+      summary: 'Gain +1 shop reroll after every level per stack.',
+      detail: 'Grants +1 extra reroll per level of this upgrade whenever you enter the post-level upgrade menu.'
     },
     {
       id: 'cornershot',
@@ -161,8 +161,8 @@
       risk: 'benefit',
       icon: 'arrowright',
       max: 3,
-      summary: 'Paddle can move past the left and right walls.',
-      detail: 'Makes sharp corner shots easier by letting the paddle overlap the borders.'
+      summary: 'Paddle can overhang left and right walls by 1 brick per level.',
+      detail: 'Lets your paddle slide 1 brick-width past each wall per level so you can aim sharper corner rebounds.'
     }
   ];
 

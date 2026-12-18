@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'pierce',
       max: 4,
-      summary: 'Ball pierces 2 bricks per stack after a paddle bounce.',
-      detail: 'Passes straight through bricks without bouncing until its pierce charge runs out.'
+      summary: 'Ball pierces 2 bricks per level after each paddle bounce.',
+      detail: 'Passes straight through 2 bricks per level without bouncing. Pierce charges reset every time the ball hits your paddle.'
     },
     {
       id: 'piercecolor',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'palette',
       max: 3,
-      summary: 'Ball pierces bricks matching its current color.',
-      detail: 'Goes through same-color blocks up to 3 per stack before rebounding.'
+      summary: 'Ball pierces up to 3 same-color bricks per level.',
+      detail: 'Cuts straight through up to 3 bricks per level that match the ball\'s current color before bouncing. Recharges on paddle hit.'
     },
     {
       id: 'opportunity',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 3,
-      summary: 'Bricks directly above the paddle break more easily.',
-      detail: 'Adds +1 damage and pierce to bricks aligned above your paddle.'
+      summary: '+1 damage and 2 pierce charges per level above your paddle.',
+      detail: 'Bricks directly above your paddle take +1 extra damage per level and can be pierced up to 2 times per level per paddle bounce.'
     },
     {
       id: 'piercetop',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'arrowdown',
       max: 3,
-      summary: 'Bricks take +1 damage when hit from above.',
-      detail: 'Top hits punch through bricks harder and add a slight speed kick.'
+      summary: 'Bricks take +1 damage per level when hit from above.',
+      detail: 'Hitting the top face of any brick deals +1 bonus damage per level and gives the ball a brief downward speed boost.'
     },
     {
       id: 'refill',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'reroll',
       max: 2,
-      summary: 'Wall bounces recharge pierce and add +1 pierce.',
-      detail: 'Every wall hit or wrap restores your pierce charge immediately.'
+      summary: 'Wall bounces recharge pierce and add +1 pierce per level.',
+      detail: 'Every wall bounce or wrap immediately refills your pierce charges and adds +1 bonus pierce charge per level.'
     },
     {
       id: 'sapper',
@@ -61,8 +61,8 @@
       risk: 'risky',
       icon: 'bomb',
       max: 2,
-      summary: 'First brick hit after a paddle bounce becomes a bomb.',
-      detail: 'Plants explosive bricks into the grid that detonate on the next hit.'
+      summary: 'First brick hit after a paddle bounce turns into a bomb.',
+      detail: 'Replaces the first brick hit after each paddle bounce with a live bomb brick (first 2 bricks at Lv 2) that detonates on the next hit.'
     },
     {
       id: 'ottawa',
@@ -72,7 +72,7 @@
       icon: 'shield',
       max: 2,
       summary: 'Breaking a brick next to a bomb disarms it into a normal brick.',
-      detail: 'Helpful when you want to avoid explosions, especially with Zen.'
+      detail: 'Disarms 1 adjacent bomb per level into a normal colored brick whenever you break a neighboring brick. Great with Zen.'
     },
     {
       id: 'kaboom',
@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'flame',
       max: 2,
-      summary: 'Explosions clear a 5x5 square instead of 3x3.',
-      detail: 'Wider blast radius and stronger knockback on nearby coins.'
+      summary: 'Widens bomb blasts from 3x3 to 5x5 (7x7 at Lv 2).',
+      detail: 'Expands every bomb explosion radius by +1 brick ring per level (5x5 at Lv 1, 7x7 at Lv 2) with stronger coin knockback.'
     },
     {
       id: 'implosion',
@@ -92,7 +92,7 @@
       icon: 'magnet',
       max: 2,
       summary: 'Explosions pull coins inward instead of scattering them.',
-      detail: 'Gathers coins into tight groups right after a bomb goes off.'
+      detail: 'Reverses bomb blast force so coins get pulled tightly inward. At Lv 2+, also expands explosion radius by +1 ring per extra level.'
     },
     {
       id: 'instantblast',
@@ -101,8 +101,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 1,
-      summary: 'Explosions break nearby bricks and bombs immediately.',
-      detail: 'Removes the short chain-reaction delay between adjacent bombs.'
+      summary: 'Bomb explosions detonate adjacent bombs and bricks instantly.',
+      detail: 'Removes the short chain-reaction delay so linked bombs and nearby bricks detonate in the exact same frame.'
     },
     {
       id: 'lightning',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
-      summary: 'Breaking a brick damages 1 nearby brick per stack.',
-      detail: 'Sends a quick jump of damage to an adjacent brick on every break.'
+      summary: 'Every 3rd break zaps 1 adjacent brick (2 at Lv 2, every 2nd at Lv 3).',
+      detail: 'Every 3rd direct brick break zaps 1 adjacent brick within 1.6 cells for 1 damage. Lv 2 zaps 2 adjacent bricks; Lv 3 triggers every 2nd break.'
     },
     {
       id: 'laserpaddle',
@@ -121,8 +121,8 @@
       risk: 'benefit',
       icon: 'arrowup',
       max: 3,
-      summary: 'Moving the paddle charges shots from its left and right edges.',
-      detail: 'Sliding side to side fires small vertical shots that chip bricks overhead.'
+      summary: 'Moving the paddle charges a laser bolt (1.9s cooldown).',
+      detail: 'Sliding the paddle charges a vertical laser (1 dmg). Fires 1 center bolt at Lv 1 (1.9s), twin edge bolts at Lv 2 (1.55s), and faster twin bolts at Lv 3 (1.25s).'
     },
     {
       id: 'shockwave',
@@ -131,8 +131,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
-      summary: 'Every 12 bricks broken sends out a ring that hits nearby bricks.',
-      detail: 'Damages bricks around the 12th break and nudges coins downward.'
+      summary: 'Every 16 bricks broken emits a compact damaging pulse.',
+      detail: 'Every 16 breaks (14 at Lv 2, 12 at Lv 3) emits a tight pulse dealing 1 damage to nearby bricks. Lv 2+ also nudges nearby coins toward your paddle.'
     }
   ];
 

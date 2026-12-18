@@ -11,8 +11,8 @@
       risk: 'risky',
       icon: 'orbit',
       max: 2,
-      summary: 'Coins have no gravity and keep bouncing off bricks and walls.',
-      detail: 'Coins drift through the arena without falling until magnet or bounces bring them down.'
+      summary: 'Removes gravity on coins so they bounce freely around the arena.',
+      detail: 'Coins lose gravity and keep nearly all speed on wall and brick bounces, drifting until caught or pulled by magnets.'
     },
     {
       id: 'ghostcoins',
@@ -22,7 +22,7 @@
       icon: 'eye',
       max: 3,
       summary: 'Coins pass slowly through bricks instead of bouncing off them.',
-      detail: 'Prevents coins from getting stuck on top of solid rows. Higher stacks move faster.'
+      detail: 'Lets coins glide straight through solid brick rows instead of getting trapped above them. Higher levels pass through faster.'
     },
     {
       id: 'stickycoins',
@@ -31,8 +31,8 @@
       risk: 'risky',
       icon: 'lock',
       max: 2,
-      summary: 'Coins stick to bricks of the same color.',
-      detail: 'Level 1 sticks to matching bricks; level 2 sticks to any brick until that brick breaks.'
+      summary: 'Coins stick to matching-color bricks until those bricks break.',
+      detail: 'Coins match their brick color and stick to intact bricks of the same color until broken. At Lv 2, coins stick to bricks of any color.'
     },
     {
       id: 'ballcoins',
@@ -41,8 +41,8 @@
       risk: 'risky',
       icon: 'coin',
       max: 3,
-      summary: 'Coins follow the nearest ball.',
-      detail: 'Pulls loose coins into trails around moving balls.'
+      summary: 'Loose coins drift toward the nearest ball.',
+      detail: 'Pulls nearby falling coins toward the closest ball in play, gathering coins into moving streams.'
     },
     {
       id: 'brickcoins',
@@ -51,8 +51,8 @@
       risk: 'risky',
       icon: 'layers',
       max: 3,
-      summary: 'Coins are pulled toward intact bricks.',
-      detail: 'Helps keep coins up in the grid while you build combo with Asceticism.'
+      summary: 'Intact bricks gently pull nearby coins toward themselves.',
+      detail: 'Holds coins up near remaining bricks longer—especially helpful when delaying catches for Asceticism.'
     },
     {
       id: 'goldengoose',
@@ -61,8 +61,8 @@
       risk: 'risky',
       icon: 'sparkles',
       max: 2,
-      summary: 'Coins teleport to the nearest ball after hitting a brick.',
-      detail: 'At level 2, coins also teleport after bouncing off a wall.'
+      summary: 'Coins teleport to the nearest ball after bouncing off a brick.',
+      detail: 'Whenever a coin bounces off an intact brick, it warps straight to the nearest ball. At Lv 2, coins also teleport when bouncing off walls.'
     },
     {
       id: 'trickledown',
@@ -71,8 +71,8 @@
       risk: 'risky',
       icon: 'arrowdown',
       max: 1,
-      summary: 'Coins spawn at the top of the screen.',
-      detail: 'Coins land on top of the upper bricks and cascade down as you open holes.'
+      summary: 'All coins spawn along the top edge instead of inside broken bricks.',
+      detail: 'Drops every spawned coin from the ceiling so coins pool atop upper rows and cascade down as you punch holes.'
     },
     {
       id: 'helium',
@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'wind',
       max: 3,
-      summary: 'Reduced or reversed gravity left and right of the paddle.',
-      detail: 'Coins outside your paddle width slow down or float up until you move underneath.'
+      summary: 'Reduces or reverses coin gravity outside your paddle column.',
+      detail: 'At Lv 1, coins outside your paddle width fall 65% slower. At Lv 2, they float gently upward; at Lv 3, they rise quickly until you move beneath.'
     },
     {
       id: 'metamorphosis',
@@ -91,8 +91,8 @@
       risk: 'benefit',
       icon: 'palette',
       max: 3,
-      summary: 'Each coin stains 1 brick per stack with its color.',
-      detail: 'Coins take their brick color and repaint the first intact brick they bounce off.'
+      summary: 'Coins take their brick color and repaint 1 hit brick per level.',
+      detail: 'Coins inherit the color of the brick that dropped them and paint the first intact brick they touch (1 per level).'
     },
     {
       id: 'fumes',
@@ -101,8 +101,8 @@
       risk: 'benefit',
       icon: 'wind',
       max: 2,
-      summary: 'Breaking a brick paints all bricks above it with its color.',
-      detail: 'At level 2, paints bricks in the same row as well.'
+      summary: 'Breaking a brick repaints all bricks directly above it with its color.',
+      detail: 'When a brick breaks, every brick in the same column above it (even across gaps) turns into its color. At Lv 2, paints the entire horizontal row as well.'
     },
     {
       id: 'softbrush',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'editor',
       max: 2,
-      summary: 'Hitting a different-colored brick paints it instead of breaking it.',
-      detail: 'Happens once per stack after each paddle bounce. Useful with Picky eater.'
+      summary: 'First mismatched brick hit per level is painted instead of broken.',
+      detail: 'Once per level after each paddle bounce, hitting a different-colored brick repaints it to match your ball instead of breaking it. Great with Picky Eater.'
     },
     {
       id: 'rainbow',
@@ -121,8 +121,8 @@
       risk: 'benefit',
       icon: 'star',
       max: 3,
-      summary: 'Spawns rainbow coins worth +25% bonus value.',
-      detail: 'Higher stacks spawn more rainbow coins and shift colors over time.'
+      summary: '50% / 67% / 75% chance to spawn rainbow coins worth +10%/level.',
+      detail: 'Spawns cycling rainbow-colored coins (50% at Lv 1, 67% at Lv 2, 75% at Lv 3) worth +10% bonus value per level.'
     },
     {
       id: 'discoball',
@@ -131,8 +131,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 1,
-      summary: 'Every wall bounce changes the ball color.',
-      detail: 'Cycles ball color through the palette so you can match targets for Color pierce.'
+      summary: 'Every wall bounce cycles the ball through rainbow colors.',
+      detail: 'Changes the ball\'s color on every wall bounce so you can line up matching targets for Color Pierce.'
     },
     {
       id: 'respawn',
@@ -141,8 +141,8 @@
       risk: 'risky',
       icon: 'restart',
       max: 3,
-      summary: '15% per stack of broken bricks respawn after 4 seconds.',
-      detail: 'Gives extra bricks to break when your combo is already high.'
+      summary: '25% / 50% / 62.5% of broken bricks respawn after 4 seconds.',
+      detail: 'Broken normal bricks have a 25% / 50% / 62.5% chance to regenerate 4 seconds later, letting you farm extra high-combo coins.'
     },
     {
       id: 'midas',
@@ -151,8 +151,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 3,
-      summary: 'Caught coins have an 18% chance per stack to give bonus coins.',
-      detail: 'Triggers extra coin value directly when caught by the paddle.'
+      summary: '12% chance per level on caught coins for +25% bonus value.',
+      detail: 'Caught coins have a 12% chance per level (12% / 24% / 36%) to grant +25% bonus value (+35% at Lv 2+).'
     },
     {
       id: 'chill',
@@ -161,8 +161,8 @@
       risk: 'benefit',
       icon: 'clock',
       max: 1,
-      summary: 'Unlimited levels, slower ball speed, no more upgrade menus.',
-      detail: 'Locks in your build and lets you play endlessly.'
+      summary: 'Unlimited levels, much slower speed ramp, no more upgrade menus.',
+      detail: 'Locks in your current build and lets you play endlessly with greatly reduced ball speed scaling between levels.'
     }
   ];
 

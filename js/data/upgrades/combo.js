@@ -12,8 +12,8 @@
       icon: 'coin',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick broken. Resets if you miss a coin.',
-      detail: 'Every brick raises your combo and drops more coins. Missing any coin resets the combo.'
+      summary: '+1 combo per brick broken. Resets if any coin drops.',
+      detail: 'Adds +1 combo per level on every brick broken. Missing any coin off the bottom while bricks remain resets your combo.'
     },
     {
       id: 'hitstreak',
@@ -21,10 +21,10 @@
       category: 'combo',
       risk: 'challenge',
       icon: 'flame',
-      max: 3,
+      max: 1,
       starter: true,
       summary: '+1 combo per brick broken. Resets on paddle bounce.',
-      detail: 'Rewards sending the ball above the bricks to break long chains before it returns.'
+      detail: 'Adds +1 combo on every brick broken, but resets whenever the ball touches your paddle. Send balls above the grid for long chains.'
     },
     {
       id: 'skylava',
@@ -32,10 +32,10 @@
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowup',
-      max: 3,
+      max: 2,
       starter: true,
-      summary: '+1 combo per brick broken. Resets if ball hits top.',
-      detail: 'Break bricks without letting the ball touch the ceiling.'
+      summary: '+1 combo per brick broken. Resets on top wall hit.',
+      detail: 'Adds +1 combo per level per brick broken, but touching the ceiling resets combo. At Lv 2, the top wall disappears completely.'
     },
     {
       id: 'leftlava',
@@ -43,10 +43,10 @@
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowleft',
-      max: 3,
+      max: 2,
       starter: true,
       summary: '+1 combo per brick broken. Resets on left wall hit.',
-      detail: 'Keep the ball off the left wall to keep your combo climbing.'
+      detail: 'Adds +1 combo per level per brick broken, but hitting the left wall resets combo. At Lv 2, the left wall disappears completely.'
     },
     {
       id: 'rightlava',
@@ -54,10 +54,10 @@
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowright',
-      max: 3,
+      max: 2,
       starter: true,
       summary: '+1 combo per brick broken. Resets on right wall hit.',
-      detail: 'Keep the ball off the right wall to keep your combo climbing.'
+      detail: 'Adds +1 combo per level per brick broken, but hitting the right wall resets combo. At Lv 2, the right wall disappears completely.'
     },
     {
       id: 'topdown',
@@ -67,8 +67,8 @@
       icon: 'arrowdown',
       max: 3,
       starter: true,
-      summary: 'More coins if you avoid the lowest row of bricks.',
-      detail: 'Touching the lowest row resets the combo. Breaking any brick above it adds the lowest row count to combo.'
+      summary: 'Avoid the lowest brick row to gain its brick count as combo.',
+      detail: 'Breaking a brick above the lowest row adds that row\'s brick count to combo. Breaking the lowest row resets combo (ignored if only 1 row remains or the bottom row is full width).'
     },
     {
       id: 'addiction',
@@ -78,8 +78,8 @@
       icon: 'bolt',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick broken. Resets after 3s without breaking.',
-      detail: 'Keep breaking bricks steadily. Countdown starts after your first break.'
+      summary: '+1 combo per brick. Resets after 5s without breaking a brick.',
+      detail: 'Adds +1 combo per level per brick broken. Combo resets after 5s / level without breaking a brick (starts after the first break, stops when all bricks are gone).'
     },
     {
       id: 'asceticism',
@@ -89,8 +89,8 @@
       icon: 'ban',
       max: 3,
       starter: true,
-      summary: '+3 combo per brick broken, -1 combo per coin caught.',
-      detail: 'Hold coins up on bricks or in the air while your combo climbs, then catch them.'
+      summary: '+3 combo per brick broken, -1 combo per coin value caught.',
+      detail: 'Adds +3 combo per level on every brick break, but loses combo when catching coins. Keep coins aloft while building combo.'
     },
     {
       id: 'hotstart',
@@ -100,8 +100,8 @@
       icon: 'clock',
       max: 4,
       starter: true,
-      summary: 'Start every level with +25 combo, decreasing by 1 per second.',
-      detail: 'Clear levels fast to cash in while the starting combo is still high.'
+      summary: 'Start every level with +30 combo, dropping by 1/s per level.',
+      detail: 'Starts every level with +30 combo per level, decaying by -1 per second per level. Clear stages quickly to cash in.'
     },
     {
       id: 'babysteps',
@@ -111,8 +111,8 @@
       icon: 'target',
       max: 3,
       starter: true,
-      summary: '+2 combo per brick. Resets if ball breaks over 3 bricks per bounce.',
-      detail: 'Rewards controlled single hits instead of wide chains.'
+      summary: '+2 combo per brick if breaking at most 2 bricks per bounce.',
+      detail: 'Adds +2 combo per level per brick broken. Resets combo if a ball breaks more than 2 bricks per level between paddle or wall bounces.'
     },
     {
       id: 'pickyeater',
@@ -120,10 +120,10 @@
       category: 'combo',
       risk: 'challenge',
       icon: 'palette',
-      max: 3,
+      max: 1,
       starter: true,
-      summary: 'More coins if you break bricks matching the ball color.',
-      detail: 'Breaking a matching color adds (colors on screen - 1) to combo. Breaking another color resets it.'
+      summary: 'Break bricks matching the ball color for +(colors - 1) combo.',
+      detail: 'Breaking a brick matching the ball color adds (remaining colors - 1) to combo. Hitting another color resets combo only if matching bricks still remain.'
     },
     {
       id: 'aura',
@@ -131,10 +131,10 @@
       category: 'combo',
       risk: 'challenge',
       icon: 'paddle',
-      max: 3,
+      max: 1,
       starter: true,
-      summary: '+1 combo per brick broken directly above the paddle.',
-      detail: 'Keep your paddle positioned beneath every brick the ball breaks, or the combo resets.'
+      summary: '+1 combo per brick broken directly above your paddle.',
+      detail: 'Adds +1 combo whenever a brick breaks inside your paddle\'s vertical column. Breaking a brick outside your paddle column resets combo.'
     },
     {
       id: 'threecushion',
@@ -144,8 +144,8 @@
       icon: 'reroll',
       max: 3,
       starter: true,
-      summary: 'More coins for bank shots off walls before hitting bricks.',
-      detail: '+1 combo per wall bounce before a brick hit (up to 3 per stack). Direct hits reset the combo.'
+      summary: '+1 combo per wall bounce before hitting bricks (max +3/level).',
+      detail: 'Bank shots off walls add +1 combo per wall bounce since the last paddle hit (capped at +3 per level). Direct shots with zero wall bounces reset combo.'
     },
     {
       id: 'righthanded',
@@ -155,8 +155,8 @@
       icon: 'pierce',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick. Resets if you hit a brick from its left side.',
-      detail: 'Only break bricks from their right, top, or bottom faces.'
+      summary: '+1 combo per brick. Resets if you hit a brick\'s left side.',
+      detail: 'Adds +1 combo per level per brick broken. Hitting any brick from its left face resets combo (explosions do not trigger resets).'
     },
     {
       id: 'lefthanded',
@@ -166,8 +166,8 @@
       icon: 'pierce',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick. Resets if you hit a brick from its right side.',
-      detail: 'Only break bricks from their left, top, or bottom faces.'
+      summary: '+1 combo per brick. Resets if you hit a brick\'s right side.',
+      detail: 'Adds +1 combo per level per brick broken. Hitting any brick from its right face resets combo (explosions do not trigger resets).'
     },
     {
       id: 'zen',
@@ -178,7 +178,7 @@
       max: 3,
       starter: true,
       summary: '+1 combo every 3 seconds. Resets if any bomb explodes.',
-      detail: 'Avoid triggering bombs while letting your combo build steadily.'
+      detail: 'Passively adds +1 combo per level every 3 seconds while bricks remain. Triggering any bomb explosion resets combo.'
     },
     {
       id: 'passiveincome',
@@ -188,8 +188,8 @@
       icon: 'lock',
       max: 3,
       starter: true,
-      summary: '+2 combo per brick, but a moving paddle cannot catch coins.',
-      detail: 'Stop moving the paddle right before coins arrive so it becomes solid again.'
+      summary: '+1 combo per brick, but a moving paddle cannot catch coins.',
+      detail: 'Adds +1 combo per level per brick broken, but moving makes your paddle immaterial to coins for 50ms/150ms/250ms. At Lv 2+, balls pass through too.'
     }
   ];
 
