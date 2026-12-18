@@ -50,14 +50,14 @@
         this.canvas.height = backingH;
       }
 
-      /* Leave headroom for floating top pills and comfortable breathing room below the paddle */
-      const topReserve = Math.round(56 * this.dpr);
+      /* Leave compact headroom for floating top pills and genuine extra breathing room at bottom */
+      const topReserve = Math.round(Math.min(54, Math.max(40, this.cssHeight * 0.11)) * this.dpr);
       const isPortrait = this.cssHeight > this.cssWidth * 1.15;
       const wantBottomSpace = settings.extraBottomSpace !== false;
       const bottomThumb = wantBottomSpace
         ? (isPortrait
-          ? Math.round(Math.min(160, Math.max(72, this.cssHeight * 0.16)) * this.dpr)
-          : Math.round(Math.min(120, Math.max(48, this.cssHeight * 0.12)) * this.dpr))
+          ? Math.round(Math.min(180, Math.max(84, this.cssHeight * 0.18)) * this.dpr)
+          : Math.round(Math.min(120, Math.max(52, this.cssHeight * 0.12)) * this.dpr))
         : Math.round(Math.max(10, this.cssHeight * 0.015) * this.dpr);
       const padX = Math.round(Math.max(6, this.cssWidth * 0.015) * this.dpr);
       const availW = Math.max(80, backingW - padX * 2);
@@ -69,7 +69,10 @@
       const zoneH = Math.round(zoneW * ARENA_H);
 
       const zoneX = Math.floor((backingW - zoneW) * 0.5);
-      const zoneY = topReserve + Math.floor((availH - zoneH) * 0.5);
+      const extraY = Math.max(0, availH - zoneH);
+      const zoneY = wantBottomSpace
+        ? topReserve + Math.min(Math.round(10 * this.dpr), Math.floor(extraY * 0.12))
+        : topReserve + Math.floor(extraY * 0.5);
 
       this.playRect = { x: zoneX, y: zoneY, w: zoneW, h: zoneH, s: zoneW };
       this.clientPlayRect = {

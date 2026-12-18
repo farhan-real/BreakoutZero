@@ -2,6 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
+  const { getMinCombo } = BZ;
 
   function drawArenaBackground(ctx, rect, run, pal, settings) {
     const { x, y, w, h } = rect;
@@ -26,11 +27,13 @@
       ctx.stroke();
     }
 
-    /* Crisp 1px vertical boundary rails */
-    const leftLava = Boolean(run && run.perks.leftlava && run.combo > 1);
-    const rightLava = Boolean(run && run.perks.rightlava && run.combo > 1);
-    const topLava = Boolean(run && run.perks.skylava && run.combo > 1);
-    const floorRisk = Boolean(run && run.perks.compound && run.combo > 1);
+    /* Crisp 1px vertical boundary rails with accurate danger threshold (> minCombo) */
+    const comboActive = Boolean(run && run.combo > getMinCombo(run.perks));
+    const dashOff = run ? (run.levelTimeMs * 0.025) % 12 : 0;
+    const leftDanger = comboActive && Boolean(run.perks.leftlava || run.perks.trampoline);
+    const rightDanger = comboActive && Boolean(run.perks.rightlava || run.perks.trampoline);
+    const topDanger = comboActive && Boolean(run.perks.skylava || run.perks.trampoline);
+    const floorRisk = comboActive && Boolean(run.perks.compound);
     const wrapSides = Boolean(run && run.perks.wrapwalls);
     const wrapTop = Boolean(run && run.perks.wraptop);
 
@@ -38,7 +41,10 @@
       ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = dashed ? 2 : 1;
-      if (dashed) ctx.setLineDash([7, 5]);
+      if (dashed) {
+        ctx.setLineDash([6, 6]);
+        ctx.lineDashOffset = -dashOff;
+      }
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
@@ -48,13 +54,13 @@
 
     /* Lava Lv 2 removes that wall completely */
     if (!run || (run.perks.leftlava || 0) < 2) {
-      drawEdge(x - 0.5, y, x - 0.5, y + h, leftLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftLava || wrapSides);
+      drawEdge(x - 0.5, y, x - 0.5, y + h, leftDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftDanger || wrapSides);
     }
     if (!run || (run.perks.rightlava || 0) < 2) {
-      drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightLava || wrapSides);
+      drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightDanger || wrapSides);
     }
     if (!run || (run.perks.skylava || 0) < 2) {
-      drawEdge(x, y - 0.5, x + w, y - 0.5, topLava ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topLava || wrapTop);
+      drawEdge(x, y - 0.5, x + w, y - 0.5, topDanger ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topDanger || wrapTop);
     }
     drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
   }

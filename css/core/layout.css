@@ -32,4 +32,6 @@
   block-size: 100%;
   touch-action: none;
   cursor: crosshair;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }

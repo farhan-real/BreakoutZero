@@ -62,16 +62,16 @@
     }
   }
 
-  /* Layered, crisp, proportional bomb explosion (neither plain nor oversized) */
+  /* Crisp, flat, proportional bomb explosion matching minimalist brick bursts */
   function spawnExplosionFx(run, settings, cx, cy, worldR, isImplosion = false, isKaboom = false) {
     const density = (settings?.particleDensity ?? 100) / 100;
     if (run.pools.blasts.length >= 24) run.pools.blasts.shift();
     run.pools.blasts.push({
       x: cx,
       y: cy,
-      radius: worldR * 0.68,
+      radius: worldR * 0.56,
       age: 0,
-      dur: isKaboom ? 0.22 : 0.17,
+      dur: isKaboom ? 0.18 : 0.14,
       implosion: isImplosion
     });
 
@@ -79,38 +79,36 @@
       run,
       cx,
       cy,
-      worldR * 0.92,
-      isImplosion ? '#8ea8ff' : '#ff922b',
-      isKaboom ? 0.26 : 0.21,
+      worldR * 0.86,
+      isImplosion ? '#8ea8ff' : '#ffffff',
+      isKaboom ? 0.22 : 0.18,
       isImplosion
     );
 
     if (density <= 0) return;
 
     if (isImplosion) {
-      spawnImplosionBurst(run, settings, cx, cy, '#ffffff', isKaboom ? 16 : 11);
-      spawnImplosionBurst(run, settings, cx, cy, '#8ea8ff', isKaboom ? 12 : 8);
+      spawnImplosionBurst(run, settings, cx, cy, '#ffffff', isKaboom ? 14 : 9);
+      spawnImplosionBurst(run, settings, cx, cy, '#8ea8ff', isKaboom ? 8 : 6);
       return;
     }
 
-    const embers = Math.max(6, Math.round((isKaboom ? 22 : 14) * density));
-    const palette = ['#fff3bf', '#ffd43b', '#ff922b', '#ff5e3a', '#495057'];
-    for (let i = 0; i < embers; i++) {
-      const a = (Math.PI * 2 * i) / embers + (Math.random() - 0.5) * 0.45;
-      const ringFactor = 0.4 + Math.random() * 0.85;
-      const sp = (isKaboom ? 0.72 : 0.56) * ringFactor;
-      const col = palette[Math.floor(Math.random() * palette.length)];
-      const isCore = col === '#fff3bf' || col === '#ffd43b';
+    const shards = Math.max(6, Math.round((isKaboom ? 18 : 12) * density));
+    const palette = ['#ffffff', '#fff3bf', '#ffd43b', '#ff922b'];
+    for (let i = 0; i < shards; i++) {
+      const a = (Math.PI * 2 * i) / shards + (Math.random() - 0.5) * 0.42;
+      const sp = (isKaboom ? 0.68 : 0.54) * (0.45 + Math.random() * 0.7);
+      const col = palette[i % palette.length];
       pushParticle(
         run.pools,
-        cx + Math.cos(a) * worldR * 0.14,
-        cy + Math.sin(a) * worldR * 0.14,
+        cx + (Math.random() - 0.5) * worldR * 0.18,
+        cy + (Math.random() - 0.5) * worldR * 0.18,
         Math.cos(a) * sp,
-        Math.sin(a) * sp - (isCore ? 0.04 : 0.09),
-        isCore ? 0.008 : 0.006 + Math.random() * 0.005,
-        isCore ? 0.15 + Math.random() * 0.1 : 0.22 + Math.random() * 0.2,
+        Math.sin(a) * sp - 0.05,
+        0.0065 + Math.random() * 0.0035,
+        0.16 + Math.random() * 0.14,
         col,
-        isCore
+        col === '#ffffff'
       );
     }
   }

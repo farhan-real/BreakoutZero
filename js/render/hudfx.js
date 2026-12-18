@@ -57,14 +57,13 @@
         const bw = Math.max(2, cell - gap);
 
         if (sw.special === 'bomb') {
-          ctx.fillStyle = '#181c26';
+          ctx.fillStyle = '#14171f';
           ctx.fillRect(bx, by, bw, bw);
-          ctx.fillStyle = '#cfd6e4';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
           ctx.beginPath();
-          ctx.arc(bx + bw * 0.48, by + bw * 0.56, Math.max(1.2, bw * 0.28), 0, Math.PI * 2);
+          ctx.arc(bx + bw * 0.46, by + bw * 0.58, Math.max(1.2, bw * 0.26), 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = '#ff922b';
-          ctx.fillRect(bx + bw * 0.66, by + bw * 0.16, Math.max(1.2, bw * 0.2), Math.max(1.2, bw * 0.2));
+          ctx.fillRect(bx + bw * 0.62, by + bw * 0.22, Math.max(1, bw * 0.16), Math.max(1, bw * 0.16));
         } else {
           ctx.fillStyle = sw.hex;
           ctx.fillRect(bx, by, bw, bw);

@@ -8,7 +8,7 @@
     const { x, y, s } = rect;
     const pools = run.pools;
 
-    /* Crisp proportional blast core flash (only for bomb explosions, never bricks) */
+    /* Brief crisp flat blast pop (only for bomb explosions, never bricks) */
     for (let i = 0; i < pools.blasts.length; i++) {
       const bl = pools.blasts[i];
       const t = Math.min(1, bl.age / bl.dur);
@@ -16,18 +16,18 @@
       const by = y + bl.y * s;
       const rad = bl.implosion
         ? Math.max(2, bl.radius * s * (1 - t))
-        : Math.max(2, bl.radius * s * (0.45 + 0.55 * (1 - Math.pow(1 - t, 2))));
+        : Math.max(2, bl.radius * s * (0.4 + 0.6 * (1 - Math.pow(1 - t, 2))));
       ctx.save();
-      ctx.globalAlpha = (1 - t) * (1 - t) * 0.52;
-      ctx.fillStyle = bl.implosion ? '#8ea8ff' : '#ff922b';
+      ctx.globalAlpha = (1 - t) * (1 - t) * 0.36;
+      ctx.fillStyle = bl.implosion ? '#8ea8ff' : '#ffd43b';
       ctx.beginPath();
       ctx.arc(bx, by, rad, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.globalAlpha = Math.max(0, (1 - t * 1.6)) * 0.7;
-      ctx.fillStyle = '#fff9db';
+      ctx.globalAlpha = Math.max(0, 1 - t * 1.8) * 0.65;
+      ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(bx, by, rad * 0.45, 0, Math.PI * 2);
+      ctx.arc(bx, by, rad * 0.42, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }

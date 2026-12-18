@@ -28,75 +28,56 @@
     }
   }
 
-  /* Crisp classic round bomb silhouette with collar, curved fuse, and spark star */
+  /* Simple flat single-tone bomb icon coherent with flat bricks (zero 3D shading) */
   function drawBombGlyph(ctx, px, size, isLight) {
-    const cx = px * 0.46;
-    const cy = px * 0.57;
-    const br = size * 0.25;
+    const tone = isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.44)';
+    const cx = px * 0.44;
+    const cy = px * 0.58;
+    const br = size * 0.24;
+    const strokeW = Math.max(1.3, px * 0.055);
 
-    /* Spherical bomb body */
-    ctx.fillStyle = isLight ? '#d8dfec' : '#c6cfdf';
+    ctx.fillStyle = tone;
+    ctx.strokeStyle = tone;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    /* Flat circular body */
     ctx.beginPath();
     ctx.arc(cx, cy, br, 0, Math.PI * 2);
     ctx.fill();
 
-    /* Subtle rim shadow on bottom-right for clean crisp silhouette */
-    ctx.strokeStyle = isLight ? 'rgba(15, 20, 32, 0.35)' : 'rgba(10, 12, 18, 0.45)';
-    ctx.lineWidth = Math.max(1.2, px * 0.04);
-    ctx.beginPath();
-    ctx.arc(cx, cy, br * 0.86, Math.PI * 0.08, Math.PI * 0.65);
-    ctx.stroke();
-
-    /* Clean white specular highlight arc */
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = Math.max(1.2, px * 0.045);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(cx, cy, br * 0.62, Math.PI * 1.12, Math.PI * 1.44);
-    ctx.stroke();
-
-    /* Fuse cap collar tilted top-right */
+    /* Flat fuse cap neck */
     ctx.save();
-    ctx.translate(cx + br * 0.68, cy - br * 0.68);
+    ctx.translate(cx + br * 0.72, cy - br * 0.72);
     ctx.rotate(Math.PI * 0.25);
-    ctx.fillStyle = isLight ? '#cfd6e4' : '#8d97ab';
-    const cw = br * 0.68;
-    const ch = br * 0.34;
+    const cw = br * 0.54;
+    const ch = br * 0.28;
     ctx.fillRect(-cw * 0.5, -ch * 0.5, cw, ch);
     ctx.restore();
 
-    /* Curved S-fuse */
-    const fx0 = cx + br * 0.85;
-    const fy0 = cy - br * 0.85;
-    const fx1 = px * 0.77;
-    const fy1 = px * 0.25;
-    ctx.strokeStyle = '#d4a373';
-    ctx.lineWidth = Math.max(1.4, px * 0.055);
-    ctx.lineCap = 'round';
+    /* Simple flat curved fuse */
+    const fx0 = cx + br * 0.86;
+    const fy0 = cy - br * 0.86;
+    const fx1 = px * 0.74;
+    const fy1 = px * 0.28;
+    ctx.lineWidth = strokeW;
     ctx.beginPath();
     ctx.moveTo(fx0, fy0);
-    ctx.quadraticCurveTo(fx0 + br * 0.3, fy0 - br * 0.72, fx1, fy1);
+    ctx.quadraticCurveTo(fx0 + br * 0.24, fy0 - br * 0.56, fx1, fy1);
     ctx.stroke();
 
-    /* Crisp 4-point warm spark at fuse tip */
-    const spR = Math.max(2.2, size * 0.12);
-    ctx.fillStyle = '#ff7b29';
-    ctx.beginPath();
-    for (let i = 0; i < 8; i++) {
-      const ang = (Math.PI * i) / 4;
-      const rad = i % 2 === 0 ? spR : spR * 0.38;
-      const sx = fx1 + Math.cos(ang) * rad;
-      const sy = fy1 + Math.sin(ang) * rad;
-      if (i === 0) ctx.moveTo(sx, sy);
-      else ctx.lineTo(sx, sy);
+    /* Three minimal flat spark ticks at fuse tip */
+    const tIn = size * 0.06;
+    const tOut = size * 0.13;
+    const angles = [-Math.PI * 0.45, -Math.PI * 0.08, Math.PI * 0.3];
+    ctx.lineWidth = Math.max(1.1, px * 0.042);
+    for (let i = 0; i < angles.length; i++) {
+      const a = angles[i];
+      ctx.beginPath();
+      ctx.moveTo(fx1 + Math.cos(a) * tIn, fy1 + Math.sin(a) * tIn);
+      ctx.lineTo(fx1 + Math.cos(a) * tOut, fy1 + Math.sin(a) * tOut);
+      ctx.stroke();
     }
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#fff3bf';
-    ctx.beginPath();
-    ctx.arc(fx1, fy1, Math.max(1.2, spR * 0.36), 0, Math.PI * 2);
-    ctx.fill();
   }
 
   class SpriteAtlas {
@@ -152,10 +133,10 @@
       }
 
       if (isBomb) {
-        ctx.fillStyle = isLight ? '#222736' : '#151821';
+        ctx.fillStyle = isLight ? '#242936' : '#14171f';
         ctx.fill();
         ctx.lineWidth = Math.max(1.2, Math.round(px * 0.035));
-        ctx.strokeStyle = isLight ? '#3b4254' : 'rgba(255, 255, 255, 0.18)';
+        ctx.strokeStyle = isLight ? '#3a4152' : 'rgba(255, 255, 255, 0.16)';
         ctx.stroke();
         drawBombGlyph(ctx, px, size, isLight);
         return c;
