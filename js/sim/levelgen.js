@@ -60,7 +60,7 @@
           maxHp: baseHp,
           alive: true,
           hitFlash: 0,
-          spawnAnim: 1
+          spawnAnim: 0
         };
         bricks.push(brick);
         grid[gy * size + gx] = brick;

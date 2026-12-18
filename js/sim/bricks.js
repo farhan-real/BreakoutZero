@@ -5,11 +5,13 @@
   const {
     RAINBOW_HEXES,
     resetCombo,
+    getSoftFactor,
     getCoinMultiplier,
+    capturePreBreakState,
     applyBrickComboEffects,
     spawnBurst,
     spawnImplosionBurst,
-    spawnBrickFlash,
+    spawnExplosionFx,
     spawnShockwave,
     spawnBeam,
     addShake,
@@ -20,29 +22,31 @@
   function triggerExplosion(run, cx, cy, gx, gy, settings, sound) {
     const p = run.perks;
     const radiusCells = 1 + (p.kaboom || 0) + Math.max(0, (p.implosion || 0) - 1);
-    const worldR = (radiusCells + 0.65) * run.cellW;
+    const worldR = (radiusCells + 0.5) * run.cellW;
 
     sound?.explosion(cx);
-    addShake(run, settings, p.kaboom ? 0.022 : 0.014);
-    triggerHaptic(settings, 24);
-    spawnShockwave(run, cx, cy, worldR * 1.25, '#ff7b29', 0.34);
-    if (p.implosion) {
-      spawnImplosionBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 24 : 16);
+    addShake(run, settings, p.kaboom ? 0.013 : 0.0085);
+    triggerHaptic(settings, 18);
+
+    if (spawnExplosionFx) {
+      spawnExplosionFx(run, settings, cx, cy, worldR, Boolean(p.implosion), Boolean(p.kaboom));
+    } else if (p.implosion) {
+      spawnImplosionBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 18 : 12);
     } else {
-      spawnBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 24 : 16, 0.92);
+      spawnBurst(run, settings, cx, cy, '#ff8b3d', p.kaboom ? 18 : 12, 0.72);
     }
     if (p.zen) resetCombo(run, cx, cy, 'explosion', settings, sound);
 
     const forceSign = p.implosion ? -1 : 1;
-    const blastForce = (p.kaboom ? 1.55 : 1.05) * forceSign;
+    const blastForce = (p.kaboom ? 1.35 : 0.95) * forceSign;
     for (let i = 0; i < run.coins.length; i++) {
       const c = run.coins[i];
       c.stuckBrickId = -1;
       const dx = c.x - cx;
       const dy = c.y - cy;
       const dist = Math.hypot(dx, dy);
-      if (dist > 0.001 && dist < worldR * 2.6) {
-        const falloff = 1 - dist / (worldR * 2.6);
+      if (dist > 0.001 && dist < worldR * 2.4) {
+        const falloff = 1 - dist / (worldR * 2.4);
         c.vx += (dx / dist) * blastForce * falloff;
         c.vy += (dy / dist) * blastForce * falloff;
       }
@@ -57,7 +61,7 @@
         const nb = run.grid[ny * run.gridSize + nx];
         if (!nb || !nb.alive) continue;
         if (nb.isBomb && !p.instantblast) {
-          run.pendingBlasts.push({ brick: nb, delay: 0.08 });
+          run.pendingBlasts.push({ brick: nb, delay: 0.09 });
         } else {
           damageBrick(run, nb, 99, null, 'blast', true, settings, sound);
         }
@@ -76,7 +80,7 @@
       ball.softBrushLeft--;
       brick.color = ball.color;
       brick.hitFlash = 1;
-      spawnBrickFlash(run, cx, cy, brick.w, ball.color, 0.14);
+      spawnBurst(run, settings, cx, cy, ball.color, 5, 0.28);
       sound?.colorChange(cx);
       return false;
     }
@@ -89,7 +93,7 @@
       brick.hp = 1;
       brick.maxHp = 1;
       brick.hitFlash = 1;
-      spawnBurst(run, settings, cx, cy, '#ff7b29', 7, 0.38);
+      spawnBurst(run, settings, cx, cy, '#ff7b29', 7, 0.36);
       sound?.brickChip(cx);
       return false;
     }
@@ -104,20 +108,29 @@
 
     if (brick.hp > 0) {
       sound?.brickChip(cx);
-      spawnBrickFlash(run, cx, cy, brick.w, brick.color === '#ffffff' ? '#999999' : '#ffffff', 0.14);
-      spawnBurst(run, settings, cx, cy, brick.color, 5, 0.32);
+      spawnBurst(run, settings, cx, cy, brick.color, 5, 0.3);
       return false;
     }
+
+    /* Capture pre-break board state BEFORE marking brick dead (matches B71 rV) */
+    const pre = capturePreBreakState(run, brick, ball);
+    const wasBomb = brick.isBomb;
 
     brick.alive = false;
     run.aliveCount--;
     run.stats.bricksBroken++;
     run.novaCounter++;
+    run.lightningCounter = (run.lightningCounter || 0) + 1;
 
-    const wasBomb = brick.isBomb;
-    applyBrickComboEffects(run, brick, ball, hitSide, isExplosion, settings, sound);
+    /* Coins spawn using current combo before combo increments, matching B71 */
+    const mult = getCoinMultiplier(run);
+    const coinCount = wasBomb ? 0 : Math.max(1, Math.round(run.combo * mult));
 
-    /* Ottawa treaty disarms adjacent bombs */
+    if (!wasBomb) {
+      applyBrickComboEffects(run, brick, ball, hitSide, isExplosion, pre, settings, sound);
+    }
+
+    /* Ottawa treaty disarms 1 adjacent bomb per stack */
     if (p.ottawa && !wasBomb) {
       let disarms = p.ottawa;
       for (let dy = -1; dy <= 1 && disarms > 0; dy++) {
@@ -139,7 +152,7 @@
       }
     }
 
-    /* Fumes paints bricks above (and in row at lvl 2) */
+    /* Fumes paints bricks above (and in row at Lv 2+) */
     if (p.fumes && !wasBomb && !brick.isSteel) {
       for (let y = 0; y < brick.gy; y++) {
         const nb = run.grid[y * run.gridSize + brick.gx];
@@ -153,63 +166,56 @@
       }
     }
 
+    /* Color sync across all balls (exact B71 behavior when color perks are active) */
     if (ball && !wasBomb && !brick.isSteel && !p.discoball) {
-      if (ball.color !== brick.color && (p.pickyeater || p.piercecolor || p.varieddiet)) {
-        spawnBurst(run, settings, ball.x, ball.y, brick.color, 6, 0.34);
-      }
-      ball.color = brick.color;
-    }
-
-    const mult = getCoinMultiplier(run);
-    const coinCount = Math.max(1, Math.round(run.combo * mult));
-    spawnCoinsForBrick(run, brick, coinCount, settings, ball);
-
-    const shardCount = wasBomb ? 14 : 6 + Math.min(run.combo, 26);
-    spawnBurst(run, settings, cx, cy, brick.color, shardCount, wasBomb ? 0.68 : 0.52);
-    spawnBrickFlash(run, cx, cy, brick.w, brick.color, 0.14);
-    sound?.brickBreak(run.combo, cx);
-    addShake(run, settings, 0.0024);
-
-    if (wasBomb) {
-      triggerExplosion(run, cx, cy, brick.gx, brick.gy, settings, sound);
-    }
-
-    if (p.lightning && !isExplosion) {
-      let arcs = p.lightning;
-      const hitList = [];
-      for (let i = 0; i < run.bricks.length && arcs > 0; i++) {
-        const nb = run.bricks[i];
-        if (!nb.alive) continue;
-        const dist = Math.hypot(nb.gx - brick.gx, nb.gy - brick.gy);
-        if (dist > 0 && dist <= 2.3) {
-          spawnBeam(run, cx, cy, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
-          sound?.lightning(cx);
-          hitList.push(nb);
-          damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
-          arcs--;
-        }
-      }
-      /* Lightning Lv 3+: forks to a second hop from the first hit brick */
-      if (p.lightning >= 3 && hitList.length > 0) {
-        const origin = hitList[0];
-        for (let i = 0; i < run.bricks.length; i++) {
-          const nb = run.bricks[i];
-          if (!nb.alive) continue;
-          const d2 = Math.hypot(nb.gx - origin.gx, nb.gy - origin.gy);
-          if (d2 > 0 && d2 <= 2.3) {
-            spawnBeam(run, origin.x + origin.w * 0.5, origin.y + origin.h * 0.5, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
-            damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
-            break;
+      if (p.pickyeater || p.piercecolor || p.varieddiet) {
+        if (ball.color !== brick.color) {
+          sound?.colorChange(ball.x);
+          for (let i = 0; i < run.balls.length; i++) {
+            run.balls[i].color = brick.color;
+            spawnBurst(run, settings, run.balls[i].x, run.balls[i].y, brick.color, 5, 0.3);
           }
         }
       }
     }
 
-    const novaThresh = p.shockwave >= 2 ? 9 : 12;
+    if (coinCount > 0) {
+      spawnCoinsForBrick(run, brick, coinCount, settings, ball);
+    }
+
+    if (wasBomb) {
+      triggerExplosion(run, cx, cy, brick.gx, brick.gy, settings, sound);
+    } else {
+      const shardCount = 5 + Math.min(run.combo, 22);
+      spawnBurst(run, settings, cx, cy, brick.color, shardCount, 0.48);
+      sound?.brickBreak(run.combo, cx);
+      addShake(run, settings, 0.002);
+    }
+
+    /* Balanced Chain Shock: triggers every 3rd direct break (2nd at Lv 3+) with bounded range */
+    const shockEvery = p.lightning >= 3 ? 2 : 3;
+    if (p.lightning && !isExplosion && run.lightningCounter >= shockEvery) {
+      run.lightningCounter = 0;
+      let arcs = Math.min(2, p.lightning);
+      for (let i = 0; i < run.bricks.length && arcs > 0; i++) {
+        const nb = run.bricks[i];
+        if (!nb.alive) continue;
+        const dist = Math.hypot(nb.gx - brick.gx, nb.gy - brick.gy);
+        if (dist > 0 && dist <= 1.6) {
+          spawnBeam(run, cx, cy, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
+          sound?.lightning(cx);
+          damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
+          arcs--;
+        }
+      }
+    }
+
+    /* Balanced Shockwave: every 16 / 14 / 12 bricks, crisp compact pulse */
+    const novaThresh = Math.max(10, 18 - (p.shockwave || 0) * 2);
     if (p.shockwave && run.novaCounter >= novaThresh) {
       run.novaCounter = 0;
-      const novaR = 0.16 + p.shockwave * 0.05;
-      spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.34);
+      const novaR = 0.12 + p.shockwave * 0.025;
+      spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.28);
       for (let i = 0; i < run.bricks.length; i++) {
         const nb = run.bricks[i];
         if (!nb.alive) continue;
@@ -219,13 +225,16 @@
       if (p.shockwave >= 2) {
         for (let i = 0; i < run.coins.length; i++) {
           const c = run.coins[i];
-          c.vx += (run.paddle.x - c.x) * 1.4;
-          c.vy += 0.35;
+          if (Math.hypot(c.x - cx, c.y - cy) <= novaR * 1.8) {
+            c.vx += (run.paddle.x - c.x) * 0.9;
+            c.vy += 0.22;
+          }
         }
       }
     }
 
-    if (p.respawn && !wasBomb && run.aliveCount > 2 && Math.random() < 0.15 * p.respawn) {
+    /* B71 Respawn diminishing probability (25% / 50% / 62.5%) */
+    if (p.respawn && !wasBomb && run.aliveCount > 0 && Math.random() < getSoftFactor(p.respawn)) {
       run.respawnQueue.push({ brick, timer: 4.0 });
     }
 

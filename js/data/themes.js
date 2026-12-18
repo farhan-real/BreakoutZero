@@ -118,6 +118,7 @@
     showStats: true,
     touchMode: 'direct',
     touchHoldPause: false,
+    extraBottomSpace: true,
     paddleSmoothness: 0,
     mouseSensitivity: 100,
     pointerLock: false,

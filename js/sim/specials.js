@@ -1,4 +1,4 @@
-/* Timers and active gadgets: Pulse Turrets, Orbital Drones, Echo Bricks, Zen, Hot Start */
+/* Timers and active gadgets: Side Lasers, Paddle Helpers, Respawn, Zen, Hot Start */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -22,7 +22,7 @@
       }
     }
 
-    /* Echo Bricks respawn queue */
+    /* Respawn queue */
     for (let i = run.respawnQueue.length - 1; i >= 0; i--) {
       const rq = run.respawnQueue[i];
       rq.timer -= dt;
@@ -31,51 +31,53 @@
         if (!rq.brick.alive && run.aliveCount > 0) {
           rq.brick.alive = true;
           rq.brick.hp = rq.brick.maxHp;
-          rq.brick.spawnAnim = 1;
+          rq.brick.spawnAnim = 0;
           run.aliveCount++;
           spawnBurst(run, settings, rq.brick.x + rq.brick.w * 0.5, rq.brick.y + rq.brick.h * 0.5, rq.brick.color, 5, 0.2);
         }
       }
     }
 
-    /* Hot Start per-second decay */
-    if (p.hotstart && run.launched) {
+    /* Hot Start exact B71 per-second decay (-p.hotstart / s) */
+    if (p.hotstart && run.launched && run.aliveCount > 0) {
       run.hotDecayAccum += dt;
       while (run.hotDecayAccum >= 1.0) {
         run.hotDecayAccum -= 1.0;
-        addCombo(run, -1, undefined, undefined, settings, sound);
+        addCombo(run, -p.hotstart, undefined, undefined, settings, sound);
       }
     }
 
     /* Zen calm ticker */
-    if (p.zen && run.launched) {
+    if (p.zen && run.launched && run.aliveCount > 0) {
       run.zenTimer += dt;
-      if (run.zenTimer >= 2.5) {
-        run.zenTimer -= 2.5;
+      if (run.zenTimer >= 3.0) {
+        run.zenTimer -= 3.0;
         addCombo(run, p.zen, run.paddle.x, run.paddle.y - 0.05, settings, sound);
       }
     }
 
-    /* Addiction countdown */
-    if (p.addiction && run.launched && run.addictionTimer > 0) {
+    /* Addiction countdown (stops as soon as all bricks are cleared) */
+    if (p.addiction && run.launched && run.aliveCount > 0 && run.addictionTimer > 0) {
       run.addictionTimer -= dt;
       if (run.addictionTimer <= 0) {
         resetCombo(run, run.paddle.x, run.paddle.y - 0.06, 'addiction timeout', settings, sound);
       }
     }
 
-    /* Side lasers: Lv 1 twin bolts, Lv 2 faster + pierce 2 bricks, Lv 3+ center heavy bolt */
-    if (p.laserpaddle && run.launched) {
-      const rate = p.laserpaddle >= 2 ? 0.32 : 0.42;
-      run.laserCharge += Math.abs(run.paddle.vx) * dt * (1.2 + p.laserpaddle * 0.7);
-      if (run.laserCharge >= rate) {
+    /* Balanced Side Lasers: real cooldown + charge threshold, 1 bolt Lv1, 2 bolts Lv2, faster Lv3 */
+    if (p.laserpaddle && run.launched && run.aliveCount > 0) {
+      if (run.laserCooldownSec > 0) run.laserCooldownSec = Math.max(0, run.laserCooldownSec - dt);
+      const cooldown = p.laserpaddle >= 3 ? 1.25 : p.laserpaddle >= 2 ? 1.55 : 1.9;
+      run.laserCharge += Math.abs(run.paddle.vx) * dt;
+      if (run.laserCooldownSec <= 0 && run.laserCharge >= 0.85) {
         run.laserCharge = 0;
-        const half = run.paddle.w * 0.46;
-        const pierce = p.laserpaddle >= 2 ? 2 : 1;
-        run.pools.lasers.push({ x: run.paddle.x - half, y: run.paddle.y - 0.018, vy: -1.48, hp: pierce });
-        run.pools.lasers.push({ x: run.paddle.x + half, y: run.paddle.y - 0.018, vy: -1.48, hp: pierce });
-        if (p.laserpaddle >= 3) {
-          run.pools.lasers.push({ x: run.paddle.x, y: run.paddle.y - 0.022, vy: -1.55, hp: 3 });
+        run.laserCooldownSec = cooldown;
+        const half = run.paddle.w * 0.44;
+        if (p.laserpaddle >= 2) {
+          run.pools.lasers.push({ x: run.paddle.x - half, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
+          run.pools.lasers.push({ x: run.paddle.x + half, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
+        } else {
+          run.pools.lasers.push({ x: run.paddle.x, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
         }
         sound?.laser(run.paddle.x);
       }
@@ -100,39 +102,39 @@
       if ((l.hp || 0) <= 0) run.pools.lasers.splice(i, 1);
     }
 
-    /* Paddle orbiters: Lv 1 breaks bricks, Lv 2+ also collects nearby coins */
+    /* Balanced Paddle Helper: catches nearby coins from Lv 1; Lv 2+ widens orbit & chips low bricks */
     if (p.orbitball && run.launched) {
-      run.orbitAngle += dt * (2.8 + p.orbitball * 0.45);
-      const orbitRx = run.paddle.w * 0.62 + 0.03;
-      const orbitRy = 0.055;
+      run.orbitAngle += dt * (2.4 + p.orbitball * 0.35);
+      const orbitRx = run.paddle.w * 0.56 + 0.025 + (p.orbitball >= 2 ? 0.018 : 0);
+      const orbitRy = 0.048;
+      const catchRad = p.orbitball >= 2 ? 0.04 : 0.032;
       for (let d = 0; d < p.orbitball; d++) {
         const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
         const ox = run.paddle.x + Math.cos(a) * orbitRx;
-        const oy = run.paddle.y - 0.03 + Math.sin(a) * orbitRy;
-        for (let b = 0; b < run.bricks.length; b++) {
-          const br = run.bricks[b];
-          if (!br.alive) continue;
-          if (ox >= br.x && ox <= br.x + br.w && oy >= br.y && oy <= br.y + br.h) {
-            damageBrick(run, br, 1, null, 'orbit', false, settings, sound);
+        const oy = run.paddle.y - 0.025 + Math.sin(a) * orbitRy;
+        for (let c = run.coins.length - 1; c >= 0; c--) {
+          const coin = run.coins[c];
+          if (Math.hypot(coin.x - ox, coin.y - oy) < catchRad) {
+            collectCoin(run, coin, settings, sound);
+            run.coins.splice(c, 1);
           }
         }
         if (p.orbitball >= 2) {
-          for (let c = run.coins.length - 1; c >= 0; c--) {
-            const coin = run.coins[c];
-            if (Math.hypot(coin.x - ox, coin.y - oy) < 0.046) {
-              collectCoin(run, coin, settings, sound);
-              run.coins.splice(c, 1);
+          for (let b = 0; b < run.bricks.length; b++) {
+            const br = run.bricks[b];
+            if (!br.alive) continue;
+            if (ox >= br.x && ox <= br.x + br.w && oy >= br.y && oy <= br.y + br.h) {
+              damageBrick(run, br, 1, null, 'orbit', false, settings, sound);
             }
           }
         }
       }
     }
 
-    /* Decay brick flash and spawn animations */
+    /* Decay brick hit flash */
     for (let i = 0; i < run.bricks.length; i++) {
       const b = run.bricks[i];
       if (b.hitFlash > 0) b.hitFlash = Math.max(0, b.hitFlash - dt * 6);
-      if (b.spawnAnim > 0) b.spawnAnim = Math.max(0, b.spawnAnim - dt * 4.5);
     }
   }
 

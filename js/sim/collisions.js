@@ -5,24 +5,30 @@
   const {
     clamp,
     findCollidingBrick,
+    isBrickAbovePaddle,
     addCombo,
     resetCombo,
     damageBrick,
     cycleRainbowColor,
     spawnBurst,
     spawnImplosionBurst,
-    spawnShockwave,
     spawnMissTrail,
     spawnPopup,
-    addShake,
     triggerHaptic
   } = BZ;
+
+  function isPaddleImmaterial(run) {
+    const p = run.perks;
+    if (!p.passiveincome) return false;
+    const windowMs = 100 * p.passiveincome - 50;
+    return run.lastPaddleMoveMs >= 0 && (run.levelTimeMs - run.lastPaddleMoveMs) < windowMs;
+  }
 
   function normalizeBallSpeed(ball, targetSpeed) {
     const cur = Math.hypot(ball.vx, ball.vy) || 0.001;
     let vx = (ball.vx / cur) * targetSpeed;
     let vy = (ball.vy / cur) * targetSpeed;
-    const minVy = targetSpeed * 0.22;
+    const minVy = targetSpeed * 0.2;
     if (Math.abs(vy) < minVy) {
       const signY = vy >= 0 ? 1 : -1;
       vy = signY * minVy;
@@ -35,11 +41,13 @@
 
   function rechargeBallOnWall(run, ball) {
     const p = run.perks;
+    run.stats.wallBounces++;
     ball.wallBouncesSinceHit++;
     ball.bricksSinceBounce = 0;
     if (p.refill) {
       ball.pierceLeft = (p.pierce || 0) * 2 + p.refill;
       ball.colorPierceLeft = (p.piercecolor || 0) * 3;
+      ball.oppPierceLeft = (p.opportunity || 0) * 2;
     }
     if (p.discoball) {
       ball.discoIdx = (ball.discoIdx + 1) % 8;
@@ -109,7 +117,7 @@
     const p = run.perks;
     if (ball.vy <= 0) return;
     /* Passive income Lv 2+: moving makes the paddle immaterial to balls too */
-    if (p.passiveincome >= 2 && Math.abs(pad.vx) > 0.36) return;
+    if (p.passiveincome >= 2 && isPaddleImmaterial(run)) return;
 
     const top = pad.y - pad.h * 0.5;
     const bot = pad.y + pad.h * 0.5;
@@ -119,13 +127,14 @@
     if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
     if (ball.x + ball.r < left || ball.x - ball.r > right) return;
 
-    /* Breakout 71 miss rule: volley hit top without touching any brick -> miss & combo reset */
-    if (!ball.hitBrickThisVolley && ball.hitTopThisVolley && run.aliveCount > 0) {
+    /* Exact B71 miss rule: hit top without touching brick, bricks remain, not empty-level bounce */
+    if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
       run.levelMisses++;
       if (run.levelMisses <= (p.forgiving || 0)) {
         spawnMissTrail(run, settings, ball.trail, '#38d9ff');
         if (settings.comboPopups) spawnPopup(run, pad.x, top - 0.06, 'Forgiven', '#38d9ff', false, -0.09);
       } else {
+        run.stats.totalMisses++;
         spawnMissTrail(run, settings, ball.trail, '#ef3340');
         const lost = resetCombo(run, ball.x, top - 0.06, 'missed shot', settings, sound);
         if (!lost && settings.comboPopups) {
@@ -136,21 +145,23 @@
 
     const offset = clamp((ball.x - pad.x) / Math.max(0.02, pad.w * 0.5), -1, 1);
     const directed = p.concave ? (-offset / (1 + p.concave)) : offset;
-    const angle = directed * 1.16;
+    const angle = directed * 1.12;
 
-    const accel = p.chill ? 0.005 : p.slowball ? Math.max(0.008, 0.018 - p.slowball * 0.003) : 0.018;
-    ball.speed = Math.min(run.maxBallSpeed, ball.speed + accel);
-    ball.vx = Math.sin(angle) * ball.speed;
-    ball.vy = -Math.cos(angle) * ball.speed;
+    const curSpeed = Math.hypot(ball.vx, ball.vy) || ball.speed;
+    ball.vx = Math.sin(angle) * curSpeed;
+    ball.vy = -Math.cos(angle) * curSpeed;
     ball.y = top - ball.r - 0.001;
 
+    run.stats.paddleBounces++;
     ball.hitBrickThisVolley = false;
     ball.hitTopThisVolley = false;
+    ball.bouncedToEmptyLevel = run.aliveCount < run.balls.length;
     ball.bricksSinceBounce = 0;
     ball.wallBouncesSinceHit = 0;
     ball.trail.length = 0;
     ball.pierceLeft = (p.pierce || 0) * 2 + (p.refill || 0);
     ball.colorPierceLeft = (p.piercecolor || 0) * 3;
+    ball.oppPierceLeft = (p.opportunity || 0) * 2;
     ball.homingLeft = (p.brickmagnet || 0) * 3;
     ball.softBrushLeft = p.softbrush || 0;
     ball.sapperLeft = p.sapper || 0;
@@ -158,7 +169,7 @@
     pad.hitBounce = 1;
     sound?.paddleHit(ball.x);
     triggerHaptic(settings, 8);
-    spawnBurst(run, settings, ball.x, top, ball.color, 5, 0.3);
+    spawnBurst(run, settings, ball.x, top, ball.color, 5, 0.28);
 
     if (p.hitstreak) resetCombo(run, ball.x, top - 0.04, 'paddle hit', settings, sound);
     if (p.trampoline) addCombo(run, p.trampoline, ball.x, top - 0.05, settings, sound);
@@ -179,7 +190,7 @@
     const horizontal = Math.abs(dx) > Math.abs(dy);
     const hitSide = horizontal ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'top' : 'bottom');
 
-    const abovePaddle = Math.abs(cx - run.paddle.x) <= run.paddle.w * 0.55;
+    const abovePaddle = isBrickAbovePaddle(run, br);
     /* Soft touch Lv 2+: ball passes straight through bricks outside paddle column */
     if (p.softtouch >= 2 && !abovePaddle) return;
 
@@ -188,7 +199,7 @@
     if (p.opportunity && abovePaddle) dmg += p.opportunity;
     if (p.piercetop && hitSide === 'top') {
       dmg += p.piercetop;
-      ball.speed = Math.min(run.maxBallSpeed, ball.speed + 0.035);
+      ball.speed = Math.min(run.maxBallSpeed, ball.speed + 0.03);
     }
     if (p.hardhat && hitSide === 'top' && !br.isBomb) {
       dmg /= Math.pow(2, p.hardhat);
@@ -201,7 +212,8 @@
     } else if (ball.colorPierceLeft > 0 && ball.color === br.color && !br.isBomb) {
       ball.colorPierceLeft--;
       shouldPierce = true;
-    } else if (p.opportunity && abovePaddle && br.hp <= dmg) {
+    } else if (p.opportunity && abovePaddle && (ball.oppPierceLeft || 0) > 0 && br.hp <= dmg) {
+      ball.oppPierceLeft--;
       shouldPierce = true;
     }
 
@@ -209,7 +221,6 @@
     if (ball.homingLeft > 0) ball.homingLeft--;
 
     damageBrick(run, br, dmg, ball, hitSide, false, settings, sound);
-    ball.wallBouncesSinceHit = 0;
 
     if (!shouldPierce) {
       if (p.roundbricks) {
@@ -228,5 +239,11 @@
     }
   }
 
-  Object.assign(BZ, { normalizeBallSpeed, resolveWallCollisions, resolvePaddleCollision, resolveBrickCollisions });
+  Object.assign(BZ, {
+    isPaddleImmaterial,
+    normalizeBallSpeed,
+    resolveWallCollisions,
+    resolvePaddleCollision,
+    resolveBrickCollisions
+  });
 })();

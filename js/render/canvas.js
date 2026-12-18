@@ -50,10 +50,15 @@
         this.canvas.height = backingH;
       }
 
-      /* Leave headroom for floating top pills and open thumb space below paddle in portrait */
+      /* Leave headroom for floating top pills and B71-style breathing room below the paddle */
       const topReserve = Math.round(56 * this.dpr);
       const isPortrait = this.cssHeight > this.cssWidth * 1.15;
-      const bottomThumb = isPortrait ? Math.round(Math.min(130, this.cssHeight * 0.14) * this.dpr) : Math.round(Math.max(8, this.cssHeight * 0.015) * this.dpr);
+      const wantBottomSpace = settings.extraBottomSpace !== false;
+      const bottomThumb = wantBottomSpace
+        ? (isPortrait
+          ? Math.round(Math.min(160, Math.max(72, this.cssHeight * 0.16)) * this.dpr)
+          : Math.round(Math.min(120, Math.max(48, this.cssHeight * 0.12)) * this.dpr))
+        : Math.round(Math.max(10, this.cssHeight * 0.015) * this.dpr);
       const padX = Math.round(Math.max(6, this.cssWidth * 0.015) * this.dpr);
       const availW = Math.max(80, backingW - padX * 2);
       const availH = Math.max(80, backingH - topReserve - bottomThumb);

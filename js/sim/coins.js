@@ -6,6 +6,7 @@
     RAINBOW_HEXES,
     ARENA_H,
     getBrickAtCell,
+    isPaddleImmaterial,
     addCombo,
     resetCombo,
     spawnBurst,
@@ -24,10 +25,12 @@
     const cx = brick.x + brick.w * 0.5;
     const cy = p.trickledown ? 0.018 : brick.y + brick.h * 0.5;
 
-    const isRainbow = p.rainbow > 0 && Math.random() < Math.min(0.95, 0.35 * p.rainbow);
-    const valueBoost = isRainbow ? 1 + 0.25 * p.rainbow : 1;
+    const rainbowChance = p.rainbow > 0 ? p.rainbow / (1 + p.rainbow) : 0;
+    const isRainbow = rainbowChance > 0 && Math.random() < rainbowChance;
+    const valueBoost = isRainbow ? 1 + 0.1 * p.rainbow : 1;
     const finalTotal = Math.max(1, Math.round(totalValue * valueBoost));
     run.levelSpawnedCoins += finalTotal;
+    run.stats.totalCoinsSpawned += finalTotal;
 
     const available = Math.max(1, maxVisible - run.coins.length);
     const budget = Math.max(6, Math.min(48, Math.floor(available * 0.5)));
@@ -45,16 +48,16 @@
         vx = (Math.random() - 0.5) * 0.24;
         vy = 0.08 + Math.random() * 0.14;
       } else if (ball) {
-        vx = ball.vx * (0.28 + Math.random() * 0.45) + (Math.random() - 0.5) * 0.24;
-        vy = ball.vy * (0.32 + Math.random() * 0.55) - 0.12 - Math.random() * 0.12;
+        vx = ball.vx * (0.35 + Math.random() * 0.55) + (Math.random() - 0.5) * 0.2;
+        vy = ball.vy * (0.35 + Math.random() * 0.55) - 0.08 - Math.random() * 0.1;
       } else {
         const a = Math.random() * Math.PI * 2;
-        const sp = 0.2 + Math.random() * 0.34;
+        const sp = 0.18 + Math.random() * 0.3;
         vx = Math.cos(a) * sp;
-        vy = Math.sin(a) * sp - 0.12;
+        vy = Math.sin(a) * sp - 0.1;
       }
 
-      const weight = (0.8 + Math.random() * 0.28 + Math.min(0.6, val * 0.008)) * (5 / (5 + (p.spacecoins || 0)));
+      const weight = (0.8 + Math.random() * 0.25 + Math.min(0.6, val * 0.008)) * (5 / (5 + (p.spacecoins || 0)));
       const color = isRainbow
         ? RAINBOW_HEXES[Math.floor((run.levelTimeMs * 0.004 + i) % RAINBOW_HEXES.length)]
         : (p.metamorphosis || p.stickycoins || settings.colorfulCoins ? brick.color : '#ffd43b');
@@ -82,32 +85,35 @@
     const p = run.perks;
     let gain = coin.value;
 
-    if (p.midas && Math.random() < Math.min(0.65, 0.18 * p.midas)) {
-      const bonus = Math.max(1, Math.round(gain * 0.6));
+    /* Balanced Coin Split: 12% per level for +25% (+35% at Lv2+) bonus value, no combo exploit */
+    if (p.midas && Math.random() < Math.min(0.45, 0.12 * p.midas)) {
+      const bonusRate = p.midas >= 2 ? 0.35 : 0.25;
+      const bonus = Math.max(1, Math.round(gain * bonusRate));
       gain += bonus;
       run.levelSpawnedCoins += bonus;
-      spawnBurst(run, settings, coin.x, coin.y, '#ffd43b', 4, 0.34);
-      if (p.midas >= 2) addCombo(run, 1, coin.x, coin.y - 0.04, settings, sound);
+      run.stats.totalCoinsSpawned += bonus;
+      spawnBurst(run, settings, coin.x, coin.y, '#ffd43b', 4, 0.3);
     }
 
     run.score += gain;
     run.levelCaughtCoins += gain;
+    run.stats.totalCoinsCaught += gain;
     run.lastScoreMs = run.levelTimeMs;
     run.paddle.catchFlash = 1;
     spawnCoinCatchFx(run, settings, coin.x, coin.y, coin.color);
     sound?.coinCatch(run.combo, coin.x);
 
-    if (p.asceticism) addCombo(run, -p.asceticism, coin.x, coin.y, settings, sound);
+    if (p.asceticism) addCombo(run, -p.asceticism * coin.value, coin.x, coin.y, settings, sound);
   }
 
   function stepCoins(run, dt, settings, sound) {
     const p = run.perks;
     const pad = run.paddle;
-    const passiveBlocked = p.passiveincome > 0 && Math.abs(pad.vx) > 0.36;
+    const passiveBlocked = p.passiveincome > 0 && isPaddleImmaterial(run);
     const baseGrav = p.spacecoins ? 0 : 1.18;
     const bounceDamp = p.spacecoins ? 0.96 : 0.72;
     const airDrag = p.spacecoins ? 1 : Math.max(0.25, 1 - (0.14 + (p.viscosity || 0) * 1.9) * dt);
-    const windForce = p.wind ? (pad.x - 0.5) * 1.35 * p.wind : 0;
+    const windForce = p.wind ? (pad.x - 0.5) * 1.25 * p.wind : 0;
 
     for (let i = run.coins.length - 1; i >= 0; i--) {
       const c = run.coins[i];
@@ -121,7 +127,6 @@
       const prevY = c.y;
       let grav = baseGrav * c.weight;
       if (p.helium && c.y < ARENA_H - 0.04 && Math.abs(c.x - pad.x) >= pad.w * 0.5 + c.r) {
-        /* Helium: Lv 1 slows fall, Lv 2 floats up gently, Lv 3+ rises quickly */
         const lift = p.helium === 1 ? 0.65 : p.helium === 2 ? 1.24 : 1.55 + (p.helium - 3) * 0.3;
         grav -= baseGrav * lift * c.weight;
       }
@@ -135,7 +140,7 @@
         const range = 0.28 + p.coinmagnet * 0.14;
         if (d2 > 0.0001 && d2 < range * range) {
           const d = Math.sqrt(d2);
-          const pull = (1 - d / range) * (2.5 + p.coinmagnet * 1.4);
+          const pull = (1 - d / range) * (2.3 + p.coinmagnet * 1.3);
           c.vx += (dx / d) * pull * dt;
           c.vy += (dy / d) * pull * dt;
           c.sa -= (dx / d) * 4 * dt;
@@ -149,8 +154,8 @@
           const dy = nb.y - c.y;
           const d = Math.hypot(dx, dy);
           if (d > 0.025 && d < 0.42) {
-            c.vx += (dx / d) * 1.65 * p.ballcoins * dt;
-            c.vy += (dy / d) * 1.65 * p.ballcoins * dt;
+            c.vx += (dx / d) * 1.5 * p.ballcoins * dt;
+            c.vy += (dy / d) * 1.5 * p.ballcoins * dt;
           }
         }
       }
@@ -176,8 +181,8 @@
       }
 
       const impactSpeed = Math.abs(c.vx) + Math.abs(c.vy);
-      c.vx = Math.max(-2.6, Math.min(2.6, c.vx * airDrag));
-      c.vy = Math.max(-2.6, Math.min(2.6, c.vy * airDrag));
+      c.vx = Math.max(-2.4, Math.min(2.4, c.vx * airDrag));
+      c.vy = Math.max(-2.4, Math.min(2.4, c.vy * airDrag));
       c.x += c.vx * dt;
       c.y += c.vy * dt;
       c.a += c.sa * dt;
@@ -200,7 +205,7 @@
 
       c.collidedLast = Boolean(hitBrick || hitWall);
 
-      const catchHalf = pad.w * 0.5 + c.r + 0.022;
+      const catchHalf = pad.w * 0.5 + c.r + 0.02;
       if (!passiveBlocked && Math.abs(c.x - pad.x) <= catchHalf && c.y + c.r >= pad.y - pad.h * 0.7 && c.y - c.r <= pad.y + pad.h * 0.9) {
         collectCoin(run, c, settings, sound);
         run.coins.splice(i, 1);
@@ -209,7 +214,7 @@
 
       if (c.x < -0.14 || c.x > 1.14 || c.y < -0.14) {
         run.coins.splice(i, 1);
-        if (p.compound) resetCombo(run, Math.max(0.05, Math.min(0.95, c.x)), 0.1, 'lost coin', settings, sound);
+        if (p.compound && run.aliveCount > 0) resetCombo(run, Math.max(0.05, Math.min(0.95, c.x)), 0.1, 'lost coin', settings, sound);
         continue;
       }
 
@@ -223,7 +228,7 @@
           spawnCoinSplash(run, settings, c.x, ARENA_H - 0.006, c.vx, c.vy, c.color);
           sound?.coinDrop(c.x);
           run.coins.splice(i, 1);
-          if (p.compound) resetCombo(run, c.x, ARENA_H - 0.04, 'missed coin', settings, sound);
+          if (p.compound && run.aliveCount > 0) resetCombo(run, c.x, ARENA_H - 0.04, 'missed coin', settings, sound);
           if (p.fountaintoss && run.combo < p.fountaintoss * 30 && Math.random() < p.fountaintoss / Math.max(1, run.combo)) {
             addCombo(run, 1, c.x, ARENA_H - 0.06, settings, sound);
           }

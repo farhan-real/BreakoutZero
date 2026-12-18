@@ -1,4 +1,4 @@
-/* Main simulation tick with adaptive substepping in isotropic arena space */
+/* Main simulation tick with adaptive substepping and Breakout 71 ball speed relaxation */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -6,9 +6,9 @@
     SIM_LIMITS,
     clamp,
     ARENA_H,
+    computeTargetBallSpeed,
     stepEffectPools,
     stepCoins,
-    collectCoin,
     stepSpecials,
     addCombo,
     resetCombo,
@@ -29,30 +29,30 @@
     const pad = run.paddle;
 
     if (p.wind) {
-      ball.vx += (pad.x - 0.5) * 0.75 * p.wind * dt;
+      ball.vx += (pad.x - 0.5) * 0.65 * p.wind * dt;
       normalizeBallSpeed(ball, ball.speed);
     }
 
     if (p.telekinesis && ball.vy < 0) {
-      const pull = (pad.x - ball.x) * (1.35 + p.telekinesis * 0.75);
+      const pull = (pad.x - ball.x) * (1.2 + p.telekinesis * 0.65);
       ball.vx += pull * dt;
       normalizeBallSpeed(ball, ball.speed);
     }
 
     if (p.yoyo && ball.vy > 0) {
-      const pull = (pad.x - ball.x) * (1.45 + p.yoyo * 0.85);
+      const pull = (pad.x - ball.x) * (1.25 + p.yoyo * 0.7);
       ball.vx += pull * dt;
       normalizeBallSpeed(ball, ball.speed);
     }
 
     if (p.steering && Math.abs(pad.vx) > 0.01) {
-      ball.vx += pad.vx * (0.32 * p.steering) * dt;
+      ball.vx += pad.vx * (0.28 * p.steering) * dt;
       normalizeBallSpeed(ball, ball.speed);
     }
 
     if (p.softlanding && ball.vy > 0 && ball.y > ARENA_H * 0.72) {
       const damp = 1 - (0.35 * p.softlanding) * dt;
-      ball.vy *= clamp(damp, 0.7, 1);
+      ball.vy *= clamp(damp, 0.72, 1);
     }
 
     if (p.brickmagnet && ball.homingLeft > 0) {
@@ -68,7 +68,7 @@
         const tx = best.x + best.w * 0.5 - ball.x;
         const ty = best.y + best.h * 0.5 - ball.y;
         const len = Math.hypot(tx, ty) || 1;
-        const k = (1.25 + p.brickmagnet * 0.6) * dt;
+        const k = (1.1 + p.brickmagnet * 0.5) * dt;
         ball.vx += (tx / len) * k;
         ball.vy += (ty / len) * k;
         normalizeBallSpeed(ball, ball.speed);
@@ -89,7 +89,7 @@
     const clampedTarget = clamp(desired, minX, maxX);
 
     const prevX = pad.x;
-    const smooth = clamp((settings.paddleSmoothness ?? 20) / 100, 0, 0.92);
+    const smooth = clamp((settings.paddleSmoothness ?? 0) / 100, 0, 0.92);
     if (smooth <= 0.05) {
       pad.x = clampedTarget;
     } else {
@@ -97,6 +97,9 @@
       pad.x += (clampedTarget - pad.x) * clamp(rate, 0.18, 1);
     }
     pad.vx = (pad.x - prevX) / Math.max(0.001, rawDt);
+    if (Math.abs(pad.x - prevX) > 0.0015 && run.launched) {
+      run.lastPaddleMoveMs = run.levelTimeMs;
+    }
 
     let simDt = rawDt;
     if (p.superhot && run.launched) {
@@ -127,8 +130,14 @@
     run.levelTimeMs += simDt * 1000;
     run.totalTimeMs += simDt * 1000;
 
+    /* Smooth B71-style speed convergence toward level+time target */
+    const targetSpeed = computeTargetBallSpeed(run);
+    run.maxBallSpeed = Math.min(1.42, targetSpeed + 0.35);
+
     for (let bi = run.balls.length - 1; bi >= 0; bi--) {
       const ball = run.balls[bi];
+      ball.speed += (targetSpeed - ball.speed) * Math.min(1, simDt * 1.4);
+      normalizeBallSpeed(ball, ball.speed);
       applyBallFieldForces(run, ball, simDt);
 
       const dist = Math.hypot(ball.vx, ball.vy) * simDt;
@@ -162,15 +171,15 @@
           ball.vy = -Math.abs(ball.vy || ball.speed);
           normalizeBallSpeed(ball, ball.speed);
           sound?.lifeSave(ball.x);
-          addShake(run, settings, 0.012);
-          triggerHaptic(settings, 20);
-          spawnShockwave(run, ball.x, ball.y, 0.22, '#7de3ad', 0.36);
-          if (p.sacrifice) addCombo(run, 20 * p.sacrifice, ball.x, ARENA_H - 0.1, settings, sound);
+          addShake(run, settings, 0.01);
+          triggerHaptic(settings, 18);
+          spawnShockwave(run, ball.x, ball.y, 0.2, '#7de3ad', 0.32);
+          if (p.sacrifice) addCombo(run, 25 * p.sacrifice, ball.x, ARENA_H - 0.1, settings, sound);
         } else {
           run.balls.splice(bi, 1);
           run.stats.ballsLost++;
           spawnBurst(run, settings, clamp(ball.x, 0.04, 0.96), clamp(ball.y, 0.04, ARENA_H - 0.02), '#ff8a96', 10, 0.4);
-          if (p.sacrifice && run.balls.length > 0) addCombo(run, 20 * p.sacrifice, pad.x, ARENA_H - 0.1, settings, sound);
+          if (p.sacrifice && run.balls.length > 0) addCombo(run, 25 * p.sacrifice, pad.x, ARENA_H - 0.1, settings, sound);
           if (p.happyfamily && run.balls.length > 0) resetCombo(run, pad.x, ARENA_H - 0.1, 'ball lost', settings, sound);
         }
       }
@@ -181,29 +190,26 @@
     stepSpecials(run, simDt, settings, sound);
     stepEffectPools(run.pools, rawDt);
 
-    if (run.balls.length === 0 && run.status === 'playing') {
-      run.status = 'lost';
-      run.gameOverReason = 'You dropped the ball.';
+    /* Exact B71 winAt: 5s natural countdown to catch remaining coins (no fake auto-vacuum!) */
+    const bricksCleared = run.aliveCount <= 0 && run.respawnQueue.length === 0;
+    if (!bricksCleared) {
+      run.winCountdownSec = 0;
+    } else if (run.winCountdownSec <= 0) {
+      run.winCountdownSec = 5.0;
+    } else {
+      run.winCountdownSec = Math.max(0, run.winCountdownSec - simDt);
+    }
+
+    if (bricksCleared && (run.coins.length === 0 || run.winCountdownSec <= 0 || run.balls.length === 0)) {
+      run.coins.length = 0;
+      run.winCountdownSec = 0;
+      run.status = 'levelclear';
       return;
     }
 
-    if (run.aliveCount <= 0 && run.status === 'playing') {
-      run.clearGraceSec += rawDt;
-      if (run.clearGraceSec >= 0.22) {
-        for (let i = 0; i < run.coins.length; i++) {
-          const c = run.coins[i];
-          c.stuckBrickId = -1;
-          c.vx += (pad.x - c.x) * 14 * rawDt;
-          c.vy += (pad.y - c.y) * 14 * rawDt;
-        }
-      }
-      if (run.coins.length === 0 || run.clearGraceSec >= 1.05) {
-        while (run.coins.length > 0) {
-          const c = run.coins.pop();
-          collectCoin(run, c, settings, sound);
-        }
-        run.status = 'levelclear';
-      }
+    if (run.balls.length === 0 && run.status === 'playing') {
+      run.status = 'lost';
+      run.gameOverReason = 'You dropped the ball.';
     }
   }
 
@@ -212,14 +218,17 @@
     run.launched = true;
     run.countdownSec = 0;
     const p = run.perks;
-    const spreadStep = p.concave ? 0.14 : 0.24;
+    const preferRight = p.leftlava || p.righthanded;
+    const preferLeft = p.rightlava || p.lefthanded;
+    const baseDir = p.concave ? 0 : preferRight ? 0.72 : preferLeft ? -0.72 : (Math.random() > 0.5 ? 0.65 : -0.65);
+
     for (let i = 0; i < run.balls.length; i++) {
       const b = run.balls[i];
-      const angle = run.balls.length === 1
-        ? (p.concave ? (Math.random() - 0.5) * 0.14 : (Math.random() - 0.5) * 0.48)
-        : ((i / (run.balls.length - 1)) - 0.5) * spreadStep * (run.balls.length - 1);
+      const spread = run.balls.length > 1 ? ((i / (run.balls.length - 1)) - 0.5) * 0.35 : 0;
+      const angle = p.concave ? spread * 0.4 : clamp(baseDir + spread, -0.95, 0.95);
       b.vx = Math.sin(angle) * b.speed;
       b.vy = -Math.cos(angle) * b.speed;
+      b.bouncedToEmptyLevel = run.aliveCount < run.balls.length;
     }
   }
 

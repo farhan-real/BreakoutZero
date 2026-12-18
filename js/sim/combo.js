@@ -1,32 +1,52 @@
-/* Combo scaling, multiplier stacking, soft reset, and Double or Nothing */
+/* Breakout 71-accurate combo multiplier, stochastic rounding, and soft reset */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { formatScore, spawnPopup } = BZ;
+  const { clamp, formatScore, spawnPopup, spawnShockwave, addShake, triggerHaptic } = BZ;
 
   function getMinCombo(perks) {
-    return 1 + (perks.foundations || 0) * 3;
+    const lvl = perks?.foundations || 0;
+    let base = 1;
+    for (let i = 0; i < lvl; i++) base += 3 + i;
+    return base;
   }
 
-  function getComboMultiplier(perks) {
-    let mult = 1;
-    if (perks.smallpaddle) mult *= 1 + 0.4 * perks.smallpaddle;
-    if (perks.sturdybricks) mult *= 1 + 0.5 * perks.sturdybricks;
-    if (perks.transparency) mult *= 1 + 0.4 * perks.transparency;
-    if (perks.hardhat) mult *= 1 + 0.35 * perks.hardhat;
-    if (perks.doubleornothing) mult *= 2;
-    return mult;
+  function getSoftFactor(level) {
+    if (!level || level <= 0) return 0;
+    return clamp(1 - 1.5 / (1 + level), 0, 1);
+  }
+
+  function getComboMultiplier(run) {
+    const perks = run?.perks || run || {};
+    let mult = 1
+      + (perks.sturdybricks || 0) * 0.5
+      + (perks.smallpaddle || 0) * 0.5
+      + (perks.transparency || 0) * 0.5;
+
+    if (perks.minefield && Array.isArray(run?.bricks)) {
+      let bombs = 0;
+      for (let i = 0; i < run.bricks.length; i++) {
+        if (run.bricks[i].alive && run.bricks[i].isBomb) bombs++;
+      }
+      mult += bombs * 0.1 * perks.minefield;
+    }
+
+    return mult * (1 + (perks.doubleornothing || 0));
   }
 
   function addCombo(run, rawDelta, x, y, settings, sound) {
-    if (rawDelta === 0) return;
+    if (!rawDelta) return;
     const perks = run.perks;
     const minC = getMinCombo(perks);
 
     if (rawDelta > 0) {
-      const scaled = Math.max(1, Math.round(rawDelta * getComboMultiplier(perks)));
+      const exact = rawDelta * getComboMultiplier(run);
+      const fl = Math.floor(exact);
+      const scaled = fl + (exact - fl > Math.random() ? 1 : 0);
+      if (scaled <= 0) return;
       run.combo += scaled;
       if (run.combo > run.stats.maxCombo) run.stats.maxCombo = run.combo;
+      if (run.combo > (run.levelMaxCombo || 1)) run.levelMaxCombo = run.combo;
       run.stats.comboSamples++;
       run.stats.comboSum += run.combo;
       if (settings.comboPopups && x !== undefined) {
@@ -48,44 +68,48 @@
   function resetCombo(run, x, y, reason, settings, sound) {
     const perks = run.perks;
     const minC = getMinCombo(perks);
-    if (run.combo <= minC) return 0;
+    const prev = run.combo;
+    run.combo = minC;
+
+    /* Exact B71 rule: never punish combo reset once all bricks are cleared */
+    if (run.aliveCount <= 0 || prev <= minC) return 0;
 
     if (perks.doubleornothing && run.mode === 'normal') {
-      const lost = run.combo - minC;
-      run.combo = minC;
-      run.gameOverReason = `Combo reset (${reason}) triggered Double or Nothing.`;
-      run.status = 'lost';
-      sound?.comboReset(lost, x ?? 0.5);
-      return lost;
+      if (run.lives > 0) {
+        run.lives--;
+        sound?.lifeSave(x ?? 0.5);
+        addShake(run, settings, 0.01);
+        triggerHaptic(settings, 18);
+        spawnShockwave(run, x ?? 0.5, y ?? 0.5, 0.2, '#7de3ad', 0.3);
+        if (perks.sacrifice) addCombo(run, 25 * perks.sacrifice, x ?? 0.5, y ?? 0.5, settings, sound);
+      } else {
+        const lost = prev - minC;
+        run.gameOverReason = `Combo reset (${reason}) triggered Double or Nothing.`;
+        run.status = 'lost';
+        sound?.comboReset(lost, x ?? 0.5);
+        return lost;
+      }
     }
 
-    const prev = run.combo;
-    const keepRatio = Math.min(0.85, (perks.softreset || 0) * 0.25);
-    const nextCombo = Math.max(minC, Math.floor(minC + (run.combo - minC) * keepRatio));
+    const keepRatio = getSoftFactor(perks.softreset || 0);
+    const nextCombo = Math.max(minC, minC + Math.floor((prev - minC) * keepRatio));
     const lost = Math.max(0, prev - nextCombo);
     run.combo = nextCombo;
-    sound?.comboReset(lost, x ?? 0.5);
 
-    if (settings.comboPopups && lost > 0) {
-      const label = keepRatio > 0 ? `Soft x${formatScore(nextCombo, settings.shortNumbers)}` : 'Combo reset';
-      spawnPopup(run, x ?? 0.5, y ?? 0.5, label, '#ef3340', true, 0.055);
+    if (lost > 0) {
+      sound?.comboReset(lost, x ?? 0.5);
+      if (settings.comboPopups && x !== undefined) {
+        const label = keepRatio > 0 ? `Soft x${formatScore(nextCombo, settings.shortNumbers)}` : 'Combo reset';
+        spawnPopup(run, x ?? 0.5, y ?? 0.5, label, '#ef3340', true, 0.055);
+      }
     }
     return lost;
   }
 
-  function getCoinMultiplier(run) {
-    const perks = run.perks;
-    let mult = 1;
-    if (perks.transparency) mult *= 1 + 0.35 * perks.transparency;
-    if (perks.minefield) {
-      let bombs = 0;
-      for (let i = 0; i < run.bricks.length; i++) {
-        if (run.bricks[i].alive && run.bricks[i].isBomb) bombs++;
-      }
-      mult *= 1 + bombs * 0.18 * perks.minefield;
-    }
-    return mult;
+  function getCoinMultiplier() {
+    /* In Breakout 71, coins spawned per brick equal the active combo directly */
+    return 1;
   }
 
-  Object.assign(BZ, { getMinCombo, getComboMultiplier, addCombo, resetCombo, getCoinMultiplier });
+  Object.assign(BZ, { getMinCombo, getSoftFactor, getComboMultiplier, addCombo, resetCombo, getCoinMultiplier });
 })();

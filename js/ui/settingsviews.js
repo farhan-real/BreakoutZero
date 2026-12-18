@@ -119,6 +119,7 @@
           { v: 'relative', l: 'Relative Swipe' }
         ], s.touchMode || 'direct')}
         ${switchHtml('touchHoldPause', 'Pause when finger lifts', 'Pause the ball when you lift your finger off the screen.', Boolean(s.touchHoldPause))}
+        ${switchHtml('extraBottomSpace', 'Extra bottom space', 'Leave extra breathing room below the paddle like Breakout 71.', s.extraBottomSpace !== false)}
         ${sliderHtml('paddleSmoothness', 'Paddle smoothing', s.paddleSmoothness, 0, 80, 5, '%')}
         ${sliderHtml('mouseSensitivity', 'Pointer lock speed', s.mouseSensitivity, 40, 200, 10, '%')}
         ${switchHtml('pointerLock', 'Mouse pointer lock', 'Lock the cursor while playing on desktop.', s.pointerLock)}

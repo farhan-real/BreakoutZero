@@ -4,6 +4,7 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     BASE_LEVELS,
+    ALL_UPGRADES,
     createEmptyPerks,
     STARTER_UPGRADES,
     ARENA_H,
@@ -11,13 +12,25 @@
     instantiateBricks,
     createEffectPools,
     clearEffectPools,
-    getMinCombo
+    getMinCombo,
+    getSoftFactor
   } = BZ;
 
   function getTotalLevels(run) {
     if (run.mode !== 'normal') return 1;
     if (run.perks.chill) return Infinity;
     return BASE_LEVELS + (run.perks.morelevels || 0);
+  }
+
+  /* Breakout 71 exact speed formula normalized to arena-widths per second */
+  function computeTargetBallSpeed(run) {
+    const p = run.perks;
+    const chillScale = 1 + 10 * (p.chill || 0);
+    const levelRamp = (run.levelIndex * 0.038) / chillScale;
+    const timeRamp = ((run.levelTimeMs / 30000) * 0.115) / (1 + 4 * (p.chill || 0));
+    const slowReduction = (p.slowball || 0) * 0.13;
+    const base = 0.71 + levelRamp + timeRamp - slowReduction;
+    return Math.max(0.36, Math.min(1.32, base));
   }
 
   function createRun(options) {
@@ -38,9 +51,15 @@
       Object.assign(perks, presetPerks);
     } else if (mode === 'normal') {
       const excludedSet = new Set(excludedUpgrades);
-      if (starterPerk && starterPerk !== 'random' && perks[starterPerk] !== undefined) {
+      if (starterPerk && starterPerk !== 'random' && starterPerk !== 'random_any' && perks[starterPerk] !== undefined) {
         perks[starterPerk] = 1;
         chosenStarter = starterPerk;
+      } else if (starterPerk === 'random_any') {
+        const eligible = ALL_UPGRADES.filter((u) => !excludedSet.has(u.id));
+        const pool = eligible.length ? eligible : ALL_UPGRADES;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        perks[pick.id] = 1;
+        chosenStarter = pick.id;
       } else {
         const eligible = STARTER_UPGRADES.filter((u) => !excludedSet.has(u.id));
         const pool = eligible.length ? eligible : STARTER_UPGRADES;
@@ -64,23 +83,28 @@
       queue,
       levelIndex: 0,
       score: 0,
+      levelStartScore: 0,
       combo: getMinCombo(perks),
+      levelMaxCombo: getMinCombo(perks),
       rerolls: 1,
       lives: perks.extralife || 0,
       status: 'playing',
       gameOverReason: '',
       launched: false,
       countdownSec: 0,
-      clearGraceSec: 0,
+      winCountdownSec: 0,
       levelTimeMs: 0,
       totalTimeMs: 0,
       lastScoreMs: -999,
+      lastPaddleMoveMs: -9999,
       levelSpawnedCoins: 0,
       levelCaughtCoins: 0,
       levelMisses: 0,
       shake: 0,
       novaCounter: 0,
+      lightningCounter: 0,
       laserCharge: 0,
+      laserCooldownSec: 0,
       orbitAngle: 0,
       hotDecayAccum: 0,
       zenTimer: 0,
@@ -106,7 +130,13 @@
         comboSamples: 0,
         upgradesPicked: 0,
         goldMedals: 0,
-        silverMedals: 0
+        silverMedals: 0,
+        paddleBounces: 0,
+        wallBounces: 0,
+        totalMisses: 0,
+        totalCoinsSpawned: 0,
+        totalCoinsCaught: 0,
+        levelHistory: []
       }
     };
 
@@ -136,26 +166,32 @@
     run.status = 'playing';
     run.launched = false;
     run.countdownSec = delayedStart ? 3 : 0;
-    run.clearGraceSec = 0;
+    run.winCountdownSec = 0;
     run.levelTimeMs = 0;
+    run.lastPaddleMoveMs = -9999;
+    run.levelStartScore = run.score;
     run.levelSpawnedCoins = 0;
     run.levelCaughtCoins = 0;
     run.levelMisses = 0;
     run.hotDecayAccum = 0;
     run.zenTimer = 0;
     run.addictionTimer = 0;
+    run.laserCooldownSec = 0;
     run.lives = p.extralife || 0;
 
     const minC = getMinCombo(p);
-    const carry = index > 0 && p.shunt ? Math.floor(run.combo * Math.min(0.9, p.shunt * 0.3)) : 0;
-    const hot = (p.hotstart || 0) * 25;
-    run.combo = Math.max(minC, carry) + hot;
+    const carry = index > 0 && p.shunt
+      ? Math.round(Math.max(0, (run.combo - minC) * getSoftFactor(p.shunt)))
+      : 0;
+    const hot = (p.hotstart || 0) * 30;
+    run.combo = minC + carry + hot;
+    run.levelMaxCombo = run.combo;
     if (run.combo > run.stats.maxCombo) run.stats.maxCombo = run.combo;
 
-    /* Proportional paddle matching Breakout 71 feel (3/12 of zone width base) */
-    const grow = 1 + (p.biggerpaddle || 0) * 0.24;
-    const shrink = Math.pow(0.8, p.smallpaddle || 0);
-    run.paddle.w = Math.max(0.09, Math.min(0.55, 0.25 * grow * shrink));
+    /* Proportional paddle matching Breakout 71 (3/12 base, +/- 1/12 per perk) */
+    const ballR = Math.min(0.044, 0.019 * (1 + (p.biggerball || 0) * 0.25));
+    const slots = Math.min(12, Math.max(1.2, 3 - (p.smallpaddle || 0) + (p.biggerpaddle || 0)));
+    run.paddle.w = Math.max(ballR * 2.5, slots / 12);
     run.paddle.h = 0.032;
     run.paddle.y = ARENA_H - 0.032;
     run.paddle.x = 0.5;
@@ -164,10 +200,8 @@
     run.paddle.hitBounce = 0;
 
     const ballCount = 1 + (p.multiball || 0);
-    const ballR = Math.min(0.044, 0.02 * (1 + (p.biggerball || 0) * 0.22));
-    const slowFactor = Math.pow(0.88, p.slowball || 0);
-    const baseSpeed = (1.14 + index * 0.05) * slowFactor;
-    run.maxBallSpeed = (1.65 + index * 0.05) * slowFactor;
+    const baseSpeed = computeTargetBallSpeed(run);
+    run.maxBallSpeed = Math.min(1.42, baseSpeed + 0.35);
 
     /* Start ball with a color present in the level for color perks */
     let startColor = '#ffffff';
@@ -193,10 +227,12 @@
         discoIdx: i % 8,
         hitBrickThisVolley: true,
         hitTopThisVolley: false,
+        bouncedToEmptyLevel: run.aliveCount < ballCount,
         bricksSinceBounce: 0,
         wallBouncesSinceHit: 0,
         pierceLeft: (p.pierce || 0) * 2 + (p.refill || 0),
         colorPierceLeft: (p.piercecolor || 0) * 3,
+        oppPierceLeft: (p.opportunity || 0) * 2,
         homingLeft: (p.brickmagnet || 0) * 3,
         softBrushLeft: p.softbrush || 0,
         sapperLeft: p.sapper || 0,
@@ -221,5 +257,5 @@
     };
   }
 
-  Object.assign(BZ, { getTotalLevels, createRun, setupLevel, serializeAutosave });
+  Object.assign(BZ, { getTotalLevels, computeTargetBallSpeed, createRun, setupLevel, serializeAutosave });
 })();
