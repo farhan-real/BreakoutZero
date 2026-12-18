@@ -2,6 +2,8 @@
 
 Breakout Zero is a zero-dependency offline Progressive Web App brick breaker inspired by Breakout 71. Break bricks, catch bouncing coins, earn medals, and pick upgrades between levels.
 
+Live App at [breakoutzero.pages.dev](https://breakoutzero.pages.dev/)
+
 ## Features
 
 - **92 Upgrades**: Helper perks, combo rules with reset conditions, combo boosters, pierce and explosive perks, ball physics modifiers, and coin physics upgrades. Any upgrade can be excluded from runs or picked as your starter.
