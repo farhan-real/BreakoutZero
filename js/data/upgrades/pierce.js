@@ -61,8 +61,8 @@
       risk: 'risky',
       icon: 'bomb',
       max: 2,
-      summary: 'First brick hit after a paddle bounce turns into a bomb.',
-      detail: 'Replaces the first brick hit after each paddle bounce with a live bomb brick (first 2 bricks at Lv 2) that detonates on the next hit.'
+      summary: 'First brick broken after a paddle bounce is replaced by a bomb.',
+      detail: 'Breaks the first brick hit after each paddle bounce as normal, then places a live bomb in its spot (first 2 bricks at Lv 2).'
     },
     {
       id: 'ottawa',

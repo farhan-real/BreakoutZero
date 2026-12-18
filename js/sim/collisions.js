@@ -153,6 +153,7 @@
     ball.bricksSinceBounce = 0;
     ball.wallBouncesSinceHit = 0;
     ball.trail.length = 0;
+    if (ball.missTrail) ball.missTrail.length = 0;
     ball.pierceLeft = (p.pierce || 0) * 2 + (p.refill || 0);
     ball.colorPierceLeft = (p.piercecolor || 0) * 3;
     ball.oppPierceLeft = (p.opportunity || 0) * 2;
@@ -185,11 +186,8 @@
     const hitSide = horizontal ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'top' : 'bottom');
 
     const abovePaddle = isBrickAbovePaddle(run, br);
-    /* Soft touch Lv 2+: ball passes straight through bricks outside paddle column */
-    if (p.softtouch >= 2 && !abovePaddle) return;
 
     let dmg = 1;
-    if (p.softtouch === 1 && !abovePaddle) dmg = 0;
     if (p.opportunity && abovePaddle) dmg += p.opportunity;
     if (p.piercetop && hitSide === 'top') {
       dmg += p.piercetop;
@@ -212,6 +210,7 @@
     }
 
     ball.hitBrickThisVolley = true;
+    if (ball.missTrail) ball.missTrail.length = 0;
     if (ball.homingLeft > 0) ball.homingLeft--;
 
     damageBrick(run, br, dmg, ball, hitSide, false, settings, sound);

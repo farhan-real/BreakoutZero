@@ -19,13 +19,13 @@
     spawnCoinsForBrick
   } = BZ;
 
-  function triggerExplosion(run, cx, cy, gx, gy, settings, sound) {
+  function triggerExplosion(run, cx, cy, gx, gy, ball, settings, sound) {
     const p = run.perks;
     const radiusCells = 1 + (p.kaboom || 0) + Math.max(0, (p.implosion || 0) - 1);
     const worldR = (radiusCells + 0.5) * run.cellW;
 
     sound?.explosion(cx);
-    addShake(run, settings, p.kaboom ? 0.013 : 0.0085);
+    addShake(run, settings, p.kaboom ? 0.012 : 0.008);
     triggerHaptic(settings, 18);
 
     if (spawnExplosionFx) {
@@ -33,9 +33,12 @@
     } else if (p.implosion) {
       spawnImplosionBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 18 : 12);
     } else {
-      spawnBurst(run, settings, cx, cy, '#ff8b3d', p.kaboom ? 18 : 12, 0.72);
+      spawnBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 18 : 12, 0.72);
     }
-    if (p.zen) resetCombo(run, cx, cy, 'explosion', settings, sound);
+    if (p.zen) {
+      run.zenTimer = 0;
+      resetCombo(run, cx, cy, 'explosion', settings, sound);
+    }
 
     const forceSign = p.implosion ? -1 : 1;
     const blastForce = (p.kaboom ? 1.35 : 0.95) * forceSign;
@@ -60,10 +63,10 @@
         if (nx < 0 || ny < 0 || nx >= run.gridSize || ny >= run.gridSize) continue;
         const nb = run.grid[ny * run.gridSize + nx];
         if (!nb || !nb.alive) continue;
-        if (nb.isBomb && !p.instantblast) {
-          run.pendingBlasts.push({ brick: nb, delay: 0.09 });
+        if (p.instantblast) {
+          damageBrick(run, nb, 1, ball, 'blast', true, settings, sound);
         } else {
-          damageBrick(run, nb, 99, null, 'blast', true, settings, sound);
+          run.pendingBlasts.push({ brick: nb, dmg: 1, ball, delay: 0.02 + Math.random() * 0.13 });
         }
       }
     }
@@ -85,28 +88,15 @@
       return false;
     }
 
-    /* Sapper turns first N bricks per volley into bombs (Lv 2 plants 2 bombs) */
-    if (ball && p.sapper && (ball.sapperLeft || 0) > 0 && !brick.isBomb && !isExplosion) {
-      ball.sapperLeft--;
-      brick.isBomb = true;
-      brick.color = '#141720';
-      brick.hp = 1;
-      brick.maxHp = 1;
-      brick.hitFlash = 1;
-      spawnBurst(run, settings, cx, cy, '#ff7b29', 7, 0.36);
-      sound?.brickChip(cx);
-      return false;
-    }
-
     if (dmg <= 0) {
       sound?.brickChip(cx);
       return false;
     }
 
     brick.hp -= dmg;
-    brick.hitFlash = 1;
 
     if (brick.hp > 0) {
+      brick.hitFlash = 1;
       sound?.brickChip(cx);
       spawnBurst(run, settings, cx, cy, brick.color, 5, 0.3);
       return false;
@@ -115,9 +105,11 @@
     /* Capture pre-break board state BEFORE marking brick dead */
     const pre = capturePreBreakState(run, brick, ball);
     const wasBomb = brick.isBomb;
+    const origColor = brick.color;
 
     brick.alive = false;
-    run.aliveCount--;
+    brick.hitFlash = 0;
+    if (!wasBomb) run.aliveCount--;
     run.stats.bricksBroken++;
     run.novaCounter++;
     run.lightningCounter = (run.lightningCounter || 0) + 1;
@@ -130,8 +122,8 @@
       applyBrickComboEffects(run, brick, ball, hitSide, isExplosion, pre, settings, sound);
     }
 
-    /* Ottawa treaty disarms 1 adjacent bomb per stack */
-    if (p.ottawa && !wasBomb) {
+    /* Ottawa treaty disarms 1 adjacent bomb per stack into a normal brick */
+    if (p.ottawa && !wasBomb && (!ball || ball.sapperLeft === (p.sapper || 0))) {
       let disarms = p.ottawa;
       for (let dy = -1; dy <= 1 && disarms > 0; dy++) {
         for (let dx = -1; dx <= 1 && disarms > 0; dx++) {
@@ -142,14 +134,27 @@
           const nb = run.grid[ny * run.gridSize + nx];
           if (nb && nb.alive && nb.isBomb) {
             nb.isBomb = false;
-            nb.color = brick.color;
+            nb.color = origColor;
             nb.hp = 1 + (p.sturdybricks || 0);
             nb.maxHp = nb.hp;
+            run.aliveCount++;
+            if (ball) ball.sapperLeft = 0;
             sound?.colorChange(nb.x + nb.w * 0.5);
             disarms--;
           }
         }
       }
+    }
+
+    /* Sapper replaces first N broken bricks per volley with live bombs */
+    if (ball && p.sapper && (ball.sapperLeft || 0) > 0 && !wasBomb && !isExplosion) {
+      ball.sapperLeft--;
+      brick.alive = true;
+      brick.isBomb = true;
+      brick.isSteel = false;
+      brick.color = '#141720';
+      brick.hp = 1;
+      brick.maxHp = 1;
     }
 
     /* Fumes paints bricks above (and in row at Lv 2+) */
@@ -184,10 +189,10 @@
     }
 
     if (wasBomb) {
-      triggerExplosion(run, cx, cy, brick.gx, brick.gy, settings, sound);
+      triggerExplosion(run, cx, cy, brick.gx, brick.gy, ball, settings, sound);
     } else {
       const shardCount = 5 + Math.min(run.combo, 22);
-      spawnBurst(run, settings, cx, cy, brick.color, shardCount, 0.48);
+      spawnBurst(run, settings, cx, cy, origColor, shardCount, 0.48);
       sound?.brickBreak(run.combo, cx);
       addShake(run, settings, 0.002);
     }
@@ -233,15 +238,16 @@
       }
     }
 
-    /* Respawn diminishing probability (25% / 50% / 62.5%) */
-    if (p.respawn && !wasBomb && run.aliveCount > 0 && Math.random() < getSoftFactor(p.respawn)) {
+    /* Respawn diminishing probability (25% / 50% / 62.5%) only on vacant non-bomb slots */
+    if (p.respawn && !wasBomb && !brick.alive && run.aliveCount > 0 && Math.random() < getSoftFactor(p.respawn)) {
       run.respawnQueue.push({ brick, timer: 4.0 });
     }
 
     if (p.cleanup && run.aliveCount > 0 && run.aliveCount <= p.cleanup) {
       for (let i = 0; i < run.bricks.length; i++) {
-        if (run.bricks[i].alive) {
-          damageBrick(run, run.bricks[i], 99, null, 'cleanup', true, settings, sound);
+        const nb = run.bricks[i];
+        if (nb.alive && !nb.isBomb) {
+          damageBrick(run, nb, 99, null, 'cleanup', true, settings, sound);
         }
       }
     }

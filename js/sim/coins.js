@@ -229,7 +229,7 @@
           sound?.coinDrop(c.x);
           run.coins.splice(i, 1);
           if (p.compound && run.aliveCount > 0) resetCombo(run, c.x, ARENA_H - 0.04, 'missed coin', settings, sound);
-          if (p.fountaintoss && run.combo < p.fountaintoss * 30 && Math.random() < p.fountaintoss / Math.max(1, run.combo)) {
+          if (p.fountaintoss && run.combo < p.fountaintoss * 30 && Math.random() < (p.fountaintoss * c.value) / Math.max(1, run.combo)) {
             addCombo(run, 1, c.x, ARENA_H - 0.06, settings, sound);
           }
         }

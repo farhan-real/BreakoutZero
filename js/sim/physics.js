@@ -13,6 +13,7 @@
     resetCombo,
     spawnBurst,
     spawnShockwave,
+    pushParticle,
     addShake,
     triggerHaptic,
     normalizeBallSpeed,
@@ -166,6 +167,25 @@
 
       ball.trail.push({ x: ball.x, y: ball.y });
       if (ball.trail.length > 36) ball.trail.shift();
+
+      /* Live potential-miss trail & Sapper sparks while ball is in flight */
+      const density = (settings?.particleDensity ?? 100) / 100;
+      const potentialMiss = ball.vy > 0 && !ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0;
+      if (potentialMiss && settings?.missedTrail !== false) {
+        const missCol = run.levelMisses < (p.forgiving || 0) ? '#38d9ff' : '#ef3340';
+        if (!ball.missTrail) ball.missTrail = [];
+        ball.missTrail.push({ x: ball.x, y: ball.y, color: missCol });
+        if (ball.missTrail.length > 26) ball.missTrail.shift();
+        if (density > 0 && Math.random() < Math.min(1, simDt * 45 * density)) {
+          pushParticle(run.pools, ball.x, ball.y, -ball.vx * 0.12 + (Math.random() - 0.5) * 0.14, -ball.vy * 0.12 + (Math.random() - 0.5) * 0.14, 0.007, 0.18, missCol, true);
+        }
+      } else if (ball.missTrail && ball.missTrail.length > 0) {
+        ball.missTrail.length = 0;
+      }
+      if ((ball.sapperLeft || 0) > 0 && density > 0 && Math.random() < Math.min(1, simDt * 28 * density)) {
+        const sCol = Math.random() > 0.5 ? '#ffb92a' : '#ef3340';
+        pushParticle(run.pools, ball.x, ball.y, (Math.random() - 0.5) * 0.18, (Math.random() - 0.5) * 0.18, 0.006, 0.14, sCol, true);
+      }
 
       const outBottom = ball.y - ball.r > ARENA_H + 0.02;
       const outVoid = ball.x < -0.14 || ball.x > 1.14 || ball.y < -0.14;

@@ -5,6 +5,7 @@
   const {
     BASE_LEVELS,
     ALL_UPGRADES,
+    UPGRADE_REQUIRES,
     createEmptyPerks,
     STARTER_UPGRADES,
     ARENA_H,
@@ -56,6 +57,11 @@
         const pick = pool[Math.floor(Math.random() * pool.length)];
         perks[pick.id] = 1;
         chosenStarter = pick.id;
+      }
+      if (chosenStarter && UPGRADE_REQUIRES && UPGRADE_REQUIRES[chosenStarter]?.length) {
+        const reqs = UPGRADE_REQUIRES[chosenStarter];
+        const reqId = reqs[Math.floor(Math.random() * reqs.length)];
+        if (perks[reqId] !== undefined && !perks[reqId]) perks[reqId] = 1;
       }
     }
 
@@ -215,7 +221,7 @@
         speed: baseSpeed,
         color: startColor,
         discoIdx: i % 8,
-        hitBrickThisVolley: true,
+        hitBrickThisVolley: false,
         hitTopThisVolley: false,
         bouncedToEmptyLevel: run.aliveCount < ballCount,
         bricksSinceBounce: 0,
@@ -226,7 +232,8 @@
         homingLeft: (p.brickmagnet || 0) * 3,
         softBrushLeft: p.softbrush || 0,
         sapperLeft: p.sapper || 0,
-        trail: []
+        trail: [],
+        missTrail: []
       });
     }
   }

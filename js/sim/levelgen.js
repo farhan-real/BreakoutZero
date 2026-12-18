@@ -59,12 +59,11 @@
           hp: baseHp,
           maxHp: baseHp,
           alive: true,
-          hitFlash: 0,
-          spawnAnim: 0
+          hitFlash: 0
         };
         bricks.push(brick);
         grid[gy * size + gx] = brick;
-        aliveCount++;
+        if (!isBomb) aliveCount++;
       }
     }
 

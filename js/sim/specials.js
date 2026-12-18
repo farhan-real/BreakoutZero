@@ -2,39 +2,46 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { addCombo, resetCombo, damageBrick, triggerExplosion, collectCoin, spawnBurst } = BZ;
+  const { addCombo, resetCombo, damageBrick, collectCoin, spawnBurst, pushParticle } = BZ;
 
   function stepSpecials(run, dt, settings, sound) {
     const p = run.perks;
 
-    /* Pending delayed bomb detonations */
+    /* Pending staggered explosion damage (both bricks and chain bombs) */
     for (let i = run.pendingBlasts.length - 1; i >= 0; i--) {
       const item = run.pendingBlasts[i];
       item.delay -= dt;
       if (item.delay <= 0) {
         run.pendingBlasts.splice(i, 1);
         if (item.brick.alive) {
-          const b = item.brick;
-          b.alive = false;
-          run.aliveCount--;
-          triggerExplosion(run, b.x + b.w * 0.5, b.y + b.h * 0.5, b.gx, b.gy, settings, sound);
+          damageBrick(run, item.brick, item.dmg || 1, item.ball || null, 'blast', true, settings, sound);
         }
       }
     }
 
-    /* Respawn queue */
+    /* Respawn queue with converging telegraph particles */
+    const density = (settings?.particleDensity ?? 100) / 100;
     for (let i = run.respawnQueue.length - 1; i >= 0; i--) {
       const rq = run.respawnQueue[i];
       rq.timer -= dt;
-      if (rq.timer <= 0) {
+      if (rq.brick.alive) {
         run.respawnQueue.splice(i, 1);
-        if (!rq.brick.alive && run.aliveCount > 0) {
+      } else if (rq.timer <= 0) {
+        run.respawnQueue.splice(i, 1);
+        if (run.aliveCount > 0) {
           rq.brick.alive = true;
           rq.brick.hp = rq.brick.maxHp;
-          rq.brick.spawnAnim = 0;
           run.aliveCount++;
           spawnBurst(run, settings, rq.brick.x + rq.brick.w * 0.5, rq.brick.y + rq.brick.h * 0.5, rq.brick.color, 5, 0.2);
         }
+      } else if (density > 0 && Math.random() < dt * 10 * density) {
+        const sx = Math.random() > 0.5 ? 1 : -1;
+        const sy = Math.random() > 0.5 ? 1 : -1;
+        const cx = rq.brick.x + rq.brick.w * 0.5;
+        const cy = rq.brick.y + rq.brick.h * 0.5;
+        const ox = sx * rq.brick.w * 0.5;
+        const oy = sy * rq.brick.h * 0.5;
+        pushParticle(run.pools, cx + ox, cy + oy, -ox * 2.4, -oy * 2.4, 0.0055, 0.22, rq.brick.color, true);
       }
     }
 

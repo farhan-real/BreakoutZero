@@ -191,6 +191,7 @@
     hasAliveColor,
     getDangerLowRow,
     isBrickAbovePaddle,
+    evalVibrantNeighbors,
     capturePreBreakState,
     applyBrickComboEffects
   });
