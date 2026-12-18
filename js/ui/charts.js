@@ -11,16 +11,16 @@
     const maxScore = Math.max(1, ...levelHistory.map((h) => h.scoreGain || 0));
     const maxCombo = Math.max(2, ...levelHistory.map((h) => h.maxCombo || 1));
 
-    const w = 360;
-    const h = 128;
-    const padL = 8;
-    const padR = 8;
-    const padT = 18;
-    const padB = 22;
+    const w = 520;
+    const h = 144;
+    const padL = 14;
+    const padR = 14;
+    const padT = 22;
+    const padB = 24;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
     const step = plotW / Math.max(1, n);
-    const barW = Math.max(10, Math.min(34, step * 0.56));
+    const barW = Math.max(12, Math.min(34, step * 0.36));
 
     const bars = [];
     const pts = [];
