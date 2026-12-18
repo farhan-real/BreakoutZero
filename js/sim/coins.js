@@ -111,8 +111,8 @@
     const passiveBlocked = p.passiveincome > 0 && isPaddleImmaterial(run);
     const baseGrav = p.spacecoins ? 0 : 1.18;
     const bounceDamp = p.spacecoins ? 0.96 : 0.72;
-    const airDrag = p.spacecoins ? 1 : Math.max(0.25, 1 - (0.14 + (p.viscosity || 0) * 1.9) * dt);
-    const bottomDrag = Math.max(0.08, 1 - (11.5 * dt) / (1 + (p.spacecoins || 0)));
+    const airDrag = p.spacecoins ? 1 : Math.exp(-(0.14 + (p.viscosity || 0) * 1.9) * dt);
+    const bottomDrag = Math.exp(-(4.2 * dt) / (1 + (p.spacecoins || 0)));
     const windForce = p.wind ? (pad.x - 0.5) * 1.25 * p.wind : 0;
     const bottomLimit = run.bottomLimitY || (ARENA_H + 0.28);
 
@@ -187,7 +187,7 @@
       c.vy = Math.max(-2.4, Math.min(2.4, c.vy * drag));
       if (c.y > ARENA_H && p.buoy > 0 && c.floatTime < p.buoy * 0.65) {
         c.floatTime += dt;
-        c.vy -= 5.8 * dt;
+        c.vy -= 3.6 * dt;
       }
       c.x += c.vx * dt;
       c.y += c.vy * dt;
