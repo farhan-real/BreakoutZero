@@ -14,6 +14,7 @@
     getTotalLevels,
     formatScore,
     iconMarkup,
+    medalIconMarkup,
     escapeHtml,
     renderLevelThumb,
     recordUpgradeShown,
@@ -63,12 +64,12 @@
             : 'No bonus';
         return `
           <div class="medalrow ${m.tier}">
-            <span class="medaldot">${iconMarkup('medal', 'sm')}</span>
+            <span class="medaldot">${medalIconMarkup(m.tier)}</span>
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(m.headline)}</span>
               <span class="menuitemdesc">${escapeHtml(gainText)} · ${escapeHtml(m.ruleText)}</span>
             </span>
-            <span class="badge ${m.tier === 'gold' ? 'gold' : m.tier === 'silver' ? 'primary' : ''}">${tierLabel}</span>
+            <span class="badge ${m.tier === 'gold' ? 'gold' : m.tier === 'silver' ? 'silver' : 'none'}">${tierLabel}</span>
           </div>
         `;
       }).join('');

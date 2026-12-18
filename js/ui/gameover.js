@@ -86,7 +86,9 @@
         <div class="btngroup" style="margin-top:6px">
           ${isNewBest ? `<span class="badge gold">${iconMarkup('trophy', 'sm')} New High Score</span>` : ''}
           ${run.mode === 'normal' ? `<span class="badge">Lifetime $${formatScore(prof.totalScore, shortNum)}</span>` : ''}
-          <span class="badge">${run.stats.goldMedals || 0}G · ${run.stats.silverMedals || 0}S Medals</span>
+          ${run.stats.goldMedals ? `<span class="badge gold">${run.stats.goldMedals} Gold</span>` : ''}
+          ${run.stats.silverMedals ? `<span class="badge silver">${run.stats.silverMedals} Silver</span>` : ''}
+          ${!run.stats.goldMedals && !run.stats.silverMedals ? '<span class="badge none">0 Medals</span>' : ''}
         </div>
       </div>
 

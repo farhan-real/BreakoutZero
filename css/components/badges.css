@@ -39,13 +39,25 @@
 }
 
 .badge.gold {
-  background: rgba(255, 212, 77, 0.18);
-  color: var(--md-gold);
+  background: var(--md-gold);
+  color: var(--md-on-gold);
 }
 
 .badge.silver {
-  background: rgba(207, 217, 235, 0.16);
-  color: var(--md-silver);
+  background: var(--md-silver);
+  color: var(--md-on-silver);
+}
+
+.badge.none {
+  background: transparent;
+  border: 1px dashed var(--md-outline);
+  color: var(--md-on-surface-muted);
+}
+
+.medalsvg {
+  inline-size: 28px;
+  block-size: 28px;
+  flex-shrink: 0;
 }
 
 .stackpill {

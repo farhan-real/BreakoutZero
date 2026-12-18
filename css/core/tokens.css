@@ -56,8 +56,10 @@
   --md-error-container: #47131e;
 
   /* Medal and coin tokens */
-  --md-gold: #ffd44d;
-  --md-silver: #cfd9eb;
+  --md-gold: #f5b800;
+  --md-on-gold: #1c1300;
+  --md-silver: #c8def7;
+  --md-on-silver: #0d213d;
   --md-bronze: #e09f70;
 
   /* Expressive shape system */
