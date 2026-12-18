@@ -1,4 +1,4 @@
-/* Run history table and game over debrief styling */
+/* Run history table, game over analytics cards, SVG progression charts, and histograms */
 
 .tablewrap {
   inline-size: 100%;
@@ -11,12 +11,12 @@
 .histtable {
   inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
 }
 
 .histtable th,
 .histtable td {
-  padding: 10px 12px;
+  padding: 8px 10px;
   text-align: start;
   border-block-end: 1px solid var(--md-outline-subtle);
   white-space: nowrap;
@@ -24,13 +24,12 @@
 
 .histtable th {
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--md-on-surface-var);
   background: var(--md-surface-3);
-  cursor: pointer;
 }
 
 .histtable td.num,
@@ -41,6 +40,192 @@
 
 .histtable tbody tr:hover {
   background: var(--md-surface-3);
+}
+
+.statgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.statbox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--shape-sm);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.statboxlbl {
+  font-size: 0.74rem;
+  color: var(--md-on-surface-var);
+}
+
+.statboxval {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+}
+
+.statboxsub {
+  font-size: 0.72rem;
+  color: var(--md-on-surface-muted);
+}
+
+.chartcard,
+.histcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.charthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.charttitle {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.chartlegend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--md-on-surface-var);
+}
+
+.legenditem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legdot {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+}
+
+.legdot.bar {
+  background: var(--md-primary);
+}
+
+.legdot.line {
+  background: var(--md-gold);
+}
+
+.chartsvg {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+}
+
+.chartbar {
+  fill: var(--md-primary);
+  opacity: 0.78;
+}
+
+.chartline {
+  stroke: var(--md-gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chartdot {
+  fill: var(--md-gold);
+}
+
+.chartval {
+  fill: var(--md-on-surface);
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.chartaxis {
+  fill: var(--md-on-surface-var);
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.histgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.histbars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  block-size: 88px;
+  padding-block-start: 6px;
+}
+
+.histcol {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  block-size: 100%;
+}
+
+.histtrack {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.histfill {
+  inline-size: 100%;
+  max-inline-size: 28px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--md-surface-5);
+  transition: block-size var(--dur-fast) var(--ease-standard);
+}
+
+.histcol.active .histfill {
+  background: var(--md-primary);
+}
+
+.histcol.empty .histfill {
+  opacity: 0.25;
+}
+
+.histlbl {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--md-on-surface-var);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+
+.histcol.active .histlbl {
+  color: var(--md-primary);
+  font-weight: 700;
 }
 
 .buildchips {
