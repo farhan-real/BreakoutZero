@@ -43,6 +43,8 @@
       const rowsHtml = filtered.map((u) => {
         const isExcl = excluded.has(u.id);
         const isStarter = starterId === u.id;
+        const st = state.profile.upgradeStats?.[u.id];
+        const pickNote = st?.picked ? ` · Picked ${st.picked}x` : '';
         const notes = getAllMilestones(u.id);
         const milestoneHtml = notes.length
           ? `<span class="menuitemdesc" style="color:var(--md-primary)">${escapeHtml(notes.join(' '))}</span>`
@@ -51,7 +53,7 @@
           <div class="menuitem ${isExcl ? 'excluded' : ''}">
             <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
             <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(u.name)} <span class="cardsub">(Max Lv ${u.max})</span></span>
+              <span class="menuitemtitle">${escapeHtml(u.name)} <span class="cardsub">(Max Lv ${u.max}${pickNote})</span></span>
               <span class="menuitemdesc">${escapeHtml(u.detail)}</span>
               ${milestoneHtml}
             </span>

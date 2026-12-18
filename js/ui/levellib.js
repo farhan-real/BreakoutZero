@@ -41,12 +41,14 @@
       const rowsHtml = filtered.map((l) => {
         const isExcl = excluded.has(l.id);
         const bombTxt = l.stats.bombs ? `, ${l.stats.bombs} bomb${l.stats.bombs === 1 ? '' : 's'}` : '';
+        const st = state.profile.levelStats?.[l.id];
+        const clearTxt = st?.clears ? ` · Cleared ${st.clears}x (best ${Math.ceil(st.bestTimeMs / 1000)}s)` : '';
         return `
           <div class="menuitem ${isExcl ? 'excluded' : ''}">
             <canvas class="levelthumb" data-thumb="${escapeHtml(l.id)}"></canvas>
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(l.name)}</span>
-              <span class="menuitemdesc">${l.size}x${l.size}, ${l.stats.bricks} bricks${bombTxt}</span>
+              <span class="menuitemdesc">${l.size}x${l.size}, ${l.stats.bricks} bricks${bombTxt}${clearTxt}</span>
             </span>
             <span class="rowactions">
               <button type="button" class="btn sm icononly tonal" data-play="${escapeHtml(l.id)}" title="Play level">${iconMarkup('play', 'sm')}</button>

@@ -1,15 +1,37 @@
-/* Single-column Creative Mode for testing any upgrades on any level */
+/* Single-column Creative Mode with persistent saved level and perk build */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { ALL_UPGRADES, createEmptyPerks, getAllLevels, iconMarkup, escapeHtml } = BZ;
+  const {
+    ALL_UPGRADES,
+    createEmptyPerks,
+    getAllLevels,
+    loadSandboxState,
+    saveSandboxState,
+    iconMarkup,
+    escapeHtml
+  } = BZ;
 
   function openSandboxDialog(ctx) {
     const { dialogs, state, sound, actions } = ctx;
     const levels = getAllLevels(state.customLevels);
-    let selectedLevelId = levels[0]?.id || '';
+    const saved = loadSandboxState();
+    let selectedLevelId = levels.some((l) => l.id === saved.levelId) ? saved.levelId : (levels[0]?.id || '');
     let query = '';
     const build = createEmptyPerks();
+    if (saved.perks && typeof saved.perks === 'object') {
+      for (const [k, v] of Object.entries(saved.perks)) {
+        if (build[k] !== undefined && Number(v) > 0) build[k] = Math.min(8, Number(v));
+      }
+    }
+
+    function persist() {
+      const compact = {};
+      for (const [k, v] of Object.entries(build)) {
+        if (v > 0) compact[k] = v;
+      }
+      saveSandboxState({ levelId: selectedLevelId, perks: compact });
+    }
 
     function render(preserveScroll = false) {
       const filtered = ALL_UPGRADES.filter((u) => !query || u.name.toLowerCase().includes(query.toLowerCase()));
@@ -55,7 +77,7 @@
 
       const { body, foot } = dialogs.open({
         title: 'Creative Mode',
-        subtitle: 'Pick any upgrades and level (unranked)',
+        subtitle: 'Pick any upgrades and level (saved locally)',
         icon: 'sandbox',
         size: 'normal',
         allowClose: true,
@@ -66,12 +88,13 @@
 
       body.querySelector('#sblevel')?.addEventListener('change', (e) => {
         selectedLevelId = e.target.value;
+        persist();
       });
 
       const inp = body.querySelector('#sbsearch');
       inp?.addEventListener('input', () => {
         query = inp.value;
-        render();
+        render(false);
         const ref = dialogs.el.querySelector('#sbsearch');
         if (ref) { ref.focus(); ref.setSelectionRange(query.length, query.length); }
       });
@@ -79,7 +102,8 @@
       body.querySelector('#sbreset')?.addEventListener('click', () => {
         sound.uiClick();
         Object.keys(build).forEach((k) => { build[k] = 0; });
-        render();
+        persist();
+        render(true);
       });
 
       body.querySelectorAll('[data-inc]').forEach((b) => {
@@ -87,6 +111,7 @@
           sound.uiClick();
           const id = b.dataset.inc;
           build[id] = Math.min(8, (build[id] || 0) + 1);
+          persist();
           render(true);
         });
       });
@@ -96,6 +121,7 @@
           sound.uiClick();
           const id = b.dataset.dec;
           build[id] = Math.max(0, (build[id] || 0) - 1);
+          persist();
           render(true);
         });
       });
@@ -103,12 +129,13 @@
       foot.querySelector('#sbmenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
       foot.querySelector('#sbplay')?.addEventListener('click', () => {
         sound.uiClick();
+        persist();
         const lvl = levels.find((l) => l.id === selectedLevelId) || levels[0];
         actions.startSandbox(lvl, { ...build });
       });
     }
 
-    render();
+    render(false);
   }
 
   Object.assign(BZ, { openSandboxDialog });
