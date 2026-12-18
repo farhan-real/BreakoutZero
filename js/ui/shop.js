@@ -56,20 +56,20 @@
       }
 
       const medalCardsHtml = evalRes.items.map((m) => {
-        const tierLabel = m.tier === 'gold' ? 'Gold' : m.tier === 'silver' ? 'Silver' : 'No medal';
+        const tierLabel = m.tier === 'gold' ? 'Gold' : m.tier === 'silver' ? 'Silver' : 'None';
         const gainText = m.tier === 'gold'
-          ? '+1 pick, +3 choices'
+          ? '+1 pick · +3 choices'
           : m.tier === 'silver'
-            ? '+1 pick, +1 choice'
+            ? '+1 pick · +1 choice'
             : 'No bonus';
         return `
           <div class="medalrow ${m.tier}">
-            <span class="medaldot">${medalIconMarkup(m.tier)}</span>
-            <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(m.headline)}</span>
-              <span class="menuitemdesc">${escapeHtml(gainText)} · ${escapeHtml(m.ruleText)}</span>
-            </span>
-            <span class="badge ${m.tier === 'gold' ? 'gold' : m.tier === 'silver' ? 'silver' : 'none'}">${tierLabel}</span>
+            <div class="medalrowtop">
+              <span class="medaldot">${medalIconMarkup(m.tier)}</span>
+              <span class="badge ${m.tier === 'gold' ? 'gold' : m.tier === 'silver' ? 'silver' : 'none'}">${tierLabel}</span>
+            </div>
+            <div class="medalmetric">${escapeHtml(m.headline)}</div>
+            <div class="medalrule">${escapeHtml(gainText)} · ${escapeHtml(m.ruleText)}</div>
           </div>
         `;
       }).join('');
@@ -83,40 +83,37 @@
         const desc = isMaxed ? 'Max level reached.' : getUpgradeLevelDesc(u, nextLvl);
         const hasSpecial = !isMaxed && Boolean(getMilestoneText(u.id, nextLvl));
         const lvlBadge = cur > 0
-          ? `<span class="badge ${isMaxed ? '' : 'primary'}">Lv ${cur} / ${cap}</span>`
-          : `<span class="badge">Lv 0 / ${cap}</span>`;
+          ? `<span class="badge ${isMaxed ? '' : 'primary'}">${isMaxed ? `Max ${cap}` : `${cur}→${nextLvl}/${cap}`}</span>`
+          : `<span class="badge">0→1/${cap}</span>`;
         const extraTag = hasSpecial
           ? `<span class="badge gold">Lv ${nextLvl} special</span>`
           : cur > 0 && !isMaxed
-            ? '<span class="badge success">Upgrade</span>'
+            ? '<span class="badge success">Level up</span>'
             : u.risk === 'extreme'
               ? '<span class="badge error">High risk</span>'
               : u.risk === 'challenge'
                 ? '<span class="badge warning">Combo</span>'
                 : item.synCount > 0
-                  ? '<span class="badge primary">Good pair</span>'
+                  ? '<span class="badge primary">Synergy</span>'
                   : '';
 
         return `
           <button type="button"
-            class="menuitem ${isMaxed ? 'picked' : ''} ${(hasSpecial || item.synCount > 0) && !isMaxed ? 'highlight' : ''}"
+            class="draftcard ${u.category} ${isMaxed ? 'picked' : ''} ${(hasSpecial || item.synCount > 0) && !isMaxed ? 'highlight' : ''}"
             data-uid="${u.id}"
             ${isMaxed ? 'disabled' : ''}>
-            <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
-            <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(u.name)}</span>
-              <span class="menuitemdesc">${escapeHtml(desc)}</span>
-            </span>
-            <span class="menuitemend">
-              ${extraTag}
+            <span class="drafttop">
+              <span class="draftname">${iconMarkup(u.icon, 'sm')} <span>${escapeHtml(u.name)}</span></span>
               ${lvlBadge}
             </span>
+            <span class="draftdesc">${escapeHtml(desc)}</span>
+            ${extraTag ? `<span class="drafttags">${extraTag}</span>` : ''}
           </button>
         `;
       }).join('');
 
       const upcomingHtml = run.perks.clairvoyant
-        ? '<div class="sectionhead">Next Levels</div><div class="upcomingstrip" id="shopupcoming"></div>'
+        ? '<div class="sectionhead">Upcoming Stages</div><div class="upcomingstrip" id="shopupcoming"></div>'
         : '';
 
       const ownedRows = Object.entries(run.perks)
@@ -131,8 +128,8 @@
       const bodyHtml = `
         <div class="shophead">
           <div>
-            <div class="shoppicks">Pick ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} (${offers.length} choices)</div>
-            <div class="cardsub">Caught ${formatScore(run.levelCaughtCoins, shortNum)} / ${formatScore(run.levelSpawnedCoins, shortNum)} coins · Total $${formatScore(run.score, shortNum)}</div>
+            <div class="shoppicks">Pick ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} from ${offers.length}</div>
+            <div class="cardsub">${formatScore(run.levelCaughtCoins, shortNum)} / ${formatScore(run.levelSpawnedCoins, shortNum)} coins · $${formatScore(run.score, shortNum)}</div>
           </div>
           <div class="btngroup">
             <button type="button" class="btn tonal sm" id="shopreroll" ${run.rerolls <= 0 ? 'disabled' : ''}>
@@ -147,21 +144,20 @@
             <span class="medalboxtitle">${escapeHtml(medalHeadline)}</span>
             <span class="medalformula">${escapeHtml(formulaParts.join(' · '))}</span>
           </div>
-          <div class="menulist">${medalCardsHtml}</div>
+          <div class="medalgrid">${medalCardsHtml}</div>
         </div>
 
-        <div class="sectionhead">Choose Your Upgrades (${picksLeft} left)</div>
-        <div class="menulist">${rowsHtml || '<div class="emptystate">No upgrades available.</div>'}</div>
+        <div class="sectionhead">Draft (${picksLeft} left)</div>
+        <div class="draftgrid">${rowsHtml || '<div class="emptystate">No upgrades available.</div>'}</div>
 
         ${upcomingHtml}
-        ${ownedRows ? `<div class="sectionhead">Current Upgrades</div><div class="buildchips">${ownedRows}</div>` : ''}
+        ${ownedRows ? `<div class="sectionhead">Current Build</div><div class="buildchips">${ownedRows}</div>` : ''}
       `;
 
       const { body } = dialogs.open({
-        title: `Level ${run.levelIndex + 1} / ${totalLabel} Cleared`,
-        subtitle: `${medalHeadline} · ${evalRes.picks} pick${evalRes.picks > 1 ? 's' : ''} from ${offers.length} choices`,
-        icon: 'upgrades',
-        size: 'normal',
+        title: `Stage ${run.levelIndex + 1} / ${totalLabel} Cleared`,
+        subtitle: `${evalRes.picks} pick${evalRes.picks > 1 ? 's' : ''} · ${offers.length} choices`,
+        size: 'wide',
         allowClose: false,
         preserveScroll,
         bodyHtml

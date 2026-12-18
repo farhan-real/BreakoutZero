@@ -1,4 +1,4 @@
-/* Full-viewport Material 3 Expressive game page overlays */
+/* Full-viewport game view shell backed by native top-layer dialog */
 
 dialog.m3dialog {
   position: fixed;
@@ -14,11 +14,11 @@ dialog.m3dialog {
   max-inline-size: none;
   max-block-size: none;
   overflow: clip;
-  --page-max-w: 560px;
+  --page-max-w: 660px;
 }
 
 dialog.m3dialog.wide {
-  --page-max-w: 640px;
+  --page-max-w: 820px;
 }
 
 dialog.m3dialog.full {
@@ -37,10 +37,12 @@ dialog.m3dialog:modal {
 
 dialog.m3dialog::backdrop {
   background: var(--md-surface-0);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .dlghead {
-  background: var(--md-surface-1);
+  background: var(--md-surface-0);
   border-block-end: 1px solid var(--md-outline-subtle);
   padding-block-start: var(--safe-top);
   flex-shrink: 0;
@@ -54,27 +56,28 @@ dialog.m3dialog::backdrop {
   inline-size: 100%;
   max-inline-size: var(--page-max-w);
   margin-inline: auto;
-  padding: 14px 16px;
+  padding: 13px 18px;
 }
 
 .dlgtitlewrap {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 1px;
   min-inline-size: 0;
 }
 
 .dlgtitle {
   font-family: var(--font-display);
-  font-size: 1.26rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--md-on-surface);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .dlgsub {
-  font-size: 0.82rem;
-  color: var(--md-on-surface-var);
+  font-size: 0.78rem;
+  color: var(--md-on-surface-muted);
 }
 
 .dlgbody {
@@ -88,11 +91,15 @@ dialog.m3dialog::backdrop {
 .dlgbodyinner {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   inline-size: 100%;
   max-inline-size: var(--page-max-w);
   margin-inline: auto;
-  padding: 18px 16px 36px;
+  padding: 18px 18px 40px;
+}
+
+dialog.m3dialog.nohead .dlgbodyinner {
+  padding-block-start: max(22px, var(--safe-top));
 }
 
 .dlgbodyinner > * {
@@ -100,7 +107,7 @@ dialog.m3dialog::backdrop {
 }
 
 .dlgfoot {
-  background: var(--md-surface-1);
+  background: var(--md-surface-0);
   border-block-start: 1px solid var(--md-outline-subtle);
   padding-block-end: var(--safe-bottom);
   flex-shrink: 0;
@@ -110,10 +117,18 @@ dialog.m3dialog::backdrop {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 8px;
   inline-size: 100%;
   max-inline-size: var(--page-max-w);
   margin-inline: auto;
-  padding: 12px 16px;
+  padding: 10px 18px;
+}
+
+@media (max-inline-size: 560px) {
+  .dlgheadinner,
+  .dlgbodyinner,
+  .dlgfootinner {
+    padding-inline: 14px;
+  }
 }

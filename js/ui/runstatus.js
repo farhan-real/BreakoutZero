@@ -16,11 +16,10 @@
     const effMiss = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));
 
     const rowsHtml = owned.length
-      ? owned.map(([id, lvl]) => {
+      ? `<div class="buildgrid">${owned.map(([id, lvl]) => {
         const u = UPGRADE_BY_ID[id];
         return `
-          <div class="menuitem">
-            <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
+          <div class="buildcard ${u.category}">
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(u.name)}</span>
               <span class="menuitemdesc">${escapeHtml(u.summary)}</span>
@@ -28,7 +27,7 @@
             <span class="badge primary">Lv ${lvl}</span>
           </div>
         `;
-      }).join('')
+      }).join('')}</div>`
       : '<div class="emptystate">No upgrades active yet.</div>';
 
     const bodyHtml = `
@@ -40,46 +39,22 @@
         <span class="statpill">Misses <strong>${effMiss}</strong></span>
       </div>
 
-      <div class="menulist">
-        <button type="button" class="menuitem primary" id="inspback">
-          <span class="cardicon">${iconMarkup('play')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Resume</span>
-            <span class="menuitemdesc">Back to the playfield</span>
-          </span>
+      <div class="actionbar">
+        <button type="button" class="btn primary" id="inspback">${iconMarkup('play', 'sm')} Resume</button>
+        <button type="button" class="btn ${state.settings.autoPlay ? 'active' : ''}" id="inspbot">
+          ${iconMarkup('bot', 'sm')} Auto-Play ${state.settings.autoPlay ? 'On' : 'Off'}
         </button>
-        <button type="button" class="menuitem" id="inspbot">
-          <span class="cardicon physics">${iconMarkup('bot')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Auto-Play</span>
-            <span class="menuitemdesc">${state.settings.autoPlay ? 'Currently on' : 'Currently off'}</span>
-          </span>
-          <span class="badge ${state.settings.autoPlay ? 'primary' : ''}">${state.settings.autoPlay ? 'On' : 'Off'}</span>
-        </button>
-        <button type="button" class="menuitem" id="inspfull">
-          <span class="cardicon">${iconMarkup('fullscreen')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Fullscreen</span>
-            <span class="menuitemdesc">Toggle fullscreen display</span>
-          </span>
-        </button>
-        <button type="button" class="menuitem" id="inspmenu">
-          <span class="cardicon">${iconMarkup('menu')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Main Menu</span>
-            <span class="menuitemdesc">Levels, upgrades, editor, settings</span>
-          </span>
-        </button>
+        <button type="button" class="btn" id="inspfull">${iconMarkup('fullscreen', 'sm')} Fullscreen</button>
+        <button type="button" class="btn" id="inspmenu">${iconMarkup('menu', 'sm')} Menu</button>
       </div>
 
-      <div class="sectionhead">Active Upgrades (${owned.length})</div>
-      <div class="menulist">${rowsHtml}</div>
+      <div class="sectionhead">Active Build (${owned.length})</div>
+      ${rowsHtml}
     `;
 
     const { body } = dialogs.open({
-      title: `Level ${run.levelIndex + 1} / ${totalTxt}`,
+      title: `Stage ${run.levelIndex + 1} / ${totalTxt}`,
       subtitle: run.currentLevel?.name || '',
-      icon: 'trophy',
       size: 'normal',
       allowClose: true,
       bodyHtml

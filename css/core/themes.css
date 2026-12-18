@@ -1,43 +1,43 @@
 /* Surface modes, shape expressiveness, contrast, and motion overrides */
 
 [data-shape="sharp"] {
-  --shape-xs: 4px;
-  --shape-sm: 6px;
-  --shape-md: 10px;
-  --shape-lg: 14px;
-  --shape-xl: 18px;
-  --shape-pill: 10px;
-  --shape-active-morph: 6px;
+  --shape-xs: 2px;
+  --shape-sm: 3px;
+  --shape-md: 4px;
+  --shape-lg: 6px;
+  --shape-xl: 8px;
+  --shape-pill: 4px;
+  --shape-active-morph: 3px;
 }
 
 [data-shape="balanced"] {
-  --shape-xs: 6px;
-  --shape-sm: 10px;
-  --shape-md: 16px;
-  --shape-lg: 22px;
-  --shape-xl: 28px;
+  --shape-xs: 4px;
+  --shape-sm: 6px;
+  --shape-md: 8px;
+  --shape-lg: 12px;
+  --shape-xl: 16px;
   --shape-pill: 999px;
-  --shape-active-morph: 12px;
+  --shape-active-morph: 6px;
 }
 
 [data-shape="expressive"] {
-  --shape-xs: 10px;
-  --shape-sm: 16px;
-  --shape-md: 24px;
-  --shape-lg: 32px;
-  --shape-xl: 42px;
+  --shape-xs: 5px;
+  --shape-sm: 8px;
+  --shape-md: 11px;
+  --shape-lg: 16px;
+  --shape-xl: 20px;
   --shape-pill: 999px;
-  --shape-active-morph: 14px;
+  --shape-active-morph: 8px;
 }
 
 [data-shape="pill"] {
-  --shape-xs: 14px;
-  --shape-sm: 20px;
-  --shape-md: 28px;
-  --shape-lg: 38px;
-  --shape-xl: 48px;
+  --shape-xs: 8px;
+  --shape-sm: 12px;
+  --shape-md: 18px;
+  --shape-lg: 24px;
+  --shape-xl: 30px;
   --shape-pill: 999px;
-  --shape-active-morph: 18px;
+  --shape-active-morph: 12px;
 }
 
 [data-contrast="high"] {

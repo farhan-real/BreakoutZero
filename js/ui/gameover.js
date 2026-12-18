@@ -68,8 +68,7 @@
       .map(([id, v]) => {
         const u = UPGRADE_BY_ID[id];
         return `
-          <div class="menuitem">
-            <span class="cardicon ${u?.category || ''}">${iconMarkup(u?.icon || 'star', 'sm')}</span>
+          <div class="buildcard ${u?.category || ''}">
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(u?.name || id)}</span>
               <span class="menuitemdesc">${escapeHtml(u?.summary || '')}</span>
@@ -80,59 +79,47 @@
       }).join('');
 
     const bodyHtml = `
-      <div class="card">
-        <div class="herobrand">$${formatScore(run.score, shortNum)}</div>
-        <div class="cardsub">${escapeHtml(won ? 'You cleared all levels!' : (run.gameOverReason || 'Run ended.'))}</div>
-        <div class="btngroup" style="margin-top:6px">
-          ${isNewBest ? `<span class="badge gold">${iconMarkup('trophy', 'sm')} New High Score</span>` : ''}
-          ${run.mode === 'normal' ? `<span class="badge">Lifetime $${formatScore(prof.totalScore, shortNum)}</span>` : ''}
-          ${run.stats.goldMedals ? `<span class="badge gold">${run.stats.goldMedals} Gold</span>` : ''}
-          ${run.stats.silverMedals ? `<span class="badge silver">${run.stats.silverMedals} Silver</span>` : ''}
-          ${!run.stats.goldMedals && !run.stats.silverMedals ? '<span class="badge none">0 Medals</span>' : ''}
+      <div class="gohero">
+        <div class="goheromain">
+          <div class="herobrand">$${formatScore(run.score, shortNum)}</div>
+          <div class="cardsub">${escapeHtml(won ? 'All stages cleared.' : (run.gameOverReason || 'Run ended.'))}</div>
+          <div class="btngroup">
+            ${isNewBest ? '<span class="badge gold">New Best</span>' : ''}
+            ${run.stats.goldMedals ? `<span class="badge gold">${run.stats.goldMedals} Gold</span>` : ''}
+            ${run.stats.silverMedals ? `<span class="badge silver">${run.stats.silverMedals} Silver</span>` : ''}
+            ${!run.stats.goldMedals && !run.stats.silverMedals ? '<span class="badge none">0 Medals</span>' : ''}
+            ${run.mode === 'normal' ? `<span class="badge">Total $${formatScore(prof.totalScore, shortNum)}</span>` : ''}
+          </div>
         </div>
-      </div>
-
-      <div class="menulist">
-        <button type="button" class="menuitem primary" id="goretry">
-          <span class="cardicon">${iconMarkup('restart')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Play Again</span>
-            <span class="menuitemdesc">Start a new run with your saved starter</span>
-          </span>
-        </button>
-        <button type="button" class="menuitem" id="gomenu">
-          <span class="cardicon">${iconMarkup('menu')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Main Menu</span>
-            <span class="menuitemdesc">Starting upgrade, codex, levels, history, settings</span>
-          </span>
-        </button>
+        <div class="goheroactions">
+          <button type="button" class="btn primary" id="goretry">${iconMarkup('restart', 'sm')} Play Again</button>
+          <button type="button" class="btn" id="gomenu">${iconMarkup('menu', 'sm')} Menu</button>
+        </div>
       </div>
 
       ${unlocksHtml}
 
-      <div class="sectionhead">Run Statistics</div>
+      <div class="sectionhead">Run Summary</div>
       <div class="statgrid">
-        <div class="statbox"><span class="statboxlbl">Level Reached</span><strong class="statboxval tabular">${levelsPlayed}</strong></div>
-        <div class="statbox"><span class="statboxlbl">Coin Catch Rate</span><strong class="statboxval tabular">${runCatchRate}%</strong><span class="statboxsub">${formatScore(totalCaught, shortNum)} / ${formatScore(totalSpawned, shortNum)}</span></div>
-        <div class="statbox"><span class="statboxlbl">Best / Avg Combo</span><strong class="statboxval tabular">x${formatScore(run.stats.maxCombo, shortNum)}</strong><span class="statboxsub">Avg x${avgCombo}</span></div>
-        <div class="statbox"><span class="statboxlbl">Shot Accuracy</span><strong class="statboxval tabular">${hitRate}%</strong><span class="statboxsub">${totalMisses} miss${totalMisses === 1 ? '' : 'es'} / ${bounces} hits</span></div>
-        <div class="statbox"><span class="statboxlbl">Bricks Broken</span><strong class="statboxval tabular">${formatScore(run.stats.bricksBroken, shortNum)}</strong><span class="statboxsub">${bpm} / min</span></div>
-        <div class="statbox"><span class="statboxlbl">Run Duration</span><strong class="statboxval tabular">${formatSeconds(totalTimeMs)}</strong><span class="statboxsub">~${avgLvlSec}s / level</span></div>
-        <div class="statbox"><span class="statboxlbl">Wall Bounces</span><strong class="statboxval tabular">${formatScore(run.stats.wallBounces || 0, shortNum)}</strong><span class="statboxsub">${run.stats.ballsLost || 0} ball${run.stats.ballsLost === 1 ? '' : 's'} lost</span></div>
-        <div class="statbox"><span class="statboxlbl">Upgrades Picked</span><strong class="statboxval tabular">${run.stats.upgradesPicked || 0}</strong><span class="statboxsub">${Object.values(run.perks).filter((v) => v > 0).length} distinct</span></div>
+        <div class="statbox"><span class="statboxlbl">Stage</span><strong class="statboxval tabular">${levelsPlayed}</strong></div>
+        <div class="statbox"><span class="statboxlbl">Coins Caught</span><strong class="statboxval tabular">${runCatchRate}%</strong><span class="statboxsub">${formatScore(totalCaught, shortNum)} / ${formatScore(totalSpawned, shortNum)}</span></div>
+        <div class="statbox"><span class="statboxlbl">Peak Combo</span><strong class="statboxval tabular">x${formatScore(run.stats.maxCombo, shortNum)}</strong><span class="statboxsub">Avg x${avgCombo}</span></div>
+        <div class="statbox"><span class="statboxlbl">Accuracy</span><strong class="statboxval tabular">${hitRate}%</strong><span class="statboxsub">${totalMisses} miss${totalMisses === 1 ? '' : 'es'} / ${bounces} hits</span></div>
+        <div class="statbox"><span class="statboxlbl">Bricks</span><strong class="statboxval tabular">${formatScore(run.stats.bricksBroken, shortNum)}</strong><span class="statboxsub">${bpm} / min</span></div>
+        <div class="statbox"><span class="statboxlbl">Duration</span><strong class="statboxval tabular">${formatSeconds(totalTimeMs)}</strong><span class="statboxsub">~${avgLvlSec}s / stage</span></div>
+        <div class="statbox"><span class="statboxlbl">Wall Hits</span><strong class="statboxval tabular">${formatScore(run.stats.wallBounces || 0, shortNum)}</strong><span class="statboxsub">${run.stats.ballsLost || 0} lost</span></div>
+        <div class="statbox"><span class="statboxlbl">Upgrades</span><strong class="statboxval tabular">${run.stats.upgradesPicked || 0}</strong><span class="statboxsub">${Object.values(run.perks).filter((v) => v > 0).length} distinct</span></div>
       </div>
 
       ${progressionHtml ? `<div class="sectionhead">Stage Breakdown</div>${progressionHtml}` : ''}
       ${histogramsHtml ? `<div class="sectionhead">Compared to Past Runs (${(prof.history || []).length})</div>${histogramsHtml}` : ''}
-      ${ownedRows ? `<div class="sectionhead">Upgrades Used</div><div class="menulist">${ownedRows}</div>` : ''}
+      ${ownedRows ? `<div class="sectionhead">Final Build</div><div class="buildgrid">${ownedRows}</div>` : ''}
     `;
 
     const { body } = dialogs.open({
-      title: won ? 'You Won' : 'Game Over',
-      subtitle: run.mode === 'normal' ? `Level ${levelsPlayed} · $${formatScore(run.score, shortNum)}` : 'Unranked session',
-      icon: won ? 'trophy' : 'flame',
-      size: 'normal',
+      title: won ? 'Run Complete' : 'Game Over',
+      subtitle: run.mode === 'normal' ? `Stage ${levelsPlayed} · $${formatScore(run.score, shortNum)}` : 'Unranked session',
+      size: 'wide',
       allowClose: false,
       bodyHtml
     });

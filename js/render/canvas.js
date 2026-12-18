@@ -78,6 +78,10 @@
       const extraBottomPx = Math.max(0, backingH - (zoneY + zoneH));
       this.extraBottomNorm = extraBottomPx / Math.max(1, zoneW);
       this.playRect = { x: zoneX, y: zoneY, w: zoneW, h: zoneH, s: zoneW };
+      const cssZoneW = Math.round(zoneW / this.dpr);
+      const cssZoneY = Math.round(zoneY / this.dpr);
+      host.style.setProperty('--stage-width', `${cssZoneW}px`);
+      host.style.setProperty('--stage-top', `${cssZoneY}px`);
       this.clientPlayRect = {
         left: rect.left + zoneX / this.dpr,
         top: rect.top + zoneY / this.dpr,

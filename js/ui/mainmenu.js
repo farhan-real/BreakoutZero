@@ -1,4 +1,4 @@
-/* Single-column Material 3 Expressive Main Menu */
+/* Arcade title screen with primary launch block, starter bar, and compact nav grid */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -23,97 +23,151 @@
     const enabledUpg = ALL_UPGRADES.length - (prof.excludedUpgrades?.length || 0);
     const allLvls = getAllLevels(state.customLevels);
     const enabledLvls = allLvls.length - (prof.excludedLevels?.length || 0);
+    const customCount = state.customLevels?.length || 0;
 
-    const items = [];
+    let ctaHtml = '';
     if (hasActiveRun) {
-      items.push(`
-        <button type="button" class="menuitem primary" id="mnuresume">
-          <span class="cardicon">${iconMarkup('play')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Resume</span>
-            <span class="menuitemdesc">Level ${state.run.levelIndex + 1}, $${formatScore(state.run.score, shortNum)}</span>
-          </span>
-        </button>
-      `);
-    }
-    if (autosave) {
-      items.push(`
-        <button type="button" class="menuitem primary" id="mnuautosave">
-          <span class="cardicon">${iconMarkup('play')}</span>
-          <span class="menuitembody">
-            <span class="menuitemtitle">Continue Level ${autosave.levelIndex + 1}</span>
-            <span class="menuitemdesc">Saved run ($${formatScore(autosave.score || 0, shortNum)})</span>
-          </span>
-        </button>
-      `);
+      ctaHtml = `
+        <div class="menuctarow split">
+          <button type="button" class="menucta primary" id="mnuresume">
+            <span class="menuctalabel">
+              <span class="menuctatitle">Resume Run</span>
+              <span class="menuctameta">Lv ${state.run.levelIndex + 1} · $${formatScore(state.run.score, shortNum)}</span>
+            </span>
+            ${iconMarkup('play')}
+          </button>
+          <button type="button" class="menucta" id="mnunew">
+            <span class="menuctalabel">
+              <span class="menuctatitle">New Run</span>
+              <span class="menuctameta">Restart fresh</span>
+            </span>
+            ${iconMarkup('restart', 'sm')}
+          </button>
+        </div>
+      `;
+    } else if (autosave) {
+      ctaHtml = `
+        <div class="menuctarow split">
+          <button type="button" class="menucta primary" id="mnuautosave">
+            <span class="menuctalabel">
+              <span class="menuctatitle">Continue Lv ${autosave.levelIndex + 1}</span>
+              <span class="menuctameta">$${formatScore(autosave.score || 0, shortNum)} saved</span>
+            </span>
+            ${iconMarkup('play')}
+          </button>
+          <button type="button" class="menucta" id="mnunew">
+            <span class="menuctalabel">
+              <span class="menuctatitle">New Run</span>
+              <span class="menuctameta">7 stages</span>
+            </span>
+            ${iconMarkup('restart', 'sm')}
+          </button>
+        </div>
+      `;
+    } else {
+      ctaHtml = `
+        <div class="menuctarow">
+          <button type="button" class="menucta primary" id="mnunew">
+            <span class="menuctalabel">
+              <span class="menuctatitle">Play</span>
+              <span class="menuctameta">7-stage run</span>
+            </span>
+            ${iconMarkup('play')}
+          </button>
+        </div>
+      `;
     }
 
-    items.push(`
-      <button type="button" class="menuitem ${!hasActiveRun && !autosave ? 'primary' : ''}" id="mnunew">
-        <span class="cardicon">${iconMarkup('restart')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">New Game</span>
-          <span class="menuitemdesc">${prof.highScore ? `High score $${formatScore(prof.highScore, shortNum)}` : 'Start a fresh 7-level run'}</span>
+    const recordVal = prof.highScore ? `$${formatScore(prof.highScore, shortNum)}` : '—';
+    const recordLbl = prof.highScore ? 'Best Run' : 'No Record';
+
+    const bodyHtml = `
+      <div class="menutop">
+        <div class="menubrand">
+          <div class="brickmark" aria-hidden="true">
+            <span style="background:#ef3340"></span>
+            <span style="background:#ff922b"></span>
+            <span style="background:#ffd43b"></span>
+            <span style="background:#40c057"></span>
+            <span style="background:#4dabf7"></span>
+            <i></i>
+          </div>
+          <div class="menutitle">BREAKOUT ZERO</div>
+        </div>
+        <div class="menurecord">
+          <span class="menurecordlbl">${recordLbl}</span>
+          <span class="menurecordval">${recordVal}</span>
+        </div>
+      </div>
+
+      ${ctaHtml}
+
+      <button type="button" class="starterstrip" id="mnustarter">
+        <span class="starterleft">
+          ${iconMarkup('flame', 'sm')}
+          <span class="starterkey">Starter</span>
+          <span class="starterval">${escapeHtml(starter)}</span>
         </span>
+        <span class="starteraction">Change</span>
       </button>
-      <button type="button" class="menuitem" id="mnustarter">
-        <span class="cardicon combo">${iconMarkup('flame')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">Starting Upgrade</span>
-          <span class="menuitemdesc">${escapeHtml(starter)}</span>
-        </span>
-      </button>
-      <button type="button" class="menuitem" id="mnucodex">
-        <span class="cardicon">${iconMarkup('upgrades')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">Upgrades</span>
-          <span class="menuitemdesc">${enabledUpg} of ${ALL_UPGRADES.length} included</span>
-        </span>
-      </button>
-      <button type="button" class="menuitem" id="mnulevels">
-        <span class="cardicon alchemy">${iconMarkup('levels')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">Levels</span>
-          <span class="menuitemdesc">${enabledLvls} of ${allLvls.length} included</span>
-        </span>
-      </button>
-      <button type="button" class="menuitem" id="mnueditor">
-        <span class="cardicon boost">${iconMarkup('editor')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">Level Editor</span>
-          <span class="menuitemdesc">Build custom levels and share readable JSON</span>
-        </span>
-      </button>
-      <button type="button" class="menuitem" id="mnusandbox">
-        <span class="cardicon physics">${iconMarkup('sandbox')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">Creative Mode</span>
-          <span class="menuitemdesc">Pick any upgrades and test any level</span>
-        </span>
-      </button>
-      <button type="button" class="menuitem" id="mnuhistory">
-        <span class="cardicon combo">${iconMarkup('history')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">History & Stats</span>
-          <span class="menuitemdesc">${prof.totalRuns ? `${prof.totalRuns} runs, total $${formatScore(prof.totalScore, shortNum)}` : 'Past runs, records, and unlocks'}</span>
-        </span>
-      </button>
-      <button type="button" class="menuitem" id="mnusettings">
-        <span class="cardicon">${iconMarkup('settings')}</span>
-        <span class="menuitembody">
-          <span class="menuitemtitle">Settings</span>
-          <span class="menuitemdesc">Theme, visuals, controls, audio, saves</span>
-        </span>
-      </button>
-    `);
+
+      <div class="menunavgrid">
+        <button type="button" class="menutile" id="mnucodex">
+          <span class="menutiletop">
+            ${iconMarkup('upgrades', 'sm')}
+            <span class="menutilecount">${enabledUpg}/${ALL_UPGRADES.length}</span>
+          </span>
+          <span class="menutiletitle">Upgrades</span>
+        </button>
+
+        <button type="button" class="menutile" id="mnulevels">
+          <span class="menutiletop">
+            ${iconMarkup('levels', 'sm')}
+            <span class="menutilecount">${enabledLvls}/${allLvls.length}</span>
+          </span>
+          <span class="menutiletitle">Levels</span>
+        </button>
+
+        <button type="button" class="menutile" id="mnueditor">
+          <span class="menutiletop">
+            ${iconMarkup('editor', 'sm')}
+            <span class="menutilecount">${customCount ? `${customCount} custom` : 'JSON'}</span>
+          </span>
+          <span class="menutiletitle">Level Editor</span>
+        </button>
+
+        <button type="button" class="menutile" id="mnusandbox">
+          <span class="menutiletop">
+            ${iconMarkup('sandbox', 'sm')}
+            <span class="menutilecount">Free build</span>
+          </span>
+          <span class="menutiletitle">Creative Mode</span>
+        </button>
+
+        <button type="button" class="menutile" id="mnuhistory">
+          <span class="menutiletop">
+            ${iconMarkup('history', 'sm')}
+            <span class="menutilecount">${prof.totalRuns ? `${prof.totalRuns} runs` : '0 runs'}</span>
+          </span>
+          <span class="menutiletitle">History & Stats</span>
+        </button>
+
+        <button type="button" class="menutile" id="mnusettings">
+          <span class="menutiletop">
+            ${iconMarkup('settings', 'sm')}
+            <span class="menutilecount">Display & Audio</span>
+          </span>
+          <span class="menutiletitle">Settings</span>
+        </button>
+      </div>
+    `;
 
     const { body } = dialogs.open({
       title: 'Breakout Zero',
-      subtitle: prof.highScore ? `High score $${formatScore(prof.highScore, shortNum)}` : 'Brick breaker roguelite',
-      icon: 'menu',
       size: 'normal',
       allowClose: hasActiveRun,
-      bodyHtml: `<div class="menulist">${items.join('')}</div>`
+      hideHeader: true,
+      bodyHtml
     });
 
     const bind = (id, fn) => {

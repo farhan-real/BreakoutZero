@@ -1,16 +1,18 @@
-/* Badges, stack counters, category pills, and medal indicators */
+/* Compact game tags, stack counters, and medal badges */
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: var(--shape-pill);
-  font-size: 0.74rem;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--shape-xs);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  background: var(--md-surface-4);
+  letter-spacing: 0.01em;
+  background: var(--md-surface-3);
   color: var(--md-on-surface-var);
+  white-space: nowrap;
 }
 
 .badge.primary {
@@ -63,23 +65,23 @@
 .stackpill {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--shape-pill);
+  border-radius: var(--shape-xs);
   overflow: clip;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   border: 1px solid var(--md-outline);
 }
 
 .stackpill .cur {
-  padding: 2px 7px;
+  padding: 2px 6px;
   background: var(--md-primary);
   color: var(--md-on-primary);
 }
 
 .stackpill .cap {
-  padding: 2px 7px;
-  background: var(--md-surface-3);
+  padding: 2px 6px;
+  background: var(--md-surface-2);
   color: var(--md-on-surface-var);
 }
 

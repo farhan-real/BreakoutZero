@@ -1,18 +1,21 @@
-/* Single-column settings list and compact theme swatch row */
+/* Grouped settings containers and compact theme swatch grid */
 
 .settingslist {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  border: 1px solid var(--md-outline-subtle);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-1);
+  overflow: clip;
 }
 
 .sectionhead {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--md-primary);
+  color: var(--md-on-surface-muted);
   margin-block-start: 4px;
 }
 
@@ -27,10 +30,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--shape-md);
-  background: var(--md-surface-2);
-  border: 2px solid var(--md-outline-subtle);
+  padding: 9px 12px;
+  border-radius: var(--shape-sm);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
   text-align: start;
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
@@ -38,12 +41,13 @@
 
 .themecard:hover {
   border-color: var(--md-outline);
-  background: var(--md-surface-3);
+  background: var(--md-surface-2);
 }
 
 .themecard.active {
   border-color: var(--md-primary);
-  background: var(--md-surface-3);
+  background: var(--md-surface-2);
+  box-shadow: inset 3px 0 0 var(--md-primary);
 }
 
 .swatches {
@@ -53,13 +57,13 @@
 }
 
 .swatchdot {
-  inline-size: 16px;
-  block-size: 16px;
-  border-radius: 999px;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .huebar {
-  block-size: 10px;
+  block-size: 8px;
   border-radius: 999px;
 }

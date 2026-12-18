@@ -1,44 +1,43 @@
-/* Material 3 Expressive buttons with active shape morphing */
+/* Tactile grounded buttons for game menus and toolbars */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-block-size: var(--target-min);
-  padding-inline: 18px;
-  padding-block: 8px;
-  border-radius: var(--shape-pill);
+  padding-inline: 15px;
+  padding-block: 7px;
+  border-radius: var(--shape-sm);
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  background: var(--md-surface-3);
+  letter-spacing: -0.005em;
+  background: var(--md-surface-2);
   color: var(--md-on-surface);
   border: 1px solid var(--md-outline-subtle);
   transition:
     background-color var(--dur-fast) var(--ease-standard),
     color var(--dur-fast) var(--ease-standard),
-    border-radius var(--dur-fast) var(--ease-spring),
-    transform var(--dur-fast) var(--ease-spring),
-    border-color var(--dur-fast) var(--ease-standard);
+    border-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
   white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--md-surface-4);
+  background: var(--md-surface-3);
   border-color: var(--md-outline);
 }
 
 .btn:active:not(:disabled) {
-  border-radius: var(--shape-active-morph);
-  transform: scale(0.96);
+  transform: translateY(1px);
 }
 
 .btn.primary {
   background: var(--md-primary);
   color: var(--md-on-primary);
   border-color: transparent;
+  font-weight: 700;
 }
 
 .btn.primary:hover:not(:disabled) {
@@ -46,13 +45,13 @@
 }
 
 .btn.tonal {
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
-  border-color: transparent;
+  background: var(--md-surface-3);
+  color: var(--md-on-surface);
+  border-color: var(--md-outline);
 }
 
 .btn.tonal:hover:not(:disabled) {
-  filter: brightness(1.12);
+  background: var(--md-surface-4);
 }
 
 .btn.tertiary {
@@ -64,7 +63,7 @@
 .btn.danger {
   background: var(--md-error-container);
   color: var(--md-error);
-  border-color: rgba(255, 138, 150, 0.25);
+  border-color: rgba(255, 138, 150, 0.28);
 }
 
 .btn.ghost {
@@ -83,17 +82,22 @@
   padding: 0;
 }
 
+.btn.sm.icononly {
+  inline-size: 32px;
+  min-block-size: 32px;
+}
+
 .btn.lg {
-  min-block-size: 52px;
-  padding-inline: 26px;
-  font-size: 1rem;
+  min-block-size: 48px;
+  padding-inline: 22px;
+  font-size: 0.96rem;
   font-weight: 700;
 }
 
 .btn.sm {
-  min-block-size: 34px;
-  padding-inline: 12px;
-  font-size: 0.82rem;
+  min-block-size: 32px;
+  padding-inline: 11px;
+  font-size: 0.8rem;
 }
 
 .btn.active,
@@ -101,7 +105,6 @@
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
   border-color: var(--md-primary);
-  border-radius: var(--shape-active-morph);
 }
 
 .btngroup {

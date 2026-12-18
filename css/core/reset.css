@@ -94,9 +94,7 @@ button:disabled {
 }
 
 .btn.primary .ico,
-.menuitem.primary .ico,
-.tabbtn.active .ico,
-.tabbtn[aria-selected="true"] .ico {
+.menucta.primary .ico {
   filter: invert(1);
 }
 
@@ -105,9 +103,7 @@ button:disabled {
 }
 
 :root[data-surface="light"] .btn.primary .ico,
-:root[data-surface="light"] .menuitem.primary .ico,
-:root[data-surface="light"] .tabbtn.active .ico,
-:root[data-surface="light"] .tabbtn[aria-selected="true"] .ico {
+:root[data-surface="light"] .menucta.primary .ico {
   filter: none;
 }
 

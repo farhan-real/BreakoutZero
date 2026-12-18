@@ -1,27 +1,30 @@
-/* Material 3 Expressive single-column game rows and tonal cards */
+/* Clean hairline-grouped rows, subtle category accents, and stat bars */
 
 .menulist {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  border: 1px solid var(--md-outline-subtle);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-1);
+  overflow: clip;
 }
 
 .menuitem {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   inline-size: 100%;
-  padding: 12px 14px;
-  border-radius: var(--shape-md);
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-outline-subtle);
+  padding: 10px 13px;
+  background: transparent;
+  border: none;
+  border-block-end: 1px solid var(--md-outline-subtle);
   color: var(--md-on-surface);
   text-align: start;
-  transition:
-    background-color var(--dur-fast) var(--ease-standard),
-    border-color var(--dur-fast) var(--ease-standard),
-    border-radius var(--dur-fast) var(--ease-spring),
-    transform var(--dur-fast) var(--ease-spring);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.menuitem:last-child {
+  border-block-end: none;
 }
 
 button.menuitem {
@@ -29,53 +32,43 @@ button.menuitem {
 }
 
 button.menuitem:hover:not(:disabled) {
-  background: var(--md-surface-3);
-  border-color: var(--md-primary);
+  background: var(--md-surface-2);
 }
 
 button.menuitem:active:not(:disabled) {
-  transform: scale(0.985);
-  border-radius: var(--shape-sm);
+  background: var(--md-surface-3);
 }
 
 .menuitem.primary {
-  background: var(--md-primary);
-  color: var(--md-on-primary);
-  border-color: transparent;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 
-.menuitem.primary .menuitemtitle,
-.menuitem.primary .menuitemdesc {
-  color: var(--md-on-primary);
+.menuitem.primary .menuitemtitle {
+  color: var(--md-on-primary-container);
 }
 
 .menuitem.primary .menuitemdesc {
-  opacity: 0.86;
-}
-
-.menuitem.primary .cardicon {
-  background: rgba(0, 0, 0, 0.16);
-  color: var(--md-on-primary);
+  color: var(--md-on-primary-container);
+  opacity: 0.82;
 }
 
 button.menuitem.primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--md-primary) 90%, #ffffff);
-  border-color: transparent;
+  filter: brightness(1.08);
 }
 
 .menuitem.highlight {
-  border-color: var(--md-primary);
+  box-shadow: inset 3px 0 0 var(--md-primary);
 }
 
 .menuitem.excluded {
-  opacity: 0.54;
-  background: var(--md-surface-1);
-  border-style: dashed;
+  opacity: 0.48;
+  background: var(--md-surface-0);
 }
 
 .menuitem.picked,
 button.menuitem:disabled {
-  opacity: 0.42;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -89,16 +82,16 @@ button.menuitem:disabled {
 
 .menuitemtitle {
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--md-on-surface);
   line-height: 1.25;
 }
 
 .menuitemdesc {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--md-on-surface-var);
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .menuitemend {
@@ -114,86 +107,89 @@ button.menuitem:disabled {
   gap: 10px;
   padding: 14px;
   border-radius: var(--shape-md);
-  background: var(--md-surface-2);
+  background: var(--md-surface-1);
   border: 1px solid var(--md-outline-subtle);
 }
 
 .cardhead {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
+/* Minimal unboxed icon slot with subtle category marker */
 .cardicon {
+  position: relative;
   display: grid;
   place-items: center;
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: var(--shape-sm);
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--shape-xs);
+  background: transparent;
+  color: var(--md-on-surface-var);
   flex-shrink: 0;
 }
 
-.cardicon.combo {
-  background: var(--md-warning-container);
-  color: var(--md-warning);
+.cardicon::before {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: -4px;
+  inline-size: 2px;
+  border-radius: 2px;
+  background: transparent;
 }
 
-.cardicon.boost {
-  background: var(--md-tertiary-container);
-  color: var(--md-tertiary);
-}
-
-.cardicon.pierce {
-  background: var(--md-error-container);
-  color: var(--md-error);
-}
-
-.cardicon.physics {
-  background: var(--md-secondary-container);
-  color: var(--md-secondary);
-}
-
-.cardicon.alchemy {
-  background: var(--md-success-container);
-  color: var(--md-success);
-}
+.cardicon.combo::before { background: var(--md-warning); }
+.cardicon.boost::before { background: var(--md-tertiary); }
+.cardicon.pierce::before { background: var(--md-error); }
+.cardicon.physics::before { background: var(--md-primary); }
+.cardicon.alchemy::before { background: var(--md-success); }
+.cardicon.core::before { background: var(--md-on-surface-muted); }
 
 .cardtitle {
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--md-on-surface);
   line-height: 1.25;
 }
 
 .cardsub {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--md-on-surface-var);
-  line-height: 1.38;
+  line-height: 1.35;
 }
 
+/* Tabular hairline-divided telemetry strip */
 .statstrip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  border: 1px solid var(--md-outline-subtle);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-1);
+  overflow: clip;
 }
 
 .statpill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: var(--shape-md);
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-outline-subtle);
-  font-size: 0.84rem;
-  color: var(--md-on-surface-var);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-inline-end: 1px solid var(--md-outline-subtle);
+  border-block-end: 1px solid var(--md-outline-subtle);
+  font-size: 0.72rem;
+  color: var(--md-on-surface-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .statpill strong {
   color: var(--md-on-surface);
   font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
   font-variant-numeric: tabular-nums;
 }

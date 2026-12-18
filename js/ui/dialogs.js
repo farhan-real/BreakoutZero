@@ -33,9 +33,9 @@
       const {
         title = '',
         subtitle = '',
-        icon = 'menu',
         size = 'normal',
         allowClose = true,
+        hideHeader = false,
         bodyHtml = '',
         footHtml = '',
         preserveScroll = false
@@ -44,33 +44,33 @@
       const prevScroll = preserveScroll && this.el.open ? this.getScrollTop() : 0;
 
       this.allowClose = allowClose;
-      this.el.className = size === 'wide'
-        ? 'm3dialog wide'
-        : size === 'full'
-          ? 'm3dialog full'
-          : 'm3dialog';
+      const sizeCls = size === 'wide' ? ' wide' : size === 'full' ? ' full' : '';
+      this.el.className = `m3dialog${sizeCls}${hideHeader ? ' nohead' : ''}`;
 
       if ('closedBy' in HTMLDialogElement.prototype) {
         this.el.setAttribute('closedby', allowClose ? 'closerequest' : 'none');
       }
 
       const closeBtn = allowClose
-        ? `<button type="button" class="btn ghost icononly" id="dlgclosebtn" aria-label="Back to game">${iconMarkup('close')}</button>`
+        ? `<button type="button" class="btn ghost sm icononly" id="dlgclosebtn" aria-label="Back to game">${iconMarkup('close', 'sm')}</button>`
         : '';
 
-      this.el.innerHTML = `
-        <header class="dlghead">
-          <div class="dlgheadinner">
-            <div class="dlgtitlewrap">
-              <span class="cardicon">${iconMarkup(icon)}</span>
-              <div>
+      const headHtml = hideHeader
+        ? `<h1 class="visuallyhidden" id="dlgheading">${escapeHtml(title)}</h1>`
+        : `
+          <header class="dlghead">
+            <div class="dlgheadinner">
+              <div class="dlgtitlewrap">
                 <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
                 ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
               </div>
+              ${closeBtn}
             </div>
-            ${closeBtn}
-          </div>
-        </header>
+          </header>
+        `;
+
+      this.el.innerHTML = `
+        ${headHtml}
         <div class="dlgbody">
           <div class="dlgbodyinner" id="dlgbody">${bodyHtml}</div>
         </div>

@@ -1,20 +1,13 @@
-/* Upgrade picker and simple level summary layout (1 item per row) */
-
-.menutitlebar {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 4px 2px 6px;
-}
+/* Roguelite upgrade draft screen and 3-column stage medal strip */
 
 .herobrand {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.8rem, 5vw, 2.35rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--md-on-surface);
+  font-variant-numeric: tabular-nums;
 }
 
 .shophead {
@@ -25,29 +18,29 @@
   gap: 10px;
   padding: 12px 14px;
   border-radius: var(--shape-md);
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline);
+  border-inline-start: 3px solid var(--md-primary);
 }
 
 .shoppicks {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--md-on-surface);
 }
 
 .shophead .cardsub {
-  color: var(--md-on-primary-container);
-  opacity: 0.86;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--md-on-surface-var);
 }
 
 .medalbox {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--shape-md);
-  background: var(--md-surface-1);
-  border: 1px solid var(--md-outline-subtle);
 }
 
 .medalboxhead {
@@ -59,52 +52,161 @@
 }
 
 .medalboxtitle {
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: var(--md-on-surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-on-surface-muted);
 }
 
 .medalformula {
-  font-size: 0.76rem;
-  color: var(--md-on-surface-var);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--md-on-surface-muted);
+}
+
+.medalgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .medalrow {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
   border-radius: var(--shape-sm);
-  background: var(--md-surface-2);
+  background: var(--md-surface-1);
   border: 1px solid var(--md-outline-subtle);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
+}
+
+.medalrowtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .medalrow.gold {
-  background: color-mix(in srgb, #f5b800 11%, var(--md-surface-2));
+  background: color-mix(in srgb, #f5b800 11%, var(--md-surface-1));
   border-color: rgba(245, 184, 0, 0.58);
 }
 
 .medalrow.silver {
-  background: color-mix(in srgb, #5b9cf5 12%, var(--md-surface-2));
+  background: color-mix(in srgb, #5b9cf5 12%, var(--md-surface-1));
   border-color: rgba(140, 186, 248, 0.52);
 }
 
 .medalrow.none {
-  background: var(--md-surface-1);
+  background: var(--md-surface-0);
   border-style: dashed;
   border-color: var(--md-outline-subtle);
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .medaldot {
   display: inline-grid;
   place-items: center;
-  inline-size: 30px;
-  block-size: 30px;
+  inline-size: 28px;
+  block-size: 28px;
   color: var(--md-on-surface-muted);
   flex-shrink: 0;
+}
+
+.medalmetric {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  line-height: 1.25;
+}
+
+.medalrule {
+  font-size: 0.72rem;
+  color: var(--md-on-surface-var);
+  line-height: 1.3;
+}
+
+/* 2-column roguelite upgrade draft cards */
+.draftgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.draftcard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  border-radius: var(--shape-sm);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+  border-inline-start-width: 3px;
+  color: var(--md-on-surface);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+
+.draftcard.core { border-inline-start-color: var(--md-on-surface-muted); }
+.draftcard.combo { border-inline-start-color: var(--md-warning); }
+.draftcard.boost { border-inline-start-color: var(--md-tertiary); }
+.draftcard.pierce { border-inline-start-color: var(--md-error); }
+.draftcard.physics { border-inline-start-color: var(--md-primary); }
+.draftcard.alchemy { border-inline-start-color: var(--md-success); }
+
+.draftcard:hover:not(:disabled) {
+  background: var(--md-surface-2);
+  border-color: var(--md-outline);
+}
+
+.draftcard:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.draftcard.highlight {
+  background: color-mix(in srgb, var(--md-primary) 7%, var(--md-surface-1));
+}
+
+.draftcard.picked,
+.draftcard:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.drafttop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.draftname {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  min-inline-size: 0;
+}
+
+.draftdesc {
+  font-size: 0.79rem;
+  color: var(--md-on-surface-var);
+  line-height: 1.36;
+}
+
+.drafttags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-block-start: auto;
 }
 
 .upcomingstrip {
@@ -112,7 +214,7 @@
   align-items: center;
   gap: 8px;
   overflow-x: auto;
-  padding: 4px 2px;
+  padding: 2px;
 }
 
 .upcomingitem {
@@ -122,7 +224,14 @@
   gap: 4px;
   padding: 6px;
   border-radius: var(--shape-sm);
-  background: var(--md-surface-2);
+  background: var(--md-surface-1);
   border: 1px solid var(--md-outline-subtle);
   flex-shrink: 0;
+}
+
+@media (max-inline-size: 560px) {
+  .medalgrid,
+  .draftgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
