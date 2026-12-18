@@ -27,8 +27,7 @@
 
     const rainbowChance = p.rainbow > 0 ? p.rainbow / (1 + p.rainbow) : 0;
     const isRainbow = rainbowChance > 0 && Math.random() < rainbowChance;
-    const valueBoost = isRainbow ? 1 + 0.1 * p.rainbow : 1;
-    const finalTotal = Math.max(1, Math.round(totalValue * valueBoost));
+    const finalTotal = Math.max(1, Math.round(totalValue));
     run.levelSpawnedCoins += finalTotal;
     run.stats.totalCoinsSpawned += finalTotal;
 
@@ -74,7 +73,8 @@
         value: val,
         color,
         stainLeft: p.metamorphosis || 0,
-        buoyTimer: (p.buoy || 0) * 2.5,
+        floatTime: 0,
+        enteredBottom: false,
         stuckBrickId: -1,
         collidedLast: false
       });
@@ -85,10 +85,9 @@
     const p = run.perks;
     let gain = coin.value;
 
-    /* Balanced Coin Split: 12% per level for +25% (+35% at Lv2+) bonus value, no combo exploit */
-    if (p.midas && Math.random() < Math.min(0.45, 0.12 * p.midas)) {
-      const bonusRate = p.midas >= 2 ? 0.35 : 0.25;
-      const bonus = Math.max(1, Math.round(gain * bonusRate));
+    /* Balanced Coin Split: 10% per level for +15% bonus value, zero combo exploit */
+    if (p.midas && Math.random() < Math.min(0.4, 0.1 * p.midas)) {
+      const bonus = Math.max(1, Math.round(gain * 0.15));
       gain += bonus;
       run.levelSpawnedCoins += bonus;
       run.stats.totalCoinsSpawned += bonus;
@@ -113,7 +112,9 @@
     const baseGrav = p.spacecoins ? 0 : 1.18;
     const bounceDamp = p.spacecoins ? 0.96 : 0.72;
     const airDrag = p.spacecoins ? 1 : Math.max(0.25, 1 - (0.14 + (p.viscosity || 0) * 1.9) * dt);
+    const bottomDrag = Math.max(0.08, 1 - (11.5 * dt) / (1 + (p.spacecoins || 0)));
     const windForce = p.wind ? (pad.x - 0.5) * 1.25 * p.wind : 0;
+    const bottomLimit = run.bottomLimitY || (ARENA_H + 0.28);
 
     for (let i = run.coins.length - 1; i >= 0; i--) {
       const c = run.coins[i];
@@ -181,8 +182,13 @@
       }
 
       const impactSpeed = Math.abs(c.vx) + Math.abs(c.vy);
-      c.vx = Math.max(-2.4, Math.min(2.4, c.vx * airDrag));
-      c.vy = Math.max(-2.4, Math.min(2.4, c.vy * airDrag));
+      const drag = c.y > ARENA_H ? airDrag * bottomDrag : airDrag;
+      c.vx = Math.max(-2.4, Math.min(2.4, c.vx * drag));
+      c.vy = Math.max(-2.4, Math.min(2.4, c.vy * drag));
+      if (c.y > ARENA_H && p.buoy > 0 && c.floatTime < p.buoy * 0.65) {
+        c.floatTime += dt;
+        c.vy -= 5.8 * dt;
+      }
       c.x += c.vx * dt;
       c.y += c.vy * dt;
       c.a += c.sa * dt;
@@ -212,26 +218,26 @@
         continue;
       }
 
-      if (c.x < -0.14 || c.x > 1.14 || c.y < -0.14) {
-        run.coins.splice(i, 1);
-        if (p.compound && run.aliveCount > 0) resetCombo(run, Math.max(0.05, Math.min(0.95, c.x)), 0.1, 'lost coin', settings, sound);
-        continue;
+      /* Splash & slow-down when crossing the paddle waterline into the bottom drop space */
+      if (prevY < ARENA_H && c.y >= ARENA_H && c.vy > 0 && !c.enteredBottom) {
+        c.enteredBottom = true;
+        if (impactSpeed > 0.14) {
+          spawnCoinSplash(run, settings, c.x, ARENA_H, c.vx, c.vy, c.color);
+          sound?.coinDrop(c.x);
+        }
+        if (p.compound && !p.buoy && run.aliveCount > 0) {
+          resetCombo(run, c.x, ARENA_H - 0.04, 'missed coin', settings, sound);
+        }
       }
 
-      if (c.y >= ARENA_H - c.r) {
-        if (c.buoyTimer > 0) {
-          c.y = ARENA_H - c.r - 0.002;
-          c.vy = -Math.abs(c.vy) * 0.35 - 0.08;
-          c.vx *= 0.92;
-          c.buoyTimer -= dt;
-        } else {
-          spawnCoinSplash(run, settings, c.x, ARENA_H - 0.006, c.vx, c.vy, c.color);
-          sound?.coinDrop(c.x);
-          run.coins.splice(i, 1);
-          if (p.compound && run.aliveCount > 0) resetCombo(run, c.x, ARENA_H - 0.04, 'missed coin', settings, sound);
-          if (p.fountaintoss && run.combo < p.fountaintoss * 30 && Math.random() < (p.fountaintoss * c.value) / Math.max(1, run.combo)) {
-            addCombo(run, 1, c.x, ARENA_H - 0.06, settings, sound);
-          }
+      /* Remove coin only after sinking out of the bottom space or flying off-screen */
+      if (c.y > bottomLimit || c.x < -0.14 || c.x > 1.14 || c.y < -0.14) {
+        run.coins.splice(i, 1);
+        if (p.compound && (p.buoy || c.y <= ARENA_H) && run.aliveCount > 0) {
+          resetCombo(run, Math.max(0.05, Math.min(0.95, c.x)), Math.min(ARENA_H - 0.04, Math.max(0.1, c.y)), 'lost coin', settings, sound);
+        }
+        if (p.fountaintoss && run.combo < p.fountaintoss * 30 && Math.random() < (p.fountaintoss * c.value) / Math.max(1, run.combo)) {
+          addCombo(run, 1, Math.max(0.08, Math.min(0.92, c.x)), ARENA_H - 0.06, settings, sound);
         }
       }
     }

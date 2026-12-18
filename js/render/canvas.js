@@ -21,6 +21,7 @@
       this.cssWidth = 1;
       this.cssHeight = 1;
       this.gridSize = 9;
+      this.extraBottomNorm = 0.28;
       this.playRect = { x: 0, y: 0, w: 1, h: 1, s: 1 };
       this.clientPlayRect = { left: 0, top: 0, width: 1, height: 1 };
     }
@@ -50,14 +51,14 @@
         this.canvas.height = backingH;
       }
 
-      /* Leave compact headroom for floating top pills and genuine extra breathing room at bottom */
+      /* Leave compact headroom for top pills and genuine bottom drop zone below paddle */
       const topReserve = Math.round(Math.min(54, Math.max(40, this.cssHeight * 0.11)) * this.dpr);
       const isPortrait = this.cssHeight > this.cssWidth * 1.15;
       const wantBottomSpace = settings.extraBottomSpace !== false;
       const bottomThumb = wantBottomSpace
         ? (isPortrait
-          ? Math.round(Math.min(180, Math.max(84, this.cssHeight * 0.18)) * this.dpr)
-          : Math.round(Math.min(120, Math.max(52, this.cssHeight * 0.12)) * this.dpr))
+          ? Math.round(Math.min(200, Math.max(96, this.cssHeight * 0.2)) * this.dpr)
+          : Math.round(Math.min(140, Math.max(64, this.cssHeight * 0.16)) * this.dpr))
         : Math.round(Math.max(10, this.cssHeight * 0.015) * this.dpr);
       const padX = Math.round(Math.max(6, this.cssWidth * 0.015) * this.dpr);
       const availW = Math.max(80, backingW - padX * 2);
@@ -74,6 +75,8 @@
         ? topReserve + Math.min(Math.round(10 * this.dpr), Math.floor(extraY * 0.12))
         : topReserve + Math.floor(extraY * 0.5);
 
+      const extraBottomPx = Math.max(0, backingH - (zoneY + zoneH));
+      this.extraBottomNorm = extraBottomPx / Math.max(1, zoneW);
       this.playRect = { x: zoneX, y: zoneY, w: zoneW, h: zoneH, s: zoneW };
       this.clientPlayRect = {
         left: rect.left + zoneX / this.dpr,
@@ -89,6 +92,9 @@
       const sizeDrift = Math.abs(box.width - this.cssWidth) > 1 || Math.abs(box.height - this.cssHeight) > 1;
       if (sizeDrift || (run && run.gridSize !== this.gridSize)) {
         this.resize(settings, run?.gridSize || this.gridSize);
+      }
+      if (run) {
+        run.bottomLimitY = ARENA_H + this.extraBottomNorm + 0.08;
       }
       const ctx = this.ctx;
       const pal = getCanvasPalette(settings);

@@ -229,6 +229,9 @@
       run.winCountdownSec = 5.0;
     } else {
       run.winCountdownSec = Math.max(0, run.winCountdownSec - simDt);
+      if (!p.buoy && !p.coinmagnet && run.winCountdownSec > 0.9 && run.coins.every((c) => c.y > ARENA_H + 0.04)) {
+        run.winCountdownSec = 0.9;
+      }
     }
 
     if (bricksCleared && (run.coins.length === 0 || run.winCountdownSec <= 0 || run.balls.length === 0)) {

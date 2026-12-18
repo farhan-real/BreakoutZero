@@ -203,12 +203,12 @@
 
     /* 5. Paddle helper orbiters & Clairvoyant launch line */
     if (p.orbitball && run.launched) {
-      const orbitRx = pad.w * 0.56 + 0.025 + (p.orbitball >= 2 ? 0.018 : 0);
+      const orbitRx = pad.w * 0.54 + 0.02;
       for (let d = 0; d < p.orbitball; d++) {
         const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
         ctx.fillStyle = pal.paddle;
         ctx.beginPath();
-        ctx.arc(x + (pad.x + Math.cos(a) * orbitRx) * s, y + (pad.y - 0.025 + Math.sin(a) * 0.048) * s, Math.max(4, s * 0.01), 0, Math.PI * 2);
+        ctx.arc(x + (pad.x + Math.cos(a) * orbitRx) * s, y + (pad.y - 0.02 + Math.sin(a) * 0.044) * s, Math.max(4, s * 0.01), 0, Math.PI * 2);
         ctx.fill();
       }
     }

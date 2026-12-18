@@ -52,12 +52,13 @@
       ctx.restore();
     };
 
-    /* Lava Lv 2 removes that wall completely */
+    /* Side rails extend down through the bottom drop zone; horizontal line marks paddle level */
+    const railEndY = Math.max(y + h, ctx.canvas.height);
     if (!run || (run.perks.leftlava || 0) < 2) {
-      drawEdge(x - 0.5, y, x - 0.5, y + h, leftDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftDanger || wrapSides);
+      drawEdge(x - 0.5, y, x - 0.5, railEndY, leftDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftDanger || wrapSides);
     }
     if (!run || (run.perks.rightlava || 0) < 2) {
-      drawEdge(x + w + 0.5, y, x + w + 0.5, y + h, rightDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightDanger || wrapSides);
+      drawEdge(x + w + 0.5, y, x + w + 0.5, railEndY, rightDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightDanger || wrapSides);
     }
     if (!run || (run.perks.skylava || 0) < 2) {
       drawEdge(x, y - 0.5, x + w, y - 0.5, topDanger ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topDanger || wrapTop);

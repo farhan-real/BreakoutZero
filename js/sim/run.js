@@ -72,6 +72,7 @@
     const run = {
       mode,
       arenaH: ARENA_H,
+      bottomLimitY: ARENA_H + 0.28,
       startedAt: Date.now(),
       starterPerkId: chosenStarter,
       perks,
