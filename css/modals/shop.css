@@ -229,7 +229,7 @@
   flex-shrink: 0;
 }
 
-@media (max-inline-size: 560px) {
+@media (max-width: 560px) {
   .medalgrid,
   .draftgrid {
     grid-template-columns: minmax(0, 1fr);

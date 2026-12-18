@@ -53,7 +53,7 @@
   color: var(--md-on-surface-var);
 }
 
-@media (max-inline-size: 860px) {
+@media (max-width: 860px) {
   .editorlayout {
     grid-template-columns: 1fr;
   }

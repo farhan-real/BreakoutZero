@@ -274,14 +274,14 @@
 .buildcard.alchemy { border-inline-start: 3px solid var(--md-success); }
 .buildcard.core { border-inline-start: 3px solid var(--md-on-surface-muted); }
 
-@media (max-inline-size: 480px) {
+@media (max-width: 480px) {
   .menuctarow.split,
   .buildgrid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-inline-size: 360px) {
+@media (max-width: 360px) {
   .menunavgrid {
     grid-template-columns: minmax(0, 1fr);
   }

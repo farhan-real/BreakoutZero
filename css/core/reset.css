@@ -62,7 +62,7 @@ button:disabled {
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid var(--md-primary);
+  outline: 2px solid var(--md-primary);
   outline-offset: 2px;
 }
 

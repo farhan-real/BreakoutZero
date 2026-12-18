@@ -147,7 +147,7 @@
         <button type="button" class="menutile" id="mnuhistory">
           <span class="menutiletop">
             ${iconMarkup('history', 'sm')}
-            <span class="menutilecount">${prof.totalRuns ? `${prof.totalRuns} runs` : '0 runs'}</span>
+            <span class="menutilecount">${prof.totalRuns ? `${prof.totalRuns} run${prof.totalRuns === 1 ? '' : 's'}` : '0 runs'}</span>
           </span>
           <span class="menutiletitle">History & Stats</span>
         </button>

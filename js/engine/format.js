@@ -57,7 +57,7 @@
 
   function iconMarkup(name, sizeClass = '') {
     const cls = sizeClass ? `ico ${sizeClass}` : 'ico';
-    return `<img class="${cls}" src="svg/${name}.svg" alt="" aria-hidden="true" draggable="false">`;
+    return `<img class="${cls}" src="svg/${name}.svg" alt="" aria-hidden="true" draggable="false" decoding="sync">`;
   }
 
   function medalIconMarkup(tier = 'none') {

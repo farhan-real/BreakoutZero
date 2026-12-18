@@ -30,12 +30,14 @@
         ? 'silver'
         : 'none';
 
+    const secVal = timeMs / 1000;
+    const timeLabel = secVal < 60 ? `${secVal.toFixed(1)}s` : `${Math.floor(secVal)}s`;
     const items = [
       {
         id: 'time',
         label: 'Speed',
-        headline: `${Math.ceil(timeMs / 1000)}s played`,
-        valueText: `${Math.ceil(timeMs / 1000)}s`,
+        headline: `${timeLabel} played`,
+        valueText: timeLabel,
         ruleText: 'Gold < 25s, Silver < 45s',
         tier: timeTier,
         reward: MEDAL_REWARDS[timeTier]

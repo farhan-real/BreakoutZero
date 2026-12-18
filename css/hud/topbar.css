@@ -70,7 +70,7 @@
   transition: color 12ms linear;
 }
 
-@media (max-inline-size: 560px) {
+@media (max-width: 560px) {
   .hudfloat {
     padding-inline: 4px;
     gap: 4px;

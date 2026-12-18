@@ -117,35 +117,23 @@ button.menuitem:disabled {
   gap: 10px;
 }
 
-/* Minimal unboxed icon slot with subtle category marker */
+/* Minimal unboxed icon slot; category color moves flush to the row left edge */
 .cardicon {
-  position: relative;
   display: grid;
   place-items: center;
-  inline-size: 28px;
-  block-size: 28px;
-  border-radius: var(--shape-xs);
+  inline-size: 24px;
+  block-size: 24px;
   background: transparent;
   color: var(--md-on-surface-var);
   flex-shrink: 0;
 }
 
-.cardicon::before {
-  content: "";
-  position: absolute;
-  inset-block: 4px;
-  inset-inline-start: -4px;
-  inline-size: 2px;
-  border-radius: 2px;
-  background: transparent;
-}
-
-.cardicon.combo::before { background: var(--md-warning); }
-.cardicon.boost::before { background: var(--md-tertiary); }
-.cardicon.pierce::before { background: var(--md-error); }
-.cardicon.physics::before { background: var(--md-primary); }
-.cardicon.alchemy::before { background: var(--md-success); }
-.cardicon.core::before { background: var(--md-on-surface-muted); }
+.menuitem:has(> .cardicon.combo) { box-shadow: inset 3px 0 0 var(--md-warning); }
+.menuitem:has(> .cardicon.boost) { box-shadow: inset 3px 0 0 var(--md-tertiary); }
+.menuitem:has(> .cardicon.pierce) { box-shadow: inset 3px 0 0 var(--md-error); }
+.menuitem:has(> .cardicon.physics) { box-shadow: inset 3px 0 0 var(--md-primary); }
+.menuitem:has(> .cardicon.alchemy) { box-shadow: inset 3px 0 0 var(--md-success); }
+.menuitem:has(> .cardicon.core) { box-shadow: inset 3px 0 0 var(--md-outline); }
 
 .cardtitle {
   font-family: var(--font-display);

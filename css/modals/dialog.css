@@ -99,7 +99,7 @@ dialog.m3dialog::backdrop {
 }
 
 dialog.m3dialog.nohead .dlgbodyinner {
-  padding-block-start: max(22px, var(--safe-top));
+  padding-block-start: max(clamp(22px, 7vh, 68px), var(--safe-top));
 }
 
 .dlgbodyinner > * {
@@ -125,7 +125,7 @@ dialog.m3dialog.nohead .dlgbodyinner {
   padding: 10px 18px;
 }
 
-@media (max-inline-size: 560px) {
+@media (max-width: 560px) {
   .dlgheadinner,
   .dlgbodyinner,
   .dlgfootinner {
