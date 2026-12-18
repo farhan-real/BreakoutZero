@@ -81,8 +81,11 @@
     }
 
     render(run, settings) {
-      if (run && run.gridSize !== this.gridSize) {
-        this.resize(settings, run.gridSize);
+      const host = this.canvas.parentElement || this.canvas;
+      const box = host.getBoundingClientRect();
+      const sizeDrift = Math.abs(box.width - this.cssWidth) > 1 || Math.abs(box.height - this.cssHeight) > 1;
+      if (sizeDrift || (run && run.gridSize !== this.gridSize)) {
+        this.resize(settings, run?.gridSize || this.gridSize);
       }
       const ctx = this.ctx;
       const pal = getCanvasPalette(settings);

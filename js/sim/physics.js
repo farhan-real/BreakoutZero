@@ -6,7 +6,6 @@
     SIM_LIMITS,
     clamp,
     ARENA_H,
-    computeTargetBallSpeed,
     stepEffectPools,
     stepCoins,
     stepSpecials,
@@ -23,6 +22,17 @@
     resolveBallToBall,
     computeBotTargetX
   } = BZ;
+
+  /* Breakout 71 exact speed formula normalized to arena-widths per second */
+  function computeTargetBallSpeed(run) {
+    const p = run.perks;
+    const chillScale = 1 + 10 * (p.chill || 0);
+    const levelRamp = (run.levelIndex * 0.038) / chillScale;
+    const timeRamp = ((run.levelTimeMs / 30000) * 0.115) / (1 + 4 * (p.chill || 0));
+    const slowReduction = (p.slowball || 0) * 0.13;
+    const base = 0.71 + levelRamp + timeRamp - slowReduction;
+    return Math.max(0.36, Math.min(1.32, base));
+  }
 
   function applyBallFieldForces(run, ball, dt) {
     const p = run.perks;
@@ -232,5 +242,5 @@
     }
   }
 
-  Object.assign(BZ, { stepSimulation, launchBalls });
+  Object.assign(BZ, { computeTargetBallSpeed, stepSimulation, launchBalls });
 })();

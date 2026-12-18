@@ -6,6 +6,7 @@
     clamp,
     findCollidingBrick,
     isBrickAbovePaddle,
+    isPaddleImmaterial,
     addCombo,
     resetCombo,
     damageBrick,
@@ -16,13 +17,6 @@
     spawnPopup,
     triggerHaptic
   } = BZ;
-
-  function isPaddleImmaterial(run) {
-    const p = run.perks;
-    if (!p.passiveincome) return false;
-    const windowMs = 100 * p.passiveincome - 50;
-    return run.lastPaddleMoveMs >= 0 && (run.levelTimeMs - run.lastPaddleMoveMs) < windowMs;
-  }
 
   function normalizeBallSpeed(ball, targetSpeed) {
     const cur = Math.hypot(ball.vx, ball.vy) || 0.001;
@@ -240,7 +234,6 @@
   }
 
   Object.assign(BZ, {
-    isPaddleImmaterial,
     normalizeBallSpeed,
     resolveWallCollisions,
     resolvePaddleCollision,

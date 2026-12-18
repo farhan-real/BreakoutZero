@@ -81,6 +81,9 @@
       });
 
       window.addEventListener('resize', () => this.handleResize());
+      if (typeof ResizeObserver !== 'undefined' && this.dom.canvas?.parentElement) {
+        new ResizeObserver(() => this.handleResize()).observe(this.dom.canvas.parentElement);
+      }
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && this.state.run?.status === 'playing' && !this.dialogs.isOpen()) {
           this.quickPaused = true;

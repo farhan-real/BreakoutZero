@@ -13,24 +13,14 @@
     createEffectPools,
     clearEffectPools,
     getMinCombo,
-    getSoftFactor
+    getSoftFactor,
+    computeTargetBallSpeed
   } = BZ;
 
   function getTotalLevels(run) {
     if (run.mode !== 'normal') return 1;
     if (run.perks.chill) return Infinity;
     return BASE_LEVELS + (run.perks.morelevels || 0);
-  }
-
-  /* Breakout 71 exact speed formula normalized to arena-widths per second */
-  function computeTargetBallSpeed(run) {
-    const p = run.perks;
-    const chillScale = 1 + 10 * (p.chill || 0);
-    const levelRamp = (run.levelIndex * 0.038) / chillScale;
-    const timeRamp = ((run.levelTimeMs / 30000) * 0.115) / (1 + 4 * (p.chill || 0));
-    const slowReduction = (p.slowball || 0) * 0.13;
-    const base = 0.71 + levelRamp + timeRamp - slowReduction;
-    return Math.max(0.36, Math.min(1.32, base));
   }
 
   function createRun(options) {
@@ -257,5 +247,5 @@
     };
   }
 
-  Object.assign(BZ, { getTotalLevels, computeTargetBallSpeed, createRun, setupLevel, serializeAutosave });
+  Object.assign(BZ, { getTotalLevels, createRun, setupLevel, serializeAutosave });
 })();

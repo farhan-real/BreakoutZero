@@ -111,5 +111,20 @@
     return 1;
   }
 
-  Object.assign(BZ, { getMinCombo, getSoftFactor, getComboMultiplier, addCombo, resetCombo, getCoinMultiplier });
+  function isPaddleImmaterial(run) {
+    const p = run.perks;
+    if (!p.passiveincome) return false;
+    const windowMs = 100 * p.passiveincome - 50;
+    return run.lastPaddleMoveMs >= 0 && (run.levelTimeMs - run.lastPaddleMoveMs) < windowMs;
+  }
+
+  Object.assign(BZ, {
+    getMinCombo,
+    getSoftFactor,
+    getComboMultiplier,
+    addCombo,
+    resetCombo,
+    getCoinMultiplier,
+    isPaddleImmaterial
+  });
 })();
