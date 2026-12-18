@@ -12,7 +12,7 @@
       this.lastStatsMs = 0;
     }
 
-    update(run, settings, loop, nowMs, quickPaused = false) {
+    update(run, settings, loop, nowMs) {
       if (!run) return;
 
       /* Score number + B71 gold flash on coin catch */
@@ -39,19 +39,14 @@
         }
       }
 
-      /* Launch / pause prompt and countdown */
-      const showLaunch = run.status === 'playing' && !run.launched && run.countdownSec <= 0;
-      const showPaused = run.status === 'playing' && run.launched && quickPaused;
-      this.dom.stagePrompt.classList.toggle('hidden', !showLaunch && !showPaused);
-      if (this.dom.stagePromptText) {
-        this.dom.stagePromptText.textContent = showPaused
-          ? 'Paused. Tap, click, or press Space'
-          : 'Swipe, click, or press Space to play';
-      }
-
-      if (run.countdownSec > 0) {
+      /* Delayed-start or post-clear coin catch countdown */
+      const winCount = run.winCountdownSec > 0 && run.winCountdownSec < 4.5 && run.coins.length > 0
+        ? Math.ceil(run.winCountdownSec)
+        : 0;
+      const countVal = run.countdownSec > 0 ? Math.ceil(run.countdownSec) : winCount;
+      if (countVal > 0) {
         this.dom.countdownRing.classList.remove('hidden');
-        this.dom.countdownRing.textContent = String(Math.ceil(run.countdownSec));
+        this.dom.countdownRing.textContent = String(countVal);
       } else {
         this.dom.countdownRing.classList.add('hidden');
       }

@@ -1,29 +1,4 @@
-/* In-stage overlays for launch prompt, countdown, and preview exit */
-
-.stageprompt {
-  position: absolute;
-  inset-block-end: 28px;
-  inset-inline: 16px;
-  margin-inline: auto;
-  inline-size: fit-content;
-  max-inline-size: calc(100% - 32px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: var(--shape-pill);
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-outline-subtle);
-  color: var(--md-on-surface);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-align: center;
-  pointer-events: none;
-  z-index: 12;
-  animation: m3FadeIn var(--dur-fast) var(--ease-standard) both;
-}
+/* In-stage overlays for countdown and preview exit */
 
 .countdownring {
   position: absolute;

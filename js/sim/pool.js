@@ -25,7 +25,7 @@
       shockwaves: [],
       popups: [],
       beams: [],
-      flashes: [],
+      blasts: [],
       lasers: []
     };
   }
@@ -35,7 +35,7 @@
     pools.shockwaves.length = 0;
     pools.popups.length = 0;
     pools.beams.length = 0;
-    pools.flashes.length = 0;
+    pools.blasts.length = 0;
     pools.lasers.length = 0;
   }
 
@@ -96,9 +96,9 @@
       if (pop.age >= pop.dur) pools.popups.splice(k, 1);
     }
 
-    for (let f = pools.flashes.length - 1; f >= 0; f--) {
-      pools.flashes[f].age += dt;
-      if (pools.flashes[f].age >= pools.flashes[f].dur) pools.flashes.splice(f, 1);
+    for (let f = pools.blasts.length - 1; f >= 0; f--) {
+      pools.blasts[f].age += dt;
+      if (pools.blasts[f].age >= pools.blasts[f].dur) pools.blasts.splice(f, 1);
     }
 
     for (let b = pools.beams.length - 1; b >= 0; b--) {

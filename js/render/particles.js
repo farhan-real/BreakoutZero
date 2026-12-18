@@ -1,4 +1,4 @@
-/* Crisp flat particle, brick flash, ring, lightning, and laser renderer */
+/* Crisp flat particle, blast core, shockwave ring, lightning, and laser renderer */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -8,15 +8,29 @@
     const { x, y, s } = rect;
     const pools = run.pools;
 
-    for (let i = 0; i < pools.flashes.length; i++) {
-      const fl = pools.flashes[i];
-      const alpha = Math.max(0, 1 - fl.age / fl.dur) * 0.45;
-      const sz = Math.round(fl.size * s);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = fl.color;
-      ctx.fillRect(Math.round(x + fl.x * s - sz * 0.5), Math.round(y + fl.y * s - sz * 0.5), sz, sz);
+    /* Crisp proportional blast core flash (only for bomb explosions, never bricks) */
+    for (let i = 0; i < pools.blasts.length; i++) {
+      const bl = pools.blasts[i];
+      const t = Math.min(1, bl.age / bl.dur);
+      const bx = x + bl.x * s;
+      const by = y + bl.y * s;
+      const rad = bl.implosion
+        ? Math.max(2, bl.radius * s * (1 - t))
+        : Math.max(2, bl.radius * s * (0.45 + 0.55 * (1 - Math.pow(1 - t, 2))));
+      ctx.save();
+      ctx.globalAlpha = (1 - t) * (1 - t) * 0.52;
+      ctx.fillStyle = bl.implosion ? '#8ea8ff' : '#ff922b';
+      ctx.beginPath();
+      ctx.arc(bx, by, rad, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = Math.max(0, (1 - t * 1.6)) * 0.7;
+      ctx.fillStyle = '#fff9db';
+      ctx.beginPath();
+      ctx.arc(bx, by, rad * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
-    ctx.globalAlpha = 1;
 
     if (pools.lasers.length > 0) {
       ctx.fillStyle = '#9ec5fe';
@@ -32,11 +46,13 @@
       const sw = pools.shockwaves[i];
       const t = Math.min(1, sw.age / sw.dur);
       const ease = 1 - Math.pow(1 - t, 3);
-      const rad = sw.maxRadius * s * ease;
+      const rad = sw.inward
+        ? sw.maxRadius * s * (1 - ease * 0.85)
+        : sw.maxRadius * s * (0.2 + ease * 0.8);
       ctx.save();
-      ctx.globalAlpha = (1 - t) * 0.78;
+      ctx.globalAlpha = (1 - t) * 0.58;
       ctx.strokeStyle = sw.color;
-      ctx.lineWidth = Math.max(2, (1 - t) * s * 0.012);
+      ctx.lineWidth = Math.max(1.5, (1 - t) * s * 0.009);
       ctx.beginPath();
       ctx.arc(x + sw.x * s, y + sw.y * s, Math.max(2, rad), 0, Math.PI * 2);
       ctx.stroke();
@@ -72,12 +88,12 @@
       ctx.globalAlpha = Math.min(1, frac * 1.6);
       ctx.fillStyle = p.color[i];
       if (p.ethereal[i]) {
-        const rad = Math.max(2.5, p.size[i] * s * 0.5);
+        const rad = Math.max(2, p.size[i] * s * (0.4 + frac * 0.3));
         ctx.beginPath();
         ctx.arc(px, py, rad, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        const sz = Math.max(3, p.size[i] * s * (0.5 + frac * 0.65));
+        const sz = Math.max(2.5, p.size[i] * s * (0.45 + frac * 0.65));
         ctx.fillRect(Math.round(px - sz * 0.5), Math.round(py - sz * 0.5), sz, sz);
       }
     }

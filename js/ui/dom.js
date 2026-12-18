@@ -12,8 +12,6 @@
       hudLevel: document.getElementById('hudlevel'),
       hudStats: document.getElementById('hudstats'),
       hudScoreVal: document.getElementById('hudscoreval'),
-      stagePrompt: document.getElementById('stageprompt'),
-      stagePromptText: document.getElementById('stageprompttext'),
       countdownRing: document.getElementById('countdownring'),
       previewBanner: document.getElementById('previewbanner'),
       btnExitPreview: document.getElementById('btnexitpreview'),

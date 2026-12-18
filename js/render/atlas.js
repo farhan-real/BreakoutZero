@@ -1,4 +1,4 @@
-/* Flat crisp offscreen sprite atlas with zero glows and zero gradients */
+/* Flat crisp offscreen sprite atlas with iconic bomb silhouette and zero glows */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -26,6 +26,77 @@
       ctx.lineTo(cx + Math.cos(a2) * len, cy + Math.sin(a2) * len);
       ctx.stroke();
     }
+  }
+
+  /* Crisp classic round bomb silhouette with collar, curved fuse, and spark star */
+  function drawBombGlyph(ctx, px, size, isLight) {
+    const cx = px * 0.46;
+    const cy = px * 0.57;
+    const br = size * 0.25;
+
+    /* Spherical bomb body */
+    ctx.fillStyle = isLight ? '#d8dfec' : '#c6cfdf';
+    ctx.beginPath();
+    ctx.arc(cx, cy, br, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Subtle rim shadow on bottom-right for clean crisp silhouette */
+    ctx.strokeStyle = isLight ? 'rgba(15, 20, 32, 0.35)' : 'rgba(10, 12, 18, 0.45)';
+    ctx.lineWidth = Math.max(1.2, px * 0.04);
+    ctx.beginPath();
+    ctx.arc(cx, cy, br * 0.86, Math.PI * 0.08, Math.PI * 0.65);
+    ctx.stroke();
+
+    /* Clean white specular highlight arc */
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = Math.max(1.2, px * 0.045);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, br * 0.62, Math.PI * 1.12, Math.PI * 1.44);
+    ctx.stroke();
+
+    /* Fuse cap collar tilted top-right */
+    ctx.save();
+    ctx.translate(cx + br * 0.68, cy - br * 0.68);
+    ctx.rotate(Math.PI * 0.25);
+    ctx.fillStyle = isLight ? '#cfd6e4' : '#8d97ab';
+    const cw = br * 0.68;
+    const ch = br * 0.34;
+    ctx.fillRect(-cw * 0.5, -ch * 0.5, cw, ch);
+    ctx.restore();
+
+    /* Curved S-fuse */
+    const fx0 = cx + br * 0.85;
+    const fy0 = cy - br * 0.85;
+    const fx1 = px * 0.77;
+    const fy1 = px * 0.25;
+    ctx.strokeStyle = '#d4a373';
+    ctx.lineWidth = Math.max(1.4, px * 0.055);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(fx0, fy0);
+    ctx.quadraticCurveTo(fx0 + br * 0.3, fy0 - br * 0.72, fx1, fy1);
+    ctx.stroke();
+
+    /* Crisp 4-point warm spark at fuse tip */
+    const spR = Math.max(2.2, size * 0.12);
+    ctx.fillStyle = '#ff7b29';
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI * i) / 4;
+      const rad = i % 2 === 0 ? spR : spR * 0.38;
+      const sx = fx1 + Math.cos(ang) * rad;
+      const sy = fy1 + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#fff3bf';
+    ctx.beginPath();
+    ctx.arc(fx1, fy1, Math.max(1.2, spR * 0.36), 0, Math.PI * 2);
+    ctx.fill();
   }
 
   class SpriteAtlas {
@@ -81,26 +152,12 @@
       }
 
       if (isBomb) {
-        ctx.fillStyle = isLight ? '#232733' : '#1b1f29';
+        ctx.fillStyle = isLight ? '#222736' : '#151821';
         ctx.fill();
-        ctx.lineWidth = Math.max(2, Math.round(px * 0.065));
-        ctx.strokeStyle = '#ff6b35';
+        ctx.lineWidth = Math.max(1.2, Math.round(px * 0.035));
+        ctx.strokeStyle = isLight ? '#3b4254' : 'rgba(255, 255, 255, 0.18)';
         ctx.stroke();
-
-        /* Crisp solid bomb silhouette inside brick */
-        const cx = px * 0.5;
-        const cy = px * 0.54;
-        const br = size * 0.24;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(cx, cy, br, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#ff6b35';
-        ctx.lineWidth = Math.max(2, px * 0.06);
-        ctx.beginPath();
-        ctx.moveTo(cx + br * 0.6, cy - br * 0.6);
-        ctx.lineTo(cx + br * 1.15, cy - br * 1.15);
-        ctx.stroke();
+        drawBombGlyph(ctx, px, size, isLight);
         return c;
       }
 
@@ -157,7 +214,7 @@
 
       if (px >= 14) {
         ctx.fillStyle = '#141720';
-        ctx.font = `800 ${Math.round(px * 0.58)}px var(--font-mono)`;
+        ctx.font = `800 ${Math.round(px * 0.58)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('$', half, half + 0.5);

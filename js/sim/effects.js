@@ -1,4 +1,4 @@
-/* Visual effect spawners matching Breakout 71 coin catch, brick burst, and miss trails */
+/* Visual effect spawners matching Breakout 71 coin catch, brick burst, explosions, and miss trails */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -14,7 +14,7 @@
   function addShake(run, settings, amount) {
     const scale = (settings?.screenShake ?? 75) / 100;
     if (scale <= 0) return;
-    run.shake = Math.min(0.032, run.shake + amount * scale);
+    run.shake = Math.min(0.024, run.shake + amount * scale);
   }
 
   function spawnBurst(run, settings, x, y, color, baseCount = 10, speed = 0.45) {
@@ -30,8 +30,8 @@
         y + (Math.random() - 0.5) * 0.02,
         Math.cos(a) * sp,
         Math.sin(a) * sp - 0.08,
-        0.007 + Math.random() * 0.005,
-        0.22 + Math.random() * 0.24,
+        0.0065 + Math.random() * 0.0045,
+        0.2 + Math.random() * 0.22,
         color,
         false
       );
@@ -44,8 +44,8 @@
     const count = Math.max(2, Math.round(baseCount * density));
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const dist = 0.08 + Math.random() * 0.14;
-      const life = 0.18 + Math.random() * 0.12;
+      const dist = 0.07 + Math.random() * 0.13;
+      const life = 0.16 + Math.random() * 0.12;
       const sx = x + Math.cos(a) * dist;
       const sy = y + Math.sin(a) * dist;
       pushParticle(
@@ -54,7 +54,7 @@
         sy,
         (x - sx) / life,
         (y - sy) / life,
-        0.008,
+        0.0075,
         life,
         color,
         true
@@ -62,10 +62,62 @@
     }
   }
 
+  /* Layered, crisp, proportional bomb explosion (neither plain nor oversized) */
+  function spawnExplosionFx(run, settings, cx, cy, worldR, isImplosion = false, isKaboom = false) {
+    const density = (settings?.particleDensity ?? 100) / 100;
+    if (run.pools.blasts.length >= 24) run.pools.blasts.shift();
+    run.pools.blasts.push({
+      x: cx,
+      y: cy,
+      radius: worldR * 0.68,
+      age: 0,
+      dur: isKaboom ? 0.22 : 0.17,
+      implosion: isImplosion
+    });
+
+    spawnShockwave(
+      run,
+      cx,
+      cy,
+      worldR * 0.92,
+      isImplosion ? '#8ea8ff' : '#ff922b',
+      isKaboom ? 0.26 : 0.21,
+      isImplosion
+    );
+
+    if (density <= 0) return;
+
+    if (isImplosion) {
+      spawnImplosionBurst(run, settings, cx, cy, '#ffffff', isKaboom ? 16 : 11);
+      spawnImplosionBurst(run, settings, cx, cy, '#8ea8ff', isKaboom ? 12 : 8);
+      return;
+    }
+
+    const embers = Math.max(6, Math.round((isKaboom ? 22 : 14) * density));
+    const palette = ['#fff3bf', '#ffd43b', '#ff922b', '#ff5e3a', '#495057'];
+    for (let i = 0; i < embers; i++) {
+      const a = (Math.PI * 2 * i) / embers + (Math.random() - 0.5) * 0.45;
+      const ringFactor = 0.4 + Math.random() * 0.85;
+      const sp = (isKaboom ? 0.72 : 0.56) * ringFactor;
+      const col = palette[Math.floor(Math.random() * palette.length)];
+      const isCore = col === '#fff3bf' || col === '#ffd43b';
+      pushParticle(
+        run.pools,
+        cx + Math.cos(a) * worldR * 0.14,
+        cy + Math.sin(a) * worldR * 0.14,
+        Math.cos(a) * sp,
+        Math.sin(a) * sp - (isCore ? 0.04 : 0.09),
+        isCore ? 0.008 : 0.006 + Math.random() * 0.005,
+        isCore ? 0.15 + Math.random() * 0.1 : 0.22 + Math.random() * 0.2,
+        col,
+        isCore
+      );
+    }
+  }
+
   function spawnCoinCatchFx(run, settings, x, y, color = '#ffd43b') {
     const density = (settings?.particleDensity ?? 100) / 100;
     if (density <= 0) return;
-    /* Crisp B71 round dot floating gently upward-right toward the score counter */
     pushParticle(
       run.pools,
       x,
@@ -77,7 +129,6 @@
       color,
       true
     );
-    /* Small crisp paddle catch sparks */
     const sparks = Math.max(1, Math.round(2 * density));
     for (let i = 0; i < sparks; i++) {
       pushParticle(
@@ -113,16 +164,11 @@
     }
   }
 
-  function spawnBrickFlash(run, x, y, size, color = '#ffffff', dur = 0.14) {
-    if (run.pools.flashes.length >= 48) run.pools.flashes.shift();
-    run.pools.flashes.push({ x, y, size, color, age: 0, dur });
-  }
-
-  function spawnShockwave(run, x, y, maxRadius, color, dur = 0.32) {
+  function spawnShockwave(run, x, y, maxRadius, color, dur = 0.28, inward = false) {
     if (run.pools.shockwaves.length >= SIM_LIMITS.maxShockwaves) {
       run.pools.shockwaves.shift();
     }
-    run.pools.shockwaves.push({ x, y, maxRadius, color, age: 0, dur });
+    run.pools.shockwaves.push({ x, y, maxRadius, color, age: 0, dur, inward });
   }
 
   function spawnPopup(run, x, y, text, color = '#ffd43b', strong = false, vy = null) {
@@ -155,7 +201,6 @@
     if (!settings?.missedTrail || points.length < 2) return;
     const density = (settings?.particleDensity ?? 100) / 100;
     if (density <= 0) return;
-    /* Crisp B71 dotted particle trail along the missed volley (no jagged polyline) */
     const slice = points.slice(-28);
     for (let i = 0; i < slice.length; i += 2) {
       const pt = slice[i];
@@ -173,5 +218,17 @@
     }
   }
 
-  Object.assign(BZ, { triggerHaptic, addShake, spawnBurst, spawnImplosionBurst, spawnCoinCatchFx, spawnCoinSplash, spawnBrickFlash, spawnShockwave, spawnPopup, spawnBeam, spawnMissTrail });
+  Object.assign(BZ, {
+    triggerHaptic,
+    addShake,
+    spawnBurst,
+    spawnImplosionBurst,
+    spawnExplosionFx,
+    spawnCoinCatchFx,
+    spawnCoinSplash,
+    spawnShockwave,
+    spawnPopup,
+    spawnBeam,
+    spawnMissTrail
+  });
 })();
