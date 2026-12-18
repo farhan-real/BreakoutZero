@@ -1,4 +1,4 @@
-/* Crisp pixel-snapped bricks, coins, paddle, yellow-center balls, and live miss trails */
+/* Crisp pixel-snapped bricks, coins, paddle, and balls */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -225,7 +225,7 @@
       ctx.restore();
     }
 
-    /* 6. Intuitive yellow-center balls & live in-flight potential-miss trails */
+    /* 6. Clean solid balls */
     drawBalls(ctx, rect, run, pal, settings);
   }
 

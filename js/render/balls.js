@@ -1,11 +1,7 @@
-/* Intuitive yellow-center ball renderer and live in-flight potential-miss trail */
+/* Clean solid ball renderer with tether and direction cues */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-
-  function isYellowish(hex) {
-    return typeof hex === 'string' && /^#(ffd|ffe|ffdc|f5d|f4d|ecc)/i.test(hex);
-  }
 
   function drawBalls(ctx, rect, run, pal, settings) {
     const { x, y, s } = rect;
@@ -89,7 +85,7 @@
         ctx.stroke();
       }
 
-      /* Crisp ball body + yellow center core (thin contrast rim only on colored balls) */
+      /* Crisp solid ball body (thin contrast rim only on custom-colored balls) */
       ctx.fillStyle = fillCol;
       ctx.beginPath();
       ctx.arc(bx, by, r, 0, Math.PI * 2);
@@ -99,18 +95,6 @@
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }
-
-      const coreR = Math.max(2.2, r * 0.4);
-      if (isYellowish(fillCol)) {
-        ctx.fillStyle = '#141720';
-        ctx.beginPath();
-        ctx.arc(bx, by, coreR + 1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#ffd43b';
-      ctx.beginPath();
-      ctx.arc(bx, by, coreR, 0, Math.PI * 2);
-      ctx.fill();
 
       ctx.restore();
     }
