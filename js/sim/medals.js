@@ -1,4 +1,4 @@
-/* Level performance medal evaluator driving min 1 to max 4 upgrade picks */
+/* Breakout 71-accurate level medal evaluator driving 1-4 picks and 3-12+ choices */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -6,9 +6,10 @@
 
   function evaluateMedals(run) {
     const timeMs = run.levelTimeMs;
-    const catchRate = run.levelSpawnedCoins > 0
-      ? Math.min(1, run.levelCaughtCoins / run.levelSpawnedCoins)
-      : 1;
+    const spawned = run.levelSpawnedCoins || 0;
+    const caught = run.levelCaughtCoins || 0;
+    const catchRate = spawned > 0 ? Math.min(1, caught / spawned) : 1;
+    const forgiven = Math.min(run.levelMisses, run.perks.forgiving || 0);
     const effectiveMisses = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));
 
     const timeTier = timeMs < MEDAL_RULES.timeGoldMs
@@ -17,9 +18,9 @@
         ? 'silver'
         : 'none';
 
-    const catchTier = catchRate >= MEDAL_RULES.catchGoldRate
+    const catchTier = (catchRate > MEDAL_RULES.catchGoldRate || (spawned > 0 && caught >= spawned))
       ? 'gold'
-      : catchRate >= MEDAL_RULES.catchSilverRate
+      : catchRate > MEDAL_RULES.catchSilverRate
         ? 'silver'
         : 'none';
 
@@ -32,49 +33,61 @@
     const items = [
       {
         id: 'time',
-        label: 'Time',
+        label: 'Speed',
+        headline: `${Math.ceil(timeMs / 1000)}s played`,
         valueText: `${Math.ceil(timeMs / 1000)}s`,
-        ruleText: 'Gold < 28s, Silver < 50s',
+        ruleText: 'Gold < 25s, Silver < 45s',
         tier: timeTier,
         reward: MEDAL_REWARDS[timeTier]
       },
       {
         id: 'catch',
         label: 'Coins',
+        headline: `${caught} of ${spawned} coins caught (${Math.floor(catchRate * 100)}%)`,
         valueText: `${Math.floor(catchRate * 100)}%`,
-        ruleText: 'Gold 98%+, Silver 88%+',
+        ruleText: 'Gold > 98%, Silver > 90%',
         tier: catchTier,
         reward: MEDAL_REWARDS[catchTier]
       },
       {
         id: 'misses',
-        label: 'Misses',
-        valueText: effectiveMisses === 0 ? '0' : String(effectiveMisses),
+        label: 'Accuracy',
+        headline: effectiveMisses === 0
+          ? (forgiven > 0 ? `No missed shots (${forgiven} forgiven)` : 'No missed shots')
+          : `${effectiveMisses} missed shot${effectiveMisses === 1 ? '' : 's'}`,
+        valueText: String(effectiveMisses),
         ruleText: 'Gold 0 misses, Silver < 6',
         tier: missTier,
         reward: MEDAL_REWARDS[missTier]
       }
     ];
 
-    let picks = BASE_UPGRADE_PICKS;
-    let choices = BASE_UPGRADE_CHOICES + (run.perks.extrachoice || 0);
+    let bonusPicks = 0;
+    let bonusChoices = 0;
     let goldCount = 0;
     let silverCount = 0;
 
     for (const m of items) {
-      picks += m.reward.picks;
-      choices += m.reward.choices;
+      bonusPicks += m.reward.picks;
+      bonusChoices += m.reward.choices;
       if (m.tier === 'gold') goldCount++;
       if (m.tier === 'silver') silverCount++;
     }
 
-    picks = Math.max(BASE_UPGRADE_PICKS, Math.min(MAX_UPGRADE_PICKS, picks));
+    const extraChoiceBonus = run.perks.extrachoice || 0;
+    const picks = Math.max(BASE_UPGRADE_PICKS, Math.min(MAX_UPGRADE_PICKS, BASE_UPGRADE_PICKS + bonusPicks));
+    const choices = BASE_UPGRADE_CHOICES + bonusChoices + extraChoiceBonus;
+
     return {
       items,
       picks,
       choices,
+      bonusPicks,
+      bonusChoices,
+      extraChoiceBonus,
       goldCount,
       silverCount,
+      earnedCount: goldCount + silverCount,
       catchRate,
       effectiveMisses
     };

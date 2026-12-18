@@ -1,4 +1,4 @@
-/* Full-page Material 3 view controller backed by top-layer native dialog */
+/* Full-page Material 3 view controller backed by top-layer native dialog with scroll preservation */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -25,6 +25,10 @@
       });
     }
 
+    getScrollTop() {
+      return this.el.querySelector('.dlgbody')?.scrollTop || 0;
+    }
+
     open(options) {
       const {
         title = '',
@@ -33,8 +37,11 @@
         size = 'normal',
         allowClose = true,
         bodyHtml = '',
-        footHtml = ''
+        footHtml = '',
+        preserveScroll = false
       } = options;
+
+      const prevScroll = preserveScroll && this.el.open ? this.getScrollTop() : 0;
 
       this.allowClose = allowClose;
       this.el.className = size === 'wide'
@@ -76,6 +83,12 @@
       if (!this.el.open) {
         this.el.showModal();
       }
+
+      if (preserveScroll && prevScroll > 0) {
+        const scroller = this.el.querySelector('.dlgbody');
+        if (scroller) scroller.scrollTop = prevScroll;
+      }
+
       if (this.onOpenChange) this.onOpenChange(true);
       return {
         body: this.el.querySelector('#dlgbody'),

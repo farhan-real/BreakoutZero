@@ -20,7 +20,7 @@
     const { dialogs, state, sound, toast, actions } = ctx;
     let tab = 'theme';
 
-    function render() {
+    function render(preserveScroll = false) {
       const s = state.settings;
       const tabs = [
         { id: 'theme', label: 'Theme', icon: 'palette' },
@@ -51,6 +51,7 @@
         icon: 'settings',
         size: 'normal',
         allowClose: true,
+        preserveScroll,
         bodyHtml,
         footHtml
       });
@@ -71,7 +72,7 @@
             surfaceMode: preset.surface,
             shapeStyle: preset.shape
           });
-          render();
+          render(true);
         });
       });
 
@@ -79,7 +80,7 @@
         b.addEventListener('click', () => {
           sound.uiClick();
           updateSettings(state, { [b.dataset.chipKey]: b.dataset.chipVal });
-          render();
+          render(true);
         });
       });
 

@@ -11,7 +11,7 @@
     let query = '';
     const build = createEmptyPerks();
 
-    function render() {
+    function render(preserveScroll = false) {
       const filtered = ALL_UPGRADES.filter((u) => !query || u.name.toLowerCase().includes(query.toLowerCase()));
       const totalStacks = Object.values(build).reduce((a, b) => a + b, 0);
 
@@ -59,6 +59,7 @@
         icon: 'sandbox',
         size: 'normal',
         allowClose: true,
+        preserveScroll,
         bodyHtml,
         footHtml
       });
@@ -86,7 +87,7 @@
           sound.uiClick();
           const id = b.dataset.inc;
           build[id] = Math.min(8, (build[id] || 0) + 1);
-          render();
+          render(true);
         });
       });
 
@@ -95,7 +96,7 @@
           sound.uiClick();
           const id = b.dataset.dec;
           build[id] = Math.max(0, (build[id] || 0) - 1);
-          render();
+          render(true);
         });
       });
 

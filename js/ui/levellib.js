@@ -17,7 +17,7 @@
     let activeCat = 'all';
     let query = '';
 
-    function render() {
+    function render(preserveScroll = false) {
       const allLevels = getAllLevels(state.customLevels);
       const excluded = new Set(state.profile.excludedLevels);
       const enabledCount = allLevels.filter((l) => !excluded.has(l.id)).length;
@@ -80,6 +80,7 @@
         icon: 'levels',
         size: 'normal',
         allowClose: true,
+        preserveScroll,
         bodyHtml,
         footHtml
       });
@@ -147,7 +148,7 @@
             next.add(id);
           }
           updateProfile(state, { excludedLevels: [...next] });
-          render();
+          render(true);
         });
       });
 

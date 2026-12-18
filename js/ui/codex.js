@@ -18,7 +18,7 @@
     let activeCat = 'all';
     let query = '';
 
-    function render() {
+    function render(preserveScroll = false) {
       const excluded = new Set(state.profile.excludedUpgrades);
       const enabledCount = ALL_UPGRADES.length - excluded.size;
       const starterId = state.profile.starterPerk || 'random';
@@ -90,6 +90,7 @@
         icon: 'upgrades',
         size: 'normal',
         allowClose: true,
+        preserveScroll,
         bodyHtml,
         footHtml
       });
@@ -123,7 +124,7 @@
           const nextId = state.profile.starterPerk === id ? 'random' : id;
           updateProfile(state, { starterPerk: nextId });
           toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${UPGRADE_BY_ID[id]?.name}`, 'success', 'star');
-          render();
+          render(true);
         });
       });
 
@@ -142,7 +143,7 @@
             next.add(id);
           }
           updateProfile(state, { excludedUpgrades: [...next] });
-          render();
+          render(true);
         });
       });
 

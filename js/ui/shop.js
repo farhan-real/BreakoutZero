@@ -1,8 +1,10 @@
-/* Post-level Breakout 71-style multi-level upgrade picker (1 to 4 picks, 3 to 12+ choices) */
+/* Post-level Breakout 71-style multi-level upgrade picker with medals breakdown and preserved scroll */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
   const {
+    BASE_UPGRADE_CHOICES,
+    BASE_UPGRADE_PICKS,
     rollShopUpgrades,
     getUpgradeCap,
     UPGRADE_BY_ID,
@@ -13,7 +15,9 @@
     formatScore,
     iconMarkup,
     escapeHtml,
-    renderLevelThumb
+    renderLevelThumb,
+    recordUpgradeShown,
+    recordUpgradePicked
   } = BZ;
 
   function openUpgradeShop(ctx, onComplete) {
@@ -23,17 +27,51 @@
 
     run.stats.goldMedals += evalRes.goldCount;
     run.stats.silverMedals += evalRes.silverCount;
-    run.rerolls += (run.perks.rerollstock || 0) * 2;
+    run.rerolls += run.perks.rerollstock || 0;
     sound.levelClear(evalRes.goldCount);
 
     let picksLeft = evalRes.picks;
     if (!run.offersCount) run.offersCount = {};
     let offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount);
+    if (recordUpgradeShown) recordUpgradeShown(state, offers.map((o) => o.upgrade.id));
 
-    function render() {
+    function render(preserveScroll = false) {
       const total = getTotalLevels(run);
       const totalLabel = total === Infinity ? 'Endless' : String(total);
       const shortNum = state.settings.shortNumbers;
+
+      const medalHeadline = evalRes.earnedCount === 0
+        ? 'No medals earned this level'
+        : evalRes.earnedCount === 1
+          ? 'You earned 1 medal'
+          : `You earned ${evalRes.earnedCount} medals`;
+
+      const formulaParts = [`Base: ${BASE_UPGRADE_PICKS} pick, ${BASE_UPGRADE_CHOICES} choices`];
+      if (evalRes.bonusPicks > 0 || evalRes.bonusChoices > 0) {
+        formulaParts.push(`Medals: +${evalRes.bonusPicks} pick${evalRes.bonusPicks === 1 ? '' : 's'}, +${evalRes.bonusChoices} choice${evalRes.bonusChoices === 1 ? '' : 's'}`);
+      }
+      if (evalRes.extraChoiceBonus > 0) {
+        formulaParts.push(`Extra choice: +${evalRes.extraChoiceBonus}`);
+      }
+
+      const medalCardsHtml = evalRes.items.map((m) => {
+        const tierLabel = m.tier === 'gold' ? 'Gold' : m.tier === 'silver' ? 'Silver' : 'No medal';
+        const gainText = m.tier === 'gold'
+          ? '+1 pick, +3 choices'
+          : m.tier === 'silver'
+            ? '+1 pick, +1 choice'
+            : 'No bonus';
+        return `
+          <div class="medalrow ${m.tier}">
+            <span class="medaldot">${iconMarkup('medal', 'sm')}</span>
+            <span class="menuitembody">
+              <span class="menuitemtitle">${escapeHtml(m.headline)}</span>
+              <span class="menuitemdesc">${escapeHtml(gainText)} · ${escapeHtml(m.ruleText)}</span>
+            </span>
+            <span class="badge ${m.tier === 'gold' ? 'gold' : m.tier === 'silver' ? 'primary' : ''}">${tierLabel}</span>
+          </div>
+        `;
+      }).join('');
 
       const rowsHtml = offers.map((item) => {
         const u = item.upgrade;
@@ -76,26 +114,6 @@
         `;
       }).join('');
 
-      const statsRows = evalRes.items.map((m) => {
-        const bonus = m.tier === 'gold'
-          ? '+1 pick, +3 choices'
-          : m.tier === 'silver'
-            ? '+1 pick, +1 choice'
-            : 'No bonus';
-        const detail = m.id === 'catch'
-          ? `${m.valueText} (${run.levelCaughtCoins}/${run.levelSpawnedCoins})`
-          : m.valueText;
-        return `
-          <div class="medalrow ${m.tier}">
-            <span class="medaldot">${iconMarkup('medal', 'sm')}</span>
-            <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(m.label)}: ${escapeHtml(detail)}</span>
-              <span class="menuitemdesc">${escapeHtml(bonus)} (${escapeHtml(m.ruleText)})</span>
-            </span>
-          </div>
-        `;
-      }).join('');
-
       const upcomingHtml = run.perks.clairvoyant
         ? '<div class="sectionhead">Next Levels</div><div class="upcomingstrip" id="shopupcoming"></div>'
         : '';
@@ -113,7 +131,7 @@
         <div class="shophead">
           <div>
             <div class="shoppicks">Pick ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} (${offers.length} choices)</div>
-            <div class="cardsub">Caught ${formatScore(run.levelCaughtCoins, shortNum)} coins, total $${formatScore(run.score, shortNum)}</div>
+            <div class="cardsub">Caught ${formatScore(run.levelCaughtCoins, shortNum)} / ${formatScore(run.levelSpawnedCoins, shortNum)} coins · Total $${formatScore(run.score, shortNum)}</div>
           </div>
           <div class="btngroup">
             <button type="button" class="btn tonal sm" id="shopreroll" ${run.rerolls <= 0 ? 'disabled' : ''}>
@@ -123,21 +141,28 @@
           </div>
         </div>
 
-        <div class="menulist">${rowsHtml || '<div class="emptystate">No upgrades available.</div>'}</div>
+        <div class="medalbox">
+          <div class="medalboxhead">
+            <span class="medalboxtitle">${escapeHtml(medalHeadline)}</span>
+            <span class="medalformula">${escapeHtml(formulaParts.join(' · '))}</span>
+          </div>
+          <div class="menulist">${medalCardsHtml}</div>
+        </div>
 
-        <div class="sectionhead">Level Results (${evalRes.goldCount} gold, ${evalRes.silverCount} silver)</div>
-        <div class="menulist">${statsRows}</div>
+        <div class="sectionhead">Choose Your Upgrades (${picksLeft} left)</div>
+        <div class="menulist">${rowsHtml || '<div class="emptystate">No upgrades available.</div>'}</div>
 
         ${upcomingHtml}
         ${ownedRows ? `<div class="sectionhead">Current Upgrades</div><div class="buildchips">${ownedRows}</div>` : ''}
       `;
 
       const { body } = dialogs.open({
-        title: `Level ${run.levelIndex + 1} / ${totalLabel}`,
-        subtitle: `${evalRes.picks} pick${evalRes.picks > 1 ? 's' : ''} from ${offers.length} options`,
+        title: `Level ${run.levelIndex + 1} / ${totalLabel} Cleared`,
+        subtitle: `${medalHeadline} · ${evalRes.picks} pick${evalRes.picks > 1 ? 's' : ''} from ${offers.length} choices`,
         icon: 'upgrades',
         size: 'normal',
         allowClose: false,
+        preserveScroll,
         bodyHtml
       });
 
@@ -167,7 +192,8 @@
         sound.uiClick();
         run.rerolls--;
         offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount);
-        render();
+        if (recordUpgradeShown) recordUpgradeShown(state, offers.map((o) => o.upgrade.id));
+        render(true);
       });
 
       body.querySelector('#shopskip')?.addEventListener('click', () => {
@@ -186,18 +212,19 @@
           sound.uiClick();
           run.perks[id] = (run.perks[id] || 0) + 1;
           run.stats.upgradesPicked++;
+          if (recordUpgradePicked) recordUpgradePicked(state, id);
           picksLeft--;
           if (picksLeft <= 0 || run.perks.chill) {
             dialogs.close();
             onComplete();
           } else {
-            render();
+            render(true);
           }
         });
       });
     }
 
-    render();
+    render(false);
   }
 
   Object.assign(BZ, { openUpgradeShop });

@@ -13,10 +13,10 @@
   const MIN_ENABLED_UPGRADES = 12;
 
   const MEDAL_RULES = {
-    timeGoldMs: 28000,
-    timeSilverMs: 50000,
+    timeGoldMs: 25000,
+    timeSilverMs: 45000,
     catchGoldRate: 0.98,
-    catchSilverRate: 0.88,
+    catchSilverRate: 0.90,
     missesGoldMax: 0,
     missesSilverMax: 5
   };
