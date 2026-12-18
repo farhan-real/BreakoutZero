@@ -84,7 +84,7 @@
         if (perks.sacrifice) addCombo(run, 25 * perks.sacrifice, x ?? 0.5, y ?? 0.5, settings, sound);
       } else {
         const lost = prev - minC;
-        run.gameOverReason = `Combo reset (${reason}) triggered Double or Nothing.`;
+        run.gameOverReason = `Combo reset (${reason}) triggered All or nothing.`;
         run.status = 'lost';
         sound?.comboReset(lost, x ?? 0.5);
         return lost;

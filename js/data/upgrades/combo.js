@@ -6,18 +6,18 @@
   const COMBO_UPGRADES = [
     {
       id: 'compound',
-      name: 'Compound interest',
+      name: 'Zero waste',
       category: 'combo',
       risk: 'challenge',
       icon: 'coin',
-      max: 3,
+      max: 1,
       starter: true,
       summary: '+1 combo per brick broken. Resets if any coin drops.',
-      detail: 'Adds +1 combo per level on every brick broken. Missing any coin off the bottom while bricks remain resets your combo.'
+      detail: 'Adds +1 combo per level on every brick broken. Letting any coin drop past the bottom line while bricks remain resets your combo.'
     },
     {
       id: 'hitstreak',
-      name: 'Hit streak',
+      name: 'No touch',
       category: 'combo',
       risk: 'challenge',
       icon: 'flame',
@@ -28,95 +28,95 @@
     },
     {
       id: 'skylava',
-      name: 'Sky is the limit',
+      name: 'Low ceiling',
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowup',
-      max: 2,
+      max: 1,
       starter: true,
       summary: '+1 combo per brick broken. Resets on top wall hit.',
-      detail: 'Adds +1 combo per level per brick broken, but touching the ceiling resets combo. At Lv 2, the top wall disappears completely.'
+      detail: 'Adds +1 combo per level per brick broken, but touching the ceiling resets combo. At Lv 2 (via Overclock), the top wall disappears completely.'
     },
     {
       id: 'leftlava',
-      name: 'Avoid left side',
+      name: 'No left wall',
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowleft',
-      max: 2,
+      max: 1,
       starter: true,
       summary: '+1 combo per brick broken. Resets on left wall hit.',
-      detail: 'Adds +1 combo per level per brick broken, but hitting the left wall resets combo. At Lv 2, the left wall disappears completely.'
+      detail: 'Adds +1 combo per level per brick broken, but hitting the left wall resets combo. At Lv 2 (via Overclock), the left wall disappears completely.'
     },
     {
       id: 'rightlava',
-      name: 'Avoid right side',
+      name: 'No right wall',
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowright',
-      max: 2,
+      max: 1,
       starter: true,
       summary: '+1 combo per brick broken. Resets on right wall hit.',
-      detail: 'Adds +1 combo per level per brick broken, but hitting the right wall resets combo. At Lv 2, the right wall disappears completely.'
+      detail: 'Adds +1 combo per level per brick broken, but hitting the right wall resets combo. At Lv 2 (via Overclock), the right wall disappears completely.'
     },
     {
       id: 'topdown',
-      name: 'Top down',
+      name: 'High ground',
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowdown',
-      max: 3,
+      max: 1,
       starter: true,
       summary: 'Avoid the lowest brick row to gain its brick count as combo.',
       detail: 'Breaking a brick above the lowest row adds that row\'s brick count to combo. Breaking the lowest row resets combo (ignored if only 1 row remains or the bottom row is full width).'
     },
     {
       id: 'addiction',
-      name: 'Addiction',
+      name: 'Rush hour',
       category: 'combo',
       risk: 'challenge',
       icon: 'bolt',
-      max: 3,
+      max: 7,
       starter: true,
       summary: '+1 combo per brick. Resets after 5s without breaking a brick.',
       detail: 'Adds +1 combo per level per brick broken. Combo resets after 5s / level without breaking a brick (starts after the first break, stops when all bricks are gone).'
     },
     {
       id: 'asceticism',
-      name: 'Asceticism',
+      name: 'Coin allergy',
       category: 'combo',
       risk: 'challenge',
       icon: 'ban',
-      max: 3,
+      max: 1,
       starter: true,
       summary: '+3 combo per brick broken, -1 combo per coin value caught.',
       detail: 'Adds +3 combo per level on every brick break, but loses combo when catching coins. Keep coins aloft while building combo.'
     },
     {
       id: 'hotstart',
-      name: 'Hot start',
+      name: 'Head start',
       category: 'combo',
       risk: 'challenge',
       icon: 'clock',
-      max: 4,
+      max: 3,
       starter: true,
       summary: 'Start every level with +30 combo, dropping by 1/s per level.',
       detail: 'Starts every level with +30 combo per level, decaying by -1 per second per level. Clear stages quickly to cash in.'
     },
     {
       id: 'babysteps',
-      name: 'Baby steps',
+      name: 'Pace yourself',
       category: 'combo',
       risk: 'challenge',
       icon: 'target',
       max: 3,
       starter: true,
       summary: '+2 combo per brick if breaking at most 2 bricks per bounce.',
-      detail: 'Adds +2 combo per level per brick broken. Resets combo if a ball breaks more than 2 bricks per level between paddle or wall bounces.'
+      detail: 'Adds +2 combo per level per brick broken. Resets combo if a ball breaks more than 2 bricks per level between paddle or wall bounces (explosions count).'
     },
     {
       id: 'pickyeater',
-      name: 'Picky eater',
+      name: 'Color match',
       category: 'combo',
       risk: 'challenge',
       icon: 'palette',
@@ -127,7 +127,7 @@
     },
     {
       id: 'aura',
-      name: 'Aura',
+      name: 'Spotlight',
       category: 'combo',
       risk: 'challenge',
       icon: 'paddle',
@@ -138,7 +138,7 @@
     },
     {
       id: 'threecushion',
-      name: 'Three cushion',
+      name: 'Bank shot',
       category: 'combo',
       risk: 'challenge',
       icon: 'reroll',
@@ -149,7 +149,7 @@
     },
     {
       id: 'righthanded',
-      name: 'Right handed',
+      name: 'Right flank',
       category: 'combo',
       risk: 'challenge',
       icon: 'pierce',
@@ -160,7 +160,7 @@
     },
     {
       id: 'lefthanded',
-      name: 'Left handed',
+      name: 'Left flank',
       category: 'combo',
       risk: 'challenge',
       icon: 'pierce',
@@ -171,25 +171,25 @@
     },
     {
       id: 'zen',
-      name: 'Zen',
+      name: 'Pacifist',
       category: 'combo',
       risk: 'challenge',
       icon: 'sparkles',
-      max: 3,
+      max: 1,
       starter: true,
       summary: '+1 combo every 3 seconds. Resets if any bomb explodes.',
-      detail: 'Passively adds +1 combo per level every 3 seconds while bricks remain. Triggering any bomb explosion resets combo.'
+      detail: 'Passively adds +1 combo per level every 3 seconds while bricks remain. Triggering any bomb explosion resets combo (bombs do not need to be broken to clear).'
     },
     {
       id: 'passiveincome',
-      name: 'Passive income',
+      name: 'Still hands',
       category: 'combo',
       risk: 'challenge',
       icon: 'lock',
-      max: 3,
+      max: 4,
       starter: true,
       summary: '+1 combo per brick, but a moving paddle cannot catch coins.',
-      detail: 'Adds +1 combo per level per brick broken, but moving makes your paddle immaterial to coins for 50ms/150ms/250ms. At Lv 2+, balls pass through too.'
+      detail: 'Adds +1 combo per level per brick broken, but moving makes your paddle immaterial to coins for 50ms (+100ms/level). At Lv 2+, balls pass through too.'
     }
   ];
 

@@ -197,11 +197,11 @@
       addShake(run, settings, 0.002);
     }
 
-    /* Balanced Chain Shock: triggers every 3rd direct break (2nd at Lv 3+) with bounded range */
-    const shockEvery = p.lightning >= 3 ? 2 : 3;
+    /* Balanced Chain Shock: triggers every 4th direct break (3rd at Lv 2+) for 1 adjacent zap */
+    const shockEvery = p.lightning >= 2 ? 3 : 4;
     if (p.lightning && !isExplosion && run.lightningCounter >= shockEvery) {
       run.lightningCounter = 0;
-      let arcs = Math.min(2, p.lightning);
+      let arcs = 1;
       for (let i = 0; i < run.bricks.length && arcs > 0; i++) {
         const nb = run.bricks[i];
         if (!nb.alive) continue;
@@ -215,12 +215,12 @@
       }
     }
 
-    /* Balanced Shockwave: every 16 / 14 / 12 bricks, crisp compact pulse */
-    const novaThresh = Math.max(10, 18 - (p.shockwave || 0) * 2);
+    /* Balanced Shockwave: every 20 breaks (16 at Lv 2+), compact 1-dmg pulse */
+    const novaThresh = p.shockwave >= 2 ? 16 : 20;
     if (p.shockwave && run.novaCounter >= novaThresh) {
       run.novaCounter = 0;
-      const novaR = 0.12 + p.shockwave * 0.025;
-      spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.28);
+      const novaR = 0.11 + (p.shockwave - 1) * 0.02;
+      spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.26);
       for (let i = 0; i < run.bricks.length; i++) {
         const nb = run.bricks[i];
         if (!nb.alive) continue;
@@ -231,16 +231,16 @@
         for (let i = 0; i < run.coins.length; i++) {
           const c = run.coins[i];
           if (Math.hypot(c.x - cx, c.y - cy) <= novaR * 1.8) {
-            c.vx += (run.paddle.x - c.x) * 0.9;
-            c.vy += 0.22;
+            c.vx += (run.paddle.x - c.x) * 0.7;
+            c.vy += 0.18;
           }
         }
       }
     }
 
-    /* Respawn diminishing probability (25% / 50% / 62.5%) only on vacant non-bomb slots */
+    /* Respawn diminishing probability (25% / 50% / 62.5% / 70%) with 3s / level delay */
     if (p.respawn && !wasBomb && !brick.alive && run.aliveCount > 0 && Math.random() < getSoftFactor(p.respawn)) {
-      run.respawnQueue.push({ brick, timer: 4.0 });
+      run.respawnQueue.push({ brick, timer: 3.0 / p.respawn });
     }
 
     if (p.cleanup && run.aliveCount > 0 && run.aliveCount <= p.cleanup) {

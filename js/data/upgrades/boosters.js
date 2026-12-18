@@ -6,17 +6,17 @@
   const BOOSTER_UPGRADES = [
     {
       id: 'foundations',
-      name: 'Strong foundations',
+      name: 'Base floor',
       category: 'boost',
       risk: 'benefit',
       icon: 'layers',
-      max: 5,
+      max: 7,
       summary: 'Raises minimum and reset combo floor (+3 at Lv 1, +4 at Lv 2...).',
-      detail: 'Raises both your starting combo and combo reset floor progressively: x4 at Lv 1, x8 at Lv 2, x13 at Lv 3, x19 at Lv 4, x26 at Lv 5.'
+      detail: 'Raises both your starting combo and combo reset floor progressively: x4 at Lv 1, x8 at Lv 2, x13 at Lv 3, x19 at Lv 4, x26 at Lv 5, x34 at Lv 6, x43 at Lv 7.'
     },
     {
       id: 'softreset',
-      name: 'Soft reset',
+      name: 'Safety net',
       category: 'boost',
       risk: 'benefit',
       icon: 'shield',
@@ -26,23 +26,23 @@
     },
     {
       id: 'shunt',
-      name: 'Shunt',
+      name: 'Carryover',
       category: 'boost',
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
       summary: 'Carry 25% / 50% / 62.5% of your combo into the next level.',
-      detail: 'Carries part of your ending combo directly into the next stage (25% at Lv 1, 50% at Lv 2, 62.5% at Lv 3). Stacks with Hot Start.'
+      detail: 'Carries part of your ending combo directly into the next stage (25% at Lv 1, 50% at Lv 2, 62.5% at Lv 3). Stacks with Head start.'
     },
     {
       id: 'doubleornothing',
-      name: 'Double or nothing',
+      name: 'All or nothing',
       category: 'boost',
       risk: 'extreme',
       icon: 'crown',
       max: 1,
       summary: 'Combo climbs 2x faster, but any combo reset ends the run.',
-      detail: 'Doubles all positive combo gains. Triggering a combo reset while above your minimum floor consumes an Extra Life or ends the run immediately.'
+      detail: 'Doubles all positive combo gains. Triggering a combo reset while above your minimum floor consumes an Extra life or ends the run immediately.'
     },
     {
       id: 'smallpaddle',
@@ -50,7 +50,7 @@
       category: 'boost',
       risk: 'risky',
       icon: 'minus',
-      max: 3,
+      max: 2,
       summary: 'Shrinks paddle by 1/12 width, +50% faster combo rise per level.',
       detail: 'Reduces paddle width by 1/12 of the playfield per level in exchange for +50% additive combo growth speed per level.'
     },
@@ -60,33 +60,33 @@
       category: 'boost',
       risk: 'risky',
       icon: 'lock',
-      max: 3,
+      max: 4,
       summary: '+1 HP to all bricks, +50% faster combo rise per level.',
       detail: 'Adds +1 hit point to every normal brick per level (showing cracks as damaged) in exchange for +50% additive combo growth per level.'
     },
     {
       id: 'minefield',
-      name: 'Minefield',
+      name: 'Live ordnance',
       category: 'boost',
       risk: 'risky',
       icon: 'bomb',
       max: 3,
       summary: '+10% combo growth per level for every intact bomb on screen.',
-      detail: 'Each intact bomb brick on the playfield adds +10% per level to your combo growth multiplier. Avoid detonating bombs to keep the bonus.'
+      detail: 'Each intact bomb brick on the playfield adds +10% per level to your combo growth multiplier. Leave bombs unbroken to keep the bonus.'
     },
     {
       id: 'vibrant',
-      name: 'Vibrant neighborhood',
+      name: 'Contrast',
       category: 'boost',
       risk: 'risky',
       icon: 'palette',
-      max: 3,
+      max: 1,
       summary: '+1 combo per different-colored neighbor; resets in same-color clusters.',
-      detail: 'Breaking a brick adds +1 combo per level for each different-colored neighbor (3x3). Resets combo if all neighbors match its color while multiple colors remain.'
+      detail: 'Breaking a brick adds +1 combo for each different-colored neighbor (3x3). Resets combo if all neighbors match its color while multiple colors remain.'
     },
     {
       id: 'varieddiet',
-      name: 'Varied diet',
+      name: 'Color swap',
       category: 'boost',
       risk: 'risky',
       icon: 'sparkles',
@@ -96,37 +96,37 @@
     },
     {
       id: 'trampoline',
-      name: 'Trampoline',
+      name: 'Paddle rhythm',
       category: 'boost',
       risk: 'risky',
       icon: 'arrowup',
-      max: 3,
+      max: 1,
       summary: '+1 combo per paddle bounce, -1 per wall bounce.',
       detail: 'Adds +1 combo per level on every paddle bounce and subtracts 1 per level on every wall bounce.'
     },
     {
       id: 'fountaintoss',
-      name: 'Fountain toss',
+      name: 'Wishing well',
       category: 'boost',
       risk: 'benefit',
       icon: 'coin',
-      max: 3,
+      max: 7,
       summary: 'Missed coins have a chance to add +1 combo (up to x30/level).',
-      detail: 'Whenever a coin drops off the bottom while your combo is below 30 per level, it has a (level / combo) chance to add +1 combo.'
+      detail: 'Whenever coins sink off the bottom while your combo is below 30 per level, each missed coin value has a (level / combo) chance to add +1 combo.'
     },
     {
       id: 'sacrifice',
-      name: 'Sacrifice',
+      name: 'Martyr',
       category: 'boost',
       risk: 'risky',
       icon: 'heart',
-      max: 3,
-      summary: 'Losing a ball or extra life adds +25 combo per level.',
-      detail: 'Whenever an Extra Life saves your ball or a spare Multiball drops off-screen, gain +25 combo per level immediately.'
+      max: 7,
+      summary: 'Losing an extra life or spare ball adds +25 combo per level.',
+      detail: 'Requires Extra life. Whenever an Extra life saves you or a spare Multi ball drops off-screen, gain +25 combo per level immediately.'
     },
     {
       id: 'transparency',
-      name: 'Transparency',
+      name: 'Phantom ball',
       category: 'boost',
       risk: 'risky',
       icon: 'eye',
@@ -136,23 +136,23 @@
     },
     {
       id: 'happyfamily',
-      name: 'Happy family',
+      name: 'Full house',
       category: 'boost',
       risk: 'challenge',
       icon: 'multiball',
-      max: 3,
+      max: 1,
       summary: '+1 combo per extra ball on paddle bounce. Resets if a ball drops.',
-      detail: 'Requires Multiball. Each paddle bounce adds +1 combo per extra ball in play per level, but losing any ball resets your combo.'
+      detail: 'Requires Multi ball. Each paddle bounce adds +1 combo per extra ball in play per level, but losing any ball resets your combo.'
     },
     {
       id: 'hardhat',
-      name: 'Hard hat',
+      name: 'Armored tops',
       category: 'boost',
       risk: 'risky',
       icon: 'shield',
-      max: 2,
+      max: 1,
       summary: 'Bricks take half damage from above (50% at Lv 1, 25% at Lv 2).',
-      detail: 'Halves ball damage on the top face of normal bricks (50% at Lv 1, 25% at Lv 2). Keeps balls bouncing above the grid longer for Hit Streak, Top Down, or color chains.'
+      detail: 'Halves ball damage on the top face of normal bricks (50% at Lv 1, 25% at Lv 2 via Overclock). Keeps balls bouncing above the grid longer for No touch or High ground.'
     }
   ];
 

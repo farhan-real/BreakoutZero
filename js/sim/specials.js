@@ -71,12 +71,12 @@
       }
     }
 
-    /* Balanced Side Lasers: real cooldown + charge threshold, 1 bolt Lv1, 2 bolts Lv2, faster Lv3 */
+    /* Balanced Side Lasers: 2.4s cooldown at Lv 1 (1 bolt), 2.0s at Lv 2+ (twin bolts) */
     if (p.laserpaddle && run.launched && run.aliveCount > 0) {
       if (run.laserCooldownSec > 0) run.laserCooldownSec = Math.max(0, run.laserCooldownSec - dt);
-      const cooldown = p.laserpaddle >= 3 ? 1.25 : p.laserpaddle >= 2 ? 1.55 : 1.9;
+      const cooldown = p.laserpaddle >= 2 ? 2.0 : 2.4;
       run.laserCharge += Math.abs(run.paddle.vx) * dt;
-      if (run.laserCooldownSec <= 0 && run.laserCharge >= 0.85) {
+      if (run.laserCooldownSec <= 0 && run.laserCharge >= 1.2) {
         run.laserCharge = 0;
         run.laserCooldownSec = cooldown;
         const half = run.paddle.w * 0.44;
@@ -109,30 +109,21 @@
       if ((l.hp || 0) <= 0) run.pools.lasers.splice(i, 1);
     }
 
-    /* Balanced Paddle Helper: catches nearby coins from Lv 1; Lv 2+ widens orbit & chips low bricks */
+    /* Balanced Paddle Helper: catches nearby coins only (never hits bricks or bombs) */
     if (p.orbitball && run.launched) {
-      run.orbitAngle += dt * (2.4 + p.orbitball * 0.35);
-      const orbitRx = run.paddle.w * 0.56 + 0.025 + (p.orbitball >= 2 ? 0.018 : 0);
-      const orbitRy = 0.048;
-      const catchRad = p.orbitball >= 2 ? 0.04 : 0.032;
+      run.orbitAngle += dt * (2.2 + p.orbitball * 0.3);
+      const orbitRx = run.paddle.w * 0.54 + 0.02;
+      const orbitRy = 0.044;
+      const catchRad = 0.028;
       for (let d = 0; d < p.orbitball; d++) {
         const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
         const ox = run.paddle.x + Math.cos(a) * orbitRx;
-        const oy = run.paddle.y - 0.025 + Math.sin(a) * orbitRy;
+        const oy = run.paddle.y - 0.02 + Math.sin(a) * orbitRy;
         for (let c = run.coins.length - 1; c >= 0; c--) {
           const coin = run.coins[c];
           if (Math.hypot(coin.x - ox, coin.y - oy) < catchRad) {
             collectCoin(run, coin, settings, sound);
             run.coins.splice(c, 1);
-          }
-        }
-        if (p.orbitball >= 2) {
-          for (let b = 0; b < run.bricks.length; b++) {
-            const br = run.bricks[b];
-            if (!br.alive) continue;
-            if (ox >= br.x && ox <= br.x + br.w && oy >= br.y && oy <= br.y + br.h) {
-              damageBrick(run, br, 1, null, 'orbit', false, settings, sound);
-            }
           }
         }
       }

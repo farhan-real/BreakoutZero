@@ -6,21 +6,21 @@
   const PHYSICS_UPGRADES = [
     {
       id: 'telekinesis',
-      name: 'Telekinesis',
+      name: 'Updraft guide',
       category: 'physics',
       risk: 'benefit',
       icon: 'orbit',
-      max: 3,
+      max: 1,
       summary: 'Paddle position curves rising balls toward your paddle.',
-      detail: 'While a ball travels upward, it gently curves toward your paddle\'s horizontal position. Higher levels pull more strongly.'
+      detail: 'While a ball travels upward, it gently curves toward your paddle\'s horizontal position. Higher levels via Overclock pull more strongly.'
     },
     {
       id: 'yoyo',
-      name: 'Yo-yo',
+      name: 'Return pull',
       category: 'physics',
       risk: 'benefit',
       icon: 'magnet',
-      max: 3,
+      max: 1,
       summary: 'Falling balls curve horizontally toward your paddle.',
       detail: 'While a ball descends toward the bottom, it curves toward your paddle\'s position, making difficult catches much easier.'
     },
@@ -30,7 +30,7 @@
       category: 'physics',
       risk: 'benefit',
       icon: 'sliders',
-      max: 3,
+      max: 4,
       summary: 'Moving the paddle bends ball flight in mid-air.',
       detail: 'Sliding your paddle left or right steers flying balls in that direction. At Lv 2+, draws live velocity direction lines on every ball.'
     },
@@ -40,39 +40,39 @@
       category: 'physics',
       risk: 'benefit',
       icon: 'paddle',
-      max: 3,
+      max: 1,
       summary: 'Launches straight up and narrows horizontal bounce angles.',
       detail: 'Launches balls nearly straight up and tightens paddle rebound angles so vertical precision shots are much easier.'
     },
     {
       id: 'softlanding',
-      name: 'Soft landing',
+      name: 'Air brake',
       category: 'physics',
       risk: 'benefit',
       icon: 'shield',
-      max: 3,
+      max: 2,
       summary: 'Slows descending balls near the bottom before paddle contact.',
       detail: 'Damps downward ball velocity in the lower playfield, giving you extra reaction time to line up your paddle.'
     },
     {
       id: 'groupproject',
-      name: 'Group project',
+      name: 'Ball flock',
       category: 'physics',
       risk: 'benefit',
       icon: 'multiball',
-      max: 2,
+      max: 3,
       summary: 'Far-apart balls gently pull toward each other.',
-      detail: 'Requires Multiball. Pulls widely separated balls closer together so you can catch multiple balls in the same area.'
+      detail: 'Requires Multi ball. Pulls widely separated balls closer together so you can catch multiple balls in the same area.'
     },
     {
       id: 'personalspace',
-      name: 'Personal space',
+      name: 'Ball repel',
       category: 'physics',
       risk: 'benefit',
       icon: 'orbit',
-      max: 2,
+      max: 3,
       summary: 'Close balls gently push away from each other.',
-      detail: 'Requires Multiball. Keeps balls spread out across the grid so they clear wide formations faster.'
+      detail: 'Requires Multi ball. Keeps balls spread out across the grid so they clear wide formations faster.'
     },
     {
       id: 'brickmagnet',
@@ -80,19 +80,19 @@
       category: 'physics',
       risk: 'benefit',
       icon: 'target',
-      max: 3,
+      max: 1,
       summary: 'Balls curve toward nearby bricks for 3 hits per level.',
       detail: 'Gently homes balls toward nearby bricks for the first 3 brick hits per level after each paddle bounce.'
     },
     {
       id: 'shocks',
-      name: 'Shocks',
+      name: 'Collider',
       category: 'physics',
       risk: 'risky',
       icon: 'bolt',
-      max: 2,
+      max: 1,
       summary: 'Colliding balls swap velocity and emit a damaging blast.',
-      detail: 'Requires Multiball. When two balls collide, they swap speeds and burst nearby bricks. Lv 2 widens the shockwave radius.'
+      detail: 'Requires Multi ball. When two balls collide, they swap speeds and burst nearby bricks. Higher levels via Overclock widen the blast.'
     },
     {
       id: 'wrapwalls',
@@ -100,9 +100,9 @@
       category: 'physics',
       risk: 'benefit',
       icon: 'reroll',
-      max: 2,
+      max: 1,
       summary: 'Left and right walls warp the ball to the opposite side.',
-      detail: 'Balls hitting the left or right wall teleport cleanly to the opposite edge. At Lv 2, falling coins wrap across side walls too.'
+      detail: 'Balls hitting the left or right wall teleport cleanly to the opposite edge. At Lv 2 (via Overclock), falling coins wrap across side walls too.'
     },
     {
       id: 'wraptop',
@@ -110,9 +110,9 @@
       category: 'physics',
       risk: 'benefit',
       icon: 'arrowdown',
-      max: 2,
+      max: 1,
       summary: 'Hitting the ceiling warps the ball just above your paddle.',
-      detail: 'Ceiling hits teleport the ball above your paddle going upward (without resetting Hit Streak). At Lv 2, coins wrap down from the top too.'
+      detail: 'Ceiling hits teleport the ball above your paddle going upward (without resetting No touch). At Lv 2 (via Overclock), coins wrap too.'
     },
     {
       id: 'wind',
@@ -136,13 +136,13 @@
     },
     {
       id: 'superhot',
-      name: 'Superhot',
+      name: 'Bullet time',
       category: 'physics',
       risk: 'risky',
       icon: 'clock',
-      max: 1,
-      summary: 'Time slows to 18% speed whenever your paddle stops moving.',
-      detail: 'Hold the paddle still to slow ball and coin motion down to 18%, then move to resume normal speed.'
+      max: 3,
+      summary: 'Time slows when your paddle stops moving (slower per level).',
+      detail: 'Hold the paddle still to slow ball and coin motion (22% speed at Lv 1, 11% at Lv 2, 7% at Lv 3), then move to resume full speed.'
     },
     {
       id: 'orbitball',
@@ -150,9 +150,9 @@
       category: 'physics',
       risk: 'benefit',
       icon: 'orbit',
-      max: 3,
+      max: 2,
       summary: 'Spawns 1 orbiter per level circling your paddle to catch coins.',
-      detail: 'Adds 1 orbiting helper per level around your paddle that automatically catches nearby coins. At Lv 2+, widens orbit and chips low bricks.'
+      detail: 'Adds 1 orbiting helper per level around your paddle that catches nearby falling coins without interfering with bricks or bombs.'
     }
   ];
 

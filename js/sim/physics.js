@@ -114,7 +114,8 @@
 
     let simDt = rawDt;
     if (p.superhot && run.launched) {
-      const moveFactor = clamp(Math.abs(pad.vx) * 2.4, 0.18, 1);
+      const minSpeed = Math.max(0.06, 0.22 / p.superhot);
+      const moveFactor = clamp(Math.abs(pad.vx) * 2.4, minSpeed, 1);
       simDt = rawDt * moveFactor;
     }
 
