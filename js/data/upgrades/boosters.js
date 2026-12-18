@@ -1,4 +1,4 @@
-/* Combo boosters and risk multipliers aligned with Breakout 71 */
+/* Combo boosters and risk multipliers */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -112,7 +112,7 @@
       return false;
     }
 
-    /* Capture pre-break board state BEFORE marking brick dead (matches B71 rV) */
+    /* Capture pre-break board state BEFORE marking brick dead */
     const pre = capturePreBreakState(run, brick, ball);
     const wasBomb = brick.isBomb;
 
@@ -122,7 +122,7 @@
     run.novaCounter++;
     run.lightningCounter = (run.lightningCounter || 0) + 1;
 
-    /* Coins spawn using current combo before combo increments, matching B71 */
+    /* Coins spawn using current combo before combo increments */
     const mult = getCoinMultiplier(run);
     const coinCount = wasBomb ? 0 : Math.max(1, Math.round(run.combo * mult));
 
@@ -166,7 +166,7 @@
       }
     }
 
-    /* Color sync across all balls (exact B71 behavior when color perks are active) */
+    /* Color sync across all balls when color perks are active */
     if (ball && !wasBomb && !brick.isSteel && !p.discoball) {
       if (p.pickyeater || p.piercecolor || p.varieddiet) {
         if (ball.color !== brick.color) {
@@ -233,7 +233,7 @@
       }
     }
 
-    /* B71 Respawn diminishing probability (25% / 50% / 62.5%) */
+    /* Respawn diminishing probability (25% / 50% / 62.5%) */
     if (p.respawn && !wasBomb && run.aliveCount > 0 && Math.random() < getSoftFactor(p.respawn)) {
       run.respawnQueue.push({ brick, timer: 4.0 });
     }

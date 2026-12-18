@@ -1,4 +1,4 @@
-/* Crisp pixel-snapped square bricks, rotating coins, solid paddle, and intuitive B71 balls */
+/* Crisp pixel-snapped square bricks, rotating coins, solid paddle, and intuitive balls */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -23,7 +23,7 @@
 
     atlas.ensure(brickPx, brickStyle, pal.isLight, roundMode);
 
-    /* Precompute intuitive B71 danger-outline rules when combo > minimum */
+    /* Precompute intuitive danger-outline rules when combo > minimum */
     const comboActive = run.combo > getMinCombo(p);
     const ballColor = run.balls[0]?.color || '#ffffff';
     const pickyDanger = comboActive && Boolean(p.pickyeater) && hasAliveColor(run, ballColor);
@@ -48,7 +48,7 @@
         ctx.fillRect(bx + 2, by + 2, brickPx - 4, brickPx - 4);
       }
 
-      /* Intuitive B71 dashed red warning border on combo-resetting bricks */
+      /* Intuitive dashed red warning border on combo-resetting bricks */
       const isDanger = (pickyDanger && !b.isBomb && !b.isSteel && b.color !== ballColor)
         || (dangerRow >= 0 && b.gy === dangerRow)
         || (zenDanger && b.isBomb)
@@ -166,7 +166,7 @@
       ctx.restore();
     }
 
-    /* 7. Clean intuitive B71 balls (no unexplained outline on default balls) */
+    /* 7. Clean intuitive balls (no unexplained outline on default balls) */
     const showDirVec = run.launched && (p.steering >= 2 || p.clairvoyant >= 3);
     const padScreenX = x + pad.x * s;
     const padScreenY = y + pad.y * s;

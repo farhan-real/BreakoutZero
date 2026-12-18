@@ -1,8 +1,8 @@
-/* Very readable JSON level serializer and smart importer (Breakout Zero + B71) */
+/* Readable JSON level serializer and smart importer (row-array + legacy flat-string formats) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { PALETTE_BY_CODE, B71_CHAR_MAP, analyzeLevel } = BZ;
+  const { PALETTE_BY_CODE, LEGACY_CHAR_MAP, analyzeLevel } = BZ;
 
   function exportReadableLevelJson(level) {
     const norm = analyzeLevel(level);
@@ -63,7 +63,7 @@
       });
     }
 
-    /* Legacy Breakout 71 level format support */
+    /* Legacy flat-string level format support */
     if (typeof data.bricks === 'string' && Number(data.size) >= 4) {
       const size = Math.max(5, Math.min(16, Number(data.size)));
       const rows = [];
@@ -71,13 +71,13 @@
         let line = '';
         for (let x = 0; x < size; x++) {
           const ch = data.bricks[y * size + x] || '_';
-          line += B71_CHAR_MAP[ch] || '.';
+          line += LEGACY_CHAR_MAP[ch] || '.';
         }
         rows.push(line);
       }
       return analyzeLevel({
         id: `custom_${Date.now().toString(36)}`,
-        name: String(data.name || 'Imported B71 Level').slice(0, 36),
+        name: String(data.name || 'Imported Level').slice(0, 36),
         author: String(data.author || 'Community').slice(0, 28),
         category: 'abstract',
         custom: true,
@@ -86,7 +86,7 @@
       });
     }
 
-    throw new Error('Unrecognized level JSON. Expected Breakout Zero rows array or B71 bricks.');
+    throw new Error('Unrecognized level JSON. Expected a rows array or flat bricks string.');
   }
 
   Object.assign(BZ, { exportReadableLevelJson, importLevelJson });

@@ -1,4 +1,4 @@
-/* Visual effect spawners matching Breakout 71 coin catch, brick burst, explosions, and miss trails */
+/* Visual effect spawners for coin catch, brick bursts, explosions, and miss trails */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

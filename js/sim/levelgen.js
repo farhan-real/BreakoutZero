@@ -12,7 +12,7 @@
     let pool = all.filter((l) => !excluded.has(l.id) && l.stats.bricks > 0);
     if (pool.length === 0) pool = all.filter((l) => l.stats.bricks > 0);
 
-    /* Sort by brick count with light randomness like Breakout 71 so early stages are brisk */
+    /* Sort by brick count with light randomness so early stages are brisk */
     const sorted = pool
       .map((lvl) => ({ lvl, key: ((Math.random() + 3) / 3.5) * lvl.stats.bricks }))
       .sort((a, b) => a.key - b.key)

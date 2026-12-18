@@ -1,4 +1,4 @@
-/* Zero-dependency SVG progression graphs and B71-style historical run histograms */
+/* Zero-dependency SVG progression graphs and historical run distribution histograms */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

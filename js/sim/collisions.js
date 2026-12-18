@@ -121,7 +121,7 @@
     if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
     if (ball.x + ball.r < left || ball.x - ball.r > right) return;
 
-    /* Exact B71 miss rule: hit top without touching brick, bricks remain, not empty-level bounce */
+    /* Missed shot rule: hit top without touching brick, bricks remain, not empty-level bounce */
     if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
       run.levelMisses++;
       if (run.levelMisses <= (p.forgiving || 0)) {

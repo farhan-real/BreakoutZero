@@ -8,6 +8,6 @@ Breakout Zero is a zero-dependency offline Progressive Web App brick breaker ins
 - **Medal-Based Upgrade Picker**: Clear Speed, Coin Catch, and Shot Accuracy medals reward 1 to 4 picks from 3 to 12+ upgrade options, plus rerolls.
 - **Rigid Coin Physics**: Coins inherit ball momentum, spin, bounce off intact bricks, roll off brick corners, pile up on ledges, and cascade down when bricks break.
 - **64 Built-In Levels**: Eight categories of square-grid pixel stages with full include/exclude control, individual playtesting, and cloning into the editor.
-- **Level Editor**: 5x5 to 16x16 grid with drag-paint, flood fill, X/Y mirror, shift, undo/redo, 32 curated swatches (up to 10 colors per level plus Bomb and Steel bricks), and readable row-by-row JSON export and import (including Breakout 71 level codes).
+- **Level Editor**: 5x5 to 16x16 grid with drag-paint, flood fill, X/Y mirror, shift, undo/redo, 32 curated swatches (up to 10 colors per level plus Bomb and Steel bricks), and readable row-by-row JSON export and import (including legacy flat-string level codes).
 - **Customizable Material 3 UI**: 10 flat tonal themes plus live Accent Hue, Accent Strength, Background (AMOLED Black, Dark, Light), Corner Radius, and Brick Style settings.
 - **High-Refresh Canvas & Offline PWA**: Pixel-snapped square-grid rendering with pre-baked sprites, zero-allocation particle pools, procedural Web Audio sound effects, and service worker offline caching.

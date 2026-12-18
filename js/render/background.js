@@ -46,7 +46,7 @@
       ctx.restore();
     };
 
-    /* Lava Lv 2 removes that wall completely (exact Breakout 71 rule) */
+    /* Lava Lv 2 removes that wall completely */
     if (!run || (run.perks.leftlava || 0) < 2) {
       drawEdge(x - 0.5, y, x - 0.5, y + h, leftLava ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftLava || wrapSides);
     }

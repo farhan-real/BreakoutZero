@@ -1,4 +1,4 @@
-/* Breakout 71-style controls: swipe anywhere on touch, 1:1 mouse and arrows on desktop */
+/* Unified controls: swipe anywhere on touch, 1:1 mouse and arrows on desktop */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

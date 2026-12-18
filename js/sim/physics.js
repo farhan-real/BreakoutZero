@@ -1,4 +1,4 @@
-/* Main simulation tick with adaptive substepping and Breakout 71 ball speed relaxation */
+/* Main simulation tick with adaptive substepping and smooth ball speed relaxation */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -23,7 +23,7 @@
     computeBotTargetX
   } = BZ;
 
-  /* Breakout 71 exact speed formula normalized to arena-widths per second */
+  /* Target ball speed normalized to arena-widths per second */
   function computeTargetBallSpeed(run) {
     const p = run.perks;
     const chillScale = 1 + 10 * (p.chill || 0);
@@ -140,7 +140,7 @@
     run.levelTimeMs += simDt * 1000;
     run.totalTimeMs += simDt * 1000;
 
-    /* Smooth B71-style speed convergence toward level+time target */
+    /* Smooth speed convergence toward level+time target */
     const targetSpeed = computeTargetBallSpeed(run);
     run.maxBallSpeed = Math.min(1.42, targetSpeed + 0.35);
 
@@ -200,7 +200,7 @@
     stepSpecials(run, simDt, settings, sound);
     stepEffectPools(run.pools, rawDt);
 
-    /* Exact B71 winAt: 5s natural countdown to catch remaining coins (no fake auto-vacuum!) */
+    /* 5s natural countdown after clearing bricks to catch remaining coins */
     const bricksCleared = run.aliveCount <= 0 && run.respawnQueue.length === 0;
     if (!bricksCleared) {
       run.winCountdownSec = 0;

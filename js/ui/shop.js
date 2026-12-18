@@ -1,4 +1,4 @@
-/* Post-level Breakout 71-style multi-level upgrade picker with medals breakdown and preserved scroll */
+/* Post-level multi-level upgrade picker with medals breakdown and preserved scroll */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

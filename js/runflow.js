@@ -1,4 +1,4 @@
-/* Run progression transitions, autosave restore, and B71-grade end-of-run persistence */
+/* Run progression transitions, autosave restore, and end-of-run persistence */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

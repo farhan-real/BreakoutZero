@@ -38,7 +38,7 @@
       }
     }
 
-    /* Hot Start exact B71 per-second decay (-p.hotstart / s) */
+    /* Hot Start per-second decay (-p.hotstart / s) */
     if (p.hotstart && run.launched && run.aliveCount > 0) {
       run.hotDecayAccum += dt;
       while (run.hotDecayAccum >= 1.0) {

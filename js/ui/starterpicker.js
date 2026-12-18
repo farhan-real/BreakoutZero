@@ -58,7 +58,7 @@
           <span class="cardicon combo">${iconMarkup('reroll')}</span>
           <span class="menuitembody">
             <span class="menuitemtitle">Random combo upgrade</span>
-            <span class="menuitemdesc">Start each run with a random combo rule (classic B71 mode).</span>
+            <span class="menuitemdesc">Start each run with a random combo rule (classic mode).</span>
           </span>
           ${current === 'random' ? '<span class="badge primary">Selected</span>' : ''}
         </button>

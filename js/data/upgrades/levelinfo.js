@@ -1,4 +1,4 @@
-/* Per-level unique upgrade milestones, prerequisites, and hard caps like Breakout 71 */
+/* Per-level unique upgrade milestones, prerequisites, and hard caps */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

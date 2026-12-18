@@ -1,4 +1,4 @@
-/* Master upgrade catalog and Breakout 71-style weighted shop roller */
+/* Master upgrade catalog and weighted shop roller */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

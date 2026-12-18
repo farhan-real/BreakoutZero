@@ -50,7 +50,7 @@
         this.canvas.height = backingH;
       }
 
-      /* Leave headroom for floating top pills and B71-style breathing room below the paddle */
+      /* Leave headroom for floating top pills and comfortable breathing room below the paddle */
       const topReserve = Math.round(56 * this.dpr);
       const isPortrait = this.cssHeight > this.cssWidth * 1.15;
       const wantBottomSpace = settings.extraBottomSpace !== false;

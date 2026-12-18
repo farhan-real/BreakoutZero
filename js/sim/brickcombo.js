@@ -1,4 +1,4 @@
-/* Breakout 71-accurate brick-break combo condition evaluator */
+/* Brick-break combo condition evaluator */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -21,7 +21,7 @@
     return false;
   }
 
-  /* Exact B71 _d(e): returns lowest row index, or -1 if only 1 row or lowest row is full width */
+  /* Returns lowest row index, or -1 if only 1 row or lowest row is full width */
   function getDangerLowRow(run) {
     if (!run.perks.topdown) return -1;
     let topRow = -1;
@@ -57,7 +57,7 @@
     return brick.x + brick.w > padLeft && brick.x < padRight;
   }
 
-  /* Exact B71 eG(): +diff count if any different-color neighbor, -1 if only same-color & >1 color left, else 0 */
+  /* Returns +diff count if any different-color neighbor, -1 if only same-color & >1 color left, else 0 */
   function evalVibrantNeighbors(run, brick, distinctColors) {
     let same = 0;
     let diff = 0;

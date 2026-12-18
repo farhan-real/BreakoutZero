@@ -46,8 +46,8 @@
     '#ef3340', '#ff7b29', '#ffd43b', '#38d982', '#38d9ff', '#5468ff', '#b462ff', '#ff6ba3'
   ];
 
-  /* Legacy Breakout 71 character map for seamless level code import */
-  const B71_CHAR_MAP = {
+  /* Legacy flat-string character map for compact level code import */
+  const LEGACY_CHAR_MAP = {
     '_': '.',
     'B': 'B',
     'W': 'W',
@@ -81,5 +81,5 @@
     return Boolean(sw && !sw.special);
   }
 
-  Object.assign(BZ, { MAX_EDITOR_COLORS, PALETTE, PALETTE_BY_CODE, RAINBOW_HEXES, B71_CHAR_MAP, getSwatch, isColorBrick });
+  Object.assign(BZ, { MAX_EDITOR_COLORS, PALETTE, PALETTE_BY_CODE, RAINBOW_HEXES, LEGACY_CHAR_MAP, getSwatch, isColorBrick });
 })();

@@ -1,4 +1,4 @@
-/* Breakout 71-accurate combo multiplier, stochastic rounding, and soft reset */
+/* Combo multiplier, stochastic rounding, and soft reset */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -71,7 +71,7 @@
     const prev = run.combo;
     run.combo = minC;
 
-    /* Exact B71 rule: never punish combo reset once all bricks are cleared */
+    /* Never punish combo reset once all bricks are cleared */
     if (run.aliveCount <= 0 || prev <= minC) return 0;
 
     if (perks.doubleornothing && run.mode === 'normal') {
@@ -107,7 +107,7 @@
   }
 
   function getCoinMultiplier() {
-    /* In Breakout 71, coins spawned per brick equal the active combo directly */
+    /* Coins spawned per brick equal the active combo directly */
     return 1;
   }
 

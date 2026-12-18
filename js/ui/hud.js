@@ -1,4 +1,4 @@
-/* Minimal throttled HUD controller matching Breakout 71 corner layout */
+/* Minimal throttled HUD controller with compact corner layout */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -15,7 +15,7 @@
     update(run, settings, loop, nowMs) {
       if (!run) return;
 
-      /* Score number + B71 gold flash on coin catch */
+      /* Score number + gold flash on coin catch */
       if (run.score !== this.lastScore) {
         this.lastScore = run.score;
         this.dom.hudScoreVal.textContent = `$${formatScore(run.score, settings.shortNumbers)}`;

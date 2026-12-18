@@ -1,4 +1,4 @@
-/* Comprehensive Breakout 71-style localStorage persistence for stats, unlocks, starters, and UI prefs */
+/* Comprehensive localStorage persistence for stats, unlocks, starters, and UI prefs */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

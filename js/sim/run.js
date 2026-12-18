@@ -178,7 +178,7 @@
     run.levelMaxCombo = run.combo;
     if (run.combo > run.stats.maxCombo) run.stats.maxCombo = run.combo;
 
-    /* Proportional paddle matching Breakout 71 (3/12 base, +/- 1/12 per perk) */
+    /* Proportional paddle width (3/12 base, +/- 1/12 per perk) */
     const ballR = Math.min(0.044, 0.019 * (1 + (p.biggerball || 0) * 0.25));
     const slots = Math.min(12, Math.max(1.2, 3 - (p.smallpaddle || 0) + (p.biggerpaddle || 0)));
     run.paddle.w = Math.max(ballR * 2.5, slots / 12);
