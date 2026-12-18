@@ -111,6 +111,12 @@
   }
 }
 
+.chartgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .chartcard,
 .histcard {
   display: flex;
@@ -131,38 +137,9 @@
 
 .charttitle {
   font-family: var(--font-display);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--md-on-surface);
-}
-
-.chartlegend {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.74rem;
-  color: var(--md-on-surface-var);
-}
-
-.legenditem {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.legdot {
-  display: inline-block;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 999px;
-}
-
-.legdot.bar {
-  background: var(--md-primary);
-}
-
-.legdot.line {
-  background: var(--md-gold);
 }
 
 .chartsvg {
@@ -171,9 +148,25 @@
   display: block;
 }
 
+.chartbaseline {
+  stroke: var(--md-outline);
+  stroke-width: 1;
+}
+
+.chartgridline {
+  stroke: var(--md-outline-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
 .chartbar {
   fill: var(--md-primary);
-  opacity: 0.78;
+  opacity: 0.85;
+}
+
+.chartarea {
+  fill: var(--md-gold);
+  opacity: 0.12;
 }
 
 .chartline {
@@ -194,11 +187,31 @@
   font-family: var(--font-mono);
 }
 
-.chartaxis {
+.chartbarval {
   fill: var(--md-on-surface-var);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   font-family: var(--font-mono);
+}
+
+.charttick {
+  fill: var(--md-on-surface-muted);
+  font-size: 8.5px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.chartaxis {
+  fill: var(--md-on-surface-var);
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 620px) {
+  .chartgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .histgrid {
