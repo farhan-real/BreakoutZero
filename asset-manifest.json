@@ -140,7 +140,7 @@
   "./js/ui/charts.js": "e8b40f6c9fd8",
   "./js/ui/codex.js": "f6ea2791afd4",
   "./js/ui/codexdetail.js": "f5fb5dccfe48",
-  "./js/ui/dialogs.js": "21fa05a75c1f",
+  "./js/ui/dialogs.js": "b86c09d6af06",
   "./js/ui/dom.js": "42faf7401e8e",
   "./js/ui/editor/codec.js": "692a485c81ca",
   "./js/ui/editor/controller.js": "f8144d073eb3",
@@ -163,6 +163,6 @@
   "./js/ui/shop.js": "9c7c731b58cb",
   "./js/ui/stagecharts.js": "27a4177ad302",
   "./js/ui/starterpicker.js": "befbf2b30100",
-  "./js/ui/toast.js": "750a1a6ee85f",
+  "./js/ui/toast.js": "e1be9458430e",
   "./js/ui/tooltip.js": "2d53d6ecf94a"
 }

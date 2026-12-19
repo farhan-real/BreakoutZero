@@ -32,9 +32,24 @@
 
       this.el.addEventListener('close', () => {
         this.rememberScroll();
+        this.detachToastRegion();
         this.el.returnValue = '';
         if (this.onOpenChange) this.onOpenChange(false);
       });
+    }
+
+    detachToastRegion() {
+      const region = document.getElementById('toastregion');
+      if (region && region.parentElement === this.el) {
+        document.body.appendChild(region);
+      }
+    }
+
+    attachToastRegion() {
+      const region = document.getElementById('toastregion');
+      if (region && this.el.open && region.parentElement !== this.el) {
+        this.el.appendChild(region);
+      }
     }
 
     rememberScroll() {
@@ -113,6 +128,7 @@
             </header>
           `;
 
+      this.detachToastRegion();
       this.el.innerHTML = `
         ${headHtml}
         <div class="dlgbody">
@@ -127,6 +143,7 @@
       if (!this.el.open) {
         this.el.showModal();
       }
+      this.attachToastRegion();
 
       if ((preserveScroll || restoreScroll) && prevScroll > 0) {
         const scroller = this.el.querySelector('.dlgbody');

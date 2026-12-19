@@ -4,8 +4,17 @@
   const BZ = (window.BZ = window.BZ || {});
   const { iconMarkup, escapeHtml } = BZ;
 
+  function mountToastRegion(region) {
+    if (!region) return;
+    const target = document.querySelector('dialog.m3dialog[open]') || document.body;
+    if (region.parentElement !== target) {
+      target.appendChild(region);
+    }
+  }
+
   function showToast(region, text, tone = 'info', icon = 'info') {
     if (!region) return;
+    mountToastRegion(region);
     const item = document.createElement('div');
     item.className = `toastitem ${tone}`;
     item.innerHTML = `${iconMarkup(icon, 'sm')}<span>${escapeHtml(text)}</span>`;
@@ -21,6 +30,7 @@
 
   function showActionToast(region, text, actionLabel, onAction, icon = 'restart', tone = 'success') {
     if (!region) return null;
+    mountToastRegion(region);
     const prev = region.querySelector('.toastitem.actionable');
     if (prev) prev.remove();
 
@@ -42,5 +52,5 @@
     return item;
   }
 
-  Object.assign(BZ, { showToast, showActionToast });
+  Object.assign(BZ, { mountToastRegion, showToast, showActionToast });
 })();
