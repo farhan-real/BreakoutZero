@@ -1,4 +1,4 @@
-/* Master level registry aggregating built-in and custom levels */
+/* Combines built-in and custom levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

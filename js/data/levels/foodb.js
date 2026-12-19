@@ -1,4 +1,4 @@
-/* More food, fruit, dessert, and cafe pixel-art levels */
+/* More food and drink levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -1,4 +1,4 @@
-/* Combo upgrades that grow coins per brick and add a reset rule */
+/* Combo rules that grow coins per brick with a reset condition */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

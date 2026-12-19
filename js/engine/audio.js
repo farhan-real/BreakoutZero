@@ -1,4 +1,4 @@
-/* Zero-dependency stereo Web Audio synth with Shepard-tone combo climb */
+/* Web Audio sound effects with Shepard-tone combo pitch */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

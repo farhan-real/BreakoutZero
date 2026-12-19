@@ -1,4 +1,4 @@
-/* Additional combo rule and risk-reward upgrades */
+/* Extra combo rule upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -13,7 +13,7 @@
       max: 1,
       starter: true,
       summary: '+1 combo per other brick color on screen; resets at 1 color.',
-      detail: 'Rewards keeping a varied board: every brick break gains +1 combo per other color still alive. Breaking a brick when only one color remains resets your combo.'
+      detail: 'Each brick break adds +1 combo per other color still on screen. Breaking a brick when only one color is left resets your combo.'
     },
     {
       id: 'speeddemon',
@@ -23,7 +23,7 @@
       icon: 'flame',
       max: 3,
       summary: 'Faster ball speed, +1 extra combo per break above base speed.',
-      detail: 'Raises target ball speed by +8% per stack and awards +1 bonus combo per stack on every brick broken while moving above baseline pace.'
+      detail: 'Raises target ball speed by +8% per stack and adds +1 bonus combo per stack on breaks while moving above base speed.'
     },
     {
       id: 'minimalist',
@@ -33,7 +33,7 @@
       icon: 'crown',
       max: 3,
       summary: 'Bonus combo per brick when fewer than 35% of bricks remain.',
-      detail: 'Turns cleanups into score sprints: once less than 35% of the stage bricks remain, every break grants +1 bonus combo per stack (+2 below 15%).'
+      detail: 'Once fewer than 35% of the stage bricks are left, every break adds +1 bonus combo per stack (+2 below 15%).'
     },
     {
       id: 'sniper',
@@ -43,7 +43,7 @@
       icon: 'target',
       max: 2,
       summary: '1 brick per volley grants +3 combo; breaking 3+ resets.',
-      detail: 'Encourages surgical volleys: breaking your first brick after a paddle bounce grants +3 combo per stack, while breaking 3 or more before bouncing resets combo.'
+      detail: 'Breaking your first brick after a paddle bounce adds +3 combo per stack. Breaking 3 or more before bouncing resets combo.'
     },
     {
       id: 'cornercombo',

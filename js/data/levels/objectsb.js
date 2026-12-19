@@ -1,4 +1,4 @@
-/* More everyday tool, home, and craft pixel-art levels */
+/* More tool and home object levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

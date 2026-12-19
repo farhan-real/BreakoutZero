@@ -82,7 +82,7 @@
     const cx = brick.x + brick.w * 0.5;
     const cy = brick.y + brick.h * 0.5;
 
-    /* Soft brush paints a mismatched brick instead of breaking it */
+    /* Color coat paints a mismatched brick without breaking it */
     if (ball && !isExplosion && !brick.isBomb && !brick.isSteel && ball.softBrushLeft > 0 && ball.color !== brick.color) {
       ball.softBrushLeft--;
       brick.color = ball.color;
@@ -238,7 +238,7 @@
       addShake(run, settings, 0.002);
     }
 
-    /* Balanced Chain Shock: triggers every 4th direct break (3rd at Lv 2+) for 1 adjacent zap */
+    /* Chain Shock: every 4th direct break (3rd at Lv 2+) zaps 1 neighbor */
     const shockEvery = p.lightning >= 2 ? 3 : 4;
     if (p.lightning && !isExplosion && run.lightningCounter >= shockEvery) {
       run.lightningCounter = 0;
@@ -256,7 +256,7 @@
       }
     }
 
-    /* Balanced Shockwave: every 20 breaks (16 at Lv 2+), compact 1-dmg pulse */
+    /* Shockwave: every 20 breaks (16 at Lv 2+), 1-damage pulse */
     const novaThresh = p.shockwave >= 2 ? 16 : 20;
     if (p.shockwave && run.novaCounter >= novaThresh) {
       run.novaCounter = 0;

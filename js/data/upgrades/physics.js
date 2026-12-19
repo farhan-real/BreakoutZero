@@ -22,7 +22,7 @@
       icon: 'magnet',
       max: 1,
       summary: 'Falling balls curve horizontally toward your paddle.',
-      detail: 'While a ball descends toward the bottom, it curves toward your paddle\'s position, making difficult catches much easier.'
+      detail: 'While a ball drops toward the bottom, it curves toward your paddle so catches are easier.'
     },
     {
       id: 'steering',
@@ -42,7 +42,7 @@
       icon: 'paddle',
       max: 1,
       summary: 'Launches straight up and narrows horizontal bounce angles.',
-      detail: 'Launches balls nearly straight up and tightens paddle rebound angles so vertical precision shots are much easier.'
+      detail: 'Launches balls nearly straight up and narrows paddle bounce angles for vertical shots.'
     },
     {
       id: 'softlanding',
@@ -102,7 +102,7 @@
       icon: 'reroll',
       max: 1,
       summary: 'Left and right walls warp the ball to the opposite side.',
-      detail: 'Balls hitting the left or right wall teleport cleanly to the opposite edge. At Lv 2 (via Overclock), falling coins wrap across side walls too.'
+      detail: 'Balls hitting the left or right wall come out on the opposite side. At Lv 2 (via Overclock), falling coins wrap across side walls too.'
     },
     {
       id: 'wraptop',
@@ -132,7 +132,7 @@
       icon: 'target',
       max: 1,
       summary: 'Turns bricks into circular bumpers with angled ricochets.',
-      detail: 'Replaces square bricks with circular bumpers for curved rebounds and lively coin cascades.'
+      detail: 'Turns square bricks into round bumpers for angled bounces.'
     },
     {
       id: 'superhot',

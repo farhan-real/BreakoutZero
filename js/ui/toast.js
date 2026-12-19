@@ -1,4 +1,4 @@
-/* Non-blocking Material 3 toast notifications */
+/* Toast notifications */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

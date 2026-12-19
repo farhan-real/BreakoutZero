@@ -1,4 +1,4 @@
-/* Everyday objects and artifact pixel-art levels */
+/* Everyday object pixel-art levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

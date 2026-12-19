@@ -1,4 +1,4 @@
-/* Readable JSON level serializer and smart importer (row-array + legacy flat-string formats) */
+/* Level JSON export and import (row arrays and older flat strings) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -1,4 +1,4 @@
-/* Clean switches, sliders, search inputs, underline tabs, and choice chips */
+/* Switches, sliders, search inputs, tabs, and chips */
 
 .switchrow {
   display: flex;
@@ -166,7 +166,7 @@
   -webkit-user-select: text;
 }
 
-/* Crisp underline tab strip instead of pill cloud */
+/* Underline tabs */
 .tabs {
   display: flex;
   flex-wrap: nowrap;

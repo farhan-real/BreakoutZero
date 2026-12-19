@@ -1,4 +1,4 @@
-/* Extra pierce, blast, beam, and brick-breaking upgrades */
+/* More pierce, blast, and beam upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -22,7 +22,7 @@
       icon: 'plus',
       max: 3,
       summary: 'Every 7th direct break damages all 4 orthogonal neighbors.',
-      detail: 'Fires a crisp plus-shaped pulse (faster cadence at higher stacks) chipping or breaking up, down, left, and right bricks.'
+      detail: 'Fires a plus-shaped pulse (faster at higher stacks) that chips or breaks the bricks up, down, left, and right.'
     },
     {
       id: 'echoball',
@@ -32,7 +32,7 @@
       icon: 'copy',
       max: 3,
       summary: 'Wall bounces periodically fire a bonus upward laser bolt.',
-      detail: 'Every 4th wall bounce (faster at higher stacks) discharges a sleek vertical bolt straight up from the paddle.'
+      detail: 'Every 4th wall bounce (faster at higher stacks) fires a vertical bolt straight up from the paddle.'
     },
     {
       id: 'rowbeam',
@@ -42,7 +42,7 @@
       icon: 'layers',
       max: 3,
       summary: 'Clearing the final brick of any row spawns +4 bonus coins.',
-      detail: 'Celebrates clean horizontal sweeps by bursting a shower of bonus coins across the emptied row.'
+      detail: 'Clearing the last brick of any row spawns +4 bonus coins across that row.'
     },
     {
       id: 'frostbite',
@@ -62,7 +62,7 @@
       icon: 'bomb',
       max: 3,
       summary: 'Explosions may turn 1 nearby brick into a live bomb.',
-      detail: 'Gives every detonation a chance (25% per stack) to arm a neighboring color brick for chain-explosion chaos.'
+      detail: 'Each explosion has a 25% chance per stack to turn a neighboring color brick into a live bomb.'
     }
   ];
 

@@ -1,4 +1,4 @@
-/* Flat Material 3 arena background and crisp boundary rail indicators */
+/* Playfield background and side/top rail lines */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -7,7 +7,7 @@
   function drawArenaBackground(ctx, rect, run, pal, settings) {
     const { x, y, w, h } = rect;
 
-    /* Clean flat solid background (no grids, no glows, no gradients) */
+    /* Flat solid background */
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
@@ -27,7 +27,7 @@
       ctx.stroke();
     }
 
-    /* Crisp 1px vertical boundary rails with accurate danger threshold (> minCombo) */
+    /* 1px vertical rails; turns red when combo can reset (> minCombo) */
     const comboActive = Boolean(run && run.combo > getMinCombo(run.perks));
     const dashOff = run ? (run.levelTimeMs * 0.025) % 12 : 0;
     const leftDanger = comboActive && Boolean(run.perks.leftlava || run.perks.trampoline);
@@ -73,7 +73,7 @@
     }
     drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
 
-    /* Subtle launch hint in bottom thumb-zone when idle before launch */
+    /* Launch hint before the first shot */
     if (run && !run.launched && settings.extraBottomSpace !== false && ctx.canvas.height > y + h + 32) {
       const hintY = y + h + (ctx.canvas.height - (y + h)) * 0.48;
       const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;

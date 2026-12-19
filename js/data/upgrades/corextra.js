@@ -1,4 +1,4 @@
-/* Extra core utility upgrades */
+/* More core utility upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -32,7 +32,7 @@
       icon: 'sparkles',
       max: 3,
       summary: 'Boosts synergy odds inside every upgrade shop roll.',
-      detail: 'Raises the weighting of synergizing upgrades when rolling shop choices so cohesive builds come together much faster.'
+      detail: 'Makes synergizing upgrades show up more often when rolling shop choices.'
     },
     {
       id: 'goldenpaddle',
@@ -42,7 +42,7 @@
       icon: 'coin',
       max: 3,
       summary: 'Big coin catches (10+) award +1 bonus coin per stack.',
-      detail: 'Rewards catching juicy drops: every coin worth 10 or more points grants extra bonus score on paddle catch.'
+      detail: 'Every coin worth 10 or more points gives extra bonus score when you catch it.'
     },
     {
       id: 'widecatch',
@@ -52,7 +52,7 @@
       icon: 'paddle',
       max: 3,
       summary: 'Widens coin catch reach without changing ball bounce width.',
-      detail: 'Extends the magnetic lip on both sides of the paddle for catching coins cleanly while keeping your crisp ball rebound feel.'
+      detail: 'Widens coin catch reach on both sides of the paddle without changing the ball bounce width.'
     },
     {
       id: 'headstart',
@@ -62,7 +62,7 @@
       icon: 'clock',
       max: 2,
       summary: 'Keeps ball speed calmer for the first 4 seconds of each stage.',
-      detail: 'Reduces ball pace slightly at the opening of every stage (4s at Lv 1, 7s at Lv 2) so you can read the pattern comfortably.'
+      detail: 'Keeps ball speed slightly lower at the start of each stage (4s at Lv 1, 7s at Lv 2).'
     }
   ];
 

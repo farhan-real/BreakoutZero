@@ -1,4 +1,4 @@
-/* Minimal throttled HUD controller with compact corner layout */
+/* Corner HUD controller */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -70,7 +70,7 @@
       const isPreview = run.mode === 'preview' || run.mode === 'editor' || run.mode === 'stress';
       this.dom.previewBanner.classList.toggle('hidden', !isPreview);
 
-      /* Cleanly separated inline stats inside top-right pill */
+      /* Inline stats inside the top-right pill */
       if (nowMs - this.lastStatsMs >= 120) {
         this.lastStatsMs = nowMs;
         const parts = [];
@@ -84,17 +84,17 @@
           const cCls = rate >= MEDAL_RULES.catchGoldRate
             ? 'great'
             : rate >= MEDAL_RULES.catchSilverRate ? 'good' : '';
-          parts.push(`<span class="statitem ${cCls}" data-tooltip="Coins caught — Gold > 98%, Silver > 90%">${Math.floor(rate * 100)}%</span>`);
+          parts.push(`<span class="statitem ${cCls}" data-tooltip="Coins caught: Gold > 98%, Silver > 90%">${Math.floor(rate * 100)}%</span>`);
 
           const sec = Math.ceil(run.levelTimeMs / 1000);
           const tCls = run.levelTimeMs < MEDAL_RULES.timeGoldMs
             ? 'great'
             : run.levelTimeMs < MEDAL_RULES.timeSilverMs ? 'good' : '';
-          parts.push(`<span class="statitem ${tCls}" data-tooltip="Stage time — Gold < 25s, Silver < 45s">${sec}s</span>`);
+          parts.push(`<span class="statitem ${tCls}" data-tooltip="Stage time: Gold < 25s, Silver < 45s">${sec}s</span>`);
 
           const effMiss = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));
           const mCls = effMiss === 0 ? 'great' : effMiss <= MEDAL_RULES.missesSilverMax ? 'good' : 'warn';
-          parts.push(`<span class="statitem ${mCls}" data-tooltip="Missed shots — Gold 0, Silver < 6">${effMiss} M</span>`);
+          parts.push(`<span class="statitem ${mCls}" data-tooltip="Missed shots: Gold 0, Silver < 6">${effMiss} M</span>`);
         }
 
         this.dom.hudStats.innerHTML = parts.join('');

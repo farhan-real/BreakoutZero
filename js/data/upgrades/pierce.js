@@ -1,4 +1,4 @@
-/* Pierce, explosive, and damage upgrades */
+/* Pierce, bomb, and damage upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -91,8 +91,8 @@
       risk: 'benefit',
       icon: 'magnet',
       max: 1,
-      summary: 'Explosions pull coins inward instead of scattering them.',
-      detail: 'Reverses bomb blast force so coins get pulled tightly inward. At Lv 2+ (via Overclock), also expands explosion radius by +1 ring per extra level.'
+      summary: 'Explosions pull coins inward.',
+      detail: 'Reverses bomb blast force so coins pull inward. At Lv 2+ (via Overclock), also widens explosions by +1 ring per extra level.'
     },
     {
       id: 'instantblast',

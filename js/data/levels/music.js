@@ -1,4 +1,4 @@
-/* Music instruments, audio gear, and sound pixel-art levels */
+/* Music instrument and audio gear levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

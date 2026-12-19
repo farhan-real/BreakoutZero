@@ -1,4 +1,4 @@
-/* Character, mask, and expressive portrait pixel-art levels */
+/* Character, mask, and face pixel-art levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

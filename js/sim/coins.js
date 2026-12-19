@@ -95,7 +95,7 @@
       gain = Math.round(gain * (1 + 0.25 * p.alchemycolor));
     }
 
-    /* Balanced Coin Split: 10% per level for +15% bonus value, zero combo exploit */
+    /* Coin Split: 10% chance per level for +15% bonus value */
     if (p.midas && Math.random() < Math.min(0.4, 0.1 * p.midas)) {
       const bonus = Math.max(1, Math.round(gain * 0.15));
       gain += bonus;

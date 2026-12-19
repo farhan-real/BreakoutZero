@@ -1,4 +1,4 @@
-/* Coin physics, color tricks, and special rule upgrades */
+/* Coin physics, color tricks, and special rules */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'eye',
       max: 3,
-      summary: 'Coins pass slowly through bricks instead of bouncing off them.',
-      detail: 'Lets coins glide straight through solid brick rows instead of getting trapped above them. Higher levels pass through faster.'
+      summary: 'Coins pass slowly through bricks without bouncing.',
+      detail: 'Coins move through solid brick rows without getting stuck on top. Higher levels move through faster.'
     },
     {
       id: 'stickycoins',
@@ -52,7 +52,7 @@
       icon: 'layers',
       max: 3,
       summary: 'Intact bricks gently pull nearby coins toward themselves.',
-      detail: 'Holds coins up near remaining bricks longer—especially helpful when delaying catches for Coin allergy.'
+      detail: 'Holds coins up near remaining bricks longer, which helps if you are delaying catches for Coin allergy.'
     },
     {
       id: 'goldengoose',
@@ -71,8 +71,8 @@
       risk: 'risky',
       icon: 'arrowdown',
       max: 1,
-      summary: 'All coins spawn along the top edge instead of inside broken bricks.',
-      detail: 'Drops every spawned coin from the ceiling so coins pool atop upper rows and cascade down as you punch holes.'
+      summary: 'All coins spawn at the top edge.',
+      detail: 'Drops every coin from the ceiling so they pile up on upper rows and fall through as you open gaps.'
     },
     {
       id: 'helium',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'editor',
       max: 7,
-      summary: 'First mismatched brick hit per level is painted instead of broken.',
-      detail: 'Once per level after each paddle bounce, hitting a different-colored brick repaints it to match your ball instead of breaking it. Great with Color match.'
+      summary: 'First mismatched brick hit per level is painted, not broken.',
+      detail: 'The first hit per level after each paddle bounce repaints a different-colored brick to match your ball. Works well with Color match.'
     },
     {
       id: 'rainbow',
@@ -122,7 +122,7 @@
       icon: 'star',
       max: 7,
       summary: 'Spawns cycling rainbow-colored coins (higher share per level).',
-      detail: 'Turns a growing fraction of spawned coins into time-cycling rainbow colors (50% at Lv 1, 67% at Lv 2, 75% at Lv 3...) for Paint coins and color combos.'
+      detail: 'A growing share of coins cycle through rainbow colors (50% at Lv 1, 67% at Lv 2, 75% at Lv 3...) for Paint coins and color combos.'
     },
     {
       id: 'discoball',
@@ -142,7 +142,7 @@
       icon: 'restart',
       max: 4,
       summary: '25% / 50% / 62.5% / 70% of broken bricks respawn faster per level.',
-      detail: 'Broken normal bricks have a growing chance to regenerate (after 3s / level) with converging warning particles, letting you farm extra coins.'
+      detail: 'Broken normal bricks can come back after 3s / level with converging particles, giving you extra coins to farm.'
     },
     {
       id: 'midas',
@@ -162,7 +162,7 @@
       icon: 'clock',
       max: 1,
       summary: 'Unlimited levels, much slower speed ramp, no more upgrade menus.',
-      detail: 'Locks in your current build and lets you play endlessly with greatly reduced ball speed scaling between levels.'
+      detail: 'Locks in your current build and lets you keep playing forever with much slower ball speed scaling between levels.'
     }
   ];
 

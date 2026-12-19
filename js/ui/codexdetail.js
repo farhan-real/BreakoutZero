@@ -1,4 +1,4 @@
-/* Upgrade Detail modal with live animated preview, milestones, and synergy links */
+/* Upgrade detail view with live preview, milestones, and synergies */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -63,7 +63,7 @@
         </div>
         <div class="previewframe">
           <canvas id="perkpreviewcanvas" width="220" height="300" aria-label="Live preview of ${escapeHtml(u.name)}"></canvas>
-          <span class="previewnote hidden" id="perkpreviewnote">Companion perks active for demo.</span>
+          <span class="previewnote hidden" id="perkpreviewnote">Extra perks turned on for this preview.</span>
         </div>
       </div>
 

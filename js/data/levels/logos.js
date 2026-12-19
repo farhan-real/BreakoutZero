@@ -1,4 +1,4 @@
-/* Iconic emblem, tech mark, and graphic symbol levels */
+/* Emblem, logo, and graphic symbol levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

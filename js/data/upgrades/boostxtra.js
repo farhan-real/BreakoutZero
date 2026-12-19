@@ -1,4 +1,4 @@
-/* Extra combo booster and high-stakes upgrades */
+/* More combo booster upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -12,7 +12,7 @@
       icon: 'flame',
       max: 3,
       summary: 'Excess damage past a brick HP grants +1 bonus combo.',
-      detail: 'Rewards stacking power upgrades: every point of overkill damage beyond what broke the brick converts into +1 bonus combo per stack.'
+      detail: 'Every point of damage past what a brick has left adds +1 bonus combo per stack.'
     },
     {
       id: 'comborush',
@@ -22,7 +22,7 @@
       icon: 'bolt',
       max: 3,
       summary: 'While combo is 20+, coin drops grow by +15% per stack.',
-      detail: 'Keeps big rallies snowballing: once your active combo reaches 20 or higher, every brick drop multiplier climbs +15% per stack.'
+      detail: 'Once your combo hits 20 or higher, your brick coin drop multiplier goes up by +15% per stack.'
     },
     {
       id: 'phoenix',
@@ -32,7 +32,7 @@
       icon: 'heart',
       max: 2,
       summary: 'Saving a ball with an extra life sweeps the lowest brick row.',
-      detail: 'Turns near-misses into comebacks: triggering an extra life unleashes a fiery shockwave clearing surviving bricks along the bottom row.'
+      detail: 'When an extra life saves a ball, a shockwave clears the remaining bricks in the lowest row.'
     },
     {
       id: 'greed',
@@ -42,7 +42,7 @@
       icon: 'trophy',
       max: 3,
       summary: '+50% brick coin drops, but ball speed ramps faster.',
-      detail: 'A bold risk-reward trade: boosts coin drop multiplier by +50% per stack while pushing target ball speed +12% higher.'
+      detail: 'Boosts coin drop multiplier by +50% per stack, while target ball speed goes up +12%.'
     },
     {
       id: 'firstblood',
@@ -52,7 +52,7 @@
       icon: 'star',
       max: 3,
       summary: 'First 3 brick breaks per stage deal +1 damage and +3 combo.',
-      detail: 'Explode off the launch pad: your opening 3 breaks every stage smash harder and immediately spike your combo counter.'
+      detail: 'Your first 3 brick breaks in every stage deal +1 damage and add +3 combo.'
     },
     {
       id: 'bounty',
@@ -62,7 +62,7 @@
       icon: 'crown',
       max: 3,
       summary: 'Destroying steel bricks grants +5 bonus combo per stack.',
-      detail: 'Makes armored stages lucrative targets: every steel brick shattered triggers a flat +5 combo payout per stack.'
+      detail: 'Every steel brick you break adds a flat +5 combo per stack.'
     }
   ];
 

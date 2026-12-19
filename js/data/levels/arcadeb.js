@@ -1,4 +1,4 @@
-/* More retro arcade, puzzle block, and power-up pixel-art levels */
+/* More retro arcade and puzzle levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

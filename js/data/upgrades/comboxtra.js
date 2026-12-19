@@ -1,4 +1,4 @@
-/* Extra combo rule and precision upgrades */
+/* More combo rule upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -22,7 +22,7 @@
       icon: 'target',
       max: 3,
       summary: 'Breaking bricks in the middle third grants +2 bonus combo.',
-      detail: 'Channel shots straight up the core: any brick broken in the center column band grants +2 extra combo per stack.'
+      detail: 'Any brick broken in the middle third of the board adds +2 extra combo per stack.'
     },
     {
       id: 'bombhunter',
@@ -32,7 +32,7 @@
       icon: 'bomb',
       max: 3,
       summary: 'Breaking a brick adjacent to a live bomb grants +2 combo.',
-      detail: 'Rewards daring clears around ordnance: shattering any brick touching a live bomb adds +2 bonus combo per stack.'
+      detail: 'Breaking any brick touching a live bomb adds +2 bonus combo per stack.'
     },
     {
       id: 'colorchain',
@@ -42,7 +42,7 @@
       icon: 'palette',
       max: 3,
       summary: 'Consecutive same-color breaks build an escalating bonus.',
-      detail: 'Breaking matching colors back to back stacks bonus combo (+1, +2, +3 up to 3x stack). Switching colors resets the streak counter safely.'
+      detail: 'Breaking matching colors in a row stacks bonus combo (+1, +2, +3 up to 3x stack). Switching colors resets the streak counter.'
     },
     {
       id: 'airtime',
@@ -52,7 +52,7 @@
       icon: 'wind',
       max: 3,
       summary: 'Bricks broken after 2s+ airborne grant +3 bonus combo.',
-      detail: 'Keep the ball trapped high in the brick field: every brick shattered while a ball has been airborne over 2 seconds awards +3 combo per stack.'
+      detail: 'Every brick broken while a ball has been in the air for over 2 seconds adds +3 combo per stack.'
     },
     {
       id: 'symmetry',
@@ -62,7 +62,7 @@
       icon: 'mirrory',
       max: 3,
       summary: '+1 combo when the horizontal mirror cell is already broken.',
-      detail: 'Encourages symmetric clearing: whenever you break a brick whose opposite-side mirror cell is empty, gain +1 extra combo per stack.'
+      detail: 'Whenever you break a brick whose opposite-side mirror cell is empty, you get +1 extra combo per stack.'
     }
   ];
 

@@ -1,4 +1,4 @@
-/* Run progression transitions, autosave restore, and end-of-run persistence */
+/* Run transitions, autosave loading, and end-of-run saves */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -1,4 +1,4 @@
-/* Curated 32-swatch brick palette (30 colors plus Bomb and Steel) */
+/* 32-swatch brick palette (30 colors, Bomb, Steel) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -1,4 +1,4 @@
-/* Clean hairline-grouped rows, subtle category accents, and stat bars */
+/* Grouped rows, category border accents, and stat bars */
 
 .menulist {
   display: flex;
@@ -117,7 +117,7 @@ button.menuitem:disabled {
   gap: 10px;
 }
 
-/* Minimal unboxed icon slot; category color moves flush to the row left edge */
+/* Unboxed icon slot; category color sits on the left border */
 .cardicon {
   display: grid;
   place-items: center;
@@ -149,7 +149,7 @@ button.menuitem:disabled {
   line-height: 1.35;
 }
 
-/* Tabular hairline-divided telemetry strip */
+/* Stat strip with hairline dividers */
 .statstrip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));

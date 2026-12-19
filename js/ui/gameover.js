@@ -1,4 +1,4 @@
-/* Rich Game Over and Victory Debrief with Stats, Graphs, Histograms, and Unlocks */
+/* Game over and win screen with stats, charts, and unlocks */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

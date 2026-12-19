@@ -1,4 +1,4 @@
-/* Extensive Settings Modal controller */
+/* Settings screen controller */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

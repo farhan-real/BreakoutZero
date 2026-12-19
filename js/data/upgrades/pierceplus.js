@@ -1,4 +1,4 @@
-/* Additional pierce, blast, and offensive upgrades */
+/* Extra pierce and blast upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

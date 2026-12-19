@@ -1,4 +1,4 @@
-/* Core gameplay constants, medal thresholds, and simulation limits */
+/* Game constants, medal cutoffs, and sim limits */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

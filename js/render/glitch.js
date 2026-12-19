@@ -1,4 +1,4 @@
-/* Intermittent burst glitch renderer: brief localized side rectangles, quiet gaps between */
+/* Short glitch bursts on ball, paddle, and coins */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -11,7 +11,7 @@
     drawBrickBreakGlitches
   } = BZ;
 
-  /* Natural horizontal scanline shear straddling the ball edge (excludes top/bottom poles) */
+  /* Horizontal scanline shift across the ball rim (skips top/bottom poles) */
   function drawBallBurst(ctx, rect, run, pal, seed, u) {
     if (!run.balls || run.balls.length === 0) return false;
     const { x, y, s } = rect;
@@ -56,7 +56,7 @@
     return true;
   }
 
-  /* Organic scanline tears across any part of the paddle (caps, body, or top/bottom edges) */
+  /* Random scanline tears across the paddle */
   function drawPaddleBurst(ctx, rect, run, pal, seed, u) {
     const { x, y, s } = rect;
     const pad = run.paddle;
@@ -150,7 +150,7 @@
         const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
         const halfChord = Math.sqrt(Math.max(0, r * r - Math.min(r * r, oy * oy)));
         const inner = Math.min(halfChord * 0.6, r * (0.25 + glitchRf(sk + 1) * 0.25));
-        const shift = r * (0.24 + glitchRf(sk + 2) * 0.34); /* crisp ~1.5-3.8px out */
+        const shift = r * (0.24 + glitchRf(sk + 2) * 0.34); /* ~1.5-3.8px out */
         const sw = inner + shift;
 
         if (k === 0) {
@@ -190,7 +190,7 @@
     const u = Math.max(1, rect.s / 520);
 
     const hasBrickFx = run.pools.brickGlitches && run.pools.brickGlitches.length > 0;
-    /* Cycle ~12 ticks (~200ms): brief 3-4 tick (~50-66ms) burst, then clean quiet gap */
+    /* ~200ms cycle: 50-66ms burst, then quiet gap */
     const cycleLen = 12;
     const cycleIdx = Math.floor(tick / cycleLen);
     const phase = tick % cycleLen;

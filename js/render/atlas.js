@@ -1,4 +1,4 @@
-/* Flat crisp offscreen sprite atlas with iconic bomb silhouette and zero glows */
+/* Offscreen brick, bomb, and steel sprite cache */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -28,7 +28,7 @@
     }
   }
 
-  /* Simple flat single-tone bomb icon coherent with flat bricks (zero 3D shading) */
+  /* Flat single-color bomb icon */
   function drawBombGlyph(ctx, px, size, isLight) {
     const tone = isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.44)';
     const cx = px * 0.44;

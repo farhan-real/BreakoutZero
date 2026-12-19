@@ -1,4 +1,4 @@
-/* Full-viewport game view shell backed by native top-layer dialog */
+/* Fullscreen native dialog wrapper */
 
 dialog.m3dialog {
   position: fixed;

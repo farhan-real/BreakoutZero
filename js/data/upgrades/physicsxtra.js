@@ -1,4 +1,4 @@
-/* Extra ball trajectory, bounce, and wall physics upgrades */
+/* Extra ball bounce and wall physics upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -22,7 +22,7 @@
       icon: 'bolt',
       max: 3,
       summary: 'Wall bounces briefly surge ball speed by +12% per stack.',
-      detail: 'Energizes side and top banks for snappy high-angle returns across the upper brick field.'
+      detail: 'Adds +12% ball speed per stack after bouncing off a side or top wall.'
     },
     {
       id: 'bumperpaddle',
@@ -32,7 +32,7 @@
       icon: 'paddle',
       max: 3,
       summary: 'Moving paddle imparts extra horizontal kick on bounce.',
-      detail: 'Lets you whip balls aggressively left or right by sliding cleanly into the bounce.'
+      detail: 'Moving the paddle during a bounce kicks the ball harder left or right.'
     },
     {
       id: 'floatzone',
@@ -52,7 +52,7 @@
       icon: 'arrowdown',
       max: 2,
       summary: 'Nudges balls gently out of shallow upper corner traps.',
-      detail: 'Automatically adds a crisp downward deflection if a ball lingers too flatly in the top-left or top-right corners.'
+      detail: 'Adds a sharp downward deflection if a ball lingers too flatly in the top-left or top-right corners.'
     },
     {
       id: 'splitangle',

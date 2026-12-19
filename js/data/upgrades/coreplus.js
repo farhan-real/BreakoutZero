@@ -1,4 +1,4 @@
-/* Additional helper and utility upgrades */
+/* Extra helper and utility upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -12,7 +12,7 @@
       icon: 'reroll',
       max: 3,
       summary: 'Earn +1 shop reroll on every Gold medal stage clear.',
-      detail: 'Rewards clean clears: whenever you finish a stage with at least one Gold medal, your reroll count grows by +1 per stack.'
+      detail: 'When you finish a stage with at least one Gold medal, your rerolls go up by +1 per stack.'
     },
     {
       id: 'stickycatch',
@@ -33,7 +33,7 @@
       max: 4,
       starter: true,
       summary: 'First brick break of each stage spawns +3 bonus coins.',
-      detail: 'Kickstarts every stage economy by bursting +3 bonus coins per stack on your very first brick break.'
+      detail: 'Your first brick break in each stage drops +3 bonus coins per stack.'
     },
     {
       id: 'slowcoins',

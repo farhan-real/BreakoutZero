@@ -1,4 +1,4 @@
-/* Curated 32-color palette grid with per-level distinct color cap indicator */
+/* 32-color swatch grid and 10-color limit indicator */
 
 .palettesection {
   display: flex;

@@ -1,4 +1,4 @@
-/* Clean solid ball renderer with coin-storm contrast disc, tether, and launch cues */
+/* Draws balls, contrast disc, tether line, and launch aim */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -83,7 +83,7 @@
         ctx.stroke();
       }
 
-      /* Crisp solid ball body (thin contrast rim only on custom-colored balls) */
+      /* Ball body (thin rim on custom-colored balls) */
       ctx.fillStyle = fillCol;
       ctx.beginPath();
       ctx.arc(bx, by, r, 0, Math.PI * 2);

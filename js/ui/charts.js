@@ -1,4 +1,4 @@
-/* Zero-dependency historical run distribution histograms */
+/* Run history histograms */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -12,7 +12,7 @@
     const minV = Math.min(...vals);
     const maxV = Math.max(...vals);
 
-    /* When fewer than 3 distinct runs, show a crisp bar comparison of recent runs */
+    /* Show a simple bar comparison when there are fewer than 3 runs */
     if (vals.length < 3 || minV === maxV) {
       const recent = runs.slice(0, 8).reverse();
       const top = Math.max(1, ...recent.map((r) => extractFn(r) || 0));

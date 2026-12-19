@@ -1,4 +1,4 @@
-/* Additional ball physics and arena geometry upgrades */
+/* Extra ball and arena physics upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -12,7 +12,7 @@
       icon: 'paddle',
       max: 1,
       summary: 'Ball bounces harmlessly off bricks outside the paddle column.',
-      detail: 'Only bricks directly aligned above your paddle take damage from ball hits. Pairs cleanly with Spotlight and Sweet spot.'
+      detail: 'Only bricks directly above your paddle take damage from ball hits. Works well with Spotlight and Sweet spot.'
     },
     {
       id: 'topgravity',

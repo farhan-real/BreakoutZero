@@ -1,7 +1,7 @@
 {
   "name": "Breakout Zero",
   "short_name": "Breakout Zero",
-  "description": "Zero-dependency roguelite brick breaker PWA with Material 3 Expressive visuals, 156 upgrades, 336 levels, and a level creator.",
+  "description": "Offline brick breaker with no external dependencies, 156 upgrades, 336 levels, and a built-in level editor.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-/* Offline PWA manifest link and Service Worker registration (HTTP/HTTPS only) */
+/* Manifest link and service worker registration (HTTP/HTTPS only) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

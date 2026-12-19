@@ -1,4 +1,4 @@
-/* Additional coin and color alchemy upgrades */
+/* Extra coin and color upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -12,7 +12,7 @@
       icon: 'coin',
       max: 4,
       summary: 'Every 5th spawned coin (faster with stacks) is worth 2x.',
-      detail: 'Marks regular drops as gleaming twin coins worth double points (every 5th at Lv 1, 4th at Lv 2, 3rd at Lv 3, 2nd at Lv 4).'
+      detail: 'Regular drops turn into twin coins worth double points (every 5th at Lv 1, 4th at Lv 2, 3rd at Lv 3, 2nd at Lv 4).'
     },
     {
       id: 'midastouch',

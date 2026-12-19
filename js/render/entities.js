@@ -1,4 +1,4 @@
-/* Crisp pixel-snapped bricks, coins, paddle, and balls */
+/* Draws bricks, coins, paddle, orbiters, and balls */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -65,7 +65,7 @@
         ctx.restore();
       }
 
-      /* Intuitive animated dashed red border on combo-resetting bricks */
+      /* Animated dashed red border on bricks that reset combo */
       const isDanger = (pickyDanger && !b.isBomb && !b.isSteel && b.color !== ballColor)
         || (dangerRow >= 0 && b.gy === dangerRow)
         || (zenDanger && b.isBomb)
@@ -147,7 +147,7 @@
       ctx.restore();
     }
 
-    /* 4. Crisp solid paddle */
+    /* 4. Paddle */
     const px = x + (pad.x - pad.w * 0.5) * s;
     const bounceOff = (pad.hitBounce || 0) * Math.max(2, s * 0.008);
     const py = y + (pad.y - pad.h * 0.5) * s + bounceOff;
@@ -216,7 +216,7 @@
       }
     }
 
-    /* 6. Clean solid balls */
+    /* 6. Balls */
     drawBalls(ctx, rect, run, pal, settings);
   }
 

@@ -1,4 +1,4 @@
-/* Space and cosmic pixel-art levels */
+/* Space pixel-art levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

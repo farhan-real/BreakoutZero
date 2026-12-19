@@ -1,4 +1,4 @@
-/* Roguelite upgrade draft screen and 3-column stage medal strip */
+/* Upgrade picker and stage medal row */
 
 .herobrand {
   font-family: var(--font-mono);
@@ -130,7 +130,7 @@
   line-height: 1.3;
 }
 
-/* 2-column roguelite upgrade draft cards */
+/* 2-column upgrade cards */
 .draftgrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

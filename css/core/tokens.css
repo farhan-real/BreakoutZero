@@ -1,15 +1,15 @@
-/* Material 3 Expressive design tokens and dynamic tonal hierarchy */
+/* Color, shape, and spacing variables */
 
 :root {
   color-scheme: dark;
   accent-color: var(--md-primary);
   interpolate-size: allow-keywords;
 
-  /* Dynamic seed parameters updated by themeengine.js */
+  /* Updated at runtime by themeengine.js */
   --seed-hue: 224;
   --seed-chroma: 0.16;
 
-  /* Surface hierarchy (default AMOLED Expressive Dark) */
+  /* Surfaces (default AMOLED dark) */
   --md-surface-bg: #000000;
   --md-surface-0: #05070c;
   --md-surface-1: #0c1018;
@@ -38,7 +38,7 @@
   --md-secondary-container: #222e42;
   --md-on-secondary-container: #d8e3f8;
 
-  /* Tertiary expressive accent */
+  /* Tertiary accent */
   --md-tertiary: #dfbcff;
   --md-on-tertiary: #371059;
   --md-tertiary-container: #3a2154;
@@ -62,7 +62,7 @@
   --md-on-silver: #0d213d;
   --md-bronze: #e09f70;
 
-  /* Grounded architectural shape scale */
+  /* Corner radius scale */
   --shape-xs: 4px;
   --shape-sm: 6px;
   --shape-md: 10px;
@@ -71,7 +71,7 @@
   --shape-pill: 999px;
   --shape-active-morph: 6px;
 
-  /* Crisp tactile motion curves */
+  /* Transition curves */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);

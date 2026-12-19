@@ -1,4 +1,4 @@
-/* Single-column Settings tab templates in plain human wording */
+/* Settings tab HTML templates */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -69,7 +69,7 @@
         ${chipGroupHtml('shapeStyle', 'Corner Radius', [
           { v: 'sharp', l: 'Sharp' },
           { v: 'balanced', l: 'Medium' },
-          { v: 'expressive', l: 'Expressive' },
+          { v: 'expressive', l: 'Round' },
           { v: 'pill', l: 'Extra Round' }
         ], s.shapeStyle)}
         ${chipGroupHtml('brickStyle', 'Brick Style', [
@@ -82,7 +82,7 @@
           { v: 'standard', l: 'Standard' },
           { v: 'bouncy', l: 'Springy' }
         ], s.motionMode)}
-        ${switchHtml('highContrast', 'High contrast borders', 'Draw clearer outlines on panels and buttons.', s.highContrast)}
+        ${switchHtml('highContrast', 'High contrast borders', 'Draw stronger outlines on panels and buttons.', s.highContrast)}
         ${switchHtml('colorfulCoins', 'Brick-colored coins', 'Coins match the color of the brick that dropped them.', s.colorfulCoins)}
       </div>
     `;
@@ -91,7 +91,7 @@
   function buildGraphicsTab(s) {
     return `
       <div class="settingslist">
-        ${switchHtml('cleanVisuals', 'Clean visuals', 'Use the originally intended clean rendering without the static glitch effect.', Boolean(s.cleanVisuals))}
+        ${switchHtml('cleanVisuals', 'Clean visuals', 'Turn off the static glitch effect.', Boolean(s.cleanVisuals))}
         ${chipGroupHtml('resolutionScale', 'Render Resolution', [
           { v: 'auto', l: 'Auto' },
           { v: '1x', l: '1x' },
@@ -115,7 +115,7 @@
           <span class="cardicon pierce">${iconMarkup('bolt', 'sm')}</span>
           <span class="menuitembody">
             <span class="menuitemtitle">Run Stress Test</span>
-            <span class="menuitemdesc">Launch an auto-played coin storm with live Sim/Render profiler bars.</span>
+            <span class="menuitemdesc">Run an auto-played test level with lots of coins and live timing bars.</span>
           </span>
         </button>
       </div>
@@ -130,14 +130,14 @@
           { v: 'relative', l: 'Relative Swipe' }
         ], s.touchMode || 'direct')}
         ${switchHtml('pauseOnTouchLift', 'Pause when finger lifts', 'Pause the game when your finger is not on the screen.', s.pauseOnTouchLift !== false)}
-        ${switchHtml('extraBottomSpace', 'Extra bottom space', 'Leave extra breathing room below the paddle.', s.extraBottomSpace !== false)}
+        ${switchHtml('extraBottomSpace', 'Extra bottom space', 'Leave extra space below the paddle.', s.extraBottomSpace !== false)}
         ${sliderHtml('paddleSmoothness', 'Paddle smoothing', s.paddleSmoothness, 0, 80, 5, '%')}
         ${sliderHtml('mouseSensitivity', 'Pointer lock speed', s.mouseSensitivity, 40, 200, 10, '%')}
         ${switchHtml('pointerLock', 'Mouse pointer lock', 'Lock the cursor while playing on desktop.', s.pointerLock)}
         ${switchHtml('delayedStart', 'Delayed start', 'Wait 3 seconds before launching the ball.', s.delayedStart)}
         ${switchHtml('haptics', 'Vibration feedback', 'Short haptics on hits when supported.', s.haptics)}
         ${switchHtml('autosave', 'Autosave', 'Save run progress between levels.', s.autosave)}
-        ${switchHtml('sortShopByPickRate', 'Sort shop by favorites', 'Push your most-picked upgrades to the top of the draft.', s.sortShopByPickRate !== false)}
+        ${switchHtml('sortShopByPickRate', 'Sort shop by favorites', 'Show your most-picked upgrades at the top of the draft.', s.sortShopByPickRate !== false)}
         ${switchHtml('autoPlay', 'Auto-play', 'Let the computer move the paddle.', s.autoPlay)}
       </div>
       <div class="sectionhead">Audio</div>
@@ -164,7 +164,7 @@
           <span class="cardicon">${iconMarkup('upload')}</span>
           <span class="menuitembody">
             <span class="menuitemtitle">Import Save File</span>
-            <span class="menuitemdesc">Restore from a previously exported JSON backup.</span>
+            <span class="menuitemdesc">Load a saved JSON backup file.</span>
           </span>
         </button>
         <input type="file" id="setfileinput" accept="application/json,.json" class="hidden">

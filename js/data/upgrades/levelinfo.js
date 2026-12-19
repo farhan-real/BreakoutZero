@@ -1,4 +1,4 @@
-/* Per-level unique upgrade milestones, prerequisites, and hard caps */
+/* Per-level milestone text, prerequisites, and caps */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -109,7 +109,7 @@
       2: 'Lv 2+: Triggers every 16 bricks and gently nudges nearby coins toward your paddle.'
     },
     lightning: {
-      2: 'Lv 2+: Triggers every 3rd direct brick break instead of every 4th.'
+      2: 'Lv 2+: Triggers every 3rd direct brick break (was every 4th).'
     }
   };
 
@@ -157,11 +157,11 @@
     if (id === 'morelevels') return `Run length extends to ${7 + nextLevel} levels.`;
     if (id === 'extrachoice') return `See +${nextLevel} extra upgrade choice${nextLevel > 1 ? 's' : ''} after each level.`;
     if (id === 'rerollstock') return `Gain +${nextLevel} shop reroll${nextLevel > 1 ? 's' : ''} after every level.`;
-    if (id === 'softreset') return `Retain ${calcSoftPct(nextLevel)}% of your combo above the floor on reset.`;
+    if (id === 'softreset') return `Keep ${calcSoftPct(nextLevel)}% of your combo above the floor on reset.`;
     if (id === 'shunt') return `Carry ${calcSoftPct(nextLevel)}% of your ending combo into the next level.`;
     if (id === 'respawn') return `${calcSoftPct(nextLevel)}% of broken bricks respawn after ${(3 / nextLevel).toFixed(1)}s.`;
     if (id === 'sapper') return `First ${nextLevel} brick${nextLevel > 1 ? 's' : ''} broken per volley ${nextLevel > 1 ? 'are' : 'is'} replaced by a live bomb.`;
-    if (id === 'softbrush') return `First ${nextLevel} mismatched brick hit${nextLevel > 1 ? 's' : ''} per volley paint instead of breaking.`;
+    if (id === 'softbrush') return `First ${nextLevel} mismatched brick hit${nextLevel > 1 ? 's' : ''} per volley get painted, not broken.`;
     if (id === 'limitless') return `Raises max level of all upgrades (including itself) by +${nextLevel}.`;
     if (id === 'transparency') return `Ball fades earlier near the top. +${nextLevel * 50}% combo growth rate.`;
     if (id === 'sturdybricks') return `Bricks gain +${nextLevel} HP. +${nextLevel * 50}% combo growth rate.`;

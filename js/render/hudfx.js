@@ -1,4 +1,4 @@
-/* Floating combo popups with real concrete Canvas font and level thumbnails */
+/* Floating combo text and level thumbnail renderer */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

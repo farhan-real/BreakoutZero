@@ -1,4 +1,4 @@
-/* Dedicated Stage Breakdown SVG charts (Score Earned and Peak Combo) and stage table */
+/* Per-stage SVG charts (Score and Peak Combo) and breakdown table */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

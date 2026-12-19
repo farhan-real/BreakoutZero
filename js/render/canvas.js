@@ -1,4 +1,4 @@
-/* HiDPI 1440p+ isotropic square-grid viewport and flat render pipeline */
+/* HiDPI square-grid viewport and draw order */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -53,7 +53,7 @@
         this.canvas.height = backingH;
       }
 
-      /* Leave compact headroom for top pills and genuine bottom drop zone below paddle */
+      /* Room for top pills and the drop zone below the paddle */
       const topReserve = Math.round(Math.min(54, Math.max(40, this.cssHeight * 0.11)) * this.dpr);
       const isPortrait = this.cssHeight > this.cssWidth * 1.15;
       const wantBottomSpace = settings.extraBottomSpace !== false;

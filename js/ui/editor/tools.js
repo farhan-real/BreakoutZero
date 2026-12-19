@@ -1,4 +1,4 @@
-/* Pure grid editing operations for the Level Creator */
+/* Grid edit helpers for the level editor */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

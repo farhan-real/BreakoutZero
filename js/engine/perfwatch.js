@@ -1,4 +1,4 @@
-/* Rolling low-FPS detector, Wake Lock helper, and stress-test profiler */
+/* Low-FPS check, Wake Lock helper, and stress-test timings */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

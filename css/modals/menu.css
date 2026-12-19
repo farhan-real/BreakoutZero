@@ -1,4 +1,4 @@
-/* Bespoke title screen, pause action bar, and active build grid */
+/* Title screen, pause bar, and active build grid */
 
 .menutop {
   display: flex;
@@ -239,7 +239,7 @@
   letter-spacing: -0.01em;
 }
 
-/* Compact pause action row & dense active build grid */
+/* Pause buttons and active build grid */
 .actionbar {
   display: flex;
   flex-wrap: wrap;

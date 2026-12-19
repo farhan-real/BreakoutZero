@@ -71,7 +71,7 @@
       }
     }
 
-    /* Balanced Side Lasers: 2.4s cooldown at Lv 1 (1 bolt), 2.0s at Lv 2+ (twin bolts) */
+    /* Side Lasers: 2.4s cooldown at Lv 1 (1 bolt), 2.0s at Lv 2+ (2 bolts) */
     if (p.laserpaddle && run.launched && run.aliveCount > 0) {
       if (run.laserCooldownSec > 0) run.laserCooldownSec = Math.max(0, run.laserCooldownSec - dt);
       const cooldown = p.laserpaddle >= 2 ? 2.0 : 2.4;
@@ -109,7 +109,7 @@
       if ((l.hp || 0) <= 0) run.pools.lasers.splice(i, 1);
     }
 
-    /* Balanced Paddle Helper: catches nearby coins only (never hits bricks or bombs) */
+    /* Paddle Helper: catches nearby coins only (ignores bricks and bombs) */
     if (p.orbitball && run.launched) {
       run.orbitAngle += dt * (2.2 + p.orbitball * 0.3);
       const orbitRx = run.paddle.w * 0.54 + 0.02;

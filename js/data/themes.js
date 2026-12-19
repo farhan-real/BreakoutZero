@@ -1,4 +1,4 @@
-/* Curated Material 3 Expressive theme presets (flat, clean, zero neon slop) */
+/* Flat color theme presets */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

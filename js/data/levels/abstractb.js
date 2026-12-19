@@ -1,4 +1,4 @@
-/* More geometric, optical, and abstract pixel-art levels */
+/* More geometric and abstract levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

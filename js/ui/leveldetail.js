@@ -1,4 +1,4 @@
-/* Level Detail modal with large pixel-art preview, stats, and Prev/Next nav */
+/* Level detail view with preview, stats, and prev/next buttons */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

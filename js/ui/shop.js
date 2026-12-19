@@ -1,4 +1,4 @@
-/* Post-level multi-level upgrade picker with medals breakdown and preserved scroll */
+/* Post-level upgrade picker and medal breakdown */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -140,7 +140,7 @@
         <div class="shophead" id="shopperfbanner">
           <div>
             <div class="shoppicks">Low FPS detected</div>
-            <div class="cardsub">Switch to Clean visuals and 50% particles for smoother play?</div>
+            <div class="cardsub">Turn on Clean visuals and lower particles to 50%?</div>
           </div>
           <div class="btngroup">
             <button type="button" class="btn primary sm" id="shopperfapply">Optimize</button>

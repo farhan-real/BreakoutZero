@@ -1,4 +1,4 @@
-/* Full-page Material 3 view controller backed by top-layer native dialog with scroll preservation */
+/* Fullscreen native dialog controller that keeps scroll position */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

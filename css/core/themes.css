@@ -1,4 +1,4 @@
-/* Surface modes, shape expressiveness, contrast, and motion overrides */
+/* Surface modes, corner radius, contrast, and motion overrides */
 
 [data-shape="sharp"] {
   --shape-xs: 2px;

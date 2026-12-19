@@ -1,4 +1,4 @@
-/* Synergy pairs and antagonistic pairs driving weighted shop rolls */
+/* Pairs that boost or lower shop roll odds */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

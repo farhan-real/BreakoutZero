@@ -1,4 +1,4 @@
-/* Greek letters, glyphs, and iconic symbol pixel-art levels */
+/* Greek letters, glyphs, and symbol levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

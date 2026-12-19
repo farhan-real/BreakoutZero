@@ -1,4 +1,4 @@
-/* Visual effect spawners for coin catch, brick bursts, explosions, and miss trails */
+/* Spawners for coin catches, brick breaks, blasts, and miss trails */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -62,7 +62,7 @@
     }
   }
 
-  /* Crisp, flat, proportional bomb explosion matching minimalist brick bursts */
+  /* Flat bomb explosion burst */
   function spawnExplosionFx(run, settings, cx, cy, worldR, isImplosion = false, isKaboom = false) {
     const density = (settings?.particleDensity ?? 100) / 100;
     if (run.pools.blasts.length >= 24) run.pools.blasts.shift();

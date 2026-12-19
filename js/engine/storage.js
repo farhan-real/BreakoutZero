@@ -1,4 +1,4 @@
-/* Comprehensive localStorage persistence for stats, unlocks, starters, and UI prefs */
+/* Saves stats, unlocks, starter choice, and settings to localStorage */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -19,14 +19,14 @@
     { id: 'first_win', name: 'Stage Master', desc: 'Win a full 7-level run.', test: (p) => p.totalWins >= 1 },
     { id: 'score_10k', name: 'Five Figures', desc: 'Reach $10,000 in a single run.', test: (p) => p.highScore >= 10000 },
     { id: 'score_100k', name: 'High Roller', desc: 'Reach $100,000 in a single run.', test: (p) => p.highScore >= 100000 },
-    { id: 'total_50k', name: 'Coin Hoarder', desc: 'Earn $50,000 cumulative score.', test: (p) => p.totalScore >= 50000 },
-    { id: 'total_500k', name: 'Vault Keeper', desc: 'Earn $500,000 cumulative score.', test: (p) => p.totalScore >= 500000 },
+    { id: 'total_50k', name: 'Coin Hoarder', desc: 'Earn $50,000 total score.', test: (p) => p.totalScore >= 50000 },
+    { id: 'total_500k', name: 'Vault Keeper', desc: 'Earn $500,000 total score.', test: (p) => p.totalScore >= 500000 },
     { id: 'combo_50', name: 'Hot Streak', desc: 'Reach x50 combo in a run.', test: (p) => p.bestCombo >= 50 },
     { id: 'combo_150', name: 'Unstoppable', desc: 'Reach x150 combo in a run.', test: (p) => p.bestCombo >= 150 },
     { id: 'gold_10', name: 'Gold Collector', desc: 'Earn 10 lifetime gold medals.', test: (p) => p.totalGoldMedals >= 10 },
     { id: 'bricks_1k', name: 'Demolitionist', desc: 'Break 1,000 total bricks.', test: (p) => p.totalBricks >= 1000 },
     { id: 'runs_10', name: 'Regular Player', desc: 'Complete 10 total runs.', test: (p) => p.totalRuns >= 10 },
-    { id: 'perks_25', name: 'Build Crafter', desc: 'Pick 25 distinct upgrades across runs.', test: (p) => Object.keys(p.upgradeStats || {}).filter((k) => (p.upgradeStats[k]?.picked || 0) > 0).length >= 25 }
+    { id: 'perks_25', name: 'Build Crafter', desc: 'Pick 25 different upgrades across runs.', test: (p) => Object.keys(p.upgradeStats || {}).filter((k) => (p.upgradeStats[k]?.picked || 0) > 0).length >= 25 }
   ];
 
   function createDefaultProfile() {

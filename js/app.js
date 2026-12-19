@@ -1,4 +1,4 @@
-/* Breakout Zero master application controller */
+/* Main app controller */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -112,7 +112,7 @@
           this.state.paused = false;
           this.handleResize();
           this.perf.acquireWakeLock();
-          this.uiCtx.toast('Stress Test running — tap Return to exit', 'info', 'bolt');
+          this.uiCtx.toast('Stress Test running. Tap Return to exit.', 'info', 'bolt');
         }
       };
     }

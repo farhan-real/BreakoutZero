@@ -1,4 +1,4 @@
-/* Arcade title screen with primary launch block, starter bar, and compact nav grid */
+/* Title screen with play button, starter picker, and menu links */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

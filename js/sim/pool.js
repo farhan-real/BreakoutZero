@@ -1,4 +1,4 @@
-/* Pre-allocated zero-GC visual effect pools for 200fps+ rendering */
+/* Reused object pools for particles and effects */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

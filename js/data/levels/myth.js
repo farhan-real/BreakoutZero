@@ -1,4 +1,4 @@
-/* Fantasy, dragons, relics, and mythic pixel-art levels */
+/* Fantasy and myth pixel-art levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

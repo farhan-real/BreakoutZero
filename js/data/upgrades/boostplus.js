@@ -1,4 +1,4 @@
-/* Additional combo booster and high-stakes upgrades */
+/* Extra combo booster upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -12,7 +12,7 @@
       icon: 'restart',
       max: 3,
       summary: 'Losing a ball restores 50% of broken bricks and adds +10 combo.',
-      detail: 'Whenever a ball drops out of play, half of the stage broken bricks reappear and your combo jumps by +10 per stack—more bricks to farm.'
+      detail: 'When a ball drops out of play, half of the broken bricks in the stage come back and your combo goes up by +10 per stack.'
     },
     {
       id: 'steelbreak',
@@ -22,7 +22,7 @@
       icon: 'shield',
       max: 3,
       summary: 'Steel bricks take +1 extra damage and drop double coins.',
-      detail: 'Cracks steel bricks faster by adding +1 damage per stack against steel and multiplying their coin drops by 2x per stack.'
+      detail: 'Deals +1 damage per stack to steel bricks and multiplies their coin drops by 2x per stack.'
     },
     {
       id: 'chainboost',
@@ -42,7 +42,7 @@
       icon: 'bolt',
       max: 3,
       summary: 'Fast paddle movement boosts coin multiplier up to +25%.',
-      detail: 'Stay active: whipping your paddle across the floor raises your brick coin drop multiplier by up to +25% per stack.'
+      detail: 'Moving the paddle fast across the bottom raises your brick coin drop multiplier by up to +25% per stack.'
     },
     {
       id: 'bloodlust',
@@ -52,7 +52,7 @@
       icon: 'heart',
       max: 2,
       summary: 'Down to 1 ball and 0 lives: combo climbs +50% faster per stack.',
-      detail: 'When playing on the edge with a single ball and zero extra lives left, all positive combo gains multiply by +50% per stack.'
+      detail: 'With one ball left and zero extra lives, all positive combo gains increase by +50% per stack.'
     }
   ];
 

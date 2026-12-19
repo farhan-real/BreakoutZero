@@ -1,4 +1,4 @@
-/* World landmarks, towers, and cozy building pixel-art levels */
+/* Landmarks, towers, and building levels */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -1,4 +1,4 @@
-/* Unified controls: swipe anywhere on touch, 1:1 mouse and arrows on desktop */
+/* Touch swipe, mouse, and keyboard controls */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -1,4 +1,4 @@
-/* Level Creator controller with undo/redo, playtest, and readable JSON share */
+/* Level editor controller (undo/redo, playtest, JSON share) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -182,7 +182,7 @@
       on('edcopy', async () => {
         try {
           await navigator.clipboard.writeText(jsonEl.value);
-          toast('Readable level JSON copied', 'success', 'copy');
+          toast('Level JSON copied', 'success', 'copy');
         } catch (_) {
           jsonEl.select();
           document.execCommand('copy');

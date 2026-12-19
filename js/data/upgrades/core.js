@@ -1,4 +1,4 @@
-/* Helper upgrades that work well in almost any run */
+/* Core helper upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -62,7 +62,7 @@
       icon: 'magnet',
       max: 3,
       summary: 'Paddle pulls nearby falling coins toward itself.',
-      detail: 'Attracts coins within range toward your paddle—even pulling sinking coins back up from just below the bottom line.'
+      detail: 'Pulls nearby coins toward your paddle, even lifting sinking coins back up from just below the bottom line.'
     },
     {
       id: 'buoy',
@@ -72,7 +72,7 @@
       icon: 'shield',
       max: 3,
       summary: 'Coins bob along the bottom line for 0.65s per level.',
-      detail: 'Instead of sinking immediately into the bottom space, coins bob gently along the bottom line for 0.65 seconds per level so you can scoop them up.'
+      detail: 'Coins stay bobbing along the bottom line for 0.65 seconds per level before sinking, giving you time to scoop them up.'
     },
     {
       id: 'viscosity',

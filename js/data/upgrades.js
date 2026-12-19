@@ -1,4 +1,4 @@
-/* Master upgrade catalog and weighted shop roller */
+/* Upgrade list and weighted shop roller */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

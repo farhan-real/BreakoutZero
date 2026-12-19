@@ -1,4 +1,4 @@
-/* Crisp varied 1-3px glitch bar helpers, localized dynamic-line & brick-break bursts */
+/* 1-3px glitch bar helpers and brick-break bursts */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -23,7 +23,7 @@
     return pal.isLight ? '#2563eb' : '#3898ff';
   }
 
-  /* Crisp varied horizontal line: 35% 1px thin, 40% 2px medium, 25% 3px thick (clamped by maxPx) */
+  /* Horizontal line: 35% 1px, 40% 2px, 25% 3px (clamped to maxPx) */
   function drawGlitchBar(ctx, x, y, len, mode, pal, seed, u, alphaScale = 1, maxPx = 4) {
     const pick = typeof mode === 'number' ? mode : (glitchHash(seed) % 20);
     const hPx = pick < 7 ? 1 : pick < 15 ? 2 : 3;
@@ -106,7 +106,7 @@
     return true;
   }
 
-  /* Sparse localized brick-break glitch: only 2-3 crisp lines in one small sub-area */
+  /* Small brick-break glitch: 2-3 lines inside part of the cell */
   function drawBrickBreakGlitches(ctx, rect, run, pal, tick, u) {
     const list = run.pools.brickGlitches;
     if (!list || list.length === 0) return;
@@ -117,7 +117,7 @@
       const t = Math.min(1, g.age / g.dur);
       const fade = (1 - t) * (1 - t * 0.3);
       if (fade <= 0.05) continue;
-      /* Brief single flicker rather than holding solid across the whole lifetime */
+      /* Short single flicker */
       if (t > 0.3 && ((glitchHash((g.seed ^ (tick >> 1) * 4099) >>> 0) % 100) < 42)) continue;
 
       const bx = x + g.x * s;

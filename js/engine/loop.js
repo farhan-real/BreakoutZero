@@ -1,4 +1,4 @@
-/* Uncapped high-refresh requestAnimationFrame loop with FPS telemetry */
+/* requestAnimationFrame loop and FPS counter */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

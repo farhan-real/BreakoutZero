@@ -1,4 +1,4 @@
-/* Material 3 Expressive dynamic tonal palette synthesizer */
+/* Generates tonal UI colors from hue and chroma */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

@@ -1,4 +1,4 @@
-/* Crisp flat particle, blast core, shockwave ring, lightning, and laser renderer */
+/* Draws particles, bomb pops, shockwaves, lightning, and lasers */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -8,7 +8,7 @@
     const { x, y, s } = rect;
     const pools = run.pools;
 
-    /* Crisp post-miss trajectory trails (breaks cleanly across wrap-portal jumps) */
+    /* Post-miss trajectory trails (splits across wrap portals) */
     if (pools.missTrails && pools.missTrails.length > 0) {
       ctx.save();
       ctx.lineCap = 'round';
@@ -44,7 +44,7 @@
       ctx.restore();
     }
 
-    /* Brief crisp flat blast pop (only for bomb explosions, never bricks) */
+    /* Flat blast pop (bombs only) */
     for (let i = 0; i < pools.blasts.length; i++) {
       const bl = pools.blasts[i];
       const t = Math.min(1, bl.age / bl.dur);

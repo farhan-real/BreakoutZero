@@ -1,4 +1,4 @@
-/* Main simulation tick with adaptive substepping and smooth ball speed relaxation */
+/* Simulation tick with substeps and smooth ball speed ramping */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -190,7 +190,7 @@
         if (run.status !== 'playing') return;
       }
 
-      /* Short ethereal sparks when pierce/sapper armed, or descending miss warning */
+      /* Sparks when pierce/sapper is armed, or falling miss warning */
       const density = (settings?.particleDensity ?? 100) / 100;
       const hasSapper = (ball.sapperLeft || 0) > 0;
       const hasPierce = (ball.pierceLeft || 0) > 0 || (ball.colorPierceLeft || 0) > 0;

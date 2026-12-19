@@ -22,7 +22,7 @@
       icon: 'shield',
       max: 3,
       summary: 'Keep 25% / 50% / 62.5% of your combo whenever it resets.',
-      detail: 'Softens combo resets so you retain 25% of your combo above the floor at Lv 1, 50% at Lv 2, and 62.5% at Lv 3.'
+      detail: 'Keeps 25% of your combo above the floor on reset at Lv 1, 50% at Lv 2, and 62.5% at Lv 3.'
     },
     {
       id: 'shunt',

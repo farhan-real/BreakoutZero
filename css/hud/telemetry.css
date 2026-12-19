@@ -1,4 +1,4 @@
-/* Quiet inline telemetry readout beside the live score */
+/* Inline stats next to the score */
 
 .scorestats {
   display: inline-flex;
