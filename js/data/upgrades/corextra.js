@@ -17,7 +17,7 @@
     {
       id: 'autolook',
       name: 'Magnet pulse',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'magnet',
       max: 3,
@@ -27,7 +27,7 @@
     {
       id: 'luckyshop',
       name: 'Lucky shop',
-      category: 'core',
+      category: 'run',
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
@@ -37,7 +37,7 @@
     {
       id: 'goldenpaddle',
       name: 'Gilded paddle',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'coin',
       max: 3,
@@ -47,7 +47,7 @@
     {
       id: 'widecatch',
       name: 'Wide catch',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'paddle',
       max: 3,

@@ -77,7 +77,7 @@
     {
       id: 'vibrant',
       name: 'Contrast',
-      category: 'boost',
+      category: 'combo',
       risk: 'risky',
       icon: 'palette',
       max: 1,
@@ -87,7 +87,7 @@
     {
       id: 'varieddiet',
       name: 'Color swap',
-      category: 'boost',
+      category: 'combo',
       risk: 'risky',
       icon: 'sparkles',
       max: 3,
@@ -97,7 +97,7 @@
     {
       id: 'trampoline',
       name: 'Paddle rhythm',
-      category: 'boost',
+      category: 'combo',
       risk: 'risky',
       icon: 'arrowup',
       max: 1,
@@ -137,7 +137,7 @@
     {
       id: 'happyfamily',
       name: 'Full house',
-      category: 'boost',
+      category: 'combo',
       risk: 'challenge',
       icon: 'multiball',
       max: 1,
@@ -147,7 +147,7 @@
     {
       id: 'hardhat',
       name: 'Armored tops',
-      category: 'boost',
+      category: 'bricks',
       risk: 'risky',
       icon: 'shield',
       max: 1,

@@ -152,12 +152,15 @@
   transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
 }
 
-.draftcard.core { border-inline-start-color: var(--md-on-surface-muted); }
 .draftcard.combo { border-inline-start-color: var(--md-warning); }
 .draftcard.boost { border-inline-start-color: var(--md-tertiary); }
-.draftcard.pierce { border-inline-start-color: var(--md-error); }
+.draftcard.coins { border-inline-start-color: var(--md-gold); }
 .draftcard.physics { border-inline-start-color: var(--md-primary); }
-.draftcard.alchemy { border-inline-start-color: var(--md-success); }
+.draftcard.pierce { border-inline-start-color: var(--md-error); }
+.draftcard.power { border-inline-start-color: var(--md-bronze); }
+.draftcard.bricks { border-inline-start-color: var(--md-success); }
+.draftcard.core { border-inline-start-color: var(--md-secondary); }
+.draftcard.run { border-inline-start-color: var(--md-on-surface-muted); }
 
 .draftcard:hover:not(:disabled) {
   background: var(--md-surface-2);

@@ -36,16 +36,19 @@ The shop tracks what you like and how your build fits together:
 
 ## 156 Upgrades
 
-The upgrade pool splits into six groups, with 91 synergy pairs, 21 conflict pairs, 8 prerequisite links, and 18 upgrades that gain special effects at higher levels.
+The upgrade pool splits into nine groups, with 91 synergy pairs, 21 conflict pairs, 8 prerequisite links, and 18 upgrades that gain special effects at higher levels.
 
 | Category | Count | Focus |
 | --- | --- | --- |
-| Core | 26 | Paddle size, multiball, extra lives, safe floors, shop rerolls, level count, and chill mode |
-| Combo | 28 | Combo floors, carry-over between stages, soft resets, and risk-reward rules like directional hits, color matching, or keeping the ball moving |
-| Boosters | 26 | Faster combo growth, speed scaling, overdrive, bomb counts, and risk multipliers |
-| Power | 24 | Piercing charges, directional pierce, explosions, implosions, chain shock lightning, shockwaves, lasers, mortars, and aftershocks |
-| Physics | 27 | Wall wrapping portals, side margins, ball wind, gravity shifts, telekinesis, yo-yo pull, homing, round bricks, concave paddles, and Superhot time dilation |
-| Alchemy | 25 | Coin magnets, helium coins, floating buoys, sticky coins, ghost coins, coin-to-steel painting, bomb disarming, rainbow coins, and steel conversion |
+| Combo | 30 | Play rules, streaks, zones, directional hits, and reset conditions |
+| Coins | 26 | Coin gravity, magnets, catching, spawns, and value bonuses |
+| Ball & Arena | 26 | Ball flight, gravity, wind, walls, portals, paddle kick, and time dilation |
+| Boosters | 16 | Combo floors, carryover, growth multipliers, loss payoffs, and risk tradeoffs |
+| Bombs & Bolts | 15 | Bombs, explosions, aftershocks, lasers, lightning, shockwaves, mortars, and cross blasts |
+| Bricks & Color | 14 | Color painting, rainbow cycling, steel changes, brick HP, armor, and respawns |
+| Paddle & Safety | 13 | Paddle size, multiball, split shot, extra lives, floor bounces, mulligans, and auto-finish |
+| Pierce | 8 | Piercing charges, directional brick-face drills, and wall refills |
+| Run & Shop | 8 | Shop choices, rerolls, synergy odds, level count, cap raises, foresight, and endless zen |
 
 You can start a run with a random pick from the 20 classic starters, a random pick from all 156 upgrades, or any specific upgrade you choose. Piercing is pinned at the top of the starter picker as the recommended option, and the menu displays your personal best score and highest stage reached with your chosen starter. If a chosen starter needs another upgrade to function, that prerequisite gets granted automatically at the start of the run.
 

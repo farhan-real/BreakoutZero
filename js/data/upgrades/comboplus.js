@@ -18,7 +18,7 @@
     {
       id: 'speeddemon',
       name: 'Speed demon',
-      category: 'combo',
+      category: 'boost',
       risk: 'risk',
       icon: 'flame',
       max: 3,
@@ -28,7 +28,7 @@
     {
       id: 'minimalist',
       name: 'Endgame',
-      category: 'combo',
+      category: 'boost',
       risk: 'benefit',
       icon: 'crown',
       max: 3,

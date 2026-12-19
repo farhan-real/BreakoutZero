@@ -7,7 +7,7 @@
     {
       id: 'doublemint',
       name: 'Twin coin',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'benefit',
       icon: 'coin',
       max: 4,
@@ -17,7 +17,7 @@
     {
       id: 'midastouch',
       name: 'Steel to gold',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'star',
       max: 2,
@@ -27,7 +27,7 @@
     {
       id: 'painter',
       name: 'Splash coat',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'fill',
       max: 3,

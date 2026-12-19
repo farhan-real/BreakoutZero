@@ -7,7 +7,7 @@
     {
       id: 'resurrect',
       name: 'Second wave',
-      category: 'boost',
+      category: 'bricks',
       risk: 'risk',
       icon: 'restart',
       max: 3,
@@ -17,7 +17,7 @@
     {
       id: 'steelbreak',
       name: 'Armor breaker',
-      category: 'boost',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'shield',
       max: 3,
@@ -27,7 +27,7 @@
     {
       id: 'chainboost',
       name: 'Chain reaction',
-      category: 'boost',
+      category: 'power',
       risk: 'benefit',
       icon: 'bomb',
       max: 3,
@@ -37,7 +37,7 @@
     {
       id: 'overdrive',
       name: 'Overdrive',
-      category: 'boost',
+      category: 'coins',
       risk: 'benefit',
       icon: 'bolt',
       max: 3,

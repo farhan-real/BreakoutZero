@@ -7,7 +7,7 @@
     {
       id: 'rainbowburst',
       name: 'Prism burst',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'palette',
       max: 3,
@@ -17,7 +17,7 @@
     {
       id: 'coinmagnetball',
       name: 'Orbital pull',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'benefit',
       icon: 'orbit',
       max: 3,
@@ -27,7 +27,7 @@
     {
       id: 'goldenbomb',
       name: 'Gilded blast',
-      category: 'alchemy',
+      category: 'power',
       risk: 'benefit',
       icon: 'coin',
       max: 3,
@@ -37,7 +37,7 @@
     {
       id: 'alchemycolor',
       name: 'Hue shift',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
@@ -47,7 +47,7 @@
     {
       id: 'spores',
       name: 'Coin burst',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'benefit',
       icon: 'plus',
       max: 3,
@@ -57,7 +57,7 @@
     {
       id: 'transmute',
       name: 'Steel bloom',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'fill',
       max: 2,

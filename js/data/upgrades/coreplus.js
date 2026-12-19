@@ -7,7 +7,7 @@
     {
       id: 'twinreroll',
       name: 'Bonus reroll',
-      category: 'core',
+      category: 'run',
       risk: 'benefit',
       icon: 'reroll',
       max: 3,
@@ -27,7 +27,7 @@
     {
       id: 'goldstart',
       name: 'Warm coin',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'coin',
       max: 4,
@@ -38,7 +38,7 @@
     {
       id: 'slowcoins',
       name: 'Coin brake',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'clock',
       max: 3,

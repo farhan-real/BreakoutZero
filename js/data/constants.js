@@ -64,12 +64,15 @@
 
   const UPGRADE_CATEGORIES = [
     { id: 'all', label: 'All' },
-    { id: 'core', label: 'Core' },
     { id: 'combo', label: 'Combo' },
     { id: 'boost', label: 'Boosters' },
-    { id: 'pierce', label: 'Power' },
-    { id: 'physics', label: 'Physics' },
-    { id: 'alchemy', label: 'Alchemy' }
+    { id: 'coins', label: 'Coins' },
+    { id: 'physics', label: 'Ball & Arena' },
+    { id: 'pierce', label: 'Pierce' },
+    { id: 'power', label: 'Bombs & Bolts' },
+    { id: 'bricks', label: 'Bricks & Color' },
+    { id: 'core', label: 'Paddle & Safety' },
+    { id: 'run', label: 'Run & Shop' }
   ];
 
   Object.assign(BZ, { GAME_VERSION, BASE_LEVELS, BASE_UPGRADE_CHOICES, BASE_UPGRADE_PICKS, MAX_UPGRADE_PICKS, MIN_ENABLED_LEVELS, MIN_ENABLED_UPGRADES, MEDAL_RULES, MEDAL_REWARDS, SIM_LIMITS, LEVEL_CATEGORIES, UPGRADE_CATEGORIES });

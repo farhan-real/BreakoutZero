@@ -17,7 +17,7 @@
     {
       id: 'comborush',
       name: 'Momentum',
-      category: 'boost',
+      category: 'coins',
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
@@ -27,7 +27,7 @@
     {
       id: 'phoenix',
       name: 'Phoenix core',
-      category: 'boost',
+      category: 'core',
       risk: 'benefit',
       icon: 'heart',
       max: 2,
@@ -37,7 +37,7 @@
     {
       id: 'greed',
       name: 'High stakes',
-      category: 'boost',
+      category: 'coins',
       risk: 'risk',
       icon: 'trophy',
       max: 3,

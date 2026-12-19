@@ -7,7 +7,7 @@
     {
       id: 'spacecoins',
       name: 'Zero gravity',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'risky',
       icon: 'orbit',
       max: 1,
@@ -17,7 +17,7 @@
     {
       id: 'ghostcoins',
       name: 'Ghost coins',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'benefit',
       icon: 'eye',
       max: 3,
@@ -27,7 +27,7 @@
     {
       id: 'stickycoins',
       name: 'Sticky coins',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'risky',
       icon: 'lock',
       max: 1,
@@ -37,7 +37,7 @@
     {
       id: 'ballcoins',
       name: 'Balls attract coins',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'risky',
       icon: 'coin',
       max: 3,
@@ -47,7 +47,7 @@
     {
       id: 'brickcoins',
       name: 'Bricks attract coins',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'risky',
       icon: 'layers',
       max: 3,
@@ -57,7 +57,7 @@
     {
       id: 'goldengoose',
       name: 'Coin warp',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'risky',
       icon: 'sparkles',
       max: 1,
@@ -67,7 +67,7 @@
     {
       id: 'trickledown',
       name: 'Coin rain',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'risky',
       icon: 'arrowdown',
       max: 1,
@@ -77,7 +77,7 @@
     {
       id: 'helium',
       name: 'Helium',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'benefit',
       icon: 'wind',
       max: 3,
@@ -87,7 +87,7 @@
     {
       id: 'metamorphosis',
       name: 'Paint coins',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'palette',
       max: 1,
@@ -97,7 +97,7 @@
     {
       id: 'fumes',
       name: 'Rising tint',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'wind',
       max: 1,
@@ -107,7 +107,7 @@
     {
       id: 'softbrush',
       name: 'Color coat',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'editor',
       max: 7,
@@ -117,7 +117,7 @@
     {
       id: 'rainbow',
       name: 'Rainbow',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'star',
       max: 7,
@@ -127,7 +127,7 @@
     {
       id: 'discoball',
       name: 'Prism ball',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'sparkles',
       max: 1,
@@ -137,7 +137,7 @@
     {
       id: 'respawn',
       name: 'Respawn',
-      category: 'alchemy',
+      category: 'bricks',
       risk: 'risky',
       icon: 'restart',
       max: 4,
@@ -147,7 +147,7 @@
     {
       id: 'midas',
       name: 'Coin split',
-      category: 'alchemy',
+      category: 'coins',
       risk: 'benefit',
       icon: 'coin',
       max: 2,
@@ -157,7 +157,7 @@
     {
       id: 'chill',
       name: 'Endless zen',
-      category: 'alchemy',
+      category: 'run',
       risk: 'benefit',
       icon: 'clock',
       max: 1,

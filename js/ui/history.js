@@ -60,7 +60,7 @@
         return `
           <div class="histitem">
             <div class="menuitem" data-expand="${r.date}" style="cursor:pointer">
-              <span class="cardicon ${r.won ? 'alchemy' : 'combo'}">${iconMarkup(r.won ? 'trophy' : 'flame', 'sm')}</span>
+              <span class="cardicon ${r.won ? 'bricks' : 'combo'}">${iconMarkup(r.won ? 'trophy' : 'flame', 'sm')}</span>
               <span class="menuitembody">
                 <span class="menuitemtitle">$${formatScore(r.score, shortNum)} <span class="cardsub">(${escapeHtml(UPGRADE_BY_ID[r.starter]?.name || 'Random')})</span></span>
                 <span class="menuitemdesc">${escapeHtml(extra)}</span>

@@ -5,6 +5,7 @@
   const {
     ALL_UPGRADES,
     UPGRADE_BY_ID,
+    UPGRADE_CATEGORIES,
     UPGRADE_REQUIRES,
     MIN_ENABLED_UPGRADES,
     getSynergies,
@@ -55,11 +56,13 @@
       return `<button type="button" class="chip ${cls}" data-jump="${id}">${escapeHtml(target.name)}</button>`;
     }).join('');
 
+    const catLabel = UPGRADE_CATEGORIES?.find((c) => c.id === u.category)?.label || u.category;
+
     const bodyHtml = `
       <div class="detailhero">
         <div class="detailnav">
           <button type="button" class="btn ghost sm" id="detprev" ${prevItem ? '' : 'disabled'}>‹ Prev</button>
-          <span class="badge ${u.category}">${escapeHtml(u.category)} · Max Lv ${u.max}</span>
+          <span class="badge ${u.category}">${escapeHtml(catLabel)} · Max Lv ${u.max}</span>
           <button type="button" class="btn ghost sm" id="detnext" ${nextItem ? '' : 'disabled'}>Next ›</button>
         </div>
         <div class="previewframe">

@@ -130,10 +130,13 @@ button.menuitem:disabled {
 
 .menuitem:has(> .cardicon.combo) { box-shadow: inset 3px 0 0 var(--md-warning); }
 .menuitem:has(> .cardicon.boost) { box-shadow: inset 3px 0 0 var(--md-tertiary); }
-.menuitem:has(> .cardicon.pierce) { box-shadow: inset 3px 0 0 var(--md-error); }
+.menuitem:has(> .cardicon.coins) { box-shadow: inset 3px 0 0 var(--md-gold); }
 .menuitem:has(> .cardicon.physics) { box-shadow: inset 3px 0 0 var(--md-primary); }
-.menuitem:has(> .cardicon.alchemy) { box-shadow: inset 3px 0 0 var(--md-success); }
-.menuitem:has(> .cardicon.core) { box-shadow: inset 3px 0 0 var(--md-outline); }
+.menuitem:has(> .cardicon.pierce) { box-shadow: inset 3px 0 0 var(--md-error); }
+.menuitem:has(> .cardicon.power) { box-shadow: inset 3px 0 0 var(--md-bronze); }
+.menuitem:has(> .cardicon.bricks) { box-shadow: inset 3px 0 0 var(--md-success); }
+.menuitem:has(> .cardicon.core) { box-shadow: inset 3px 0 0 var(--md-secondary); }
+.menuitem:has(> .cardicon.run) { box-shadow: inset 3px 0 0 var(--md-on-surface-muted); }
 
 .cardtitle {
   font-family: var(--font-display);

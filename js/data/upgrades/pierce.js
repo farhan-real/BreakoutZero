@@ -57,7 +57,7 @@
     {
       id: 'sapper',
       name: 'Bomb planter',
-      category: 'pierce',
+      category: 'power',
       risk: 'risky',
       icon: 'bomb',
       max: 7,
@@ -67,7 +67,7 @@
     {
       id: 'ottawa',
       name: 'Bomb squad',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'shield',
       max: 1,
@@ -77,7 +77,7 @@
     {
       id: 'kaboom',
       name: 'Blast radius',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'flame',
       max: 1,
@@ -87,7 +87,7 @@
     {
       id: 'implosion',
       name: 'Vacuum blast',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'magnet',
       max: 1,
@@ -97,7 +97,7 @@
     {
       id: 'instantblast',
       name: 'Chain flash',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'bolt',
       max: 1,
@@ -107,7 +107,7 @@
     {
       id: 'lightning',
       name: 'Chain shock',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'bolt',
       max: 2,
@@ -117,7 +117,7 @@
     {
       id: 'laserpaddle',
       name: 'Side lasers',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'arrowup',
       max: 2,
@@ -127,7 +127,7 @@
     {
       id: 'shockwave',
       name: 'Shockwave',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'sparkles',
       max: 2,

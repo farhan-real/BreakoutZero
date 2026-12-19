@@ -57,7 +57,7 @@
     {
       id: 'coinmagnet',
       name: 'Coin magnet',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'magnet',
       max: 3,
@@ -67,7 +67,7 @@
     {
       id: 'buoy',
       name: 'Floaters',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'shield',
       max: 3,
@@ -77,7 +77,7 @@
     {
       id: 'viscosity',
       name: 'Heavy air',
-      category: 'core',
+      category: 'coins',
       risk: 'benefit',
       icon: 'wind',
       max: 3,
@@ -97,7 +97,7 @@
     {
       id: 'extrachoice',
       name: 'Extra choice',
-      category: 'core',
+      category: 'run',
       risk: 'benefit',
       icon: 'plus',
       max: 3,
@@ -107,7 +107,7 @@
     {
       id: 'morelevels',
       name: 'Overtime',
-      category: 'core',
+      category: 'run',
       risk: 'benefit',
       icon: 'layers',
       max: 3,
@@ -117,7 +117,7 @@
     {
       id: 'limitless',
       name: 'Overclock',
-      category: 'core',
+      category: 'run',
       risk: 'benefit',
       icon: 'crown',
       max: 1,
@@ -127,7 +127,7 @@
     {
       id: 'clairvoyant',
       name: 'Foresight',
-      category: 'core',
+      category: 'run',
       risk: 'benefit',
       icon: 'eye',
       max: 1,
@@ -147,7 +147,7 @@
     {
       id: 'rerollstock',
       name: 'Extra rerolls',
-      category: 'core',
+      category: 'run',
       risk: 'benefit',
       icon: 'reroll',
       max: 2,

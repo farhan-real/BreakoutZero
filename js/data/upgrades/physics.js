@@ -147,7 +147,7 @@
     {
       id: 'orbitball',
       name: 'Paddle helper',
-      category: 'physics',
+      category: 'coins',
       risk: 'benefit',
       icon: 'orbit',
       max: 2,

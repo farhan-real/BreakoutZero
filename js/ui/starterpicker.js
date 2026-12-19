@@ -40,13 +40,15 @@
       const shortNum = state.settings.shortNumbers;
       const q = query.trim().toLowerCase();
 
+      const catLabels = Object.fromEntries(UPGRADE_CATEGORIES.map((c) => [c.id, c.label.toLowerCase()]));
       const filtered = ALL_UPGRADES.filter((u) => {
         if (activeCat !== 'all' && u.category !== activeCat) return false;
         if (!q) return true;
         return u.name.toLowerCase().includes(q)
           || u.summary.toLowerCase().includes(q)
           || u.detail.toLowerCase().includes(q)
-          || u.category.toLowerCase().includes(q);
+          || u.category.toLowerCase().includes(q)
+          || (catLabels[u.category] || '').includes(q);
       });
 
       const tabsHtml = UPGRADE_CATEGORIES.map((c) => `
@@ -90,7 +92,7 @@
           ${current === 'random' ? '<span class="badge primary">Selected</span>' : ''}
         </button>
         <button type="button" class="menuitem ${current === 'random_any' ? 'primary' : ''}" data-pick="random_any">
-          <span class="cardicon alchemy">${iconMarkup('sparkles')}</span>
+          <span class="cardicon bricks">${iconMarkup('sparkles')}</span>
           <span class="menuitembody">
             <span class="menuitemtitle">Random any upgrade</span>
             <span class="menuitemdesc">Start each run with any random upgrade from the full pool.</span>

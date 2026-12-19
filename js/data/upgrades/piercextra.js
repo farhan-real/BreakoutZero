@@ -17,7 +17,7 @@
     {
       id: 'crosscut',
       name: 'Cross blast',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'plus',
       max: 3,
@@ -27,7 +27,7 @@
     {
       id: 'echoball',
       name: 'Echo shot',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'copy',
       max: 3,
@@ -37,7 +37,7 @@
     {
       id: 'rowbeam',
       name: 'Row sweep',
-      category: 'pierce',
+      category: 'coins',
       risk: 'benefit',
       icon: 'layers',
       max: 3,
@@ -47,7 +47,7 @@
     {
       id: 'frostbite',
       name: 'Brittle hits',
-      category: 'pierce',
+      category: 'bricks',
       risk: 'benefit',
       icon: 'sparkles',
       max: 2,
@@ -57,7 +57,7 @@
     {
       id: 'novabomb',
       name: 'Cluster bomb',
-      category: 'pierce',
+      category: 'power',
       risk: 'risk',
       icon: 'bomb',
       max: 3,

@@ -269,10 +269,13 @@
 
 .buildcard.combo { border-inline-start: 3px solid var(--md-warning); }
 .buildcard.boost { border-inline-start: 3px solid var(--md-tertiary); }
-.buildcard.pierce { border-inline-start: 3px solid var(--md-error); }
+.buildcard.coins { border-inline-start: 3px solid var(--md-gold); }
 .buildcard.physics { border-inline-start: 3px solid var(--md-primary); }
-.buildcard.alchemy { border-inline-start: 3px solid var(--md-success); }
-.buildcard.core { border-inline-start: 3px solid var(--md-on-surface-muted); }
+.buildcard.pierce { border-inline-start: 3px solid var(--md-error); }
+.buildcard.power { border-inline-start: 3px solid var(--md-bronze); }
+.buildcard.bricks { border-inline-start: 3px solid var(--md-success); }
+.buildcard.core { border-inline-start: 3px solid var(--md-secondary); }
+.buildcard.run { border-inline-start: 3px solid var(--md-on-surface-muted); }
 
 @media (max-width: 480px) {
   .menuctarow.split,

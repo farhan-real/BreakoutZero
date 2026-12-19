@@ -27,7 +27,7 @@
     {
       id: 'aftershock',
       name: 'Aftershock',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
@@ -37,7 +37,7 @@
     {
       id: 'splitter',
       name: 'Split shot',
-      category: 'pierce',
+      category: 'core',
       risk: 'benefit',
       icon: 'multiball',
       max: 2,
@@ -48,7 +48,7 @@
     {
       id: 'mortar',
       name: 'Top mortar',
-      category: 'pierce',
+      category: 'power',
       risk: 'benefit',
       icon: 'arrowup',
       max: 3,
