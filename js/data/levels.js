@@ -20,6 +20,8 @@
     EXTRAS_LEVELS,
     OPENSOURCE_OS_LEVELS,
     OPENSOURCE_APPS_LEVELS,
+    TECH_HARDWARE_LEVELS,
+    TECH_CONCEPTS_LEVELS,
     getSwatch
   } = BZ;
 
@@ -85,7 +87,9 @@
     ...SPORTS_LEVELS,
     ...EXTRAS_LEVELS,
     ...OPENSOURCE_OS_LEVELS,
-    ...OPENSOURCE_APPS_LEVELS
+    ...OPENSOURCE_APPS_LEVELS,
+    ...TECH_HARDWARE_LEVELS,
+    ...TECH_CONCEPTS_LEVELS
   ].map(analyzeLevel);
 
   function getAllLevels(customLevels = []) {

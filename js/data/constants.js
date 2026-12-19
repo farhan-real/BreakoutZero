@@ -55,6 +55,7 @@
     { id: 'portraits', label: 'Portraits' },
     { id: 'sports', label: 'Sports' },
     { id: 'opensource', label: 'Open Source' },
+    { id: 'tech', label: 'Tech' },
     { id: 'custom', label: 'Custom' }
   ];
 
