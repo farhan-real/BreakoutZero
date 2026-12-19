@@ -90,7 +90,7 @@
           <button type="button" class="btn sm primary" id="lvlcreate">${iconMarkup('plus', 'sm')} New</button>
         </div>
         <div class="tabs">${tabsHtml}</div>
-        <div class="chiprow"><span class="sortlbl">Sort by</span>${sortChips}</div>
+        <div class="chiprow"><span class="sortlbl">Sort by:</span>${sortChips}</div>
         <div class="menulist">${rowsHtml || '<div class="emptystate">No levels found.</div>'}</div>
       `;
 

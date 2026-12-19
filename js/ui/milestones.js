@@ -186,8 +186,8 @@
           </div>
         </div>
         <div class="tabs">${catTabs}</div>
-        <div class="chiprow">${statusChips}</div>
-        <div class="chiprow">${sortChips}</div>
+        <div class="chiprow"><span class="sortlbl">Filter:</span>${statusChips}</div>
+        <div class="chiprow"><span class="sortlbl">Sort by:</span>${sortChips}</div>
         <div class="mslist">${cardsHtml || '<div class="emptystate">No milestones match this filter.</div>'}</div>
       `;
 

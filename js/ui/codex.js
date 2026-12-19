@@ -83,6 +83,7 @@
 
       const sortHtml = `
         <div class="chiprow">
+          <span class="sortlbl">Sort by:</span>
           <button type="button" class="chip ${sortKey === 'default' ? 'active' : ''}" data-sort="default">Default</button>
           <button type="button" class="chip ${sortKey === 'pickrate' ? 'active' : ''}" data-sort="pickrate">Pick Rate</button>
           <button type="button" class="chip ${sortKey === 'picked' ? 'active' : ''}" data-sort="picked">Most Picked</button>

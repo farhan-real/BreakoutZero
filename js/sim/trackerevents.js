@@ -56,7 +56,7 @@
     else if (source === 'nova') r.novaBreaks++;
 
     if (!isIndirect && (source === 'left' || source === 'right')) {
-      s.sideHitStreak = s.lastHitSide === source ? s.sideHitStreak + 1 : 1;
+      s.sideHitStreak = (s.lastHitSide === 'left' || s.lastHitSide === 'right') ? s.sideHitStreak + 1 : 1;
       s.lastHitSide = source;
       if (s.sideHitStreak > r.maxSideHitStreak) r.maxSideHitStreak = s.sideHitStreak;
     } else if (!isIndirect) {

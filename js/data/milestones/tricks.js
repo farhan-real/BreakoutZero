@@ -108,10 +108,10 @@
         };
       },
       levels: [
-        { target: 12000, tier: 'starter', name: 'Under 8s', desc: 'Clear a stage in under 8s.' },
-        { target: 15000, tier: 'regular', name: 'Under 5s', desc: 'Clear a stage in under 5s.' },
-        { target: 17000, tier: 'veteran', name: 'Under 3s', desc: 'Clear a stage in under 3s.' },
-        { target: 18200, tier: 'master', name: 'Under 1.8s', desc: 'Clear a stage in under 1.8s.' }
+        { target: 11000, tier: 'starter', name: 'Under 9s', desc: 'Clear a stage in under 9s.' },
+        { target: 14000, tier: 'regular', name: 'Under 6s', desc: 'Clear a stage in under 6s.' },
+        { target: 16000, tier: 'veteran', name: 'Under 4s', desc: 'Clear a stage in under 4s.' },
+        { target: 17500, tier: 'master', name: 'Under 2.5s', desc: 'Clear a stage in under 2.5s.' }
       ]
     },
     {

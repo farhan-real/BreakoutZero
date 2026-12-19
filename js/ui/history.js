@@ -112,6 +112,7 @@
         ${rows.length ? `
           <div class="sectionhead">Past Runs (${rows.length})</div>
           <div class="chiprow">
+            <span class="sortlbl">Sort by:</span>
             <button type="button" class="chip ${sortKey === 'score' ? 'active' : ''}" data-sort="score">Top Score${arrow('score')}</button>
             <button type="button" class="chip ${sortKey === 'date' ? 'active' : ''}" data-sort="date">Most Recent${arrow('date')}</button>
             <button type="button" class="chip ${sortKey === 'maxCombo' ? 'active' : ''}" data-sort="maxCombo">Best Combo${arrow('maxCombo')}</button>
