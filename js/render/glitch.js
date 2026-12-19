@@ -39,17 +39,19 @@
       const count = moving ? (3 + (glitchHash(seed) % 3)) : 2;
       const baseSide = (glitchHash(seed + 1) & 1) ? 1 : -1;
 
-      /* Tight cluster of 3-5 thin/thick horizontal lines hugging the ball rim */
+      /* Tight cluster of varied 1-3px horizontal lines hugging the ball rim */
       for (let k = 0; k < count; k++) {
         const sk = seed + 23 + k * 59;
         const side = (k < count - 1) ? baseSide : -baseSide;
         const oy = (glitchRf(sk) - 0.5) * r * 1.75;
         const halfChord = Math.sqrt(Math.max(0, r * r - Math.min(r * r, oy * oy)));
-        const sw = Math.max(3.5, r * (0.42 + glitchRf(sk + 1) * 0.44));
-        const thick = (glitchHash(sk + 2) & 1) === 0;
+        const mode = glitchHash(sk + 2) % 20;
+        const sw = mode < 7
+          ? Math.max(2.5, r * (0.35 + glitchRf(sk + 1) * 0.65))
+          : Math.max(2.5, r * (0.25 + glitchRf(sk + 1) * 0.42));
         const gap = (glitchRf(sk + 3) * 2.2 - 0.8) * u;
         const gx = side > 0 ? (bx + halfChord + gap) : (bx - halfChord - gap - sw);
-        drawGlitchBar(ctx, gx, by + oy, sw, thick, pal, sk + 4, u, alpha);
+        drawGlitchBar(ctx, gx, by + oy, sw, mode, pal, sk + 4, u, alpha);
       }
 
       if (run.launched && ((p.telekinesis && ball.vy < 0) || (p.yoyo && ball.vy > 0))) {
@@ -89,21 +91,23 @@
       : Boolean(glitchHash(seed + 1) & 1);
     const count = moving ? (4 + (glitchHash(seed + 2) % 3)) : (2 + (glitchHash(seed + 2) % 2));
 
-    /* Tight cluster of thin/thick lines hugging paddle ends and top/bottom edge */
+    /* Tight cluster of varied 1-3px lines hugging paddle ends and top/bottom edge */
     for (let k = 0; k < count; k++) {
       const sk = seed + 17 + k * 71;
-      const thick = (glitchHash(sk) & 1) === 0;
-      const sw = (4.5 + glitchRf(sk + 1) * 5.5) * u;
+      const mode = glitchHash(sk) % 20;
+      const sw = mode < 7
+        ? (3 + glitchRf(sk + 1) * 8) * u
+        : (2.5 + glitchRf(sk + 1) * 5.2) * u;
       if (k >= count - 2 && (glitchHash(sk + 2) & 1)) {
         const gx = px + glitchRf(sk + 3) * Math.max(4, pw - sw);
         const gy = (glitchHash(sk + 4) & 1) ? (py - 1.5 * u) : (py + ph - 0.5 * u);
-        drawGlitchBar(ctx, gx, gy, sw * 1.15, thick, pal, sk + 5, u, padAlpha);
+        drawGlitchBar(ctx, gx, gy, sw * 1.15, mode, pal, sk + 5, u, padAlpha);
       } else {
         const isRight = k === count - 1 ? !primaryRight : primaryRight;
         const gap = (glitchRf(sk + 3) * 2.4 - 1.0) * u;
         const gx = isRight ? (px + pw + gap) : (px - gap - sw);
         const oy = py + (0.04 + glitchRf(sk + 4) * 0.9) * ph;
-        drawGlitchBar(ctx, gx, oy, sw, thick, pal, sk + 5, u, padAlpha);
+        drawGlitchBar(ctx, gx, oy, sw, mode, pal, sk + 5, u, padAlpha);
       }
     }
   }
@@ -130,12 +134,12 @@
       const count = 2 + (glitchHash(sc + 2) & 1);
       for (let k = 0; k < count; k++) {
         const sk = sc + 7 + k * 29;
-        const sw = Math.max(3.5, (3 + glitchRf(sk) * 3.8) * u);
-        const thick = k === 0 || (glitchHash(sk + 1) % 3) === 0;
+        const mode = glitchHash(sk + 1) % 20;
+        const sw = Math.max(2.5, (2.2 + glitchRf(sk) * 4.8) * u);
         const gap = (glitchRf(sk + 2) * 1.8 - 0.6) * u;
         const gx = side > 0 ? (cx + coinPx * 0.34 + gap) : (cx - coinPx * 0.34 - gap - sw);
         const oy = (glitchRf(sk + 3) - 0.5) * coinPx * 0.72;
-        drawGlitchBar(ctx, gx, cy + oy, sw, thick, pal, sk + 4, u, 0.96);
+        drawGlitchBar(ctx, gx, cy + oy, sw, mode, pal, sk + 4, u, 0.96);
       }
     }
   }
