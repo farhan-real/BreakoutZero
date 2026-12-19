@@ -31,6 +31,7 @@
       this.dialogs = new DialogController(this.dom.dialog, (isOpen) => {
         this.state.paused = isOpen;
         if (isOpen) {
+          this.cancelPauseTimer();
           this.sound.suspendSoon?.();
           this.perf.releaseWakeLock();
           if (document.pointerLockElement) document.exitPointerLock?.();
@@ -63,6 +64,54 @@
       return this.uiCtx.actions;
     }
 
+    cancelPauseTimer() {
+      const r = this.state.run;
+      if (r?.pauseTimeoutId) {
+        clearTimeout(r.pauseTimeoutId);
+        r.pauseTimeoutId = null;
+      }
+    }
+
+    pauseRun(manual = false) {
+      const r = this.state.run;
+      if (!r || r.status !== 'playing' || this.quickPaused) return;
+      if (manual && r.pauseTimeoutId) return;
+      if (manual && this.state.settings.autoPlay) return;
+      if (!r.launched && r.countdownSec > 0) r.countdownSec = 0;
+
+      const finish = () => {
+        this.cancelPauseTimer();
+        this.quickPaused = true;
+        if (manual) r.pauseUsesDuringRun = (r.pauseUsesDuringRun || 0) + 1;
+        this.sound.suspendSoon?.();
+        this.perf.releaseWakeLock();
+        if (document.pointerLockElement) document.exitPointerLock?.();
+      };
+
+      if (manual && this.state.settings.pauseDelay !== false) {
+        this.sound.uiClick?.();
+        const delayMs = 10 + Math.floor(Math.random() * 491);
+        r.pauseTimeoutId = setTimeout(finish, delayMs);
+        return;
+      }
+      if (manual) this.sound.uiClick?.();
+      finish();
+    }
+
+    resumeRun() {
+      this.cancelPauseTimer();
+      this.quickPaused = false;
+      this.sound.uiClick?.();
+      this.perf.acquireWakeLock();
+    }
+
+    autoPause() {
+      const r = this.state.run;
+      if (r?.status === 'playing' && !this.dialogs.isOpen() && (r.launched || r.countdownSec > 0)) {
+        this.pauseRun(false);
+      }
+    }
+
     buildActions() {
       return {
         openMenu: () => openMainMenu(this.uiCtx),
@@ -91,17 +140,20 @@
         },
         startNewRun: async () => {
           if (!(await confirmLeaveActiveRun(this, 'New Run', () => this.actions().openMenu()))) return;
+          this.cancelPauseTimer();
           this.quickPaused = false;
           startNewRunFlow(this, false);
         },
-        resumeAutosave: () => { this.quickPaused = false; resumeAutosaveFlow(this); },
+        resumeAutosave: () => { this.cancelPauseTimer(); this.quickPaused = false; resumeAutosaveFlow(this); },
         previewLevel: async (lvl, mode) => {
           if (mode === 'preview' && !(await confirmLeaveActiveRun(this, 'Play Level', () => this.actions().openLevelLib()))) return;
+          this.cancelPauseTimer();
           this.quickPaused = false;
           startPreviewFlow(this, lvl, mode);
         },
         startSandbox: async (lvl, perks) => {
           if (!(await confirmLeaveActiveRun(this, 'Start Creative', () => this.actions().openSandbox()))) return;
+          this.cancelPauseTimer();
           this.quickPaused = false;
           startSandboxFlow(this, lvl, perks);
         },
@@ -109,6 +161,7 @@
           if (!(await confirmLeaveActiveRun(this, 'Start Stress Test', () => this.actions().openSettings()))) return;
           const lvls = getAllLevels(this.state.customLevels);
           const pick = lvls[Math.floor(Math.random() * lvls.length)];
+          this.cancelPauseTimer();
           this.quickPaused = false;
           this.state.run = createRun({
             mode: 'stress',
@@ -130,9 +183,13 @@
         if (ev === 'settings') this.applyAllVisuals();
       });
 
-      window.addEventListener('resize', () => this.handleResize());
+      window.addEventListener('resize', () => {
+        this.handleResize();
+        this.autoPause();
+      });
       window.addEventListener('orientationchange', () => {
         this.handleResize();
+        this.autoPause();
         setTimeout(() => this.handleResize(), 160);
       });
       if (window.visualViewport) {
@@ -140,7 +197,8 @@
         window.visualViewport.addEventListener('scroll', () => this.handleResize());
       }
       window.addEventListener('blur', () => {
-        this.input.clearInputs(true);
+        this.input.clearInputs(false);
+        this.autoPause();
       });
       if (typeof ResizeObserver !== 'undefined' && this.dom.canvas?.parentElement) {
         new ResizeObserver(() => this.handleResize()).observe(this.dom.canvas.parentElement);
@@ -148,10 +206,7 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           this.input.clearInputs(false);
-          if (this.state.run?.status === 'playing' && !this.dialogs.isOpen()) {
-            this.quickPaused = true;
-            this.perf.releaseWakeLock();
-          }
+          this.autoPause();
         }
       });
 
@@ -161,22 +216,34 @@
         const run = this.state.run;
         if (!run || run.status !== 'playing') return;
         if (this.quickPaused) {
-          this.quickPaused = false;
+          this.resumeRun();
           return;
         }
-        if (!run.launched && run.countdownSec <= 0) {
-          launchBalls(run);
+        if (!run.launched) {
+          if (kind === 'touch' && this.state.settings.delayedStart && run.levelTimeMs === 0 && run.countdownSec <= 0) {
+            run.countdownSec = 3;
+            this.sound.uiClick?.();
+            return;
+          }
+          if (run.countdownSec <= 0) {
+            this.sound.uiClick?.();
+            launchBalls(run);
+          }
         } else if (kind === 'mouse' && run.launched) {
-          this.quickPaused = true;
-          if (document.pointerLockElement) document.exitPointerLock?.();
+          this.pauseRun(true);
         }
       };
 
       this.input.onTouchLift = () => {
         const s = this.state.settings;
-        if (s.pauseOnTouchLift !== false && !s.autoPlay && this.state.run?.launched && this.state.run.status === 'playing' && !this.dialogs.isOpen()) {
-          this.quickPaused = true;
-          this.sound.suspendSoon?.();
+        const run = this.state.run;
+        if (!run || run.status !== 'playing' || this.dialogs.isOpen()) return;
+        if (!run.launched && run.levelTimeMs === 0 && run.countdownSec > 0) {
+          run.countdownSec = 0;
+          return;
+        }
+        if (s.pauseOnTouchLift !== false && !s.autoPlay && run.launched) {
+          this.pauseRun(true);
         }
       };
 
@@ -185,11 +252,20 @@
         if (this.state.paused || this.dialogs.isOpen()) return;
         const run = this.state.run;
         if (!run || run.status !== 'playing') return;
-        if (!run.launched && run.countdownSec <= 0) {
+        if (this.quickPaused) {
+          this.resumeRun();
+          return;
+        }
+        if (!run.launched) {
+          if (run.countdownSec > 0) {
+            run.countdownSec = 0;
+            this.pauseRun(true);
+            return;
+          }
+          this.sound.uiClick?.();
           launchBalls(run);
-          this.quickPaused = false;
         } else {
-          this.quickPaused = !this.quickPaused;
+          this.pauseRun(true);
         }
       };
 
@@ -220,15 +296,10 @@
       };
 
       this.input.onEscape = () => {
-        if (this.state.run?.status === 'playing' && this.state.run.launched) {
-          this.quickPaused = !this.quickPaused;
-          if (this.quickPaused) {
-            this.sound.suspendSoon?.();
-            this.perf.releaseWakeLock();
-          } else {
-            this.perf.acquireWakeLock();
-          }
-        }
+        const r = this.state.run;
+        if (r?.status !== 'playing') return;
+        if (this.quickPaused) this.resumeRun();
+        else if (r.launched || r.countdownSec > 0) this.pauseRun(true);
       };
 
       this.input.onFullscreen = () => {

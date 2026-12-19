@@ -92,6 +92,8 @@
       launched: false,
       countdownSec: 0,
       winCountdownSec: 0,
+      pauseUsesDuringRun: 0,
+      pauseTimeoutId: null,
       levelTimeMs: 0,
       totalTimeMs: 0,
       lastScoreMs: -999,
@@ -181,6 +183,10 @@
 
     run.status = 'playing';
     run.launched = false;
+    if (run.pauseTimeoutId) {
+      clearTimeout(run.pauseTimeoutId);
+      run.pauseTimeoutId = null;
+    }
     run.countdownSec = delayedStart ? 3 : 0;
     run.winCountdownSec = 0;
     run.levelTimeMs = 0;

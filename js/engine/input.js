@@ -13,6 +13,7 @@
       this.activePointerType = '';
       this.lastPointerX = null;
       this.lastTouchEndMs = -Infinity;
+      this.bootMs = performance.now();
       this.onInteract = null;
       this.onTouchLift = null;
       this.onSpace = null;
@@ -166,7 +167,7 @@
           }
           if (!dlg) {
             e.preventDefault();
-            if (this.onSpace) this.onSpace();
+            if (!e.repeat && this.onSpace) this.onSpace();
           }
         }
         if (e.key === 'ArrowDown') {
@@ -180,6 +181,7 @@
             }
           }
         }
+        if (e.repeat) return;
         if (e.key === 'Escape' && !document.querySelector('dialog[open]') && this.onEscape) {
           this.onEscape();
         }
@@ -189,7 +191,7 @@
         if (low === 's' && !e.ctrlKey && !e.metaKey && this.onBuildToggle) {
           this.onBuildToggle();
         }
-        if (low === 'r' && !e.ctrlKey && !e.metaKey && this.onRestart) {
+        if (low === 'r' && !e.ctrlKey && !e.metaKey && this.onRestart && (performance.now() - this.bootMs) > 500) {
           this.onRestart();
         }
         if (low === 'f' && !e.ctrlKey && !e.metaKey && this.onFullscreen) {

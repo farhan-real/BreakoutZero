@@ -135,6 +135,7 @@
         ${sliderHtml('mouseSensitivity', 'Pointer lock speed', s.mouseSensitivity, 40, 200, 10, '%')}
         ${switchHtml('pointerLock', 'Mouse pointer lock', 'Lock the cursor while playing on desktop.', s.pointerLock)}
         ${switchHtml('delayedStart', 'Delayed start', 'Wait 3 seconds before launching the ball.', s.delayedStart)}
+        ${switchHtml('pauseDelay', 'Random pause delay', 'Wait a random 10 to 500 ms before manual pauses.', s.pauseDelay !== false)}
         ${switchHtml('haptics', 'Vibration feedback', 'Short haptics on hits when supported.', s.haptics)}
         ${switchHtml('autosave', 'Autosave', 'Save run progress between levels.', s.autosave)}
         ${switchHtml('sortShopByPickRate', 'Sort shop by favorites', 'Show your most-picked upgrades at the top of the draft.', s.sortShopByPickRate !== false)}

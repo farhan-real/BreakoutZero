@@ -124,6 +124,7 @@
     mouseSensitivity: 100,
     pointerLock: false,
     delayedStart: false,
+    pauseDelay: true,
     haptics: true,
     masterVolume: 75,
     sfxVolume: 85,
