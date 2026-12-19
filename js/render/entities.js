@@ -82,27 +82,6 @@
         ctx.restore();
       }
 
-      /* Forbidden-side red edge for Right/Left Handed when exposed */
-      if (comboActive && !b.isBomb && (p.righthanded || p.lefthanded)) {
-        const pad = Math.max(1, Math.round(brickPx * 0.045));
-        ctx.save();
-        ctx.strokeStyle = '#ef3340';
-        ctx.lineWidth = Math.max(2, Math.round(brickPx * 0.07));
-        if (p.righthanded && (b.gx === 0 || !run.grid[b.gy * run.gridSize + b.gx - 1]?.alive)) {
-          ctx.beginPath();
-          ctx.moveTo(bx + pad, by + pad);
-          ctx.lineTo(bx + pad, by + brickPx - pad);
-          ctx.stroke();
-        }
-        if (p.lefthanded && (b.gx === run.gridSize - 1 || !run.grid[b.gy * run.gridSize + b.gx + 1]?.alive)) {
-          ctx.beginPath();
-          ctx.moveTo(bx + brickPx - pad, by + pad);
-          ctx.lineTo(bx + brickPx - pad, by + brickPx - pad);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
       if ((p.clairvoyant >= 1 || b.maxHp > 1) && b.hp > 1) {
         ctx.fillStyle = (p.clairvoyant >= 2 || b.isSteel) ? b.color : '#ffffff';
         ctx.font = `800 ${Math.max(11, Math.round(brickPx * 0.48))}px ${CANVAS_MONO}`;
