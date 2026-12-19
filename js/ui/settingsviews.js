@@ -119,7 +119,7 @@
           { v: 'direct', l: 'Direct' },
           { v: 'relative', l: 'Relative Swipe' }
         ], s.touchMode || 'direct')}
-        ${switchHtml('touchHoldPause', 'Pause when finger lifts', 'Pause the ball when you lift your finger off the screen.', Boolean(s.touchHoldPause))}
+        ${switchHtml('pauseOnTouchLift', 'Pause when finger lifts', 'Pause the game when your finger is not on the screen.', s.pauseOnTouchLift !== false)}
         ${switchHtml('extraBottomSpace', 'Extra bottom space', 'Leave extra breathing room below the paddle.', s.extraBottomSpace !== false)}
         ${sliderHtml('paddleSmoothness', 'Paddle smoothing', s.paddleSmoothness, 0, 80, 5, '%')}
         ${sliderHtml('mouseSensitivity', 'Pointer lock speed', s.mouseSensitivity, 40, 200, 10, '%')}

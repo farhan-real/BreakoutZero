@@ -13,6 +13,7 @@
       hudStats: document.getElementById('hudstats'),
       hudScoreVal: document.getElementById('hudscoreval'),
       countdownRing: document.getElementById('countdownring'),
+      pauseLabel: document.getElementById('pauselabel'),
       previewBanner: document.getElementById('previewbanner'),
       btnExitPreview: document.getElementById('btnexitpreview'),
       dialog: document.getElementById('maindialog'),

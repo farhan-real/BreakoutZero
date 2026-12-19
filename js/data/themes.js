@@ -118,7 +118,7 @@
     showFps: false,
     showStats: true,
     touchMode: 'direct',
-    touchHoldPause: false,
+    pauseOnTouchLift: true,
     extraBottomSpace: true,
     paddleSmoothness: 0,
     mouseSensitivity: 100,

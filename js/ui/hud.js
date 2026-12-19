@@ -12,7 +12,7 @@
       this.lastStatsMs = 0;
     }
 
-    update(run, settings, loop, nowMs) {
+    update(run, settings, loop, nowMs, quickPaused = false, dialogOpen = false) {
       if (!run) return;
 
       /* Score number + gold flash on coin catch */
@@ -49,6 +49,11 @@
         this.dom.countdownRing.textContent = String(countVal);
       } else {
         this.dom.countdownRing.classList.add('hidden');
+      }
+
+      if (this.dom.pauseLabel) {
+        const showPause = Boolean(quickPaused && !dialogOpen && run.status === 'playing' && run.launched && countVal === 0);
+        this.dom.pauseLabel.classList.toggle('hidden', !showPause);
       }
 
       /* Preview exit banner */

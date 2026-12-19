@@ -108,7 +108,8 @@
       };
 
       this.input.onTouchLift = () => {
-        if (this.state.settings.touchHoldPause && this.state.run?.launched && !this.dialogs.isOpen()) {
+        const s = this.state.settings;
+        if (s.pauseOnTouchLift !== false && !s.autoPlay && this.state.run?.launched && this.state.run.status === 'playing' && !this.dialogs.isOpen()) {
           this.quickPaused = true;
         }
       };
@@ -172,7 +173,7 @@
 
     render(nowMs) {
       this.renderer.render(this.state.run, this.state.settings, nowMs);
-      this.hud.update(this.state.run, this.state.settings, this.loop, nowMs, this.quickPaused);
+      this.hud.update(this.state.run, this.state.settings, this.loop, nowMs, this.quickPaused, this.dialogs.isOpen());
     }
   }
 
