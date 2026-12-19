@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 3,
-      summary: 'Bounces a dropped ball off the floor once per stage per stack.',
-      detail: 'Adds a one-time energy bounce line at the bottom of the arena per stack each stage so a stray drop pops straight back into play.'
+      summary: 'Bottom edge bounces a dropped ball back once per stage.',
+      detail: 'Saves a dropped ball off the bottom edge 1 time per stack each stage, before Extra life.'
     },
     {
       id: 'autolook',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'magnet',
       max: 3,
-      summary: 'Every 4 seconds pulls all falling coins briefly inward.',
-      detail: 'Sends a rhythmic inward pulse toward the paddle every 4s (faster at higher stacks), herding scattered coins back into catch range.'
+      summary: 'Regularly pulls all coins toward your paddle.',
+      detail: 'Every 3.9s (3.3s at Lv 2, 2.7s at Lv 3), pulls loose coins toward your paddle.'
     },
     {
       id: 'luckyshop',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
-      summary: 'Boosts synergy odds inside every upgrade shop roll.',
-      detail: 'Makes synergizing upgrades show up more often when rolling shop choices.'
+      summary: 'Higher chance of synergy upgrades in the shop.',
+      detail: 'Boosts odds (+50% per stack) for upgrades that pair with what you own.'
     },
     {
       id: 'goldenpaddle',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 3,
-      summary: 'Big coin catches (10+) award +1 bonus coin per stack.',
-      detail: 'Every coin worth 10 or more points gives extra bonus score when you catch it.'
+      summary: 'Coins worth 10+ give +1 bonus point per stack.',
+      detail: 'Adds +1 point per stack whenever you catch a coin worth 10 or more.'
     },
     {
       id: 'widecatch',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'paddle',
       max: 3,
-      summary: 'Widens coin catch reach without changing ball bounce width.',
-      detail: 'Widens coin catch reach on both sides of the paddle without changing the ball bounce width.'
+      summary: 'Wider coin catch range without widening ball bounce.',
+      detail: 'Adds coin catch reach on both sides of the paddle. Ball bounce width stays the same.'
     },
     {
       id: 'headstart',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'clock',
       max: 2,
-      summary: 'Keeps ball speed calmer for the first 4 seconds of each stage.',
-      detail: 'Keeps ball speed slightly lower at the start of each stage (4s at Lv 1, 7s at Lv 2).'
+      summary: 'Balls move slower for the first 4s of each stage.',
+      detail: 'Lowers ball speed (~15%) for the first 4s of each stage (7s at Lv 2).'
     }
   ];
 

@@ -57,60 +57,60 @@
 
   const LEVEL_MILESTONES = {
     leftlava: {
-      2: 'Lv 2: Removes the left wall completely. Balls and coins can fly out the left side.'
+      2: 'Lv 2: Removes the left wall. Balls and coins can fly out.'
     },
     rightlava: {
-      2: 'Lv 2: Removes the right wall completely. Balls and coins can fly out the right side.'
+      2: 'Lv 2: Removes the right wall. Balls and coins can fly out.'
     },
     skylava: {
-      2: 'Lv 2: Removes the top wall completely. Balls and coins can fly out the top.'
+      2: 'Lv 2: Removes the top wall. Balls and coins can fly out.'
     },
     passiveincome: {
-      2: 'Lv 2+: Moving makes the paddle pass-through for balls as well as coins (150ms window; +100ms per extra level).'
+      2: 'Lv 2+: Moving also lets balls pass through your paddle (150ms, +100ms per extra stack).'
     },
     fumes: {
-      2: 'Lv 2: In addition to bricks above, also repaints every brick in the same horizontal row.'
+      2: 'Lv 2: Also paints every normal brick in the same row.'
     },
     stickycoins: {
-      2: 'Lv 2: Coins stick to bricks of any color, not only matching colors.'
+      2: 'Lv 2: Coins stick to any normal brick color.'
     },
     goldengoose: {
-      2: 'Lv 2: Coins also warp to the nearest ball when bouncing off walls.'
+      2: 'Lv 2: Coins also warp to the nearest ball off walls.'
     },
     wrapwalls: {
-      2: 'Lv 2: Side portals also warp falling coins across the playfield.'
+      2: 'Lv 2: Side portals also warp coins.'
     },
     wraptop: {
-      2: 'Lv 2: Top portal also warps coins down above your paddle.'
+      2: 'Lv 2: Top portal also warps coins above your paddle.'
     },
     steering: {
-      2: 'Lv 2+: Draws live velocity direction lines on every ball in flight.'
+      2: 'Lv 2+: Draws flight direction lines on each ball.'
     },
     clairvoyant: {
-      2: 'Lv 2: Switches bricks to hollow outlines so coins and balls behind them stay visible.',
-      3: 'Lv 3+: Draws live flight direction lines on every ball.'
+      2: 'Lv 2: Outlines bricks so coins and balls behind them show through.',
+      3: 'Lv 3+: Draws flight direction lines on each ball.'
     },
     helium: {
-      2: 'Lv 2: Coins outside your paddle column slowly float upward.',
-      3: 'Lv 3+: Coins outside your paddle column rise rapidly until you move underneath.'
+      2: 'Lv 2: Coins outside your paddle float slowly upward.',
+      3: 'Lv 3+: Coins outside your paddle rise fast until you move under them.'
     },
     implosion: {
-      2: 'Lv 2+: Also expands explosion radius by +1 brick ring per extra level.'
+      2: 'Lv 2+: Also grows explosion size by +1 brick ring per extra stack.'
     },
     shocks: {
-      2: 'Lv 2+: Widens the shockwave blast radius when balls collide.'
+      2: 'Lv 2+: Widens the shockwave when balls hit each other.'
     },
     ghostcoins: {
-      2: 'Lv 2+: Coins glide through intact bricks faster.'
+      2: 'Lv 2+: Coins pass through bricks faster.'
     },
     laserpaddle: {
-      2: 'Lv 2+: Fires twin edge bolts with a shorter 2.0s cooldown.'
+      2: 'Lv 2+: Fires two edge lasers with a 2.0s cooldown.'
     },
     shockwave: {
-      2: 'Lv 2+: Triggers every 16 bricks and gently nudges nearby coins toward your paddle.'
+      2: 'Lv 2+: Triggers every 16 breaks and nudges coins toward your paddle.'
     },
     lightning: {
-      2: 'Lv 2+: Triggers every 3rd direct brick break (was every 4th).'
+      2: 'Lv 2+: Triggers every 3rd direct break.'
     }
   };
 
@@ -146,43 +146,62 @@
     }
 
     const id = upgrade.id;
-    if (id === 'multiball') return `Start every level with ${nextLevel + 1} balls.`;
-    if (id === 'pierce') return `Ball pierces ${nextLevel * 2} bricks after each paddle bounce.`;
-    if (id === 'piercecolor') return `Ball pierces up to ${nextLevel * 3} same-color bricks per volley.`;
-    if (id === 'opportunity') return `+${nextLevel} damage and ${nextLevel * 2} pierce charges on bricks directly above your paddle.`;
-    if (id === 'foundations') return `Raises starting and reset combo floor to x${calcMinCombo(nextLevel)}.`;
-    if (id === 'hotstart') return `Start every level at +${nextLevel * 30} combo, dropping by ${nextLevel}/s.`;
-    if (id === 'extralife') return `Save your final ball (or All or nothing) ${nextLevel} time${nextLevel > 1 ? 's' : ''} per level.`;
-    if (id === 'buoy') return `Coins bob along the bottom line for ${(nextLevel * 0.65).toFixed(2)}s before sinking.`;
-    if (id === 'cleanup') return `Auto-destroy the last ${nextLevel} normal brick${nextLevel > 1 ? 's' : ''} in every level.`;
-    if (id === 'addiction') return `+${nextLevel} combo per brick. Resets after ${(5 / nextLevel).toFixed(1)}s without breaking a brick.`;
-    if (id === 'asceticism') return `+${nextLevel * 3} combo per brick broken, -${nextLevel} combo per coin value caught.`;
-    if (id === 'babysteps') return `+${nextLevel * 2} combo per brick. Resets if a ball breaks over ${nextLevel * 2} bricks between bounces.`;
-    if (id === 'sacrifice') return `Gain +${nextLevel * 25} combo whenever an extra life saves you or a spare ball drops.`;
-    if (id === 'forgiving') return `Ignore the first ${nextLevel} missed shot${nextLevel > 1 ? 's' : ''} per level.`;
+    const n = nextLevel;
+    if (id === 'multiball') return `Start each stage with ${n + 1} balls.`;
+    if (id === 'pierce') return `Ball passes through ${n * 2} bricks after each paddle hit.`;
+    if (id === 'piercecolor') return `Ball passes through ${n * 3} same-color bricks after each paddle hit.`;
+    if (id === 'opportunity') return `+${n} damage and ${n * 2} pass-through hits above your paddle.`;
+    if (id === 'piercebottom') return `Bottom brick hits deal +${n} damage and pass through.`;
+    if (id === 'pierceleft') return `Left-side brick hits deal +${n} damage and pass through.`;
+    if (id === 'pierceright') return `Right-side brick hits deal +${n} damage and pass through.`;
+    if (id === 'piercetop') return `Top brick hits deal +${n} damage and speed up the ball.`;
+    if (id === 'foundations') return `Sets starting and reset combo floor to x${calcMinCombo(n)}.`;
+    if (id === 'hotstart') return `Start each stage at +${n * 30} combo. Drops by ${n}/s.`;
+    if (id === 'extralife') return `Saves your last ball ${n} time${n > 1 ? 's' : ''} per stage.`;
+    if (id === 'buoy') return `Coins float at the bottom for ${(n * 0.65).toFixed(2)}s before sinking.`;
+    if (id === 'cleanup') return `Breaks the last ${n} normal brick${n > 1 ? 's' : ''} automatically.`;
+    if (id === 'addiction') return `+${n} combo per brick. Resets after ${(5 / n).toFixed(1)}s with no break.`;
+    if (id === 'asceticism') return `+${n * 3} combo per brick. Lose ${n} combo per coin value caught.`;
+    if (id === 'babysteps') return `+${n * 2} combo per brick. Resets over ${n * 2} breaks between bounces.`;
+    if (id === 'sacrifice') return `+${n * 25} combo when an extra life saves you or a spare ball drops.`;
+    if (id === 'forgiving') return `Ignores the first ${n} missed shot${n > 1 ? 's' : ''} per stage.`;
     if (id === 'morelevels') {
-      const totalBonus = calcMoreLevelsBonus(nextLevel);
-      return `Adds +${nextLevel} level${nextLevel > 1 ? 's' : ''} (+${totalBonus} total, ${BASE_LEVELS + totalBonus} levels).`;
+      const totalBonus = calcMoreLevelsBonus(n);
+      return `Adds +${n} stage${n > 1 ? 's' : ''} (+${totalBonus} total, ${BASE_LEVELS + totalBonus} stages).`;
     }
-    if (id === 'extrachoice') return `See +${nextLevel} extra upgrade choice${nextLevel > 1 ? 's' : ''} after each level.`;
-    if (id === 'rerollstock') return `Gain +${nextLevel} shop reroll${nextLevel > 1 ? 's' : ''} after every level.`;
-    if (id === 'softreset') return `Keep ${calcSoftPct(nextLevel)}% of your combo above the floor on reset.`;
-    if (id === 'shunt') return `Carry ${calcSoftPct(nextLevel)}% of your ending combo into the next level.`;
-    if (id === 'respawn') return `${calcSoftPct(nextLevel)}% of broken bricks respawn after ${(3 / nextLevel).toFixed(1)}s.`;
-    if (id === 'sapper') return `First ${nextLevel} brick${nextLevel > 1 ? 's' : ''} broken per volley ${nextLevel > 1 ? 'are' : 'is'} replaced by a live bomb.`;
-    if (id === 'softbrush') return `First ${nextLevel} mismatched brick hit${nextLevel > 1 ? 's' : ''} per volley get painted, not broken.`;
-    if (id === 'limitless') return `Raises max level of all upgrades (including itself) by +${nextLevel}.`;
-    if (id === 'transparency') return `Ball fades earlier near the top. +${nextLevel * 50}% combo growth rate.`;
-    if (id === 'sturdybricks') return `Bricks gain +${nextLevel} HP. +${nextLevel * 50}% combo growth rate.`;
-    if (id === 'smallpaddle') return `Shrinks paddle by ${nextLevel}/12 width. +${nextLevel * 50}% combo growth rate.`;
-    if (id === 'minefield') return `+${nextLevel * 10}% combo growth rate per intact bomb brick on screen.`;
-    if (id === 'hardhat') return `Bricks take ${Math.round(100 / Math.pow(2, nextLevel))}% damage when hit from above, keeping balls bouncing on top longer.`;
-    if (id === 'superhot') return `Slows time to ${Math.round(Math.max(0.06, 0.22 / nextLevel) * 100)}% speed whenever your paddle stops moving.`;
-    if (id === 'midas') return `${nextLevel * 10}% chance on caught coins for +15% bonus value.`;
-    if (id === 'rainbow') return `${Math.round((nextLevel / (1 + nextLevel)) * 100)}% of coins spawn in cycling rainbow colors.`;
+    if (id === 'extrachoice') return `Shows +${n} extra shop choice${n > 1 ? 's' : ''} after each stage.`;
+    if (id === 'rerollstock') return `+${n} shop reroll${n > 1 ? 's' : ''} after each stage.`;
+    if (id === 'twinreroll') return `+${n} shop reroll${n > 1 ? 's' : ''} on any Gold medal clear.`;
+    if (id === 'softreset') return `Keeps ${calcSoftPct(n)}% of combo above the floor on reset.`;
+    if (id === 'shunt') return `Carries ${calcSoftPct(n)}% of your ending combo into the next stage.`;
+    if (id === 'respawn') return `${calcSoftPct(n)}% of broken bricks return after ${(3 / n).toFixed(1)}s.`;
+    if (id === 'sapper') return `First ${n} break${n > 1 ? 's' : ''} after a paddle hit leave${n > 1 ? '' : 's'} a bomb.`;
+    if (id === 'softbrush') return `First ${n} wrong-color hit${n > 1 ? 's' : ''} after a paddle hit paint${n > 1 ? '' : 's'} instead of breaking.`;
+    if (id === 'limitless') return `Raises every upgrade's max level by +${n} (including itself).`;
+    if (id === 'transparency') return `Ball fades earlier near the top. +${n * 50}% combo gain.`;
+    if (id === 'sturdybricks') return `Normal bricks get +${n} HP. +${n * 50}% combo gain.`;
+    if (id === 'smallpaddle') return `Shrinks paddle by ${n}/12 width. +${n * 50}% combo gain.`;
+    if (id === 'minefield') return `+${n * 10}% combo gain per intact bomb on screen.`;
+    if (id === 'hardhat') return `Bricks take ${Math.round(100 / Math.pow(2, n))}% damage when hit from above.`;
+    if (id === 'superhot') return `Slows time to ${Math.round(Math.max(0.06, 0.22 / n) * 100)}% speed when your paddle stops.`;
+    if (id === 'midas') return `${Math.min(40, n * 10)}% chance for caught coins to give +15% value.`;
+    if (id === 'rainbow') return `${Math.round((n / (1 + n)) * 100)}% of coins cycle rainbow colors.`;
+    if (id === 'doublemint') return `Every ${Math.max(2, 6 - n)}${Math.max(2, 6 - n) === 2 ? 'nd' : Math.max(2, 6 - n) === 3 ? 'rd' : 'th'} coin spawned is worth 2x.`;
+    if (id === 'steelbreak') return `Steel bricks take +${n} damage and drop ${2 * n}x coins.`;
+    if (id === 'crosscut') return `Every ${Math.max(3, 8 - n)}th break hits its 4 side neighbors for 1 damage.`;
+    if (id === 'echoball') return `Every ${Math.max(2, 5 - n)} wall bounces fires an upward laser.`;
+    if (id === 'mortar') return `Every ${Math.max(2, 6 - n)} paddle hits fires a bolt at the top row.`;
+    if (id === 'aftershock') return `Bombs burst again 0.45s later for ${n >= 3 ? 2 : 1} damage.`;
+    if (id === 'novabomb') return `Explosions have a ${Math.min(65, 25 * n)}% chance to turn 1 brick into a bomb.`;
+    if (id === 'painter') return `Breaks have a ${Math.min(90, 30 * n)}% chance to paint 4 side neighbors.`;
+    if (id === 'stickycatch') return `Holds the ball for ${(0.25 + (n - 1) * 0.2).toFixed(2)}s on paddle catch.`;
+    if (id === 'headstart') return `Ball starts slower for the first ${n >= 2 ? 7 : 4}s of each stage.`;
+    if (id === 'firstblood') return `First 3 breaks per stage deal +${n} damage and +${3 * n} combo.`;
+    if (id === 'safefloor') return `Bottom edge bounces a dropped ball back ${n} time${n > 1 ? 's' : ''} per stage.`;
+    if (id === 'autolook') return `Pulls coins toward your paddle every ${Math.max(2, 4.5 - n * 0.6).toFixed(1)}s.`;
 
-    return nextLevel > 1
-      ? `Lv ${nextLevel}: strengthens effect. ${upgrade.summary}`
+    return n > 1
+      ? `Lv ${n}: stronger effect. ${upgrade.summary}`
       : upgrade.detail;
   }
 

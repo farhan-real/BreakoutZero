@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'pierce',
       max: 3,
-      summary: 'Ball pierces 2 bricks per level after each paddle bounce.',
-      detail: 'Passes straight through 2 bricks per level without bouncing. Pierce charges reset every time the ball hits your paddle.'
+      summary: 'Ball passes through 2 bricks per stack after a paddle hit.',
+      detail: 'Ball goes through 2 bricks per stack without bouncing. Recharges on each paddle hit.'
     },
     {
       id: 'piercecolor',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'palette',
       max: 4,
-      summary: 'Ball pierces up to 3 same-color bricks per level.',
-      detail: 'Cuts straight through up to 3 bricks per level that match the ball\'s current color before bouncing. Recharges on paddle hit.'
+      summary: 'Ball passes through 3 same-color bricks per stack.',
+      detail: 'Ball goes through 3 bricks matching its color per stack without bouncing. Recharges on each paddle hit.'
     },
     {
       id: 'opportunity',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 3,
-      summary: '+1 damage and 2 pierce charges per level above your paddle.',
-      detail: 'Bricks directly above your paddle take +1 extra damage per level and can be pierced up to 2 times per level per paddle bounce.'
+      summary: 'Above your paddle: +1 damage and 2 pass-through hits.',
+      detail: 'Bricks directly above your paddle take +1 damage per stack. Ball can pass through 2 killed bricks per stack each volley.'
     },
     {
       id: 'piercetop',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'arrowdown',
       max: 3,
-      summary: 'Bricks take +1 damage per level when hit from above.',
-      detail: 'Hitting the top face of any brick deals +1 bonus damage per level and gives the ball a brief downward speed boost.'
+      summary: 'Top brick hits deal +1 damage and speed up the ball.',
+      detail: 'Hitting the top side of a brick deals +1 damage per stack and speeds the ball up slightly. Does not pass through.'
     },
     {
       id: 'refill',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'reroll',
       max: 1,
-      summary: 'Wall bounces recharge pierce and add +1 bonus pierce charge.',
-      detail: 'Requires any pierce upgrade. Every wall bounce or wrap immediately refills your pierce charges and adds +1 bonus pierce charge.'
+      summary: 'Wall bounces refill pass-through hits and add +1.',
+      detail: 'Requires any pierce upgrade. Hitting or wrapping a wall refills pass-through hits and adds +1 bonus hit.'
     },
     {
       id: 'sapper',
@@ -61,8 +61,8 @@
       risk: 'risky',
       icon: 'bomb',
       max: 7,
-      summary: 'First brick broken after a paddle bounce is replaced by a bomb.',
-      detail: 'Breaks the first brick hit per level after each paddle bounce as normal, then places a live bomb in its spot that detonates on the next hit.'
+      summary: 'First brick broken after a paddle hit turns into a bomb.',
+      detail: 'Breaks the brick normally, then leaves a bomb in its spot (1 per stack after each paddle hit).'
     },
     {
       id: 'ottawa',
@@ -71,8 +71,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 1,
-      summary: 'Breaking a brick next to a bomb disarms it into a normal brick.',
-      detail: 'Disarms 1 adjacent bomb per level into a normal colored brick whenever you break a neighboring brick. Great with Pacifist.'
+      summary: 'Breaking a brick next to a bomb turns it normal.',
+      detail: 'Turns 1 touching bomb (per stack) into a normal brick when you break a brick beside it. Helps Pacifist.'
     },
     {
       id: 'kaboom',
@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'flame',
       max: 1,
-      summary: 'Widens bomb blasts from 3x3 to 5x5 (+1 ring per level).',
-      detail: 'Expands every bomb explosion radius by +1 brick ring per level (5x5 at Lv 1, 7x7 at Lv 2 via Overclock) with stronger coin knockback.'
+      summary: 'Bomb blasts grow from 3x3 to 5x5 (+1 ring per stack).',
+      detail: 'Makes bomb blasts bigger (5x5 at Lv 1, 7x7 at Lv 2 via Overclock) and pushes coins harder.'
     },
     {
       id: 'implosion',
@@ -91,8 +91,8 @@
       risk: 'benefit',
       icon: 'magnet',
       max: 1,
-      summary: 'Explosions pull coins inward.',
-      detail: 'Reverses bomb blast force so coins pull inward. At Lv 2+ (via Overclock), also widens explosions by +1 ring per extra level.'
+      summary: 'Bomb blasts pull coins inward instead of pushing.',
+      detail: 'Reverses bomb blast force so coins get pulled in. Extra stacks via Overclock also widen blasts.'
     },
     {
       id: 'instantblast',
@@ -101,8 +101,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 1,
-      summary: 'Bomb explosions detonate adjacent bombs and bricks instantly.',
-      detail: 'Removes the staggered chain-reaction delay so linked bombs and nearby bricks detonate in the exact same frame.'
+      summary: 'Bombs set off nearby bombs and bricks right away.',
+      detail: 'Removes the short chain delay so bombs and bricks in a blast break on the same frame.'
     },
     {
       id: 'lightning',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 2,
-      summary: 'Every 4th break zaps 1 adjacent brick (every 3rd at Lv 2).',
-      detail: 'Every 4th direct brick break zaps 1 adjacent brick within 1.6 cells for 1 damage. At Lv 2, triggers every 3rd direct break.'
+      summary: 'Every 4th break zaps 1 neighbor for 1 damage.',
+      detail: 'Every 4th direct brick break (3rd at Lv 2) zaps 1 touching brick for 1 damage.'
     },
     {
       id: 'laserpaddle',
@@ -121,8 +121,8 @@
       risk: 'benefit',
       icon: 'arrowup',
       max: 2,
-      summary: 'Moving the paddle charges a laser bolt (2.4s cooldown).',
-      detail: 'Sliding the paddle charges a vertical laser (1 dmg). Fires 1 center bolt at Lv 1 (2.4s cooldown) and twin edge bolts at Lv 2 (2.0s cooldown).'
+      summary: 'Moving the paddle charges an upward laser.',
+      detail: 'Sliding the paddle fires a 1-damage laser upward. Lv 1: 1 center bolt (2.4s cooldown). Lv 2: 2 edge bolts (2.0s).'
     },
     {
       id: 'shockwave',
@@ -131,8 +131,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 2,
-      summary: 'Every 20 bricks broken emits a compact damaging pulse.',
-      detail: 'Every 20 breaks (16 at Lv 2) emits a tight pulse dealing 1 damage to nearby bricks. Lv 2+ also gently nudges nearby coins toward your paddle.'
+      summary: 'Every 20 breaks sends out a 1-damage pulse.',
+      detail: 'Every 20 breaks (16 at Lv 2) damages nearby bricks for 1 HP. Lv 2 also nudges coins toward your paddle.'
     }
   ];
 

@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'orbit',
       max: 1,
-      summary: 'Paddle position curves rising balls toward your paddle.',
-      detail: 'While a ball travels upward, it gently curves toward your paddle\'s horizontal position. Higher levels via Overclock pull more strongly.'
+      summary: 'Rising balls curve toward your paddle.',
+      detail: 'While a ball goes up, it gently bends left or right toward your paddle.'
     },
     {
       id: 'yoyo',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'magnet',
       max: 1,
-      summary: 'Falling balls curve horizontally toward your paddle.',
-      detail: 'While a ball drops toward the bottom, it curves toward your paddle so catches are easier.'
+      summary: 'Falling balls curve toward your paddle.',
+      detail: 'While a ball drops, it gently bends toward your paddle for easier catches.'
     },
     {
       id: 'steering',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'sliders',
       max: 4,
-      summary: 'Moving the paddle bends ball flight in mid-air.',
-      detail: 'Sliding your paddle left or right steers flying balls in that direction. At Lv 2+, draws live velocity direction lines on every ball.'
+      summary: 'Moving the paddle steers balls in mid-air.',
+      detail: 'Sliding left or right bends flying balls that way. Lv 2+: draws direction lines on each ball.'
     },
     {
       id: 'concave',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'paddle',
       max: 1,
-      summary: 'Launches straight up and narrows horizontal bounce angles.',
-      detail: 'Launches balls nearly straight up and narrows paddle bounce angles for vertical shots.'
+      summary: 'Paddle edges curve up and reverse bounce angles.',
+      detail: 'Hitting the right edge bounces left, and angles are narrower. Center launches straight up.'
     },
     {
       id: 'softlanding',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 2,
-      summary: 'Slows descending balls near the bottom before paddle contact.',
-      detail: 'Damps downward ball velocity in the lower playfield, giving you extra reaction time to line up your paddle.'
+      summary: 'Slows falling balls near the bottom.',
+      detail: 'Gives you a little extra time to catch balls before they reach your paddle.'
     },
     {
       id: 'groupproject',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'multiball',
       max: 3,
-      summary: 'Far-apart balls gently pull toward each other.',
-      detail: 'Requires Multi ball. Pulls widely separated balls closer together so you can catch multiple balls in the same area.'
+      summary: 'Far-apart balls pull toward each other.',
+      detail: 'Requires Multi ball. Pulls widely spaced balls closer together.'
     },
     {
       id: 'personalspace',
@@ -71,8 +71,8 @@
       risk: 'benefit',
       icon: 'orbit',
       max: 3,
-      summary: 'Close balls gently push away from each other.',
-      detail: 'Requires Multi ball. Keeps balls spread out across the grid so they clear wide formations faster.'
+      summary: 'Close balls push away from each other.',
+      detail: 'Requires Multi ball. Keeps balls spread out across the board.'
     },
     {
       id: 'brickmagnet',
@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 1,
-      summary: 'Balls curve toward nearby bricks for 3 hits per level.',
-      detail: 'Gently homes balls toward nearby bricks for the first 3 brick hits per level after each paddle bounce.'
+      summary: 'Balls curve toward bricks for 3 hits per stack.',
+      detail: 'Bends balls toward nearby bricks for 3 hits per stack after each paddle hit.'
     },
     {
       id: 'shocks',
@@ -91,8 +91,8 @@
       risk: 'risky',
       icon: 'bolt',
       max: 1,
-      summary: 'Colliding balls swap velocity and emit a damaging blast.',
-      detail: 'Requires Multi ball. When two balls collide, they swap speeds and burst nearby bricks. Higher levels via Overclock widen the blast.'
+      summary: 'Colliding balls swap paths and blast nearby bricks.',
+      detail: 'Requires Multi ball. Two balls hitting each other swap speeds and deal 1 blast damage nearby. Higher stacks widen the blast.'
     },
     {
       id: 'wrapwalls',
@@ -101,8 +101,8 @@
       risk: 'benefit',
       icon: 'reroll',
       max: 1,
-      summary: 'Left and right walls warp the ball to the opposite side.',
-      detail: 'Balls hitting the left or right wall come out on the opposite side. At Lv 2 (via Overclock), falling coins wrap across side walls too.'
+      summary: 'Left and right walls warp the ball across.',
+      detail: 'Balls exit the opposite wall. Lv 2 (via Overclock): coins wrap too.'
     },
     {
       id: 'wraptop',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'arrowdown',
       max: 1,
-      summary: 'Hitting the ceiling warps the ball just above your paddle.',
-      detail: 'Ceiling hits teleport the ball above your paddle going upward (without resetting No touch). At Lv 2 (via Overclock), coins wrap too.'
+      summary: 'Top wall warps the ball above your paddle.',
+      detail: 'Ball reappears going up above your paddle (keeps No touch). Lv 2 (via Overclock): coins wrap too.'
     },
     {
       id: 'wind',
@@ -121,8 +121,8 @@
       risk: 'risky',
       icon: 'wind',
       max: 3,
-      summary: 'Paddle side blows wind left or right across balls and coins.',
-      detail: 'Staying on the left half blows balls and coins leftward; staying on the right half blows them rightward.'
+      summary: 'Your paddle side pushes wind left or right.',
+      detail: 'Left half blows balls and coins left. Right half blows them right.'
     },
     {
       id: 'roundbricks',
@@ -131,8 +131,8 @@
       risk: 'risky',
       icon: 'target',
       max: 1,
-      summary: 'Turns bricks into circular bumpers with angled ricochets.',
-      detail: 'Turns square bricks into round bumpers for angled bounces.'
+      summary: 'Turns bricks into round bumpers.',
+      detail: 'Makes bricks round for angled bounces instead of flat ones.'
     },
     {
       id: 'superhot',
@@ -141,8 +141,8 @@
       risk: 'risky',
       icon: 'clock',
       max: 3,
-      summary: 'Time slows when your paddle stops moving (slower per level).',
-      detail: 'Hold the paddle still to slow ball and coin motion (22% speed at Lv 1, 11% at Lv 2, 7% at Lv 3), then move to resume full speed.'
+      summary: 'Time slows while your paddle stops moving.',
+      detail: 'Stop moving to slow balls and coins (22% speed at Lv 1, 11% at Lv 2, 7% at Lv 3).'
     },
     {
       id: 'orbitball',
@@ -151,8 +151,8 @@
       risk: 'benefit',
       icon: 'orbit',
       max: 2,
-      summary: 'Spawns 1 orbiter per level circling your paddle to catch coins.',
-      detail: 'Adds 1 orbiting helper per level around your paddle that catches nearby falling coins without interfering with bricks or bombs.'
+      summary: 'Adds 1 orbiting helper per stack to catch coins.',
+      detail: 'Circles your paddle and collects coins only. Does not hit bricks or bombs.'
     }
   ];
 

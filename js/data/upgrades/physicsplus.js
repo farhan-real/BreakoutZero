@@ -11,8 +11,8 @@
       risk: 'risk',
       icon: 'paddle',
       max: 1,
-      summary: 'Ball bounces harmlessly off bricks outside the paddle column.',
-      detail: 'Only bricks directly above your paddle take damage from ball hits. Works well with Spotlight and Sweet spot.'
+      summary: 'Bricks outside your paddle column take no ball damage.',
+      detail: 'Balls bounce harmlessly off normal bricks outside your paddle column (bombs still break).'
     },
     {
       id: 'topgravity',
@@ -21,8 +21,8 @@
       risk: 'risk',
       icon: 'arrowdown',
       max: 3,
-      summary: 'Touching the top wall gives balls downward gravity.',
-      detail: 'Balls that bounce off the top rail arc heavily downward until returning to your paddle. Higher levels strengthen the curve.'
+      summary: 'Top wall hits give the ball downward gravity.',
+      detail: 'After hitting the top wall, gravity pulls the ball down until your next paddle hit.'
     },
     {
       id: 'leftgravity',
@@ -31,8 +31,8 @@
       risk: 'risk',
       icon: 'wind',
       max: 3,
-      summary: 'Touching the left wall gives balls downward gravity.',
-      detail: 'A bank off the left rail activates downward pull on that ball until your next paddle bounce, opening steep drop shots.'
+      summary: 'Left wall hits give the ball downward gravity.',
+      detail: 'After hitting the left wall, gravity pulls the ball down until your next paddle hit.'
     },
     {
       id: 'sidemargin',
@@ -41,8 +41,8 @@
       risk: 'risk',
       icon: 'layers',
       max: 2,
-      summary: 'Narrows side wall bounds inward by 6% per stack.',
-      detail: 'Pulls active left and right bounce walls inward slightly so rallies stay tighter around the center of the playfield.'
+      summary: 'Moves side walls inward by 6% per stack.',
+      detail: 'Pulls both left and right bounce walls inward by 6% per stack.'
     },
     {
       id: 'gravitywell',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'orbit',
       max: 3,
-      summary: 'Gentle gravity curves balls toward the brick field center.',
-      detail: 'Creates a soft pull centered inside the upper half of the arena so stray shots bend back toward remaining clusters.'
+      summary: 'Pulls balls gently toward the center.',
+      detail: 'Curves stray balls back toward the middle of the playfield.'
     },
     {
       id: 'slingshot',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 2,
-      summary: 'Outer 20% paddle hits boost ball speed and lateral spin.',
-      detail: 'Catching the ball on either paddle tip sends it rocketing upward with extra speed (+15% per stack) and sharper angle.'
+      summary: 'Outer 20% paddle hits boost ball speed by +15%.',
+      detail: 'Hitting near either tip of your paddle boosts ball speed by +15% per stack.'
     }
   ];
 

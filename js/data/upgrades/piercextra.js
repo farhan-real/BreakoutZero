@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'arrowup',
       max: 3,
-      summary: 'Upward hits on a brick bottom face deal +1 damage and pierce.',
-      detail: 'Turns classic paddle rebounds into drilling strikes that carry upward through bricks hit from underneath.'
+      summary: 'Bottom brick hits deal +1 damage and pass through.',
+      detail: 'Hitting the bottom of a brick deals +1 damage per stack and goes straight through without bouncing. No limit.'
     },
     {
       id: 'crosscut',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'plus',
       max: 3,
-      summary: 'Every 7th direct break damages all 4 orthogonal neighbors.',
-      detail: 'Fires a plus-shaped pulse (faster at higher stacks) that chips or breaks the bricks up, down, left, and right.'
+      summary: 'Every 7th break hits up, down, left, and right bricks.',
+      detail: 'Every 7th direct break (6 at Lv 2, 5 at Lv 3) deals 1 damage to the 4 bricks beside it.'
     },
     {
       id: 'echoball',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'copy',
       max: 3,
-      summary: 'Wall bounces periodically fire a bonus upward laser bolt.',
-      detail: 'Every 4th wall bounce (faster at higher stacks) fires a vertical bolt straight up from the paddle.'
+      summary: 'Every 4th wall hit fires an upward laser.',
+      detail: 'Every 4 wall bounces (3 at Lv 2, 2 at Lv 3) shoots 1 bolt straight up from your paddle.'
     },
     {
       id: 'rowbeam',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'layers',
       max: 3,
-      summary: 'Clearing the final brick of any row spawns +4 bonus coins.',
-      detail: 'Clearing the last brick of any row spawns +4 bonus coins across that row.'
+      summary: 'Finishing the last brick in a row drops +4 coins.',
+      detail: 'Direct breaks that clear the final normal brick in a row spawn +4 coins per stack.'
     },
     {
       id: 'frostbite',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 2,
-      summary: 'Chipping a tough brick weakens adjacent bricks by 1 HP.',
-      detail: 'When a ball damages a multi-HP brick without breaking it, nearby bricks crack once per volley.'
+      summary: 'Chipping a tough brick lowers neighbors by 1 HP.',
+      detail: 'Once per paddle hit, hitting a multi-HP brick without breaking it takes 1 HP off touching multi-HP bricks (down to 1 HP).'
     },
     {
       id: 'novabomb',
@@ -61,8 +61,8 @@
       risk: 'risk',
       icon: 'bomb',
       max: 3,
-      summary: 'Explosions may turn 1 nearby brick into a live bomb.',
-      detail: 'Each explosion has a 25% chance per stack to turn a neighboring color brick into a live bomb.'
+      summary: 'Bombs may turn 1 nearby brick into a bomb.',
+      detail: 'Each explosion has a 25% chance per stack (max 65%) to turn a nearby normal brick into a live bomb.'
     }
   ];
 

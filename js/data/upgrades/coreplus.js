@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'reroll',
       max: 3,
-      summary: 'Earn +1 shop reroll on every Gold medal stage clear.',
-      detail: 'When you finish a stage with at least one Gold medal, your rerolls go up by +1 per stack.'
+      summary: '+1 shop reroll per stack on a Gold medal clear.',
+      detail: 'Gives +1 reroll per stack when you finish a stage with at least one Gold medal.'
     },
     {
       id: 'stickycatch',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'magnet',
       max: 2,
-      summary: 'Briefly cradles the ball on paddle catch before launching.',
-      detail: 'Holds the incoming ball on your paddle for 0.25s (0.45s at Lv 2) so you can reposition and line up your return shot.'
+      summary: 'Briefly holds the ball on paddle catch.',
+      detail: 'Holds the ball for 0.25s (0.45s at Lv 2) so you can aim before it launches.'
     },
     {
       id: 'goldstart',
@@ -32,8 +32,8 @@
       icon: 'coin',
       max: 4,
       starter: true,
-      summary: 'First brick break of each stage spawns +3 bonus coins.',
-      detail: 'Your first brick break in each stage drops +3 bonus coins per stack.'
+      summary: 'First brick break each stage drops +3 coins.',
+      detail: 'Your first break in each stage spawns +3 bonus coins per stack.'
     },
     {
       id: 'slowcoins',
@@ -42,8 +42,8 @@
       risk: 'benefit',
       icon: 'clock',
       max: 3,
-      summary: 'Coins slow down by 35% in the bottom quarter of the arena.',
-      detail: 'Applies gentle air braking once coins dip below 75% of the playfield height, giving you extra reaction time near the paddle.'
+      summary: 'Coins slow down in the bottom 25% of the screen.',
+      detail: 'Slows coins once they pass below 75% of the screen height.'
     }
   ];
 

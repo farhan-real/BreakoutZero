@@ -12,8 +12,8 @@
       icon: 'coin',
       max: 1,
       starter: true,
-      summary: '+1 combo per brick broken. Resets if any coin drops.',
-      detail: 'Adds +1 combo per level on every brick broken. Letting any coin drop past the bottom line while bricks remain resets your combo.'
+      summary: '+1 combo per brick. Resets if any coin drops.',
+      detail: 'Adds +1 combo per stack on each break. Resets if a coin drops off the bottom while bricks remain.'
     },
     {
       id: 'hitstreak',
@@ -23,8 +23,8 @@
       icon: 'flame',
       max: 1,
       starter: true,
-      summary: '+1 combo per brick broken. Resets on paddle bounce.',
-      detail: 'Adds +1 combo on every brick broken, but resets whenever the ball touches your paddle. Send balls above the grid for long chains.'
+      summary: '+1 combo per brick. Resets on paddle hit.',
+      detail: 'Adds +1 combo on each break. Resets when a ball hits your paddle.'
     },
     {
       id: 'skylava',
@@ -34,8 +34,8 @@
       icon: 'arrowup',
       max: 1,
       starter: true,
-      summary: '+1 combo per brick broken. Resets on top wall hit.',
-      detail: 'Adds +1 combo per level per brick broken, but touching the ceiling resets combo. At Lv 2 (via Overclock), the top wall disappears completely.'
+      summary: '+1 combo per brick. Resets on top wall hit.',
+      detail: 'Adds +1 combo per stack on each break. Resets on top wall hit. Lv 2 (via Overclock): removes top wall.'
     },
     {
       id: 'leftlava',
@@ -45,8 +45,8 @@
       icon: 'arrowleft',
       max: 1,
       starter: true,
-      summary: '+1 combo per brick broken. Resets on left wall hit.',
-      detail: 'Adds +1 combo per level per brick broken, but hitting the left wall resets combo. At Lv 2 (via Overclock), the left wall disappears completely.'
+      summary: '+1 combo per brick. Resets on left wall hit.',
+      detail: 'Adds +1 combo per stack on each break. Resets on left wall hit. Lv 2 (via Overclock): removes left wall.'
     },
     {
       id: 'rightlava',
@@ -56,8 +56,8 @@
       icon: 'arrowright',
       max: 1,
       starter: true,
-      summary: '+1 combo per brick broken. Resets on right wall hit.',
-      detail: 'Adds +1 combo per level per brick broken, but hitting the right wall resets combo. At Lv 2 (via Overclock), the right wall disappears completely.'
+      summary: '+1 combo per brick. Resets on right wall hit.',
+      detail: 'Adds +1 combo per stack on each break. Resets on right wall hit. Lv 2 (via Overclock): removes right wall.'
     },
     {
       id: 'topdown',
@@ -67,8 +67,8 @@
       icon: 'arrowdown',
       max: 1,
       starter: true,
-      summary: 'Avoid the lowest brick row to gain its brick count as combo.',
-      detail: 'Breaking a brick above the lowest row adds that row\'s brick count to combo. Breaking the lowest row resets combo (ignored if only 1 row remains or the bottom row is full width).'
+      summary: 'Break above the bottom row to gain its brick count.',
+      detail: 'Adds the bottom row brick count to combo. Breaking a bottom-row brick resets combo (ignored if 1 row left or bottom row is full).'
     },
     {
       id: 'addiction',
@@ -78,8 +78,8 @@
       icon: 'bolt',
       max: 7,
       starter: true,
-      summary: '+1 combo per brick. Resets after 5s without breaking a brick.',
-      detail: 'Adds +1 combo per level per brick broken. Combo resets after 5s / level without breaking a brick (starts after the first break, stops when all bricks are gone).'
+      summary: '+1 combo per brick. Resets after 5s with no break.',
+      detail: 'Adds +1 combo per stack on each break. Resets after 5s / stack with no break.'
     },
     {
       id: 'asceticism',
@@ -89,8 +89,8 @@
       icon: 'ban',
       max: 1,
       starter: true,
-      summary: '+3 combo per brick broken, -1 combo per coin value caught.',
-      detail: 'Adds +3 combo per level on every brick break, but loses combo when catching coins. Keep coins aloft while building combo.'
+      summary: '+3 combo per brick, -1 per coin value caught.',
+      detail: 'Adds +3 combo per stack on each break. Catching coins lowers combo by 1 per stack times coin value.'
     },
     {
       id: 'hotstart',
@@ -100,8 +100,8 @@
       icon: 'clock',
       max: 3,
       starter: true,
-      summary: 'Start every level with +30 combo, dropping by 1/s per level.',
-      detail: 'Starts every level with +30 combo per level, decaying by -1 per second per level. Clear stages quickly to cash in.'
+      summary: 'Start each stage at +30 combo. Drops by 1/s.',
+      detail: 'Starts every stage with +30 combo per stack. Drops by 1/s per stack.'
     },
     {
       id: 'babysteps',
@@ -111,8 +111,8 @@
       icon: 'target',
       max: 3,
       starter: true,
-      summary: '+2 combo per brick if breaking at most 2 bricks per bounce.',
-      detail: 'Adds +2 combo per level per brick broken. Resets combo if a ball breaks more than 2 bricks per level between paddle or wall bounces (explosions count).'
+      summary: '+2 combo per brick (max 2 breaks per bounce).',
+      detail: 'Adds +2 combo per stack on each break. Resets if a ball breaks over 2 bricks per stack between bounces (bombs count).'
     },
     {
       id: 'pickyeater',
@@ -122,8 +122,8 @@
       icon: 'palette',
       max: 1,
       starter: true,
-      summary: 'Break bricks matching the ball color for +(colors - 1) combo.',
-      detail: 'Breaking a brick matching the ball color adds (remaining colors - 1) to combo. Hitting another color resets combo only if matching bricks still remain.'
+      summary: 'Matching ball color adds (colors - 1) combo.',
+      detail: 'Breaking the ball color adds (remaining colors - 1) combo. Wrong color resets combo if matching bricks remain.'
     },
     {
       id: 'aura',
@@ -133,8 +133,8 @@
       icon: 'paddle',
       max: 1,
       starter: true,
-      summary: '+1 combo per brick broken directly above your paddle.',
-      detail: 'Adds +1 combo whenever a brick breaks inside your paddle\'s vertical column. Breaking a brick outside your paddle column resets combo.'
+      summary: '+1 combo per brick broken above your paddle.',
+      detail: 'Adds +1 combo when a brick breaks in your paddle column. Breaking one outside resets combo.'
     },
     {
       id: 'threecushion',
@@ -144,8 +144,8 @@
       icon: 'reroll',
       max: 3,
       starter: true,
-      summary: '+1 combo per wall bounce before hitting bricks (max +3/level).',
-      detail: 'Bank shots off walls add +1 combo per wall bounce since the last paddle hit (capped at +3 per level). Direct shots with zero wall bounces reset combo.'
+      summary: '+1 combo per wall hit before bricks (max +3/stack).',
+      detail: 'Wall hits before a brick add +1 combo each (max +3 per stack). Direct hits with no wall bounce reset combo.'
     },
     {
       id: 'righthanded',
@@ -155,8 +155,8 @@
       icon: 'pierce',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick. Resets if you hit a brick\'s left side.',
-      detail: 'Adds +1 combo per level per brick broken. Hitting any brick from its left face resets combo (explosions do not trigger resets).'
+      summary: '+1 combo per brick. Resets on left-side hits.',
+      detail: 'Adds +1 combo per stack on each break. Hitting a brick on its left side resets combo (bombs ignored).'
     },
     {
       id: 'lefthanded',
@@ -166,8 +166,8 @@
       icon: 'pierce',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick. Resets if you hit a brick\'s right side.',
-      detail: 'Adds +1 combo per level per brick broken. Hitting any brick from its right face resets combo (explosions do not trigger resets).'
+      summary: '+1 combo per brick. Resets on right-side hits.',
+      detail: 'Adds +1 combo per stack on each break. Hitting a brick on its right side resets combo (bombs ignored).'
     },
     {
       id: 'zen',
@@ -177,8 +177,8 @@
       icon: 'sparkles',
       max: 1,
       starter: true,
-      summary: '+1 combo every 3 seconds. Resets if any bomb explodes.',
-      detail: 'Passively adds +1 combo per level every 3 seconds while bricks remain. Triggering any bomb explosion resets combo (bombs do not need to be broken to clear).'
+      summary: '+1 combo every 3s. Resets if any bomb blows up.',
+      detail: 'Adds +1 combo per stack every 3s while bricks remain. Any bomb blast resets combo.'
     },
     {
       id: 'passiveincome',
@@ -188,8 +188,8 @@
       icon: 'lock',
       max: 4,
       starter: true,
-      summary: '+1 combo per brick, but a moving paddle cannot catch coins.',
-      detail: 'Adds +1 combo per level per brick broken, but moving makes your paddle immaterial to coins for 50ms (+100ms/level). At Lv 2+, balls pass through too.'
+      summary: '+1 combo per brick. Moving paddle drops coins.',
+      detail: 'Adds +1 combo per stack per break. Moving lets coins pass through your paddle for 50ms (+100ms per extra stack; balls too at Lv 2+).'
     }
   ];
 

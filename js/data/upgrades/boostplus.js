@@ -11,8 +11,8 @@
       risk: 'risk',
       icon: 'restart',
       max: 3,
-      summary: 'Losing a ball restores 50% of broken bricks and adds +10 combo.',
-      detail: 'When a ball drops out of play, half of the broken bricks in the stage come back and your combo goes up by +10 per stack.'
+      summary: 'Losing a ball restores half the broken bricks.',
+      detail: 'When a ball drops, half the broken bricks come back and combo rises by +10 per stack.'
     },
     {
       id: 'steelbreak',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 3,
-      summary: 'Steel bricks take +1 extra damage and drop double coins.',
-      detail: 'Deals +1 damage per stack to steel bricks and multiplies their coin drops by 2x per stack.'
+      summary: 'Steel bricks take +1 damage and drop 2x coins.',
+      detail: 'Deals +1 damage per stack to steel bricks and multiplies their coin drops by 2x / 4x / 6x.'
     },
     {
       id: 'chainboost',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'bomb',
       max: 3,
-      summary: 'Bomb blasts in the same volley grant escalating combo.',
-      detail: 'Each consecutive explosion triggered within a single paddle volley adds +2, +4, +6 (scaled by stack) bonus combo.'
+      summary: 'Repeated bomb blasts in one volley add more combo.',
+      detail: 'Each bomb blast before your next paddle hit adds +2, +4, +6... combo (times stack).'
     },
     {
       id: 'overdrive',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
-      summary: 'Fast paddle movement boosts coin multiplier up to +25%.',
-      detail: 'Moving the paddle fast across the bottom raises your brick coin drop multiplier by up to +25% per stack.'
+      summary: 'Fast paddle movement adds up to +25% coins.',
+      detail: 'Sliding your paddle fast raises brick coin drops by up to +25% per stack.'
     },
     {
       id: 'bloodlust',
@@ -51,8 +51,8 @@
       risk: 'risk',
       icon: 'heart',
       max: 2,
-      summary: 'Down to 1 ball and 0 lives: combo climbs +50% faster per stack.',
-      detail: 'With one ball left and zero extra lives, all positive combo gains increase by +50% per stack.'
+      summary: 'With 1 ball and 0 lives, combo climbs +50% faster.',
+      detail: 'Down to your last ball and no extra lives: combo gains get +50% per stack.'
     }
   ];
 

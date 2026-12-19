@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 4,
-      summary: 'Every 5th spawned coin (faster with stacks) is worth 2x.',
-      detail: 'Regular drops turn into twin coins worth double points (every 5th at Lv 1, 4th at Lv 2, 3rd at Lv 3, 2nd at Lv 4).'
+      summary: 'Every 5th spawned coin is worth 2x (faster per stack).',
+      detail: 'Doubles the value of every 5th coin at Lv 1 (4th at Lv 2, 3rd at Lv 3, 2nd at Lv 4).'
     },
     {
       id: 'midastouch',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'star',
       max: 2,
-      summary: 'Falling coins hitting a steel brick convert it to normal.',
-      detail: 'Every time a coin bounces against a steel brick, it softens the armor into a single-HP colored brick (and at Lv 2 adds +1 coin value).'
+      summary: 'Coins hitting steel turn it into a 1-HP brick.',
+      detail: 'Turns hit steel bricks into 1-HP yellow bricks. Lv 2: also adds +1 value to that coin.'
     },
     {
       id: 'painter',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'fill',
       max: 3,
-      summary: 'Breaking a brick can repaint its 4 direct neighbors.',
-      detail: 'Has a 30% chance per stack to splash the broken brick color onto up, down, left, and right neighboring color bricks.'
+      summary: 'Breaks can paint the 4 bricks beside them.',
+      detail: '30% chance per stack (max 90%) on direct breaks to paint up, down, left, and right neighbors.'
     }
   ];
 
