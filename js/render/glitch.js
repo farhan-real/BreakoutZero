@@ -67,30 +67,30 @@
     const ph = Math.max(12, pad.h * s);
     const padAlpha = (run.perks.passiveincome > 0 && isPaddleImmaterial && isPaddleImmaterial(run)) ? 0.35 : 1;
     const isRight = (glitchHash(seed + 1) & 1) === 1;
-    const count = 3 + (glitchHash(seed + 2) % 3); /* 3-5 crisp scanline tears */
-    const bandHalf = ph * 0.38;
+    const count = 2 + (glitchHash(seed + 2) & 1); /* 2-3 subtle crisp tears */
+    const bandHalf = ph * 0.34;
     const centerY = py + ph * 0.5;
 
     for (let k = 0; k < count; k++) {
       const sk = seed + 31 + k * 71;
       const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
-      const mode = glitchHash(sk + 1) % 20;
-      const h = mode < 7 ? Math.max(1, Math.round(u)) : mode < 15 ? Math.max(2, Math.round(2 * Math.min(1.2, u))) : Math.max(2, Math.round(2.6 * Math.min(1.2, u)));
-      const inner = (3 + glitchRf(sk + 2) * 5) * u;
-      const shift = (4.5 + glitchRf(sk + 3) * 7.5) * u;
+      const mode = glitchHash(sk + 1) % 15; /* 1px thin & 2px medium only */
+      const h = mode < 7 ? Math.max(1, Math.round(u)) : Math.max(2, Math.round(2 * Math.min(1.2, u)));
+      const inner = (1.8 + glitchRf(sk + 2) * 2.2) * u;
+      const shift = (2 + glitchRf(sk + 3) * 3.5) * u;
       const sw = inner + shift;
 
-      /* Dark cutout notch on the active cap edge so tears read crisply on the white paddle */
-      if (k < 2) {
+      /* Subtle single edge notch so the leading row reads cleanly without biting chunks out */
+      if (k === 0) {
         ctx.fillStyle = pal.bg || '#000000';
-        ctx.globalAlpha = 0.9 * padAlpha;
-        const nx = isRight ? (px + pw - inner * 0.95) : (px - 0.5);
-        ctx.fillRect(Math.round(nx), Math.round(centerY + oy), Math.max(2, Math.round(inner * 0.95)), h);
+        ctx.globalAlpha = 0.62 * padAlpha;
+        const nx = isRight ? (px + pw - inner * 0.85) : (px - 0.5);
+        ctx.fillRect(Math.round(nx), Math.round(centerY + oy), Math.max(1, Math.round(inner * 0.85)), h);
       }
 
-      /* Scanline sliver shearing cleanly out past the paddle end */
-      const gx = isRight ? (px + pw - inner * 0.45) : (px + inner * 0.45 - sw);
-      drawGlitchBar(ctx, gx, centerY + oy, sw, mode, pal, sk + 4, u, padAlpha, 3);
+      /* Scanline sliver shearing gently past the paddle cap */
+      const gx = isRight ? (px + pw - inner * 0.5) : (px + inner * 0.5 - sw);
+      drawGlitchBar(ctx, gx, centerY + oy, sw, mode, pal, sk + 4, u, padAlpha * 0.78, 2);
     }
     return true;
   }
