@@ -11,7 +11,7 @@
     drawBrickBreakGlitches
   } = BZ;
 
-  /* Ball side-flank rectangle ONLY (explicitly excludes top and bottom of ball) */
+  /* Natural horizontal scanline shear straddling the ball edge (excludes top/bottom poles) */
   function drawBallBurst(ctx, rect, run, pal, seed, u) {
     if (!run.balls || run.balls.length === 0) return false;
     const { x, y, s } = rect;
@@ -28,21 +28,29 @@
     const by = y + ball.y * s;
     const r = Math.max(5, ball.r * s);
     const side = (glitchHash(seed + 1) & 1) ? 1 : -1;
-    const count = 3 + (glitchHash(seed + 2) % 3); /* 3-5 thinner crisp lines */
-
-    /* Clearly visible side rectangle outside ball edge (still excludes top & bottom poles) */
-    const bandHalf = r * 0.72;
-    const anchorX = side > 0 ? (bx + r + 2 * u) : (bx - r - 2 * u);
+    const count = 3 + (glitchHash(seed + 2) % 2); /* 3-4 tight scanline tears */
+    const bandHalf = r * 0.68; /* middle body only, excludes top & bottom poles */
 
     for (let k = 0; k < count; k++) {
       const sk = seed + 23 + k * 59;
       const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
+      const halfChord = Math.sqrt(Math.max(0, r * r - Math.min(r * r, oy * oy)));
       const mode = glitchHash(sk + 1) % 15; /* 1px thin & 2px medium only */
-      const sw = mode < 7
-        ? Math.max(5, r * (0.62 + glitchRf(sk + 2) * 0.7))
-        : Math.max(4, r * (0.42 + glitchRf(sk + 2) * 0.52));
-      const gap = glitchRf(sk + 3) * 4 * u;
-      const gx = side > 0 ? (anchorX + gap) : (anchorX - gap - sw);
+      const h = mode < 7 ? Math.max(1, Math.round(u)) : Math.max(2, Math.round(2 * Math.min(1.25, u)));
+      const shift = (2 + glitchRf(sk + 2) * 5.2) * u;
+      const inner = Math.min(halfChord * 0.72, (2 + glitchRf(sk + 3) * 3.8) * u);
+
+      /* Slight physical shear notch on the trailing rim of the same row */
+      if (k === 0) {
+        ctx.fillStyle = pal.bg || '#000000';
+        ctx.globalAlpha = 0.85 * alpha;
+        const nx = side > 0 ? (bx - halfChord - 0.5) : (bx + halfChord - inner * 0.85);
+        ctx.fillRect(Math.round(nx), Math.round(by + oy), Math.max(2, Math.round(inner * 0.85)), h);
+      }
+
+      /* Scanline sliver straddling from slightly inside the rim straight out past it */
+      const sw = inner + shift;
+      const gx = side > 0 ? (bx + halfChord - inner) : (bx - halfChord + inner - sw);
       drawGlitchBar(ctx, gx, by + oy, sw, mode, pal, sk + 4, u, alpha, 2);
     }
     return true;
@@ -133,11 +141,11 @@
     const u = Math.max(1, rect.s / 520);
 
     const hasBrickFx = run.pools.brickGlitches && run.pools.brickGlitches.length > 0;
-    /* Cycle ~24 ticks (~400ms): brief 4-6 tick (~66-100ms) burst in ONE area, then quiet gap */
-    const cycleLen = 24;
+    /* Cycle ~16 ticks (~267ms): brief 3-5 tick (~50-83ms) burst, then clean quiet gap */
+    const cycleLen = 16;
     const cycleIdx = Math.floor(tick / cycleLen);
     const phase = tick % cycleLen;
-    const burstLen = 4 + (glitchHash(cycleIdx * 131 + 7) % 3);
+    const burstLen = 3 + (glitchHash(cycleIdx * 131 + 7) % 3);
     const inBurst = phase < burstLen;
 
     if (!hasBrickFx && !inBurst) return;
@@ -146,19 +154,19 @@
     if (hasBrickFx) drawBrickBreakGlitches(ctx, rect, run, pal, tick, u);
 
     if (inBurst) {
-      /* Pick a different localized entity area each cycle; flicker once per 2 ticks within burst */
+      /* Rotate burst across entities each cycle; flicker once per 2 ticks inside burst */
       const subTick = phase >> 1;
       const baseSeed = (cycleIdx * 7919) ^ 0x51a7;
       const animSeed = baseSeed ^ (subTick * 3571);
-      const choice = glitchHash(baseSeed) % 4;
+      const choice = glitchHash(baseSeed) % 5;
 
-      if (choice === 0) {
+      if (choice === 0 || choice === 1) {
         drawBallBurst(ctx, rect, run, pal, animSeed, u);
-      } else if (choice === 1) {
-        drawPaddleBurst(ctx, rect, run, pal, animSeed, u);
       } else if (choice === 2) {
+        drawPaddleBurst(ctx, rect, run, pal, animSeed, u);
+      } else if (choice === 3) {
         if (!drawCoinBurst(ctx, rect, run, pal, animSeed, u)) {
-          drawPaddleBurst(ctx, rect, run, pal, animSeed + 19, u);
+          drawBallBurst(ctx, rect, run, pal, animSeed + 19, u);
         }
       } else if (!drawOneDynamicLineGlitch(ctx, rect, run, pal, settings, animSeed, u)) {
         if (!drawPopupBurst(ctx, rect, run, pal, animSeed, u)) {

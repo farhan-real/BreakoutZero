@@ -59,7 +59,7 @@
   "./js/render/balls.js": "b8c005fc59d9",
   "./js/render/canvas.js": "3e77634a9e70",
   "./js/render/entities.js": "c198840f518d",
-  "./js/render/glitch.js": "98a14c05ed50",
+  "./js/render/glitch.js": "db8ef467820d",
   "./js/render/glitchlines.js": "5e47217b1cbb",
   "./js/render/hudfx.js": "67ee5b13d78f",
   "./js/render/particles.js": "e558503e8e70",
