@@ -5,30 +5,21 @@
   const {
     formatScore,
     getMinCombo,
-    countDistinctColors,
     hasAliveColor,
-    getDangerLowRow,
     isBrickAbovePaddle,
-    evalVibrantNeighbors,
     isPaddleImmaterial,
     drawBalls,
-    traceRoundedRect
+    traceRoundedRect,
+    traceBrickPath
   } = BZ;
 
   const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-  function traceBrickPath(ctx, bx, by, px, style, roundMode) {
-    const pad = Math.max(1, Math.round(px * 0.045));
-    const size = px - pad * 2;
-    const rad = style === 'rounded' ? Math.round(size * 0.24) : Math.max(2, Math.round(size * 0.1));
-    ctx.beginPath();
-    if (roundMode) ctx.arc(bx + px * 0.5, by + px * 0.5, size * 0.46, 0, Math.PI * 2);
-    else traceRoundedRect(ctx, bx + pad, by + pad, size, size, rad);
-  }
-
-  function drawEntities(ctx, rect, run, atlas, pal, settings) {
+  function drawEntities(ctx, rect, run, atlas, pal, settings, brickLayer = null, shakeX = 0, shakeY = 0) {
     if (!run) return;
     const { x, y, s } = rect;
+    const cw = ctx.canvas.width;
+    const ch = ctx.canvas.height;
     const p = run.perks;
     const brickStyle = p.clairvoyant >= 2 ? 'outlined' : (settings.brickStyle || 'solid');
     const roundMode = Boolean(p.roundbricks);
@@ -39,113 +30,156 @@
     const comboActive = run.combo > getMinCombo(p);
     const ballColor = run.balls[0]?.color || '#ffffff';
     const pickyDanger = comboActive && Boolean(p.pickyeater) && hasAliveColor(run, ballColor);
-    const dangerRow = comboActive ? getDangerLowRow(run) : -1;
     const zenDanger = comboActive && Boolean(p.zen);
     const auraDanger = comboActive && Boolean(p.aura);
     const vibrantDanger = comboActive && Boolean(p.vibrant);
-    const distinctColors = vibrantDanger ? countDistinctColors(run) : 0;
-    const dashOffset = (run.levelTimeMs * 0.03) % 12;
+    const dashOffset = -((run.levelTimeMs * 0.03) % 12);
 
-    /* 1. Full-size square grid bricks */
-    for (let i = 0; i < run.bricks.length; i++) {
-      const b = run.bricks[i];
+    /* 1. Cached static brick layer blit + flash & danger overlays */
+    const bricks = run.bricks;
+    if (brickLayer) {
+      brickLayer.syncAndDraw(ctx, x, y, run, atlas, brickPx, brickStyle, pal, roundMode, p);
+    } else {
+      for (let i = 0; i < bricks.length; i++) {
+        const b = bricks[i];
+        if (!b.alive) continue;
+        const bx = Math.round(x + b.gx * brickPx);
+        const by = Math.round(y + b.gy * brickPx);
+        const dmgSteps = Math.max(0, Math.round(b.maxHp - b.hp));
+        const spr = atlas.getBrick(b.color, b.isBomb, b.isSteel, brickPx, brickStyle, pal.isLight, roundMode, dmgSteps);
+        ctx.drawImage(spr, bx, by, brickPx, brickPx);
+      }
+    }
+
+    const dangerRow = (comboActive && brickLayer) ? brickLayer.dangerRow : -1;
+    const vibrantBad = (vibrantDanger && brickLayer) ? brickLayer.vibrantBad : null;
+    const anyDangerRule = pickyDanger || dangerRow >= 0 || zenDanger || auraDanger || vibrantDanger;
+
+    const dangerList = anyDangerRule ? [] : null;
+    for (let i = 0; i < bricks.length; i++) {
+      const b = bricks[i];
       if (!b.alive) continue;
-      const bx = Math.round(x + b.gx * brickPx);
-      const by = Math.round(y + b.gy * brickPx);
-      const dmgSteps = Math.max(0, Math.round(b.maxHp - b.hp));
-
-      const spr = atlas.getBrick(b.color, b.isBomb, b.isSteel, brickPx, brickStyle, pal.isLight, roundMode, dmgSteps);
-      ctx.drawImage(spr, bx, by, brickPx, brickPx);
-
-      /* Soft shape-matched highlight only when a multi-HP brick is chipped */
       if (b.hitFlash > 0.04 && b.hp > 0) {
-        ctx.save();
+        const bx = Math.round(x + b.gx * brickPx);
+        const by = Math.round(y + b.gy * brickPx);
         ctx.fillStyle = `rgba(255,255,255,${(b.hitFlash * 0.35).toFixed(2)})`;
         traceBrickPath(ctx, bx, by, brickPx, brickStyle, roundMode);
         ctx.fill();
-        ctx.restore();
       }
-
-      /* Animated dashed red border on bricks that reset combo */
-      const isDanger = (pickyDanger && !b.isBomb && !b.isSteel && b.color !== ballColor)
-        || (dangerRow >= 0 && b.gy === dangerRow)
-        || (zenDanger && b.isBomb)
-        || (auraDanger && !isBrickAbovePaddle(run, b))
-        || (vibrantDanger && !b.isBomb && !b.isSteel && evalVibrantNeighbors(run, b, distinctColors) < 0);
-      if (isDanger) {
-        ctx.save();
-        const lw = Math.max(1.5, Math.round(brickPx * 0.06));
-        ctx.strokeStyle = pal.isLight ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)';
-        ctx.lineWidth = lw + 1.5;
-        traceBrickPath(ctx, bx, by, brickPx, brickStyle, roundMode);
-        ctx.stroke();
-        ctx.strokeStyle = '#ef3340';
-        ctx.lineWidth = lw;
-        ctx.setLineDash([5, 4]);
-        ctx.lineDashOffset = -dashOffset;
-        traceBrickPath(ctx, bx, by, brickPx, brickStyle, roundMode);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      if ((p.clairvoyant >= 1 || b.maxHp > 1) && b.hp > 1) {
-        ctx.fillStyle = (p.clairvoyant >= 2 || b.isSteel) ? b.color : '#ffffff';
-        ctx.font = `800 ${Math.max(11, Math.round(brickPx * 0.48))}px ${CANVAS_MONO}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(String(Math.ceil(b.hp)), bx + brickPx * 0.5, by + brickPx * 0.52);
+      if (dangerList) {
+        const isDanger = (pickyDanger && !b.isBomb && !b.isSteel && b.color !== ballColor)
+          || (dangerRow >= 0 && b.gy === dangerRow)
+          || (zenDanger && b.isBomb)
+          || (auraDanger && !isBrickAbovePaddle(run, b))
+          || Boolean(vibrantBad && vibrantBad[i]);
+        if (isDanger) dangerList.push(b);
       }
     }
 
-    /* 2. Rotating coins (hollow when Metamorphosis spent; red rim when Asceticism active) */
-    const coinPx = Math.max(12, Math.round(s * 0.026));
-    const halfCoin = coinPx * 0.5;
-    const ascDanger = comboActive && Boolean(p.asceticism);
-    for (let i = 0; i < run.coins.length; i++) {
-      const c = run.coins[i];
-      const cx = x + c.x * s;
-      const cy = y + c.y * s;
-      const spentMeta = p.metamorphosis > 0 && c.stainLeft <= 0;
-      if (spentMeta) {
-        ctx.save();
-        ctx.strokeStyle = ascDanger ? '#ef3340' : c.color;
-        ctx.lineWidth = Math.max(1.8, coinPx * 0.14);
-        ctx.beginPath();
-        ctx.arc(cx, cy, Math.max(3, halfCoin - 1.5), 0, Math.PI * 2);
+    if (dangerList && dangerList.length > 0) {
+      const lw = Math.max(1.5, Math.round(brickPx * 0.06));
+      ctx.strokeStyle = pal.isLight ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)';
+      ctx.lineWidth = lw + 1.5;
+      for (let i = 0; i < dangerList.length; i++) {
+        const b = dangerList[i];
+        traceBrickPath(ctx, Math.round(x + b.gx * brickPx), Math.round(y + b.gy * brickPx), brickPx, brickStyle, roundMode);
         ctx.stroke();
-        ctx.restore();
-      } else {
-        const spr = atlas.getCoin(c.color, coinPx, pal.isLight);
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(c.a);
-        ctx.drawImage(spr, -halfCoin, -halfCoin, coinPx, coinPx);
-        ctx.restore();
-        if (ascDanger) {
-          ctx.save();
-          ctx.strokeStyle = '#ef3340';
-          ctx.lineWidth = 1.6;
-          ctx.setLineDash([3, 3]);
+      }
+      ctx.strokeStyle = '#ef3340';
+      ctx.lineWidth = lw;
+      ctx.setLineDash([5, 4]);
+      ctx.lineDashOffset = dashOffset;
+      for (let i = 0; i < dangerList.length; i++) {
+        const b = dangerList[i];
+        traceBrickPath(ctx, Math.round(x + b.gx * brickPx), Math.round(y + b.gy * brickPx), brickPx, brickStyle, roundMode);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+
+    /* 2. Rotating coins (setTransform avoids save/restore stack per coin) */
+    const coins = run.coins;
+    if (coins.length > 0) {
+      const coinPx = Math.max(12, Math.round(s * 0.026));
+      const halfCoin = coinPx * 0.5;
+      const ascDanger = comboActive && Boolean(p.asceticism);
+      const hasMeta = p.metamorphosis > 0;
+      const hollowR = Math.max(3, halfCoin - 1.5);
+      const hollowLw = Math.max(1.8, coinPx * 0.14);
+      const cullMinX = -coinPx - shakeX;
+      const cullMaxX = cw + coinPx - shakeX;
+      const cullMinY = -coinPx - shakeY;
+      const cullMaxY = ch + coinPx - shakeY;
+      const isLight = pal.isLight;
+
+      let lastColor = '';
+      let lastSpr = null;
+      let didTransform = false;
+      let ascRingCoords = ascDanger ? [] : null;
+      const coinSprPx = atlas.ensureCoin(coinPx, isLight);
+
+      for (let i = 0; i < coins.length; i++) {
+        const c = coins[i];
+        const cx = x + c.x * s;
+        const cy = y + c.y * s;
+        if (cx < cullMinX || cx > cullMaxX || cy < cullMinY || cy > cullMaxY) continue;
+
+        if (hasMeta && c.stainLeft <= 0) {
+          if (didTransform) {
+            ctx.setTransform(1, 0, 0, 1, shakeX, shakeY);
+            didTransform = false;
+          }
+          ctx.strokeStyle = ascDanger ? '#ef3340' : c.color;
+          ctx.lineWidth = hollowLw;
           ctx.beginPath();
-          ctx.arc(cx, cy, halfCoin, 0, Math.PI * 2);
+          ctx.arc(cx, cy, hollowR, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.restore();
+          continue;
         }
+
+        if (c.color !== lastColor) {
+          lastColor = c.color;
+          lastSpr = atlas.getCoinDirect(c.color, coinSprPx, isLight);
+        }
+        const cos = Math.cos(c.a);
+        const sin = Math.sin(c.a);
+        ctx.setTransform(cos, sin, -sin, cos, cx + shakeX, cy + shakeY);
+        ctx.drawImage(lastSpr, -halfCoin, -halfCoin, coinPx, coinPx);
+        didTransform = true;
+        if (ascRingCoords) ascRingCoords.push(cx, cy);
+      }
+
+      if (didTransform) ctx.setTransform(1, 0, 0, 1, shakeX, shakeY);
+
+      if (ascRingCoords && ascRingCoords.length > 0) {
+        ctx.strokeStyle = '#ef3340';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        for (let i = 0; i < ascRingCoords.length; i += 2) {
+          const rx = ascRingCoords[i];
+          const ry = ascRingCoords[i + 1];
+          ctx.moveTo(rx + halfCoin, ry);
+          ctx.arc(rx, ry, halfCoin, 0, Math.PI * 2);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
     }
 
-    /* 3. Extra life bars under paddle (dimmed during multiball since only last ball saves) */
+    /* 3. Extra life bars under paddle (dimmed during multiball) */
     const pad = run.paddle;
     if (run.lives > 0) {
       const pw = pad.w * s;
-      ctx.save();
+      const barW = Math.round(pw * 0.9);
+      const barH = Math.max(2, Math.round(s * 0.004));
+      const barX = Math.round(x + pad.x * s - pw * 0.45);
       ctx.globalAlpha = run.balls.length > 1 ? 0.25 : 1;
       ctx.fillStyle = pal.paddle;
       for (let l = 0; l < run.lives; l++) {
-        const ly = Math.round(y + (pad.y + pad.h * 0.5 + 0.01 + l * 0.01) * s);
-        ctx.fillRect(Math.round(x + pad.x * s - pw * 0.45), ly, Math.round(pw * 0.9), Math.max(2, Math.round(s * 0.004)));
+        ctx.fillRect(barX, Math.round(y + (pad.y + pad.h * 0.5 + 0.01 + l * 0.01) * s), barW, barH);
       }
-      ctx.restore();
+      ctx.globalAlpha = 1;
     }
 
     /* 4. Paddle */
@@ -156,7 +190,6 @@
     const ph = Math.max(12, pad.h * s);
     const passiveDim = p.passiveincome > 0 && isPaddleImmaterial(run);
 
-    ctx.save();
     if (passiveDim) ctx.globalAlpha = 0.35;
     ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#ffd43b' : pal.paddle;
     ctx.beginPath();
@@ -175,8 +208,9 @@
       ctx.strokeStyle = '#ef3340';
       ctx.lineWidth = 2.5;
       ctx.setLineDash([6, 5]);
-      ctx.lineDashOffset = -dashOffset;
+      ctx.lineDashOffset = dashOffset;
       ctx.stroke();
+      ctx.setLineDash([]);
     }
 
     if (run.combo > 1 && !passiveDim) {
@@ -203,18 +237,22 @@
         ctx.fillText(label, centerX, centerY);
       }
     }
-    ctx.restore();
+    ctx.globalAlpha = 1;
 
     /* 5. Paddle helper orbiters */
     if (p.orbitball && run.launched) {
       const orbitRx = pad.w * 0.54 + 0.02;
+      const orbR = Math.max(4, s * 0.01);
+      ctx.fillStyle = pal.paddle;
+      ctx.beginPath();
       for (let d = 0; d < p.orbitball; d++) {
         const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
-        ctx.fillStyle = pal.paddle;
-        ctx.beginPath();
-        ctx.arc(x + (pad.x + Math.cos(a) * orbitRx) * s, y + (pad.y - 0.02 + Math.sin(a) * 0.044) * s, Math.max(4, s * 0.01), 0, Math.PI * 2);
-        ctx.fill();
+        const ox = x + (pad.x + Math.cos(a) * orbitRx) * s;
+        const oy = y + (pad.y - 0.02 + Math.sin(a) * 0.044) * s;
+        ctx.moveTo(ox + orbR, oy);
+        ctx.arc(ox, oy, orbR, 0, Math.PI * 2);
       }
+      ctx.fill();
     }
 
     /* 6. Balls */

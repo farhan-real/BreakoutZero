@@ -30,7 +30,7 @@
   const SIM_LIMITS = {
     maxSubsteps: 8,
     maxStepDistRatio: 0.38,
-    maxDtSec: 0.05,
+    maxDtSec: 0.055,
     maxBalls: 24,
     maxParticles: 1400,
     maxPopups: 64,

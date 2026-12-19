@@ -7,6 +7,7 @@
     constructor() {
       this.ctx = null;
       this.master = null;
+      this.panPool = null;
       this.noiseBuf = null;
       this.settings = null;
       this.shepardStep = 6;
@@ -67,14 +68,18 @@
     }
 
     panNode(normX = 0.5) {
-      const pan = Math.max(-0.85, Math.min(0.85, normX * 2 - 1));
-      if (typeof this.ctx.createStereoPanner === 'function') {
-        const p = this.ctx.createStereoPanner();
-        p.pan.setValueAtTime(pan, this.ctx.currentTime);
-        p.connect(this.master);
-        return p;
+      if (typeof this.ctx.createStereoPanner !== 'function') return this.master;
+      if (!this.panPool) {
+        this.panPool = [];
+        for (let i = 0; i < 9; i++) {
+          const p = this.ctx.createStereoPanner();
+          p.pan.value = -0.8 + i * 0.2;
+          p.connect(this.master);
+          this.panPool.push(p);
+        }
       }
-      return this.master;
+      const idx = Math.max(0, Math.min(8, Math.round(normX * 8)));
+      return this.panPool[idx];
     }
 
     tone(freq, type, dur, peak, slideTo = null, normX = 0.5) {

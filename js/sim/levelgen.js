@@ -114,41 +114,46 @@
     return b && b.alive ? b : null;
   }
 
-  function findCollidingBrick(run, x, y, r) {
-    const n = run.gridSize;
-    const cell = run.cellW;
-    const minX = Math.max(0, Math.floor((x - r) / cell));
-    const maxX = Math.min(n - 1, Math.floor((x + r) / cell));
-    const minY = Math.max(0, Math.floor((y - r) / cell));
-    const maxY = Math.min(n - 1, Math.floor((y + r) / cell));
-    const roundMode = Boolean(run.perks.roundbricks);
+  function findCollidingBrickFast(grid, n, cell, invCell, roundMode, x, y, r) {
+    let minX = Math.floor((x - r) * invCell);
+    let maxX = Math.floor((x + r) * invCell);
+    let minY = Math.floor((y - r) * invCell);
+    let maxY = Math.floor((y + r) * invCell);
+    if (minX < 0) minX = 0;
+    if (maxX >= n) maxX = n - 1;
+    if (minY < 0) minY = 0;
+    if (maxY >= n) maxY = n - 1;
 
     let hit = null;
     let bestDistSq = Infinity;
+    const r2 = r * r;
+    const halfCell = cell * 0.5;
+    const roundRad = cell * 0.42 + r;
+    const roundRad2 = roundRad * roundRad;
 
     for (let gy = minY; gy <= maxY; gy++) {
+      const rowOff = gy * n;
       for (let gx = minX; gx <= maxX; gx++) {
-        const br = run.grid[gy * n + gx];
+        const br = grid[rowOff + gx];
         if (!br || !br.alive) continue;
 
         if (roundMode) {
-          const cx = br.x + cell * 0.5;
-          const cy = br.y + cell * 0.5;
-          const dx = x - cx;
-          const dy = y - cy;
-          const rad = cell * 0.42 + r;
+          const dx = x - (br.x + halfCell);
+          const dy = y - (br.y + halfCell);
           const d2 = dx * dx + dy * dy;
-          if (d2 <= rad * rad && d2 < bestDistSq) {
+          if (d2 <= roundRad2 && d2 < bestDistSq) {
             bestDistSq = d2;
             hit = br;
           }
         } else {
-          const clX = x < br.x ? br.x : x > br.x + cell ? br.x + cell : x;
-          const clY = y < br.y ? br.y : y > br.y + cell ? br.y + cell : y;
+          const bx = br.x;
+          const by = br.y;
+          const clX = x < bx ? bx : x > bx + cell ? bx + cell : x;
+          const clY = y < by ? by : y > by + cell ? by + cell : y;
           const dx = x - clX;
           const dy = y - clY;
           const d2 = dx * dx + dy * dy;
-          if (d2 <= r * r && d2 < bestDistSq) {
+          if (d2 <= r2 && d2 < bestDistSq) {
             bestDistSq = d2;
             hit = br;
           }
@@ -158,5 +163,11 @@
     return hit;
   }
 
-  Object.assign(BZ, { ARENA_H, buildRunQueue, instantiateBricks, getBrickAtCell, findCollidingBrick });
+  function findCollidingBrick(run, x, y, r) {
+    const n = run.gridSize;
+    const cell = run.cellW;
+    return findCollidingBrickFast(run.grid, n, cell, n, Boolean(run.perks.roundbricks), x, y, r);
+  }
+
+  Object.assign(BZ, { ARENA_H, buildRunQueue, instantiateBricks, getBrickAtCell, findCollidingBrick, findCollidingBrickFast });
 })();

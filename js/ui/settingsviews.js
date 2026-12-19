@@ -88,7 +88,11 @@
     `;
   }
 
-  function buildGraphicsTab(s) {
+  function buildGraphicsTab(s, detectedFps = 60) {
+    const maxFps = Math.max(20, Math.round(detectedFps || 60));
+    const rawTarget = Number(s.targetFps) || 0;
+    const curFps = rawTarget <= 0 || rawTarget >= maxFps ? maxFps : Math.max(20, Math.round(rawTarget));
+    const fpsBadge = curFps >= maxFps ? `${maxFps} FPS (Max)` : `${curFps} FPS`;
     return `
       <div class="settingslist">
         ${switchHtml('cleanVisuals', 'Clean visuals', 'Turn off the static glitch effect.', Boolean(s.cleanVisuals))}
@@ -99,6 +103,15 @@
           { v: '2x', l: '2x' },
           { v: 'max', l: 'Native Max' }
         ], s.resolutionScale)}
+        <div class="sliderblock">
+          <div class="sliderhead">
+            <label class="switchtitle" for="set_targetFps">Target frame rate</label>
+            <span class="badge primary tabular" id="val_targetFps">${fpsBadge}</span>
+          </div>
+          <input class="m3slider" type="range" id="set_targetFps" data-key="targetFps" data-unit=" FPS"
+            data-max-fps="${maxFps}" min="20" max="${maxFps}" step="1" value="${curFps}">
+          <span class="switchdesc">Top value matches your detected display rate (${maxFps} Hz). Sleeps between frames once reached to save battery.</span>
+        </div>
         ${sliderHtml('particleDensity', 'Particles', s.particleDensity, 0, 150, 10, '%')}
         ${sliderHtml('maxVisibleCoins', 'Max coins on screen', s.maxVisibleCoins, 80, 1600, 40, '')}
         ${sliderHtml('screenShake', 'Screen shake', s.screenShake, 0, 150, 5, '%')}

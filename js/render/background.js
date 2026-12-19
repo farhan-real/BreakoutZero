@@ -6,10 +6,12 @@
 
   function drawArenaBackground(ctx, rect, run, pal, settings) {
     const { x, y, w, h } = rect;
+    const cw = ctx.canvas.width;
+    const ch = ctx.canvas.height;
 
     /* Flat solid background */
     ctx.fillStyle = pal.bg;
-    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.fillRect(0, 0, cw, ch);
 
     /* Paddle column rails when Aura, Opportunity window, Gentle bounce, or Helium is active */
     if (run && settings.paddleRails && (run.perks.aura || run.perks.opportunity || run.perks.softtouch || run.perks.helium)) {
@@ -27,9 +29,8 @@
       ctx.stroke();
     }
 
-    /* 1px vertical rails; turns red when combo can reset (> minCombo) */
     const comboActive = Boolean(run && run.combo > getMinCombo(run.perks));
-    const dashOff = run ? (run.levelTimeMs * 0.025) % 12 : 0;
+    const dashOff = run ? -((run.levelTimeMs * 0.025) % 12) : 0;
     const leftDanger = comboActive && Boolean(run.perks.leftlava || run.perks.trampoline);
     const rightDanger = comboActive && Boolean(run.perks.rightlava || run.perks.trampoline);
     const topDanger = comboActive && Boolean(run.perks.skylava || run.perks.trampoline);
@@ -37,23 +38,7 @@
     const wrapSides = Boolean(run && run.perks.wrapwalls);
     const wrapTop = Boolean(run && run.perks.wraptop);
 
-    const drawEdge = (x1, y1, x2, y2, color, dashed = false) => {
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = dashed ? 2 : 1;
-      if (dashed) {
-        ctx.setLineDash([6, 6]);
-        ctx.lineDashOffset = -dashOff;
-      }
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      ctx.restore();
-    };
-
-    /* Side rails extend down through the bottom drop zone; horizontal line marks paddle level */
-    const railEndY = Math.max(y + h, ctx.canvas.height);
+    const railEndY = Math.max(y + h, ch);
     const bounds = run && getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
     const leftRailX = x + bounds.left * w;
     const rightRailX = x + bounds.right * w;
@@ -62,30 +47,58 @@
       ctx.fillRect(x, y, bounds.left * w, railEndY - y);
       ctx.fillRect(rightRailX, y, (1 - bounds.right) * w, railEndY - y);
     }
-    if (!run || (run.perks.leftlava || 0) < 2) {
-      drawEdge(leftRailX - 0.5, y, leftRailX - 0.5, railEndY, leftDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftDanger || wrapSides);
+
+    const drawLeft = !run || (run.perks.leftlava || 0) < 2;
+    const drawRight = !run || (run.perks.rightlava || 0) < 2;
+    const drawTop = !run || (run.perks.skylava || 0) < 2;
+
+    const leftDash = leftDanger || wrapSides;
+    const rightDash = rightDanger || wrapSides;
+    const topDash = topDanger || wrapTop;
+
+    /* Batch plain solid rails in one stroke call */
+    let hasSolid = false;
+    ctx.beginPath();
+    if (drawLeft && !leftDash) { ctx.moveTo(leftRailX - 0.5, y); ctx.lineTo(leftRailX - 0.5, railEndY); hasSolid = true; }
+    if (drawRight && !rightDash) { ctx.moveTo(rightRailX + 0.5, y); ctx.lineTo(rightRailX + 0.5, railEndY); hasSolid = true; }
+    if (drawTop && !topDash) { ctx.moveTo(x, y - 0.5); ctx.lineTo(x + w, y - 0.5); hasSolid = true; }
+    if (!floorRisk) { ctx.moveTo(x, y + h + 0.5); ctx.lineTo(x + w, y + h + 0.5); hasSolid = true; }
+    if (hasSolid) {
+      ctx.strokeStyle = pal.rail;
+      ctx.lineWidth = 1;
+      ctx.stroke();
     }
-    if (!run || (run.perks.rightlava || 0) < 2) {
-      drawEdge(rightRailX + 0.5, y, rightRailX + 0.5, railEndY, rightDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightDanger || wrapSides);
+
+    /* Draw dashed danger/portal rails only when active */
+    if (leftDash || rightDash || topDash || floorRisk) {
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.lineDashOffset = dashOff;
+      const drawDash = (x1, y1, x2, y2, color) => {
+        ctx.strokeStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      };
+      if (drawLeft && leftDash) drawDash(leftRailX - 0.5, y, leftRailX - 0.5, railEndY, leftDanger ? '#ef3340' : '#4d96ff');
+      if (drawRight && rightDash) drawDash(rightRailX + 0.5, y, rightRailX + 0.5, railEndY, rightDanger ? '#ef3340' : '#4d96ff');
+      if (drawTop && topDash) drawDash(x, y - 0.5, x + w, y - 0.5, topDanger ? '#ef3340' : '#38d9ff');
+      if (floorRisk) drawDash(x, y + h + 0.5, x + w, y + h + 0.5, '#ef3340');
+      ctx.setLineDash([]);
     }
-    if (!run || (run.perks.skylava || 0) < 2) {
-      drawEdge(x, y - 0.5, x + w, y - 0.5, topDanger ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topDanger || wrapTop);
-    }
-    drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
 
     /* Launch hint before the first shot */
-    if (run && !run.launched && settings.extraBottomSpace !== false && ctx.canvas.height > y + h + 32) {
-      const hintY = y + h + (ctx.canvas.height - (y + h)) * 0.48;
+    if (run && !run.launched && settings.extraBottomSpace !== false && ch > y + h + 32) {
+      const hintY = y + h + (ch - (y + h)) * 0.48;
       const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
       const label = isTouch ? 'Hold & drag to launch' : 'Click or Space to launch';
       const fontPx = Math.max(12, Math.round(Math.min(18, w * 0.036)));
-      ctx.save();
       ctx.fillStyle = pal.isLight ? 'rgba(0,0,0,0.42)' : 'rgba(255,255,255,0.42)';
       ctx.font = `700 ${fontPx}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(label, x + w * 0.5, hintY);
-      ctx.restore();
     }
   }
 

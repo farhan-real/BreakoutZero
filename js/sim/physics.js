@@ -45,27 +45,28 @@
   function applyBallFieldForces(run, ball, dt) {
     const p = run.perks;
     const pad = run.paddle;
+    let changed = false;
 
     if (p.wind) {
       ball.vx += (pad.x - 0.5) * 0.65 * p.wind * dt;
-      normalizeBallSpeed(ball, ball.speed);
+      changed = true;
     }
 
     if (p.telekinesis && ball.vy < 0) {
       const pull = (pad.x - ball.x) * (1.2 + p.telekinesis * 0.65);
       ball.vx += pull * dt;
-      normalizeBallSpeed(ball, ball.speed);
+      changed = true;
     }
 
     if (p.yoyo && ball.vy > 0) {
       const pull = (pad.x - ball.x) * (1.25 + p.yoyo * 0.7);
       ball.vx += pull * dt;
-      normalizeBallSpeed(ball, ball.speed);
+      changed = true;
     }
 
     if (p.steering && Math.abs(pad.vx) > 0.01) {
       ball.vx += pad.vx * (0.28 * p.steering) * dt;
-      normalizeBallSpeed(ball, ball.speed);
+      changed = true;
     }
 
     if (p.softlanding && ball.vy > 0 && ball.y > ARENA_H * 0.72) {
@@ -75,23 +76,30 @@
 
     if (p.brickmagnet && ball.homingLeft > 0) {
       let best = null;
-      let bestD = 0.28;
-      for (let i = 0; i < run.bricks.length; i++) {
-        const br = run.bricks[i];
+      let bestD2 = 0.0784;
+      const bx = ball.x;
+      const by = ball.y;
+      const bricks = run.bricks;
+      for (let i = 0; i < bricks.length; i++) {
+        const br = bricks[i];
         if (!br.alive) continue;
-        const d = Math.hypot((br.x + br.w * 0.5) - ball.x, (br.y + br.h * 0.5) - ball.y);
-        if (d < bestD) { bestD = d; best = br; }
+        const dx = (br.x + br.w * 0.5) - bx;
+        const dy = (br.y + br.h * 0.5) - by;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < bestD2) { bestD2 = d2; best = br; }
       }
       if (best) {
-        const tx = best.x + best.w * 0.5 - ball.x;
-        const ty = best.y + best.h * 0.5 - ball.y;
-        const len = Math.hypot(tx, ty) || 1;
+        const tx = best.x + best.w * 0.5 - bx;
+        const ty = best.y + best.h * 0.5 - by;
+        const invLen = 1 / (Math.sqrt(bestD2) || 1);
         const k = (1.1 + p.brickmagnet * 0.5) * dt;
-        ball.vx += (tx / len) * k;
-        ball.vy += (ty / len) * k;
-        normalizeBallSpeed(ball, ball.speed);
+        ball.vx += tx * invLen * k;
+        ball.vy += ty * invLen * k;
+        changed = true;
       }
     }
+
+    if (changed) normalizeBallSpeed(ball, ball.speed);
   }
 
   function stepSimulation(run, rawDt, inputX, settings, sound) {
@@ -272,8 +280,13 @@
       run.winCountdownSec = 5.0;
     } else {
       run.winCountdownSec = Math.max(0, run.winCountdownSec - simDt);
-      if (!p.buoy && !p.coinmagnet && run.winCountdownSec > 0.9 && run.coins.every((c) => c.y > ARENA_H + 0.04)) {
-        run.winCountdownSec = 0.9;
+      if (!p.buoy && !p.coinmagnet && run.winCountdownSec > 0.9) {
+        let allLow = true;
+        const coins = run.coins;
+        for (let ci = 0; ci < coins.length; ci++) {
+          if (coins[ci].y <= ARENA_H + 0.04) { allLow = false; break; }
+        }
+        if (allLow) run.winCountdownSec = 0.9;
       }
     }
 

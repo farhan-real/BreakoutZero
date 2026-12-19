@@ -39,7 +39,7 @@
       const content = tab === 'theme'
         ? buildThemeTab(s)
         : tab === 'graphics'
-          ? buildGraphicsTab(s)
+          ? buildGraphicsTab(s, ctx.loop?.detectedFps || 60)
           : tab === 'controls'
             ? buildControlsTab(s)
             : buildDataTab();
@@ -118,6 +118,13 @@
           const val = Number(inp.value);
           const key = inp.dataset.key;
           const badge = body.querySelector(`#val_${key}`);
+          if (key === 'targetFps') {
+            const maxFps = Number(inp.dataset.maxFps) || ctx.loop?.detectedFps || 60;
+            const storedVal = val >= maxFps ? 0 : val;
+            if (badge) badge.textContent = storedVal === 0 ? `${maxFps} FPS (Max)` : `${val} FPS`;
+            updateSettings(state, { targetFps: storedVal });
+            return;
+          }
           if (badge) badge.textContent = `${val}${inp.dataset.unit || ''}`;
           const patch = { [key]: val };
           if (key === 'customHue' || key === 'customChroma') patch.themeId = 'custom';

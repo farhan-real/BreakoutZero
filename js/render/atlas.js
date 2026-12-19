@@ -98,7 +98,10 @@
     constructor() {
       this.brickCache = new Map();
       this.coinCache = new Map();
+      this.coinColorCache = new Map();
       this.lastKey = '';
+      this.lastCoinKey = '';
+      this.version = 0;
     }
 
     ensure(brickPx, brickStyle, isLight, roundMode) {
@@ -108,6 +111,32 @@
       this.lastKey = key;
       this.brickCache.clear();
       this.coinCache.clear();
+      this.coinColorCache.clear();
+      this.lastCoinKey = '';
+      this.version++;
+    }
+
+    ensureCoin(sizePx, isLight) {
+      const px = Math.max(10, Math.round(sizePx));
+      const key = `${px}:${isLight}`;
+      if (key === this.lastCoinKey) return px;
+      this.lastCoinKey = key;
+      this.coinColorCache.clear();
+      return px;
+    }
+
+    getCoinDirect(hex, px, isLight) {
+      let img = this.coinColorCache.get(hex);
+      if (!img) {
+        img = this.bakeCoin(px, hex, isLight);
+        this.coinColorCache.set(hex, img);
+      }
+      return img;
+    }
+
+    getCoinFast(hex, sizePx, isLight) {
+      const px = this.ensureCoin(sizePx, isLight);
+      return this.getCoinDirect(hex, px, isLight);
     }
 
     getBrick(hex, isBomb, isSteel, px, style, isLight, roundMode, dmgSteps) {

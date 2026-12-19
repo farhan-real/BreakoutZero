@@ -35,20 +35,31 @@
           this.sound.suspendSoon?.();
           this.perf.releaseWakeLock();
           if (document.pointerLockElement) document.exitPointerLock?.();
-        } else if (this.state.run?.launched && !this.quickPaused) {
-          this.perf.acquireWakeLock();
+          this.loop?.requestRender();
+        } else {
+          if (this.state.run?.launched && !this.quickPaused) {
+            this.perf.acquireWakeLock();
+          }
+          this.loop?.wake();
         }
       });
       this.loop = new FrameLoop(
         (dt) => this.tick(dt),
-        (dt, now) => this.render(now)
+        (dt, now) => this.render(now),
+        () => this.state.paused || this.quickPaused || !this.state.run
       );
+      this.loop.onDetectedFps = (hz) => {
+        this.syncFpsSliderMax(hz);
+        this.loop.requestRender();
+      };
+      this.demoSettings = { ...this.state.settings, autoPlay: true };
 
       this.uiCtx = {
         dialogs: this.dialogs,
         state: this.state,
         sound: this.sound,
         perf: this.perf,
+        loop: this.loop,
         toast: (msg, tone, icon) => showToast(this.dom.toastRegion, msg, tone, icon),
         actions: this.buildActions()
       };
@@ -86,6 +97,7 @@
         this.sound.suspendSoon?.();
         this.perf.releaseWakeLock();
         if (document.pointerLockElement) document.exitPointerLock?.();
+        this.loop?.requestRender();
       };
 
       if (manual && this.state.settings.pauseDelay !== false) {
@@ -103,6 +115,7 @@
       this.quickPaused = false;
       this.sound.uiClick?.();
       this.perf.acquireWakeLock();
+      this.loop?.wake();
     }
 
     autoPause() {
@@ -222,6 +235,7 @@
         new ResizeObserver(() => this.handleResize()).observe(this.dom.canvas.parentElement);
       }
       document.addEventListener('visibilitychange', () => {
+        this.loop?.setHidden(document.hidden);
         if (document.hidden) {
           this.input.clearInputs(false);
           flushLiveScore(this, this.state.run, true);
@@ -352,15 +366,31 @@
       saveUiPrefs?.({ [prefKey]: true });
     }
 
+    syncFpsSliderMax(hz) {
+      const inp = document.getElementById('set_targetFps');
+      if (!inp) return;
+      const maxFps = Math.max(20, Math.round(hz || 60));
+      inp.max = String(maxFps);
+      inp.dataset.maxFps = String(maxFps);
+      const raw = Number(this.state.settings.targetFps) || 0;
+      const cur = raw <= 0 || raw >= maxFps ? maxFps : Math.max(20, Math.round(raw));
+      inp.value = String(cur);
+      const badge = document.getElementById('val_targetFps');
+      if (badge) badge.textContent = cur >= maxFps ? `${maxFps} FPS (Max)` : `${cur} FPS`;
+    }
+
     applyAllVisuals() {
       applyTheme(this.state.settings);
       this.sound.bindSettings(this.state.settings);
+      this.demoSettings = { ...this.state.settings, autoPlay: true };
+      this.loop?.setTargetFps(this.state.settings.targetFps || 0);
       this.handleResize();
     }
 
     handleResize() {
       this.renderer.resize(this.state.settings, this.state.run?.gridSize);
       this.input.updateBounds(this.renderer.clientPlayRect);
+      this.loop?.requestRender();
     }
 
     tick(dt) {
@@ -375,11 +405,11 @@
         launchBalls(run);
       }
 
-      const simSettings = isDemo ? { ...this.state.settings, autoPlay: true } : this.state.settings;
+      const simSettings = isDemo ? this.demoSettings : this.state.settings;
       stepSimulation(run, dt, inputX, simSettings, this.sound);
       if (run.scoreDirty) flushLiveScore(this, run, false);
       this.lastSimMs = performance.now() - t0;
-      this.perf.recordFrame(dt * 1000, this.loop.fps, run.launched && !isDemo);
+      this.perf.recordFrame(dt * 1000, this.loop.fps, run.launched && !isDemo, this.loop.getEffectiveTargetFps());
 
       if (isDemo && run.levelTimeMs > 30000) {
         resetDemoRun(this, run);
@@ -392,7 +422,6 @@
     render(nowMs) {
       const t0 = performance.now();
       this.renderer.render(this.state.run, this.state.settings, nowMs);
-      this.input.updateBounds(this.renderer.clientPlayRect);
       this.perf.setTimings(this.lastSimMs || 0, performance.now() - t0);
       this.hud.update(this.state.run, this.state.settings, this.loop, nowMs, this.quickPaused, this.dialogs.isOpen(), this.perf);
     }

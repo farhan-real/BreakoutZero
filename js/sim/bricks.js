@@ -46,16 +46,20 @@
 
     const forceSign = p.implosion ? -1 : 1;
     const blastForce = (p.kaboom ? 1.35 : 0.95) * forceSign;
-    for (let i = 0; i < run.coins.length; i++) {
-      const c = run.coins[i];
+    const coinBlastR = worldR * 2.4;
+    const coinBlastR2 = coinBlastR * coinBlastR;
+    const coins = run.coins;
+    for (let i = 0; i < coins.length; i++) {
+      const c = coins[i];
       c.stuckBrickId = -1;
       const dx = c.x - cx;
       const dy = c.y - cy;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 0.001 && dist < worldR * 2.4) {
-        const falloff = 1 - dist / (worldR * 2.4);
-        c.vx += (dx / dist) * blastForce * falloff;
-        c.vy += (dy / dist) * blastForce * falloff;
+      const d2 = dx * dx + dy * dy;
+      if (d2 > 0.000001 && d2 < coinBlastR2) {
+        const dist = Math.sqrt(d2);
+        const falloff = (1 - dist / coinBlastR) * blastForce / dist;
+        c.vx += dx * falloff;
+        c.vy += dy * falloff;
       }
     }
 
@@ -242,16 +246,21 @@
     const shockEvery = p.lightning >= 2 ? 3 : 4;
     if (p.lightning && !isExplosion && run.lightningCounter >= shockEvery) {
       run.lightningCounter = 0;
-      let arcs = 1;
-      for (let i = 0; i < run.bricks.length && arcs > 0; i++) {
-        const nb = run.bricks[i];
-        if (!nb.alive) continue;
-        const dist = Math.hypot(nb.gx - brick.gx, nb.gy - brick.gy);
-        if (dist > 0 && dist <= 1.6) {
-          spawnBeam(run, cx, cy, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
-          sound?.lightning(cx);
-          damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
-          arcs--;
+      const n = run.gridSize;
+      let done = false;
+      for (let dy = -1; dy <= 1 && !done; dy++) {
+        for (let dx = -1; dx <= 1 && !done; dx++) {
+          if (dx === 0 && dy === 0) continue;
+          const nx = brick.gx + dx;
+          const ny = brick.gy + dy;
+          if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+          const nb = run.grid[ny * n + nx];
+          if (nb && nb.alive) {
+            spawnBeam(run, cx, cy, nb.x + nb.w * 0.5, nb.y + nb.h * 0.5, '#9ec5fe');
+            sound?.lightning(cx);
+            damageBrick(run, nb, 1, null, 'arc', true, settings, sound);
+            done = true;
+          }
         }
       }
     }
@@ -261,17 +270,32 @@
     if (p.shockwave && run.novaCounter >= novaThresh) {
       run.novaCounter = 0;
       const novaR = 0.11 + (p.shockwave - 1) * 0.02;
+      const novaR2 = novaR * novaR;
+      const span = Math.ceil(novaR / run.cellW) + 1;
+      const n = run.gridSize;
+      const minX = Math.max(0, brick.gx - span);
+      const maxX = Math.min(n - 1, brick.gx + span);
+      const minY = Math.max(0, brick.gy - span);
+      const maxY = Math.min(n - 1, brick.gy + span);
       spawnShockwave(run, cx, cy, novaR, '#9ec5fe', 0.26);
-      for (let i = 0; i < run.bricks.length; i++) {
-        const nb = run.bricks[i];
-        if (!nb.alive) continue;
-        const d = Math.hypot((nb.x + nb.w * 0.5) - cx, (nb.y + nb.h * 0.5) - cy);
-        if (d <= novaR) damageBrick(run, nb, 1, null, 'nova', true, settings, sound);
+      for (let gy = minY; gy <= maxY; gy++) {
+        const rowOff = gy * n;
+        for (let gx = minX; gx <= maxX; gx++) {
+          const nb = run.grid[rowOff + gx];
+          if (!nb || !nb.alive) continue;
+          const dx = (nb.x + nb.w * 0.5) - cx;
+          const dy = (nb.y + nb.h * 0.5) - cy;
+          if (dx * dx + dy * dy <= novaR2) damageBrick(run, nb, 1, null, 'nova', true, settings, sound);
+        }
       }
       if (p.shockwave >= 2) {
-        for (let i = 0; i < run.coins.length; i++) {
-          const c = run.coins[i];
-          if (Math.hypot(c.x - cx, c.y - cy) <= novaR * 1.8) {
+        const pullR2 = novaR2 * 3.24;
+        const coins = run.coins;
+        for (let i = 0; i < coins.length; i++) {
+          const c = coins[i];
+          const dx = c.x - cx;
+          const dy = c.y - cy;
+          if (dx * dx + dy * dy <= pullR2) {
             c.vx += (run.paddle.x - c.x) * 0.7;
             c.vy += 0.18;
           }

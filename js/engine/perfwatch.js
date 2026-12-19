@@ -15,8 +15,8 @@
       this.wakePending = false;
     }
 
-    recordFrame(rawMs, fps, isActive) {
-      if (!isActive) return;
+    recordFrame(rawMs, fps, isActive, targetFps = 60) {
+      if (!isActive || targetFps <= 30) return;
       this.sampleAccumMs += rawMs;
       if (this.sampleAccumMs >= 1000) {
         this.sampleAccumMs -= 1000;

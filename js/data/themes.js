@@ -107,6 +107,7 @@
     brickStyle: 'solid',
     colorfulCoins: false,
     resolutionScale: 'auto',
+    targetFps: 0,
     cleanVisuals: false,
     graphicsPreset: 'high',
     particleDensity: 100,

@@ -6,6 +6,7 @@
     getCanvasPalette,
     ARENA_H,
     SpriteAtlas,
+    BrickLayerCache,
     drawArenaBackground,
     drawEntities,
     drawEffects,
@@ -16,9 +17,9 @@
   class StageRenderer {
     constructor(canvas) {
       this.canvas = canvas;
-      /* Avoid desynchronized front-buffer races so Clean visuals stays tear-free on mobile */
       this.ctx = canvas.getContext('2d', { alpha: false });
       this.atlas = new SpriteAtlas();
+      this.brickLayer = BrickLayerCache ? new BrickLayerCache() : null;
       this.dpr = 1;
       this.cssWidth = 1;
       this.cssHeight = 1;
@@ -29,6 +30,17 @@
       this.playRect = { x: 0, y: 0, w: 1, h: 1, s: 1 };
       this.clientPlayRect = { left: 0, top: 0, width: 1, height: 1 };
       this.safeProbe = null;
+      this.paletteKey = '';
+      this.cachedPal = null;
+    }
+
+    getPalette(settings) {
+      const key = `${settings.surfaceMode || 'amoled'}:${settings.customHue || 218}`;
+      if (key !== this.paletteKey || !this.cachedPal) {
+        this.paletteKey = key;
+        this.cachedPal = getCanvasPalette(settings);
+      }
+      return this.cachedPal;
     }
 
     readSafeInsets() {
@@ -122,39 +134,38 @@
     }
 
     render(run, settings, nowMs = performance.now()) {
-      const host = this.canvas.parentElement || this.canvas;
-      const box = host.getBoundingClientRect();
       const targetDpr = this.resolveDpr(settings);
-      const sizeDrift = Math.abs(box.width - this.cssWidth) > 1
-        || Math.abs(box.height - this.cssHeight) > 1
-        || Math.abs(box.left - this.hostLeft) > 1
-        || Math.abs(box.top - this.hostTop) > 1
-        || Math.abs(targetDpr - this.dpr) > 0.01;
-      if (sizeDrift || (run && run.gridSize !== this.gridSize)) {
+      if (Math.abs(targetDpr - this.dpr) > 0.01 || (run && run.gridSize !== this.gridSize)) {
         this.resize(settings, run?.gridSize || this.gridSize);
       }
       if (run) {
         run.bottomLimitY = ARENA_H + this.extraBottomNorm + 0.08;
       }
       const ctx = this.ctx;
-      const pal = getCanvasPalette(settings);
+      const pal = this.getPalette(settings);
       const rect = this.playRect;
 
-      ctx.save();
-      if (run && run.shake > 0.0005) {
+      let shakeX = 0;
+      let shakeY = 0;
+      const hasShake = Boolean(run && run.shake > 0.0005);
+      if (hasShake) {
         const mag = run.shake * rect.s;
-        ctx.translate(Math.round((Math.random() - 0.5) * mag * 2), Math.round((Math.random() - 0.5) * mag * 2));
+        shakeX = Math.round((Math.random() - 0.5) * mag * 2);
+        shakeY = Math.round((Math.random() - 0.5) * mag * 2);
+        ctx.setTransform(1, 0, 0, 1, shakeX, shakeY);
       }
 
       drawArenaBackground(ctx, rect, run, pal, settings);
-      drawEntities(ctx, rect, run, this.atlas, pal, settings);
+      drawEntities(ctx, rect, run, this.atlas, pal, settings, this.brickLayer, shakeX, shakeY);
       drawEffects(ctx, rect, run);
       if (drawGlitchLayer && !settings.cleanVisuals) {
         drawGlitchLayer(ctx, rect, run, pal, settings, nowMs);
       }
       drawPopups(ctx, rect, run, pal, settings);
 
-      ctx.restore();
+      if (hasShake) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      }
     }
   }
 
