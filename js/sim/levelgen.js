@@ -12,15 +12,16 @@
     let pool = all.filter((l) => !excluded.has(l.id) && l.stats.bricks > 0);
     if (pool.length === 0) pool = all.filter((l) => l.stats.bricks > 0);
 
-    /* Sort by brick count with light randomness so early stages are brisk */
-    const sorted = pool
-      .map((lvl) => ({ lvl, key: ((Math.random() + 3) / 3.5) * lvl.stats.bricks }))
-      .sort((a, b) => a.key - b.key)
-      .map((item) => item.lvl);
+    /* Fisher-Yates shuffle so every enabled level has an equal chance */
+    const shuffled = [...pool];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
 
     const queue = [];
     for (let i = 0; i < count; i++) {
-      queue.push(sorted[i % sorted.length]);
+      queue.push(shuffled[i % shuffled.length]);
     }
     return queue;
   }
