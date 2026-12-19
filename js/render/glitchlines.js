@@ -23,11 +23,11 @@
     return pal.isLight ? '#2563eb' : '#3898ff';
   }
 
-  /* Crisp varied horizontal line: 35% 1px thin, 40% 2px medium, 25% 3px thick */
-  function drawGlitchBar(ctx, x, y, len, mode, pal, seed, u, alphaScale = 1) {
+  /* Crisp varied horizontal line: 35% 1px thin, 40% 2px medium, 25% 3px thick (clamped by maxPx) */
+  function drawGlitchBar(ctx, x, y, len, mode, pal, seed, u, alphaScale = 1, maxPx = 4) {
     const pick = typeof mode === 'number' ? mode : (glitchHash(seed) % 20);
     const hPx = pick < 7 ? 1 : pick < 15 ? 2 : 3;
-    const h = Math.max(1, Math.min(4, Math.round(hPx * Math.min(1.35, u))));
+    const h = Math.max(1, Math.min(maxPx, Math.round(hPx * Math.min(1.35, u))));
     ctx.fillStyle = glitchTone(seed + 1, pal);
     ctx.globalAlpha = Math.min(0.88, (0.56 + glitchRf(seed + 2) * 0.3) * alphaScale);
     ctx.fillRect(Math.round(x), Math.round(y), Math.max(2, Math.round(len)), h);

@@ -28,7 +28,7 @@
     const by = y + ball.y * s;
     const r = Math.max(5, ball.r * s);
     const side = (glitchHash(seed + 1) & 1) ? 1 : -1;
-    const count = 4 + (glitchHash(seed + 2) % 3); /* 4-6 crisp varied lines */
+    const count = 3 + (glitchHash(seed + 2) % 3); /* 3-5 thinner crisp lines */
 
     /* Clearly visible side rectangle outside ball edge (still excludes top & bottom poles) */
     const bandHalf = r * 0.72;
@@ -37,13 +37,13 @@
     for (let k = 0; k < count; k++) {
       const sk = seed + 23 + k * 59;
       const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
-      const mode = glitchHash(sk + 1) % 20;
+      const mode = glitchHash(sk + 1) % 15; /* 1px thin & 2px medium only */
       const sw = mode < 7
         ? Math.max(5, r * (0.62 + glitchRf(sk + 2) * 0.7))
         : Math.max(4, r * (0.42 + glitchRf(sk + 2) * 0.52));
       const gap = glitchRf(sk + 3) * 4 * u;
       const gx = side > 0 ? (anchorX + gap) : (anchorX - gap - sw);
-      drawGlitchBar(ctx, gx, by + oy, sw, mode, pal, sk + 4, u, alpha);
+      drawGlitchBar(ctx, gx, by + oy, sw, mode, pal, sk + 4, u, alpha, 2);
     }
     return true;
   }
@@ -133,8 +133,8 @@
     const u = Math.max(1, rect.s / 520);
 
     const hasBrickFx = run.pools.brickGlitches && run.pools.brickGlitches.length > 0;
-    /* Cycle ~20 ticks (~333ms): brief 4-6 tick (~66-100ms) burst in ONE area, then quiet gap */
-    const cycleLen = 20;
+    /* Cycle ~24 ticks (~400ms): brief 4-6 tick (~66-100ms) burst in ONE area, then quiet gap */
+    const cycleLen = 24;
     const cycleIdx = Math.floor(tick / cycleLen);
     const phase = tick % cycleLen;
     const burstLen = 4 + (glitchHash(cycleIdx * 131 + 7) % 3);
@@ -150,15 +150,15 @@
       const subTick = phase >> 1;
       const baseSeed = (cycleIdx * 7919) ^ 0x51a7;
       const animSeed = baseSeed ^ (subTick * 3571);
-      const choice = glitchHash(baseSeed) % 5;
+      const choice = glitchHash(baseSeed) % 4;
 
-      if (choice === 0 || choice === 1) {
+      if (choice === 0) {
         drawBallBurst(ctx, rect, run, pal, animSeed, u);
-      } else if (choice === 2) {
+      } else if (choice === 1) {
         drawPaddleBurst(ctx, rect, run, pal, animSeed, u);
-      } else if (choice === 3) {
+      } else if (choice === 2) {
         if (!drawCoinBurst(ctx, rect, run, pal, animSeed, u)) {
-          drawBallBurst(ctx, rect, run, pal, animSeed + 19, u);
+          drawPaddleBurst(ctx, rect, run, pal, animSeed + 19, u);
         }
       } else if (!drawOneDynamicLineGlitch(ctx, rect, run, pal, settings, animSeed, u)) {
         if (!drawPopupBurst(ctx, rect, run, pal, animSeed, u)) {
