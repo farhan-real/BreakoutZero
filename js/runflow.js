@@ -203,6 +203,10 @@
   }
 
   function handleLevelClearFlow(app, run) {
+    if (run.mode === 'stress') {
+      setupLevel(run, run.levelIndex + 1, false);
+      return;
+    }
     if (run.mode === 'editor') {
       app.uiCtx.toast('Custom stage cleared!', 'success', 'trophy');
       app.actions().openEditor();
@@ -250,6 +254,10 @@
   }
 
   function handleRunLostFlow(app, run) {
+    if (run.mode === 'stress') {
+      setupLevel(run, run.levelIndex + 1, false);
+      return;
+    }
     if (run.mode === 'editor') {
       app.uiCtx.toast('Playtest ended', 'info', 'restart');
       app.actions().openEditor();

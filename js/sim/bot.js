@@ -1,4 +1,4 @@
-/* Smart Auto-Play bot paddle controller that aims at remaining bricks and scoops coins */
+/* Perk-aware Auto-Play bot paddle controller */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -8,7 +8,7 @@
     let bestY = -1;
     for (let i = 0; i < run.bricks.length; i++) {
       const br = run.bricks[i];
-      if (!br.alive) continue;
+      if (!br.alive || br.isBomb) continue;
       const cy = br.y + br.h * 0.5;
       if (cy > bestY) {
         bestY = cy;
@@ -19,8 +19,9 @@
   }
 
   function computeBotTargetX(run) {
-    if (!run) return 0.5;
-    if (!run.launched) return 0.5;
+    if (!run || !run.launched) return 0.5;
+    const p = run.perks || {};
+    const dodgeCoins = Boolean(p.asceticism || p.fountaintoss || p.buoy);
 
     let dangerBall = null;
     let minEta = Infinity;
@@ -35,26 +36,38 @@
       }
     }
 
-    /* Intercept descending ball when arriving soon and aim bounce toward an intact brick */
-    if (dangerBall && minEta < 0.52) {
+    /* Intercept descending ball and choose bounce angle aware of active perks */
+    if (dangerBall && (minEta < 0.56 || p.superhot || p.aura)) {
       let predX = dangerBall.x + dangerBall.vx * minEta;
       while (predX < 0 || predX > 1) {
         if (predX < 0) predX = -predX;
         if (predX > 1) predX = 2 - predX;
       }
-      const target = pickTargetBrick(run);
-      if (target) {
-        const tx = target.x + target.w * 0.5;
-        const ty = target.y + target.h * 0.5;
-        const desiredAngle = Math.atan2(tx - predX, Math.max(0.2, run.paddle.y - ty));
-        const normOffset = Math.max(-0.72, Math.min(0.72, desiredAngle / 1.16));
-        const sign = run.perks.concave ? -1 : 1;
-        return predX - normOffset * sign * run.paddle.w * 0.45;
+      const sign = p.concave ? -1 : 1;
+      let offset = 0;
+      if (p.leftlava || p.righthanded || p.pierceright) {
+        offset = -0.78;
+      } else if (p.rightlava || p.lefthanded || p.pierceleft) {
+        offset = 0.78;
+      } else if (p.threecushion) {
+        offset = ((Math.floor(run.stats.paddleBounces || 0) % 2) === 0 ? 0.8 : -0.8);
+      } else {
+        const target = pickTargetBrick(run);
+        if (target) {
+          const tx = target.x + target.w * 0.5;
+          const ty = target.y + target.h * 0.5;
+          const desiredAngle = Math.atan2(tx - predX, Math.max(0.2, run.paddle.y - ty));
+          offset = Math.max(-0.72, Math.min(0.72, desiredAngle / 1.16));
+        }
       }
-      return predX;
+      let aimX = predX - offset * sign * run.paddle.w * 0.45;
+      if (p.superhot) {
+        aimX += Math.sin((run.levelTimeMs || 0) * 0.012) * 0.05;
+      }
+      return Math.max(0.06, Math.min(0.94, aimX));
     }
 
-    /* Otherwise scoop the lowest falling coin */
+    /* Collect lowest coin, or steer away from coins under Asceticism / Fountain Toss / Buoy */
     let bestCoin = null;
     let bestY = -1;
     for (let i = 0; i < run.coins.length; i++) {
@@ -64,8 +77,15 @@
         bestCoin = c;
       }
     }
-    if (bestCoin) return bestCoin.x;
-    return dangerBall ? dangerBall.x : (run.balls[0]?.x ?? 0.5);
+    if (bestCoin) {
+      if (dodgeCoins) {
+        return bestCoin.x < 0.5 ? 0.85 : 0.15;
+      }
+      return bestCoin.x;
+    }
+
+    const idleX = dangerBall ? dangerBall.x : (run.balls[0]?.x ?? 0.5);
+    return p.superhot ? Math.max(0.1, Math.min(0.9, idleX + Math.sin(performance.now() * 0.008) * 0.08)) : idleX;
   }
 
   Object.assign(BZ, { computeBotTargetX });

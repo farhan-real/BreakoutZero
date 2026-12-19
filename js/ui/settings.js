@@ -104,6 +104,12 @@
         });
       });
 
+      /* Graphics stress test */
+      body.querySelector('#setstresstest')?.addEventListener('click', () => {
+        sound.uiClick();
+        actions.startStressTest?.();
+      });
+
       /* Data tab handlers */
       body.querySelector('#setexport')?.addEventListener('click', () => {
         sound.uiClick();

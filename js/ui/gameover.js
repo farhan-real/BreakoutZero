@@ -78,7 +78,22 @@
         `;
       }).join('');
 
+    const showPerfBanner = Boolean(ctx.perf?.shouldSuggest?.(state.settings));
+    const perfBannerHtml = showPerfBanner ? `
+      <div class="shophead" id="goperfbanner">
+        <div>
+          <div class="shoppicks">Low FPS detected</div>
+          <div class="cardsub">Switch to Clean visuals and 50% particles for smoother play?</div>
+        </div>
+        <div class="btngroup">
+          <button type="button" class="btn primary sm" id="goperfapply">Optimize</button>
+          <button type="button" class="btn ghost sm" id="goperfdismiss">Dismiss</button>
+        </div>
+      </div>
+    ` : '';
+
     const bodyHtml = `
+      ${perfBannerHtml}
       <div class="gohero">
         <div class="goheromain">
           <div class="herobrand">$${formatScore(run.score, shortNum)}</div>
@@ -124,6 +139,18 @@
       bodyHtml
     });
 
+    body.querySelector('#goperfapply')?.addEventListener('click', () => {
+      sound.uiClick();
+      BZ.updateSettings?.(state, { cleanVisuals: true, particleDensity: 50 });
+      ctx.perf?.resetSuggestion?.();
+      ctx.toast?.('Performance settings applied', 'success', 'check');
+      body.querySelector('#goperfbanner')?.remove();
+    });
+    body.querySelector('#goperfdismiss')?.addEventListener('click', () => {
+      sound.uiClick();
+      ctx.perf?.dismiss?.();
+      body.querySelector('#goperfbanner')?.remove();
+    });
     body.querySelector('#gomenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
     body.querySelector('#goretry')?.addEventListener('click', () => { sound.uiClick(); actions.startNewRun(); });
   }

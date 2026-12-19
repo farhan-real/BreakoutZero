@@ -4,11 +4,12 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     createAppState, updateSettings, applyTheme, SoundEngine, InputController,
-    FrameLoop, stepSimulation, launchBalls, StageRenderer, queryDom, showToast,
+    FrameLoop, PerfWatch, stepSimulation, launchBalls, StageRenderer, queryDom, initTooltips, showToast,
     DialogController, HudController, openMainMenu, openBuildInspector,
     openUpgradeCodex, openLevelLibrary, openSettingsDialog, openSandboxDialog,
     openHistoryDialog, openLevelEditor, confirmLeaveActiveRun, startNewRunFlow, resumeAutosaveFlow,
-    startPreviewFlow, startSandboxFlow, handleLevelClearFlow, handleRunLostFlow
+    startPreviewFlow, startSandboxFlow, handleLevelClearFlow, handleRunLostFlow,
+    createRun, getAllLevels, loadUiPrefs, saveUiPrefs
   } = BZ;
 
   class BreakoutZeroApp {
@@ -18,15 +19,23 @@
       this.quickPaused = false;
       this.sound = new SoundEngine();
       this.sound.bindSettings(this.state.settings);
+      this.perf = new PerfWatch();
+      this.tooltips = initTooltips?.();
       this.renderer = new StageRenderer(this.dom.canvas);
       this.input = new InputController(this.dom.canvas);
       this.input.bindSettings(this.state.settings);
       this.hud = new HudController(this.dom);
+      this.uiPrefs = loadUiPrefs?.() || {};
+      if (!this.uiPrefs.menuOpened) this.dom.btnMenu?.classList.add('firsthint');
+      if (!this.uiPrefs.scoreOpened) this.dom.btnScore?.classList.add('firsthint');
       this.dialogs = new DialogController(this.dom.dialog, (isOpen) => {
         this.state.paused = isOpen;
         if (isOpen) {
           this.sound.suspendSoon?.();
+          this.perf.releaseWakeLock();
           if (document.pointerLockElement) document.exitPointerLock?.();
+        } else if (this.state.run?.launched && !this.quickPaused) {
+          this.perf.acquireWakeLock();
         }
       });
       this.loop = new FrameLoop(
@@ -38,6 +47,7 @@
         dialogs: this.dialogs,
         state: this.state,
         sound: this.sound,
+        perf: this.perf,
         toast: (msg, tone, icon) => showToast(this.dom.toastRegion, msg, tone, icon),
         actions: this.buildActions()
       };
@@ -86,6 +96,23 @@
           if (!(await confirmLeaveActiveRun(this, 'Start Creative', () => this.actions().openSandbox()))) return;
           this.quickPaused = false;
           startSandboxFlow(this, lvl, perks);
+        },
+        startStressTest: async () => {
+          if (!(await confirmLeaveActiveRun(this, 'Start Stress Test', () => this.actions().openSettings()))) return;
+          const lvls = getAllLevels(this.state.customLevels);
+          const pick = lvls[Math.floor(Math.random() * lvls.length)];
+          this.quickPaused = false;
+          this.state.run = createRun({
+            mode: 'stress',
+            singleLevel: pick,
+            presetPerks: { foundations: 6, multiball: 3, pierce: 4, sapper: 2, kaboom: 2, rainbow: 3, spacecoins: 1, respawn: 2, brickmagnet: 1 },
+            delayedStart: false
+          });
+          this.dialogs.close();
+          this.state.paused = false;
+          this.handleResize();
+          this.perf.acquireWakeLock();
+          this.uiCtx.toast('Stress Test running — tap Return to exit', 'info', 'bolt');
         }
       };
     }
@@ -102,6 +129,7 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && this.state.run?.status === 'playing' && !this.dialogs.isOpen()) {
           this.quickPaused = true;
+          this.perf.releaseWakeLock();
         }
       });
 
@@ -145,20 +173,71 @@
 
       this.input.onMenuToggle = () => {
         if (this.dialogs.isOpen()) this.dialogs.close();
-        else this.actions().openMenu();
+        else {
+          this.markHintUsed('menuOpened', this.dom.btnMenu);
+          this.actions().openMenu();
+        }
+      };
+
+      this.input.onBuildToggle = () => {
+        if (this.dialogs.isOpen()) return;
+        this.markHintUsed('scoreOpened', this.dom.btnScore);
+        this.actions().openBuild();
+      };
+
+      this.input.onRestart = () => {
+        if (this.dialogs.isOpen()) return;
+        const r = this.state.run;
+        if (!r) return;
+        if (r.mode === 'sandbox') {
+          this.quickPaused = false;
+          startSandboxFlow(this, r.currentLevel, r.perks);
+        } else if (r.mode === 'normal') {
+          this.actions().startNewRun();
+        }
+      };
+
+      this.input.onEscape = () => {
+        if (this.state.run?.status === 'playing' && this.state.run.launched) {
+          this.quickPaused = !this.quickPaused;
+          if (this.quickPaused) {
+            this.sound.suspendSoon?.();
+            this.perf.releaseWakeLock();
+          } else {
+            this.perf.acquireWakeLock();
+          }
+        }
       };
 
       this.input.onFullscreen = () => {
         if (!this.dialogs.isOpen()) this.actions().toggleFullscreen();
       };
 
-      this.dom.btnMenu.addEventListener('click', () => { this.sound.uiClick(); this.actions().openMenu(); });
-      this.dom.btnScore.addEventListener('click', () => { this.sound.uiClick(); this.actions().openBuild(); });
+      this.dom.btnMenu.addEventListener('click', () => {
+        this.sound.uiClick();
+        this.markHintUsed('menuOpened', this.dom.btnMenu);
+        this.actions().openMenu();
+      });
+      this.dom.btnScore.addEventListener('click', () => {
+        this.sound.uiClick();
+        this.markHintUsed('scoreOpened', this.dom.btnScore);
+        this.actions().openBuild();
+      });
       this.dom.btnExitPreview.addEventListener('click', () => {
         this.sound.uiClick();
         if (this.state.run?.mode === 'editor') this.actions().openEditor();
-        else this.actions().openLevelLib();
+        else if (this.state.run?.mode === 'stress') {
+          startNewRunFlow(this, true);
+          this.actions().openSettings();
+        } else this.actions().openLevelLib();
       });
+    }
+
+    markHintUsed(prefKey, el) {
+      if (this.uiPrefs[prefKey]) return;
+      this.uiPrefs[prefKey] = true;
+      el?.classList.remove('firsthint');
+      saveUiPrefs?.({ [prefKey]: true });
     }
 
     applyAllVisuals() {
@@ -176,20 +255,27 @@
       const run = this.state.run;
       if (!run || this.state.paused || this.quickPaused) return;
 
+      const t0 = performance.now();
       const inputX = this.input.sampleKeyboard(dt);
-      if (this.state.settings.autoPlay && !run.launched && run.countdownSec <= 0) {
+      const useBot = this.state.settings.autoPlay || run.mode === 'stress';
+      if (useBot && !run.launched && run.countdownSec <= 0) {
         launchBalls(run);
       }
 
-      stepSimulation(run, dt, inputX, this.state.settings, this.sound);
+      const simSettings = run.mode === 'stress' ? { ...this.state.settings, autoPlay: true } : this.state.settings;
+      stepSimulation(run, dt, inputX, simSettings, this.sound);
+      this.lastSimMs = performance.now() - t0;
+      this.perf.recordFrame(dt * 1000, this.loop.fps, run.launched && run.mode !== 'stress');
 
       if (run.status === 'levelclear') handleLevelClearFlow(this, run);
       else if (run.status === 'lost') handleRunLostFlow(this, run);
     }
 
     render(nowMs) {
+      const t0 = performance.now();
       this.renderer.render(this.state.run, this.state.settings, nowMs);
-      this.hud.update(this.state.run, this.state.settings, this.loop, nowMs, this.quickPaused, this.dialogs.isOpen());
+      this.perf.setTimings(this.lastSimMs || 0, performance.now() - t0);
+      this.hud.update(this.state.run, this.state.settings, this.loop, nowMs, this.quickPaused, this.dialogs.isOpen(), this.perf);
     }
   }
 

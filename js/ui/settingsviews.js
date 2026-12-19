@@ -109,6 +109,16 @@
         ${switchHtml('showStats', 'Live stats', 'Show coin catch rate, time, and misses next to the score.', s.showStats)}
         ${switchHtml('shortNumbers', 'Shorten large numbers', 'Display large scores like 12.5k or 4.2M.', s.shortNumbers)}
       </div>
+      <div class="sectionhead">Diagnostics</div>
+      <div class="menulist">
+        <button type="button" class="menuitem" id="setstresstest">
+          <span class="cardicon pierce">${iconMarkup('bolt', 'sm')}</span>
+          <span class="menuitembody">
+            <span class="menuitemtitle">Run Stress Test</span>
+            <span class="menuitemdesc">Launch an auto-played coin storm with live Sim/Render profiler bars.</span>
+          </span>
+        </button>
+      </div>
     `;
   }
 

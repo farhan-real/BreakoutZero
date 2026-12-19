@@ -46,6 +46,48 @@
   color: var(--md-primary);
 }
 
+.stresshud {
+  position: fixed;
+  inset-block-start: calc(var(--safe-top) + max(44px, var(--stage-top, 46px)));
+  inset-inline-start: 8px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-inline-size: 196px;
+  padding: 6px 8px;
+  border-radius: var(--shape-xs);
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid var(--md-outline-subtle);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+.stresshud.hidden {
+  display: none;
+}
+
+.stressbar {
+  position: relative;
+  padding: 1px 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.stressbar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--md-primary);
+  opacity: 0.45;
+  transform-origin: left center;
+}
+
+.stressbar > span {
+  position: relative;
+}
+
 @media (max-width: 560px) {
   .scorestats {
     gap: 6px;

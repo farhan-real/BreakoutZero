@@ -40,3 +40,30 @@
   color: var(--md-error);
   border-color: rgba(255, 138, 150, 0.34);
 }
+
+.bztooltip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 120;
+  max-inline-size: 260px;
+  padding: 7px 10px;
+  border-radius: var(--shape-xs);
+  background: var(--md-surface-3);
+  color: var(--md-on-surface);
+  border: 1px solid var(--md-outline);
+  box-shadow: var(--elev-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bztooltip.mobile {
+  max-inline-size: calc(100vw - 24px);
+}
+
+.bztooltip.hidden {
+  display: none;
+}

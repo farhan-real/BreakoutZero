@@ -15,6 +15,9 @@
       this.onTouchLift = null;
       this.onSpace = null;
       this.onMenuToggle = null;
+      this.onBuildToggle = null;
+      this.onRestart = null;
+      this.onEscape = null;
       this.onFullscreen = null;
       this.settings = null;
       this.bindEvents();
@@ -97,34 +100,68 @@
       this.canvas.addEventListener('touchend', onTouchEnd, { passive: true });
       this.canvas.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
-      /* Desktop keyboard: Arrow keys (+ Shift sprint), Space, F, P */
+      /* Desktop keyboard: Arrows (+ Shift), Space, M/P menu, S build, R restart, Esc pause, F fullscreen */
       window.addEventListener('keydown', (e) => {
         if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        const low = e.key.toLowerCase();
         if (e.key === 'Shift') this.keys.shift = true;
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        if (e.key === 'ArrowLeft' || low === 'a') {
           this.keys.left = true;
           if (e.key === 'ArrowLeft') e.preventDefault();
         }
-        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        if (e.key === 'ArrowRight' || low === 'd') {
           this.keys.right = true;
           if (e.key === 'ArrowRight') e.preventDefault();
         }
         if (e.key === ' ' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          if (this.onSpace) this.onSpace();
+          const dlg = document.querySelector('dialog[open]');
+          if (dlg && e.key === 'ArrowUp') {
+            const cur = document.activeElement;
+            const prev = cur?.previousElementSibling;
+            if (cur?.tagName === 'BUTTON' && prev?.tagName === 'BUTTON') {
+              e.preventDefault();
+              prev.focus();
+            }
+            return;
+          }
+          if (!dlg) {
+            e.preventDefault();
+            if (this.onSpace) this.onSpace();
+          }
         }
-        if ((e.key === 'p' || e.key === 'P') && this.onMenuToggle) {
+        if (e.key === 'ArrowDown') {
+          const dlg = document.querySelector('dialog[open]');
+          if (dlg) {
+            const cur = document.activeElement;
+            const next = cur?.nextElementSibling;
+            if (cur?.tagName === 'BUTTON' && next?.tagName === 'BUTTON') {
+              e.preventDefault();
+              next.focus();
+            }
+          }
+        }
+        if (e.key === 'Escape' && !document.querySelector('dialog[open]') && this.onEscape) {
+          this.onEscape();
+        }
+        if ((low === 'p' || low === 'm') && !e.ctrlKey && !e.metaKey && this.onMenuToggle) {
           this.onMenuToggle();
         }
-        if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && this.onFullscreen) {
+        if (low === 's' && !e.ctrlKey && !e.metaKey && this.onBuildToggle) {
+          this.onBuildToggle();
+        }
+        if (low === 'r' && !e.ctrlKey && !e.metaKey && this.onRestart) {
+          this.onRestart();
+        }
+        if (low === 'f' && !e.ctrlKey && !e.metaKey && this.onFullscreen) {
           this.onFullscreen();
         }
       });
 
       window.addEventListener('keyup', (e) => {
+        const low = e.key.toLowerCase();
         if (e.key === 'Shift') this.keys.shift = false;
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') this.keys.left = false;
-        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') this.keys.right = false;
+        if (e.key === 'ArrowLeft' || low === 'a') this.keys.left = false;
+        if (e.key === 'ArrowRight' || low === 'd') this.keys.right = false;
       });
     }
 

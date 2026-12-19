@@ -135,7 +135,22 @@
         })
         .join('');
 
+      const showPerfBanner = Boolean(ctx.perf?.shouldSuggest?.(state.settings));
+      const perfBannerHtml = showPerfBanner ? `
+        <div class="shophead" id="shopperfbanner">
+          <div>
+            <div class="shoppicks">Low FPS detected</div>
+            <div class="cardsub">Switch to Clean visuals and 50% particles for smoother play?</div>
+          </div>
+          <div class="btngroup">
+            <button type="button" class="btn primary sm" id="shopperfapply">Optimize</button>
+            <button type="button" class="btn ghost sm" id="shopperfdismiss">Dismiss</button>
+          </div>
+        </div>
+      ` : '';
+
       const bodyHtml = `
+        ${perfBannerHtml}
         <div class="shophead">
           <div>
             <div class="shoppicks">Pick ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} from ${offers.length}</div>
@@ -193,6 +208,20 @@
           strip.appendChild(wrap);
         }
       }
+
+      body.querySelector('#shopperfapply')?.addEventListener('click', () => {
+        sound.uiClick();
+        BZ.updateSettings?.(state, { cleanVisuals: true, particleDensity: 50 });
+        ctx.perf?.resetSuggestion?.();
+        ctx.toast?.('Performance settings applied', 'success', 'check');
+        render(true);
+      });
+
+      body.querySelector('#shopperfdismiss')?.addEventListener('click', () => {
+        sound.uiClick();
+        ctx.perf?.dismiss?.();
+        render(true);
+      });
 
       body.querySelector('#shopreroll')?.addEventListener('click', () => {
         if (run.rerolls <= 0) return;

@@ -49,6 +49,12 @@
   background: var(--md-surface-3);
 }
 
+.gamepill.firsthint {
+  background: var(--md-surface-1);
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-primary) 35%, transparent);
+}
+
 .scorepill {
   gap: 10px;
   padding: 4px 6px 4px 10px;
