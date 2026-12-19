@@ -68,7 +68,46 @@
       this.applyAllVisuals();
       startNewRunFlow(this, true);
       this.actions().openMenu();
+      BZ.onPwaUpdateReady?.(() => this.handleUpdateReady());
       this.loop.start();
+    }
+
+    canAutoReload() {
+      const r = this.state.run;
+      if (r?.mode === 'editor') return false;
+      if (this.dialogs.isOpen() && this.dialogs.currentId !== 'mainmenu') return false;
+      if (r && r.mode !== 'normal') return false;
+      if (r && (r.launched || r.levelIndex > 0 || r.score > 0)) return false;
+      return true;
+    }
+
+    applyUpdate(manual = false) {
+      const r = this.state.run;
+      if (r?.mode === 'normal') {
+        flushLiveScore(this, r, true);
+        if (this.state.settings.autosave && r.status === 'playing' && (r.levelIndex > 0 || r.score > 0)) {
+          BZ.saveAutosave?.(BZ.serializeAutosave?.(r));
+        }
+      }
+      return Boolean(BZ.applyPwaUpdate?.(manual));
+    }
+
+    handleUpdateReady() {
+      if (this.canAutoReload() && this.applyUpdate(false)) {
+        return;
+      }
+      if (this.dialogs.currentId === 'mainmenu' && this.dialogs.isOpen()) {
+        this.actions().openMenu();
+        return;
+      }
+      BZ.showActionToast?.(
+        this.dom.toastRegion,
+        'Update ready',
+        'Reload',
+        () => this.applyUpdate(true),
+        'restart',
+        'success'
+      );
     }
 
     actions() {
@@ -136,6 +175,7 @@
         openHistory: () => openHistoryDialog(this.uiCtx),
         openMilestones: () => openMilestonesDialog(this.uiCtx),
         openEditor: (seed) => openLevelEditor(this.uiCtx, seed),
+        applyUpdate: (manual) => this.applyUpdate(manual),
         toggleBot: () => {
           updateSettings(this.state, { autoPlay: !this.state.settings.autoPlay });
           this.uiCtx.toast(this.state.settings.autoPlay ? 'Auto-play enabled' : 'Auto-play disabled', 'info', 'bot');
@@ -243,6 +283,8 @@
           this.input.clearInputs(false);
           flushLiveScore(this, this.state.run, true);
           this.autoPause();
+        } else if (BZ.isPwaUpdateReady?.() && this.canAutoReload()) {
+          this.applyUpdate(false);
         }
       });
 

@@ -89,6 +89,18 @@
 
     const recordVal = prof.highScore ? `$${formatScore(prof.highScore, shortNum)}` : '—';
     const recordLbl = prof.highScore ? 'Best Run' : 'No Record';
+    const updateHtml = BZ.isPwaUpdateReady?.()
+      ? `
+      <button type="button" class="starterstrip" id="mnuupdate" style="border-color:var(--md-primary)">
+        <span class="starterleft">
+          ${iconMarkup('restart', 'sm')}
+          <span class="starterkey">Update</span>
+          <span class="starterval">New version ready</span>
+        </span>
+        <span class="starteraction">Reload</span>
+      </button>
+    `
+      : '';
 
     const bodyHtml = `
       <div class="menutop">
@@ -110,6 +122,7 @@
       </div>
 
       ${ctaHtml}
+      ${updateHtml}
 
       <button type="button" class="starterstrip" id="mnustarter">
         <span class="starterleft">
@@ -181,6 +194,7 @@
     `;
 
     const { body } = dialogs.open({
+      id: 'mainmenu',
       title: 'Breakout Zero',
       size: 'normal',
       allowClose: hasActiveRun,
@@ -194,6 +208,7 @@
     };
 
     bind('mnuresume', () => dialogs.close());
+    bind('mnuupdate', () => actions.applyUpdate?.(true));
     bind('mnuautosave', () => actions.resumeAutosave());
     bind('mnunew', () => actions.startNewRun());
     bind('mnustarter', () => openStarterPicker(ctx));

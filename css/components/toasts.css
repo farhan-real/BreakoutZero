@@ -41,6 +41,44 @@
   border-color: rgba(255, 138, 150, 0.34);
 }
 
+.toastitem.actionable {
+  pointer-events: auto;
+  gap: 10px;
+}
+
+.toasttext {
+  white-space: nowrap;
+}
+
+.toastaction {
+  padding: 4px 10px;
+  border-radius: var(--shape-xs);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.toastaction:hover {
+  filter: brightness(1.06);
+}
+
+.toastclose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--shape-xs);
+  color: currentColor;
+  opacity: 0.75;
+}
+
+.toastclose:hover {
+  opacity: 1;
+}
+
 .bztooltip {
   position: fixed;
   inset-block-start: 0;

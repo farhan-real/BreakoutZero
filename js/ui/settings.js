@@ -42,7 +42,7 @@
           ? buildGraphicsTab(s, ctx.loop?.detectedFps || 60)
           : tab === 'controls'
             ? buildControlsTab(s)
-            : buildDataTab();
+            : buildDataTab(Boolean(BZ.isPwaUpdateReady?.()));
 
       const bodyHtml = `<div class="tabs">${tabNav}</div>${content}`;
       const footHtml = `<button type="button" class="btn primary" id="setdone">${iconMarkup('check', 'sm')} Done</button>`;
@@ -147,6 +147,40 @@
       });
 
       /* Data tab handlers */
+      body.querySelector('#setupdate')?.addEventListener('click', async (ev) => {
+        sound.uiClick();
+        if (BZ.isPwaUpdateReady?.()) {
+          actions.applyUpdate?.(true);
+          return;
+        }
+        const btn = ev.currentTarget;
+        const titleEl = btn.querySelector('.menuitemtitle');
+        btn.disabled = true;
+        if (titleEl) titleEl.textContent = 'Checking...';
+        const status = await BZ.checkForPwaUpdate?.();
+        btn.disabled = false;
+        if (status === 'ready') {
+          toast('Update ready. Tap Reload to apply.', 'success', 'restart');
+          render(true);
+        } else if (status === 'downloading') {
+          if (titleEl) titleEl.textContent = 'Downloading update...';
+          toast('Downloading update...', 'info', 'download');
+          const off = BZ.onPwaUpdateReady?.(() => {
+            off?.();
+            if (dialogs.isOpen() && body.isConnected && tab === 'data') render(true);
+          });
+        } else if (status === 'uptodate') {
+          if (titleEl) titleEl.textContent = 'Check for Updates';
+          toast('You have the latest version', 'success', 'check');
+        } else if (status === 'offline') {
+          if (titleEl) titleEl.textContent = 'Check for Updates';
+          toast('Offline. Connect to check for updates.', 'error', 'ban');
+        } else {
+          if (titleEl) titleEl.textContent = 'Check for Updates';
+          toast('Updates are unavailable here', 'info', 'info');
+        }
+      });
+
       body.querySelector('#setexport')?.addEventListener('click', () => {
         sound.uiClick();
         const json = exportFullBackup(state.settings, state.profile, state.customLevels);

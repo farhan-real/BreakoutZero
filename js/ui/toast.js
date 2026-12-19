@@ -19,5 +19,28 @@
     }, 2400);
   }
 
-  Object.assign(BZ, { showToast });
+  function showActionToast(region, text, actionLabel, onAction, icon = 'restart', tone = 'success') {
+    if (!region) return null;
+    const prev = region.querySelector('.toastitem.actionable');
+    if (prev) prev.remove();
+
+    const item = document.createElement('div');
+    item.className = `toastitem actionable ${tone}`;
+    item.innerHTML = `
+      ${iconMarkup(icon, 'sm')}
+      <span class="toasttext">${escapeHtml(text)}</span>
+      <button type="button" class="toastaction">${escapeHtml(actionLabel)}</button>
+      <button type="button" class="toastclose" aria-label="Dismiss">${iconMarkup('close', 'sm')}</button>
+    `;
+
+    item.querySelector('.toastaction')?.addEventListener('click', () => {
+      onAction?.();
+      item.remove();
+    });
+    item.querySelector('.toastclose')?.addEventListener('click', () => item.remove());
+    region.appendChild(item);
+    return item;
+  }
+
+  Object.assign(BZ, { showToast, showActionToast });
 })();

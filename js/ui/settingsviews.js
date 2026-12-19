@@ -172,9 +172,16 @@
     `;
   }
 
-  function buildDataTab() {
+  function buildDataTab(updateReady = false) {
     return `
       <div class="menulist">
+        <button type="button" class="menuitem" id="setupdate">
+          <span class="cardicon">${iconMarkup('restart')}</span>
+          <span class="menuitembody">
+            <span class="menuitemtitle">${updateReady ? 'Reload to Update' : 'Check for Updates'}</span>
+            <span class="menuitemdesc">${updateReady ? 'A new version is downloaded. Tap to reload now.' : 'Check if a newer version of the game is available.'}</span>
+          </span>
+        </button>
         <button type="button" class="menuitem" id="setexport">
           <span class="cardicon">${iconMarkup('download')}</span>
           <span class="menuitembody">
