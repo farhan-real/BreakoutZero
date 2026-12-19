@@ -31,6 +31,10 @@
     FOODB_LEVELS,
     ANIMALSB_LEVELS,
     ARCADEB_LEVELS,
+    SPACEB_LEVELS,
+    OBJECTSB_LEVELS,
+    ABSTRACTB_LEVELS,
+    SYMBOLSB_LEVELS,
     getSwatch
   } = BZ;
 
@@ -107,7 +111,11 @@
     ...MYTH_LEVELS,
     ...FOODB_LEVELS,
     ...ANIMALSB_LEVELS,
-    ...ARCADEB_LEVELS
+    ...ARCADEB_LEVELS,
+    ...SPACEB_LEVELS,
+    ...OBJECTSB_LEVELS,
+    ...ABSTRACTB_LEVELS,
+    ...SYMBOLSB_LEVELS
   ].map(analyzeLevel);
 
   function getAllLevels(customLevels = []) {
