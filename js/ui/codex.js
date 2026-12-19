@@ -8,7 +8,9 @@
     getAllMilestones,
     UPGRADE_CATEGORIES,
     MIN_ENABLED_UPGRADES,
+    getUpgradePickRate,
     updateProfile,
+    openUpgradeDetail,
     iconMarkup,
     escapeHtml
   } = BZ;
@@ -16,12 +18,14 @@
   function openUpgradeCodex(ctx) {
     const { dialogs, state, sound, toast, actions } = ctx;
     let activeCat = 'all';
+    let sortKey = 'default';
     let query = '';
 
     function render(preserveScroll = false) {
       const excluded = new Set(state.profile.excludedUpgrades);
       const enabledCount = ALL_UPGRADES.length - excluded.size;
       const starterId = state.profile.starterPerk || 'random';
+      const uStats = state.profile.upgradeStats || {};
 
       const filtered = ALL_UPGRADES.filter((u) => {
         if (activeCat !== 'all' && u.category !== activeCat) return false;
@@ -34,6 +38,14 @@
         return true;
       });
 
+      if (sortKey === 'pickrate') {
+        filtered.sort((a, b) => getUpgradePickRate(uStats, b.id) - getUpgradePickRate(uStats, a.id) || a.name.localeCompare(b.name));
+      } else if (sortKey === 'picked') {
+        filtered.sort((a, b) => (uStats[b.id]?.picked || 0) - (uStats[a.id]?.picked || 0) || a.name.localeCompare(b.name));
+      } else if (sortKey === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
       const tabsHtml = UPGRADE_CATEGORIES.map((c) => `
         <button type="button" class="tabbtn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">
           ${escapeHtml(c.label)}
@@ -43,14 +55,14 @@
       const rowsHtml = filtered.map((u) => {
         const isExcl = excluded.has(u.id);
         const isStarter = starterId === u.id;
-        const st = state.profile.upgradeStats?.[u.id];
+        const st = uStats[u.id];
         const pickNote = st?.picked ? ` · Picked ${st.picked}x` : '';
         const notes = getAllMilestones(u.id);
         const milestoneHtml = notes.length
           ? `<span class="menuitemdesc" style="color:var(--md-primary)">${escapeHtml(notes.join(' '))}</span>`
           : '';
         return `
-          <div class="menuitem ${isExcl ? 'excluded' : ''}">
+          <div class="menuitem ${isExcl ? 'excluded' : ''}" data-inspect="${u.id}" style="cursor:pointer">
             <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(u.name)} <span class="cardsub">(Max Lv ${u.max}${pickNote})</span></span>
@@ -69,6 +81,15 @@
         `;
       }).join('');
 
+      const sortHtml = `
+        <div class="chiprow">
+          <button type="button" class="chip ${sortKey === 'default' ? 'active' : ''}" data-sort="default">Default</button>
+          <button type="button" class="chip ${sortKey === 'pickrate' ? 'active' : ''}" data-sort="pickrate">Pick Rate</button>
+          <button type="button" class="chip ${sortKey === 'picked' ? 'active' : ''}" data-sort="picked">Most Picked</button>
+          <button type="button" class="chip ${sortKey === 'name' ? 'active' : ''}" data-sort="name">Name</button>
+        </div>
+      `;
+
       const bodyHtml = `
         <div class="filterbar">
           <div class="searchbox">
@@ -78,6 +99,7 @@
           <button type="button" class="btn sm ghost" id="codexenableall">Include all</button>
         </div>
         <div class="tabs">${tabsHtml}</div>
+        ${sortHtml}
         <div class="menulist">${rowsHtml || '<div class="emptystate">No upgrades found.</div>'}</div>
       `;
 
@@ -117,6 +139,18 @@
         updateProfile(state, { excludedUpgrades: [] });
         toast('All upgrades included', 'success', 'check');
         render();
+      });
+
+      body.querySelectorAll('[data-sort]').forEach((b) => {
+        b.addEventListener('click', () => { sound.uiClick(); sortKey = b.dataset.sort; render(); });
+      });
+
+      body.querySelectorAll('[data-inspect]').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          sound.uiClick();
+          openUpgradeDetail?.(ctx, row.dataset.inspect, filtered, () => render(true));
+        });
       });
 
       body.querySelectorAll('[data-starter]').forEach((b) => {
