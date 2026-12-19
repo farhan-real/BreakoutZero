@@ -88,7 +88,7 @@
   position: relative;
 }
 
-@media (max-width: 560px) {
+@container hud (inline-size <= 520px) {
   .scorestats {
     gap: 6px;
     font-size: 0.7rem;

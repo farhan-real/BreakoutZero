@@ -242,3 +242,10 @@
   color: var(--md-on-primary-container);
   border-color: var(--md-primary);
 }
+
+@media (pointer: coarse) {
+  .tabbtn,
+  .chip {
+    min-block-size: 40px;
+  }
+}

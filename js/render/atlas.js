@@ -4,6 +4,20 @@
   const BZ = (window.BZ = window.BZ || {});
   const { PALETTE } = BZ;
 
+  function traceRoundedRect(ctx, x, y, w, h, r) {
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
   function drawCracks(ctx, w, h, damageLevel, seed) {
     if (damageLevel <= 0) return;
     ctx.strokeStyle = 'rgba(0, 0, 0, 0.72)';
@@ -129,7 +143,7 @@
       if (roundMode) {
         ctx.arc(px * 0.5, px * 0.5, size * 0.46, 0, Math.PI * 2);
       } else {
-        ctx.roundRect(pad, pad, size, size, rad);
+        traceRoundedRect(ctx, pad, pad, size, size, rad);
       }
 
       if (isBomb) {
@@ -204,5 +218,5 @@
     }
   }
 
-  Object.assign(BZ, { SpriteAtlas });
+  Object.assign(BZ, { SpriteAtlas, traceRoundedRect });
 })();

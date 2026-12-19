@@ -47,15 +47,17 @@
       e.preventDefault();
       painting = true;
       strokeStart = true;
-      container.setPointerCapture?.(e.pointerId);
+      try { container.setPointerCapture?.(e.pointerId); } catch (_) {}
       hitAtPoint(e.clientX, e.clientY);
     };
     container.onpointermove = (e) => {
       if (!painting) return;
       hitAtPoint(e.clientX, e.clientY);
     };
-    container.onpointerup = () => { painting = false; strokeStart = false; };
-    container.onpointercancel = () => { painting = false; strokeStart = false; };
+    const stopPaint = () => { painting = false; strokeStart = false; };
+    container.onpointerup = stopPaint;
+    container.onpointercancel = stopPaint;
+    container.onlostpointercapture = stopPaint;
   }
 
   function applyCellStyle(cell, ch) {

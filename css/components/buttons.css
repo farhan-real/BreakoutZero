@@ -113,3 +113,15 @@
   gap: 8px;
   align-items: center;
 }
+
+@media (pointer: coarse) {
+  .btn.sm {
+    min-block-size: 40px;
+    padding-inline: 12px;
+  }
+
+  .btn.sm.icononly {
+    inline-size: 40px;
+    min-block-size: 40px;
+  }
+}

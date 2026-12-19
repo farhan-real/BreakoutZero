@@ -9,10 +9,11 @@ dialog.m3dialog {
   border-radius: 0;
   background: var(--md-surface-0);
   color: var(--md-on-surface);
-  inline-size: 100dvw;
-  block-size: 100dvh;
-  max-inline-size: none;
-  max-block-size: none;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  overflow: hidden;
   overflow: clip;
   --page-max-w: 660px;
 }
@@ -45,6 +46,8 @@ dialog.m3dialog::backdrop {
   background: var(--md-surface-0);
   border-block-end: 1px solid var(--md-outline-subtle);
   padding-block-start: var(--safe-top);
+  padding-inline-start: var(--safe-left);
+  padding-inline-end: var(--safe-right);
   flex-shrink: 0;
 }
 
@@ -83,6 +86,8 @@ dialog.m3dialog::backdrop {
 .dlgbody {
   flex: 1;
   min-block-size: 0;
+  padding-inline-start: var(--safe-left);
+  padding-inline-end: var(--safe-right);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
@@ -110,6 +115,8 @@ dialog.m3dialog.nohead .dlgbodyinner {
   background: var(--md-surface-0);
   border-block-start: 1px solid var(--md-outline-subtle);
   padding-block-end: var(--safe-bottom);
+  padding-inline-start: var(--safe-left);
+  padding-inline-end: var(--safe-right);
   flex-shrink: 0;
 }
 

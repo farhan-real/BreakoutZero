@@ -78,8 +78,16 @@
           this.uiCtx.toast(this.state.settings.autoPlay ? 'Auto-play enabled' : 'Auto-play disabled', 'info', 'bot');
         },
         toggleFullscreen: () => {
-          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-          else document.exitFullscreen?.().catch(() => {});
+          const doc = document;
+          const el = doc.documentElement;
+          const active = doc.fullscreenElement || doc.webkitFullscreenElement;
+          if (!active) {
+            const req = el.requestFullscreen || el.webkitRequestFullscreen;
+            try { req?.call(el)?.catch?.(() => {}); } catch (_) {}
+          } else {
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+            try { exit?.call(doc)?.catch?.(() => {}); } catch (_) {}
+          }
         },
         startNewRun: async () => {
           if (!(await confirmLeaveActiveRun(this, 'New Run', () => this.actions().openMenu()))) return;
@@ -123,13 +131,27 @@
       });
 
       window.addEventListener('resize', () => this.handleResize());
+      window.addEventListener('orientationchange', () => {
+        this.handleResize();
+        setTimeout(() => this.handleResize(), 160);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => this.handleResize());
+        window.visualViewport.addEventListener('scroll', () => this.handleResize());
+      }
+      window.addEventListener('blur', () => {
+        this.input.clearInputs(true);
+      });
       if (typeof ResizeObserver !== 'undefined' && this.dom.canvas?.parentElement) {
         new ResizeObserver(() => this.handleResize()).observe(this.dom.canvas.parentElement);
       }
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && this.state.run?.status === 'playing' && !this.dialogs.isOpen()) {
-          this.quickPaused = true;
-          this.perf.releaseWakeLock();
+        if (document.hidden) {
+          this.input.clearInputs(false);
+          if (this.state.run?.status === 'playing' && !this.dialogs.isOpen()) {
+            this.quickPaused = true;
+            this.perf.releaseWakeLock();
+          }
         }
       });
 
@@ -274,6 +296,7 @@
     render(nowMs) {
       const t0 = performance.now();
       this.renderer.render(this.state.run, this.state.settings, nowMs);
+      this.input.updateBounds(this.renderer.clientPlayRect);
       this.perf.setTimings(this.lastSimMs || 0, performance.now() - t0);
       this.hud.update(this.state.run, this.state.settings, this.loop, nowMs, this.quickPaused, this.dialogs.isOpen(), this.perf);
     }

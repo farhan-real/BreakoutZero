@@ -18,6 +18,7 @@ html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scrollbar-color: var(--md-surface-5) transparent;
+  overscroll-behavior: none;
 }
 
 body {
@@ -25,7 +26,9 @@ body {
   min-block-size: 100dvh;
   background: var(--md-surface-bg);
   color: var(--md-on-surface);
+  overflow: hidden;
   overflow: clip;
+  overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;

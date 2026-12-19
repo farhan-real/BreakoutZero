@@ -1,4 +1,4 @@
-/* Touch swipe, mouse, and keyboard controls */
+/* Pointer, touch, mouse, and keyboard controls */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -9,8 +9,10 @@
       this.targetNormX = 0.5;
       this.keys = { left: false, right: false, shift: false };
       this.rect = { left: 0, width: 1 };
-      this.lastTouchX = null;
-      this.isTouchActive = false;
+      this.activePointerId = null;
+      this.activePointerType = '';
+      this.lastPointerX = null;
+      this.lastTouchEndMs = -Infinity;
       this.onInteract = null;
       this.onTouchLift = null;
       this.onSpace = null;
@@ -28,6 +30,7 @@
     }
 
     updateBounds(playRect) {
+      if (!playRect) return;
       this.rect = playRect;
     }
 
@@ -41,64 +44,101 @@
       this.targetNormX = Math.max(-0.25, Math.min(1.25, this.targetNormX + delta));
     }
 
+    isSyntheticMouse(e) {
+      if (e.pointerType !== 'mouse') return false;
+      if (this.activePointerId !== null) return true;
+      if (e.sourceCapabilities?.firesTouchEvents) return true;
+      return (performance.now() - this.lastTouchEndMs) < 600;
+    }
+
+    clearInputs(triggerLift = false) {
+      this.keys.left = false;
+      this.keys.right = false;
+      this.keys.shift = false;
+      const hadTouch = this.activePointerId !== null && this.activePointerType !== 'mouse';
+      this.activePointerId = null;
+      this.activePointerType = '';
+      this.lastPointerX = null;
+      if (hadTouch) {
+        this.lastTouchEndMs = performance.now();
+        if (triggerLift && this.onTouchLift) this.onTouchLift();
+      }
+    }
+
+    requestLockSafe() {
+      if (!this.settings?.pointerLock || document.pointerLockElement === this.canvas) return;
+      try {
+        const res = this.canvas.requestPointerLock?.();
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+      } catch (_) {}
+    }
+
     bindEvents() {
-      /* Desktop mouse: instant 1:1 tracking anywhere over window */
-      window.addEventListener('mousemove', (e) => {
-        if (this.isTouchActive) return;
-        if (document.pointerLockElement === this.canvas) {
-          const sens = (this.settings?.mouseSensitivity || 100) / 100;
-          this.addNormDelta(e.movementX * sens);
+      /* Unified Pointer Events handle mouse, touch, and stylus/pen across tablet modes */
+      this.canvas.addEventListener('pointerdown', (e) => {
+        const pType = e.pointerType || 'mouse';
+        if (pType === 'mouse') {
+          if (e.button !== 0 || this.isSyntheticMouse(e)) return;
+          this.setNormFromClientX(e.clientX);
+          this.requestLockSafe();
+          if (this.onInteract) this.onInteract('mouse');
           return;
         }
-        this.setNormFromClientX(e.clientX);
-      }, { passive: true });
 
-      this.canvas.addEventListener('mousedown', (e) => {
-        if (e.button !== 0 || this.isTouchActive) return;
-        this.setNormFromClientX(e.clientX);
-        if (this.settings?.pointerLock && document.pointerLockElement !== this.canvas) {
-          this.canvas.requestPointerLock?.();
-        }
-        if (this.onInteract) this.onInteract('mouse');
-      });
-
-      /* Mobile touch: swipe anywhere on the entire playfield */
-      this.canvas.addEventListener('touchstart', (e) => {
-        if (!e.touches || !e.touches.length) return;
+        /* Ignore resting palms or extra fingers while one touch/pen pointer steers */
         e.preventDefault();
-        this.isTouchActive = true;
-        const tx = e.touches[0].clientX;
-        this.lastTouchX = tx;
+        if (this.activePointerId !== null && this.activePointerId !== e.pointerId) return;
+        this.activePointerId = e.pointerId;
+        this.activePointerType = pType;
+        this.lastPointerX = e.clientX;
+        try { this.canvas.setPointerCapture?.(e.pointerId); } catch (_) {}
+
         if ((this.settings?.touchMode || 'direct') === 'direct') {
-          this.setNormFromClientX(tx);
+          this.setNormFromClientX(e.clientX);
         }
         if (this.onInteract) this.onInteract('touch');
-      }, { passive: false });
+      });
 
-      this.canvas.addEventListener('touchmove', (e) => {
-        if (!e.touches || !e.touches.length) return;
-        e.preventDefault();
-        const tx = e.touches[0].clientX;
-        if ((this.settings?.touchMode || 'direct') === 'relative' && this.lastTouchX !== null) {
-          this.addNormDelta((tx - this.lastTouchX) * 1.15);
-        } else {
-          this.setNormFromClientX(tx);
-        }
-        this.lastTouchX = tx;
-      }, { passive: false });
-
-      const onTouchEnd = (e) => {
-        if (e.touches && e.touches.length > 0) {
-          this.lastTouchX = e.touches[0].clientX;
+      window.addEventListener('pointermove', (e) => {
+        const pType = e.pointerType || 'mouse';
+        if (pType === 'mouse') {
+          if (this.isSyntheticMouse(e)) return;
+          if (document.pointerLockElement === this.canvas) {
+            const sens = (this.settings?.mouseSensitivity || 100) / 100;
+            this.addNormDelta(e.movementX * sens);
+            return;
+          }
+          this.setNormFromClientX(e.clientX);
           return;
         }
-        this.lastTouchX = null;
+
+        if (this.activePointerId !== e.pointerId) return;
+        if ((this.settings?.touchMode || 'direct') === 'relative' && this.lastPointerX !== null) {
+          this.addNormDelta((e.clientX - this.lastPointerX) * 1.15);
+        } else {
+          this.setNormFromClientX(e.clientX);
+        }
+        this.lastPointerX = e.clientX;
+      }, { passive: true });
+
+      const endActivePointer = (e) => {
+        if (this.activePointerId === null || e.pointerId !== this.activePointerId) return;
+        this.activePointerId = null;
+        this.activePointerType = '';
+        this.lastPointerX = null;
+        this.lastTouchEndMs = performance.now();
         if (this.onTouchLift) this.onTouchLift();
-        setTimeout(() => { this.isTouchActive = false; }, 250);
       };
 
-      this.canvas.addEventListener('touchend', onTouchEnd, { passive: true });
-      this.canvas.addEventListener('touchcancel', onTouchEnd, { passive: true });
+      window.addEventListener('pointerup', endActivePointer, { passive: true });
+      window.addEventListener('pointercancel', endActivePointer, { passive: true });
+      this.canvas.addEventListener('lostpointercapture', endActivePointer, { passive: true });
+
+      /* Block iPadOS/Android bounce, zoom callout, and context menu on the playfield */
+      const blockTouchDefault = (e) => { e.preventDefault(); };
+      this.canvas.addEventListener('touchstart', blockTouchDefault, { passive: false });
+      this.canvas.addEventListener('touchmove', blockTouchDefault, { passive: false });
+      this.canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); });
 
       /* Desktop keyboard: Arrows (+ Shift), Space, M/P menu, S build, R restart, Esc pause, F fullscreen */
       window.addEventListener('keydown', (e) => {

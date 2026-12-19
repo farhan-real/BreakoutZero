@@ -22,6 +22,8 @@
       this.dpr = 1;
       this.cssWidth = 1;
       this.cssHeight = 1;
+      this.hostLeft = 0;
+      this.hostTop = 0;
       this.gridSize = 9;
       this.extraBottomNorm = 0.28;
       this.playRect = { x: 0, y: 0, w: 1, h: 1, s: 1 };
@@ -44,6 +46,8 @@
       const rect = host.getBoundingClientRect();
       this.cssWidth = Math.max(1, rect.width);
       this.cssHeight = Math.max(1, rect.height);
+      this.hostLeft = rect.left;
+      this.hostTop = rect.top;
       this.dpr = this.resolveDpr(settings);
 
       const backingW = Math.round(this.cssWidth * this.dpr);
@@ -54,13 +58,15 @@
       }
 
       /* Room for top pills and the drop zone below the paddle */
-      const topReserve = Math.round(Math.min(54, Math.max(40, this.cssHeight * 0.11)) * this.dpr);
+      const isCoarse = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+      const minTop = isCoarse ? 52 : 44;
+      const topReserve = Math.round(Math.min(60, Math.max(minTop, this.cssHeight * 0.085)) * this.dpr);
       const isPortrait = this.cssHeight > this.cssWidth * 1.15;
       const wantBottomSpace = settings.extraBottomSpace !== false;
       const bottomThumb = wantBottomSpace
         ? (isPortrait
           ? Math.round(Math.min(200, Math.max(96, this.cssHeight * 0.2)) * this.dpr)
-          : Math.round(Math.min(140, Math.max(64, this.cssHeight * 0.16)) * this.dpr))
+          : Math.round(Math.min(130, Math.max(58, this.cssHeight * 0.13)) * this.dpr))
         : Math.round(Math.max(10, this.cssHeight * 0.015) * this.dpr);
       const padX = Math.round(Math.max(6, this.cssWidth * 0.015) * this.dpr);
       const availW = Math.max(80, backingW - padX * 2);
@@ -95,7 +101,12 @@
     render(run, settings, nowMs = performance.now()) {
       const host = this.canvas.parentElement || this.canvas;
       const box = host.getBoundingClientRect();
-      const sizeDrift = Math.abs(box.width - this.cssWidth) > 1 || Math.abs(box.height - this.cssHeight) > 1;
+      const targetDpr = this.resolveDpr(settings);
+      const sizeDrift = Math.abs(box.width - this.cssWidth) > 1
+        || Math.abs(box.height - this.cssHeight) > 1
+        || Math.abs(box.left - this.hostLeft) > 1
+        || Math.abs(box.top - this.hostTop) > 1
+        || Math.abs(targetDpr - this.dpr) > 0.01;
       if (sizeDrift || (run && run.gridSize !== this.gridSize)) {
         this.resize(settings, run?.gridSize || this.gridSize);
       }

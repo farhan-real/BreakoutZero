@@ -7,13 +7,16 @@
   grid-template-rows: 1fr;
   inline-size: 100%;
   max-inline-size: 100%;
+  block-size: 100%;
   block-size: 100dvh;
   padding-block-start: var(--safe-top);
   padding-block-end: var(--safe-bottom);
   padding-inline-start: var(--safe-left);
   padding-inline-end: var(--safe-right);
   background: var(--md-surface-bg);
+  overflow: hidden;
   overflow: clip;
+  overscroll-behavior: none;
 }
 
 .stagewrap {
@@ -22,7 +25,10 @@
   min-inline-size: 0;
   inline-size: 100%;
   block-size: 100%;
+  overflow: hidden;
   overflow: clip;
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 #gamecanvas {
@@ -33,5 +39,8 @@
   touch-action: none;
   cursor: crosshair;
   outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }

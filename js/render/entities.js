@@ -11,7 +11,8 @@
     isBrickAbovePaddle,
     evalVibrantNeighbors,
     isPaddleImmaterial,
-    drawBalls
+    drawBalls,
+    traceRoundedRect
   } = BZ;
 
   const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
@@ -22,7 +23,7 @@
     const rad = style === 'rounded' ? Math.round(size * 0.24) : Math.max(2, Math.round(size * 0.1));
     ctx.beginPath();
     if (roundMode) ctx.arc(bx + px * 0.5, by + px * 0.5, size * 0.46, 0, Math.PI * 2);
-    else ctx.roundRect(bx + pad, by + pad, size, size, rad);
+    else traceRoundedRect(ctx, bx + pad, by + pad, size, size, rad);
   }
 
   function drawEntities(ctx, rect, run, atlas, pal, settings) {
@@ -166,7 +167,7 @@
       ctx.lineTo(px + pw, py + ph);
       ctx.closePath();
     } else {
-      ctx.roundRect(px, py, pw, ph, ph * 0.48);
+      traceRoundedRect(ctx, px, py, pw, ph, ph * 0.48);
     }
     ctx.fill();
 

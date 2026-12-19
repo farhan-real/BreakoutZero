@@ -14,6 +14,7 @@
   display: grid;
   grid-template-columns: repeat(var(--ed-size, 10), 1fr);
   gap: 2px;
+  inline-size: min(100%, 460px, 52vh);
   inline-size: min(100%, 460px, 52dvh);
   aspect-ratio: 1 / 1;
   touch-action: none;
