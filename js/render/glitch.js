@@ -67,43 +67,43 @@
     const ph = Math.max(12, pad.h * s);
     const padAlpha = (run.perks.passiveincome > 0 && isPaddleImmaterial && isPaddleImmaterial(run)) ? 0.35 : 1;
     const isRight = (glitchHash(seed + 1) & 1) === 1;
-    const count = 3 + (glitchHash(seed + 2) % 2); /* 3-4 crisp scanline tears */
-    const bandHalf = ph * 0.36;
+    const count = 3 + (glitchHash(seed + 2) % 3); /* 3-5 crisp scanline tears */
+    const bandHalf = ph * 0.38;
     const centerY = py + ph * 0.5;
 
     for (let k = 0; k < count; k++) {
       const sk = seed + 31 + k * 71;
       const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
-      const mode = glitchHash(sk + 1) % 15; /* 1px thin & 2px medium only */
-      const h = mode < 7 ? Math.max(1, Math.round(u)) : Math.max(2, Math.round(2 * Math.min(1.25, u)));
-      const inner = (3 + glitchRf(sk + 2) * 5.5) * u;
-      const shift = (2.5 + glitchRf(sk + 3) * 5.5) * u;
+      const mode = glitchHash(sk + 1) % 20;
+      const h = mode < 7 ? Math.max(1, Math.round(u)) : mode < 15 ? Math.max(2, Math.round(2 * Math.min(1.2, u))) : Math.max(2, Math.round(2.6 * Math.min(1.2, u)));
+      const inner = (3 + glitchRf(sk + 2) * 5) * u;
+      const shift = (4.5 + glitchRf(sk + 3) * 7.5) * u;
       const sw = inner + shift;
 
-      /* Tiny physical shear notch on the opposite end of the leading row */
-      if (k === 0) {
+      /* Dark cutout notch on the active cap edge so tears read crisply on the white paddle */
+      if (k < 2) {
         ctx.fillStyle = pal.bg || '#000000';
-        ctx.globalAlpha = 0.85 * padAlpha;
-        const nx = isRight ? (px - 0.5) : (px + pw - inner * 0.8);
-        ctx.fillRect(Math.round(nx), Math.round(centerY + oy), Math.max(2, Math.round(inner * 0.8)), h);
+        ctx.globalAlpha = 0.9 * padAlpha;
+        const nx = isRight ? (px + pw - inner * 0.95) : (px - 0.5);
+        ctx.fillRect(Math.round(nx), Math.round(centerY + oy), Math.max(2, Math.round(inner * 0.95)), h);
       }
 
-      /* Scanline sliver straddling from inside the paddle cap straight out past it */
-      const gx = isRight ? (px + pw - inner) : (px + inner - sw);
-      drawGlitchBar(ctx, gx, centerY + oy, sw, mode, pal, sk + 4, u, padAlpha, 2);
+      /* Scanline sliver shearing cleanly out past the paddle end */
+      const gx = isRight ? (px + pw - inner * 0.45) : (px + inner * 0.45 - sw);
+      drawGlitchBar(ctx, gx, centerY + oy, sw, mode, pal, sk + 4, u, padAlpha, 3);
     }
     return true;
   }
 
-  /* Natural horizontal scanline shear straddling coin rims (2-3 coins per burst) */
+  /* Compact coin-scaled scanline shear (strictly 1px micro-slivers hugging coin rim) */
   function drawCoinBurst(ctx, rect, run, pal, seed, u) {
     const coins = run.coins;
     if (!coins || coins.length === 0) return false;
     const { x, y, s } = rect;
     const coinPx = Math.max(12, Math.round(s * 0.026));
     const r = coinPx * 0.5;
-    const bandHalf = r * 0.68;
-    const picks = Math.min(coins.length, coins.length >= 6 ? 3 : 2);
+    const bandHalf = r * 0.62;
+    const picks = Math.min(coins.length, coins.length >= 8 ? 4 : coins.length >= 4 ? 3 : 2);
 
     for (let pIdx = 0; pIdx < picks; pIdx++) {
       const sc = seed + pIdx * 113;
@@ -111,27 +111,25 @@
       const cx = x + c.x * s;
       const cy = y + c.y * s;
       const side = (glitchHash(sc + 1) & 1) ? 1 : -1;
-      const count = 2 + (glitchHash(sc + 2) & 1); /* 2-3 tight scanline tears */
+      const count = 2 + (glitchHash(sc + 2) & 1); /* 2-3 tiny 1px slivers */
 
       for (let k = 0; k < count; k++) {
         const sk = sc + 7 + k * 29;
         const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
         const halfChord = Math.sqrt(Math.max(0, r * r - Math.min(r * r, oy * oy)));
-        const mode = glitchHash(sk + 1) % 15; /* 1px thin & 2px medium only */
-        const h = mode < 7 ? Math.max(1, Math.round(u)) : Math.max(2, Math.round(2 * Math.min(1.25, u)));
-        const inner = Math.min(halfChord * 0.72, (1.8 + glitchRf(sk + 2) * 2.8) * u);
-        const shift = (1.8 + glitchRf(sk + 3) * 3.8) * u;
+        const inner = Math.min(halfChord * 0.6, r * (0.25 + glitchRf(sk + 1) * 0.25));
+        const shift = r * (0.24 + glitchRf(sk + 2) * 0.34); /* crisp ~1.5-3.8px out */
         const sw = inner + shift;
 
         if (k === 0) {
           ctx.fillStyle = pal.bg || '#000000';
           ctx.globalAlpha = 0.85;
-          const nx = side > 0 ? (cx - halfChord - 0.5) : (cx + halfChord - inner * 0.8);
-          ctx.fillRect(Math.round(nx), Math.round(cy + oy), Math.max(2, Math.round(inner * 0.8)), h);
+          const nx = side > 0 ? (cx - halfChord - 0.5) : (cx + halfChord - inner * 0.9);
+          ctx.fillRect(Math.round(nx), Math.round(cy + oy), Math.max(1, Math.round(inner * 0.9)), 1);
         }
 
         const gx = side > 0 ? (cx + halfChord - inner) : (cx - halfChord + inner - sw);
-        drawGlitchBar(ctx, gx, cy + oy, sw, mode, pal, sk + 4, u, 0.96, 2);
+        drawGlitchBar(ctx, gx, cy + oy, sw, 0, pal, sk + 4, u, 0.95, 1);
       }
     }
     return true;
@@ -160,11 +158,11 @@
     const u = Math.max(1, rect.s / 520);
 
     const hasBrickFx = run.pools.brickGlitches && run.pools.brickGlitches.length > 0;
-    /* Cycle ~16 ticks (~267ms): brief 3-5 tick (~50-83ms) burst, then clean quiet gap */
-    const cycleLen = 16;
+    /* Cycle ~12 ticks (~200ms): brief 3-4 tick (~50-66ms) burst, then clean quiet gap */
+    const cycleLen = 12;
     const cycleIdx = Math.floor(tick / cycleLen);
     const phase = tick % cycleLen;
-    const burstLen = 3 + (glitchHash(cycleIdx * 131 + 7) % 3);
+    const burstLen = 3 + (glitchHash(cycleIdx * 131 + 7) & 1);
     const inBurst = phase < burstLen;
 
     if (!hasBrickFx && !inBurst) return;
@@ -173,7 +171,7 @@
     if (hasBrickFx) drawBrickBreakGlitches(ctx, rect, run, pal, tick, u);
 
     if (inBurst) {
-      /* Balanced localized bursts (ball, paddle, coins each appear naturally without starving) */
+      /* Pair entities cleanly so ball, paddle, and coins all appear regularly */
       const subTick = phase >> 1;
       const baseSeed = (cycleIdx * 7919) ^ 0x51a7;
       const animSeed = baseSeed ^ (subTick * 3571);
@@ -181,15 +179,18 @@
 
       if (slot === 0) {
         drawBallBurst(ctx, rect, run, pal, animSeed, u);
-        if ((glitchHash(baseSeed + 7) % 100) < 42) drawCoinBurst(ctx, rect, run, pal, animSeed + 37, u);
+        if ((glitchHash(baseSeed + 7) % 100) < 70) drawPaddleBurst(ctx, rect, run, pal, animSeed + 37, u);
       } else if (slot === 1) {
         drawPaddleBurst(ctx, rect, run, pal, animSeed, u);
-        if ((glitchHash(baseSeed + 11) % 100) < 42) drawBallBurst(ctx, rect, run, pal, animSeed + 53, u);
-      } else if (!drawCoinBurst(ctx, rect, run, pal, animSeed, u)) {
-        drawPaddleBurst(ctx, rect, run, pal, animSeed + 29, u);
+        if ((glitchHash(baseSeed + 11) % 100) < 75) drawCoinBurst(ctx, rect, run, pal, animSeed + 53, u);
+      } else {
+        if (!drawCoinBurst(ctx, rect, run, pal, animSeed, u)) {
+          drawPaddleBurst(ctx, rect, run, pal, animSeed + 29, u);
+        }
+        if ((glitchHash(baseSeed + 13) % 100) < 70) drawBallBurst(ctx, rect, run, pal, animSeed + 41, u);
       }
 
-      if ((glitchHash(baseSeed + 17) % 100) < 35) {
+      if ((glitchHash(baseSeed + 17) % 100) < 40) {
         if (!drawOneDynamicLineGlitch(ctx, rect, run, pal, settings, animSeed + 61, u)) {
           drawPopupBurst(ctx, rect, run, pal, animSeed + 71, u);
         }
