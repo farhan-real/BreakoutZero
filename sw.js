@@ -1,6 +1,6 @@
 /* Offline-first Service Worker with localhost network-first dev handling */
 
-const CACHE_NAME = 'breakout-zero-v19';
+const CACHE_NAME = 'breakout-zero-v20';
 const MANIFEST_KEY = './__bz_manifest__';
 const FALLBACK_SHELL = ['./', './index.html', './manifest.webmanifest', './asset-manifest.json'];
 
@@ -34,6 +34,10 @@ async function precacheFromManifest(cache) {
         if (prev[p] !== next[p]) {
           stale.push(cache.delete(p));
           stale.push(cache.delete(new URL(p, self.location.href).href));
+          if (p === './index.html') {
+            stale.push(cache.delete('./'));
+            stale.push(cache.delete(new URL('./', self.location.href).href));
+          }
         }
       }
       await Promise.all(stale);
