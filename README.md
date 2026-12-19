@@ -20,9 +20,9 @@ After each stage, three medals grade how cleanly you cleared it. You always star
 
 | Medal | Gold | Silver | Reward |
 | --- | --- | --- | --- |
-| Speed | Under 25s | Under 45s | Gold: +1 pick, +4 choices |
+| Speed | Under 25s | Under 35s | Gold: +1 pick, +4 choices |
 | Coins | Over 98% | Over 90% | Silver: +1 pick, +2 choices |
-| Accuracy | 0 misses | Under 6 misses | None: no bonus |
+| Accuracy | 0 misses | Under 3 misses | None: no bonus |
 
 The shop tracks what you like and how your build fits together:
 

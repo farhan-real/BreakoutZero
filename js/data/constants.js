@@ -14,11 +14,11 @@
 
   const MEDAL_RULES = {
     timeGoldMs: 25000,
-    timeSilverMs: 45000,
+    timeSilverMs: 35000,
     catchGoldRate: 0.98,
     catchSilverRate: 0.90,
     missesGoldMax: 0,
-    missesSilverMax: 5
+    missesSilverMax: 2
   };
 
   const MEDAL_REWARDS = {

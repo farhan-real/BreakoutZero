@@ -109,11 +109,11 @@
           const tCls = run.levelTimeMs < MEDAL_RULES.timeGoldMs
             ? 'great'
             : run.levelTimeMs < MEDAL_RULES.timeSilverMs ? 'good' : '';
-          statsHtml += `<span class="statitem ${tCls}" data-tooltip="Stage time: Gold < 25s, Silver < 45s">${sec}s</span>`;
+          statsHtml += `<span class="statitem ${tCls}" data-tooltip="Stage time: Gold < ${MEDAL_RULES.timeGoldMs / 1000}s, Silver < ${MEDAL_RULES.timeSilverMs / 1000}s">${sec}s</span>`;
 
           const effMiss = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));
           const mCls = effMiss === 0 ? 'great' : effMiss <= MEDAL_RULES.missesSilverMax ? 'good' : 'warn';
-          statsHtml += `<span class="statitem ${mCls}" data-tooltip="Missed shots: Gold 0, Silver < 6">${effMiss} M</span>`;
+          statsHtml += `<span class="statitem ${mCls}" data-tooltip="Missed shots: Gold ${MEDAL_RULES.missesGoldMax}, Silver < ${MEDAL_RULES.missesSilverMax + 1}">${effMiss} M</span>`;
         }
 
         if (statsHtml !== this.lastStatsHtml) {

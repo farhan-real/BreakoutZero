@@ -17,6 +17,8 @@
     spawnPopup,
     triggerHaptic,
     getArenaBoundsX,
+    getPaddleSurfaceY,
+    PADDLE_MAX_BOUNCE_RAD,
     onPlusPaddleBounce
   } = BZ;
 
@@ -154,13 +156,13 @@
     /* Passive income Lv 2+: moving makes the paddle immaterial to balls too */
     if (p.passiveincome >= 2 && isPaddleImmaterial(run)) return;
 
-    const top = pad.y - pad.h * 0.5;
     const bot = pad.y + pad.h * 0.5;
     const left = pad.x - pad.w * 0.5;
     const right = pad.x + pad.w * 0.5;
-
-    if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
     if (ball.x + ball.r < left || ball.x - ball.r > right) return;
+
+    const top = getPaddleSurfaceY(pad, p, clamp(ball.x, left, right));
+    if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
 
     /* Missed shot rule: hit top without touching brick, bricks remain, not empty-level bounce */
     if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
@@ -181,7 +183,7 @@
 
     const offset = clamp((ball.x - pad.x) / Math.max(0.02, pad.w * 0.5), -1, 1);
     const directed = p.concave ? (-offset / (1 + p.concave)) : offset;
-    const angle = directed * 1.12;
+    const angle = directed * PADDLE_MAX_BOUNCE_RAD;
 
     const curSpeed = Math.hypot(ball.vx, ball.vy) || ball.speed;
     ball.vx = Math.sin(angle) * curSpeed;

@@ -38,7 +38,7 @@
         label: 'Speed',
         headline: `${timeLabel} played`,
         valueText: timeLabel,
-        ruleText: 'Gold < 25s, Silver < 45s',
+        ruleText: `Gold < ${MEDAL_RULES.timeGoldMs / 1000}s, Silver < ${MEDAL_RULES.timeSilverMs / 1000}s`,
         tier: timeTier,
         reward: MEDAL_REWARDS[timeTier]
       },
@@ -58,7 +58,7 @@
           ? (forgiven > 0 ? `No missed shots (${forgiven} forgiven)` : 'No missed shots')
           : `${effectiveMisses} missed shot${effectiveMisses === 1 ? '' : 's'}`,
         valueText: String(effectiveMisses),
-        ruleText: 'Gold 0 misses, Silver < 6',
+        ruleText: `Gold ${MEDAL_RULES.missesGoldMax} misses, Silver < ${MEDAL_RULES.missesSilverMax + 1}`,
         tier: missTier,
         reward: MEDAL_REWARDS[missTier]
       }

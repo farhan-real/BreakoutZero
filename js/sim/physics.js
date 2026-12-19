@@ -150,7 +150,8 @@
         const b = run.balls[i];
         const spread = run.balls.length > 1 ? ((i / (run.balls.length - 1)) - 0.5) * pad.w * 0.5 : 0;
         b.x = pad.x + spread;
-        b.y = pad.y - pad.h * 0.5 - b.r - 0.004;
+        const surfY = BZ.getPaddleSurfaceY ? BZ.getPaddleSurfaceY(pad, run.perks, b.x) : (pad.y - pad.h * 0.5);
+        b.y = surfY - b.r - 0.004;
       }
       stepEffectPools(run.pools, rawDt);
       return;

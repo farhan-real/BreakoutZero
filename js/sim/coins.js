@@ -197,7 +197,8 @@
     const padX = pad.x;
     const padY = pad.y;
     const padHalfW = pad.w * 0.5;
-    const catchTop = padY - pad.h * 0.7;
+    const padApexY = BZ.getPaddleSurfaceY ? BZ.getPaddleSurfaceY(pad, p, padX) : (padY - pad.h * 0.5);
+    const catchTop = Math.min(padY - pad.h * 0.7, padApexY - pad.h * 0.2);
     const catchBot = padY + pad.h * 0.9;
     const baseCatchHalf = padHalfW + 0.02 + (p.widecatch || 0) * 0.028;
 

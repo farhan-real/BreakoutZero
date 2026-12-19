@@ -9,7 +9,8 @@
     isBrickAbovePaddle,
     isPaddleImmaterial,
     drawBalls,
-    traceRoundedRect,
+    getPaddleTopMetrics,
+    paddleCurveOffset,
     traceBrickPath
   } = BZ;
 
@@ -186,26 +187,35 @@
       ctx.globalAlpha = 1;
     }
 
-    /* 4. Paddle */
+    /* 4. Paddle curved to match reflection angle */
     const px = x + (pad.x - pad.w * 0.5) * s;
     const bounceOff = (pad.hitBounce || 0) * Math.max(2, s * 0.008);
-    const py = y + (pad.y - pad.h * 0.5) * s + bounceOff;
     const pw = pad.w * s;
     const ph = Math.max(12, pad.h * s);
+    const pm = getPaddleTopMetrics(pad, p);
+    const centerTopPx = y + pm.centerY * s + bounceOff;
+    const edgeTopPx = y + pm.edgeY * s + bounceOff;
+    const botPx = y + pm.bot * s + bounceOff;
+    const centerH = Math.max(12, botPx - centerTopPx);
+    const br = Math.max(1, Math.min(4, (botPx - edgeTopPx) * 0.45));
     const passiveDim = p.passiveincome > 0 && isPaddleImmaterial(run);
 
     if (passiveDim) ctx.globalAlpha = 0.35;
     ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#ffd43b' : pal.paddle;
     ctx.beginPath();
-    if (p.concave) {
-      ctx.moveTo(px, py + ph);
-      ctx.lineTo(px, py);
-      ctx.quadraticCurveTo(px + pw * 0.5, py + ph * 0.42, px + pw, py);
-      ctx.lineTo(px + pw, py + ph);
-      ctx.closePath();
-    } else {
-      traceRoundedRect(ctx, px, py, pw, ph, ph * 0.48);
+    const segs = 28;
+    for (let i = 0; i <= segs; i++) {
+      const f = i / segs;
+      const sx = px + f * pw;
+      const sy = centerTopPx + paddleCurveOffset(f * 2 - 1, pm.halfW, pm.k) * s;
+      if (i === 0) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
     }
+    ctx.lineTo(px + pw, botPx - br);
+    ctx.quadraticCurveTo(px + pw, botPx, px + pw - br, botPx);
+    ctx.lineTo(px + br, botPx);
+    ctx.quadraticCurveTo(px, botPx, px, botPx - br);
+    ctx.closePath();
     ctx.fill();
 
     if (comboActive && p.hitstreak) {
@@ -219,12 +229,12 @@
 
     if (run.combo > 1 && !passiveDim) {
       const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
-      const fontPx = Math.max(13, Math.round(ph * 0.78));
-      const coinDotR = Math.max(3, Math.round(ph * 0.24));
+      const fontPx = Math.max(12, Math.min(Math.round(ph * 0.85), Math.round(centerH * 0.72)));
+      const coinDotR = Math.max(3, Math.round(fontPx * 0.28));
       const approxTextW = label.length * fontPx * 0.6;
       const fitsDot = (approxTextW + coinDotR * 3.2) < pw;
       const centerX = px + pw * 0.5;
-      const centerY = py + ph * 0.53;
+      const centerY = (centerTopPx + botPx) * 0.5 + 1;
       ctx.globalAlpha = comboActive ? 1 : 0.38;
       ctx.font = `800 ${fontPx}px ${CANVAS_MONO}`;
       ctx.textAlign = 'center';
@@ -232,7 +242,7 @@
       if (fitsDot) {
         ctx.fillStyle = '#ffd43b';
         ctx.beginPath();
-        ctx.arc(centerX - approxTextW * 0.5 - coinDotR * 0.9, py + ph * 0.5, coinDotR, 0, Math.PI * 2);
+        ctx.arc(centerX - approxTextW * 0.5 - coinDotR * 0.9, centerY - 0.5, coinDotR, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#10141c' : pal.paddleText;
         ctx.fillText(label, centerX + coinDotR * 0.85, centerY);
