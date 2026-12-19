@@ -118,11 +118,15 @@
         jsonEl.value = exportReadableLevelJson(buildCurrent());
       };
 
-      renderEditorGrid(gridEl, ed.matrix, (x, y) => {
+      let strokeCode = ed.selectedCode;
+      renderEditorGrid(gridEl, ed.matrix, (x, y, isStart) => {
+        if (isStart) {
+          strokeCode = (ed.tool === 'brush' && ed.matrix[y]?.[x] === ed.selectedCode) ? '.' : ed.selectedCode;
+        }
         const snap = cloneMatrix(ed.matrix);
         const changed = ed.tool === 'fill'
-          ? floodFill(ed.matrix, x, y, ed.selectedCode)
-          : paintCell(ed.matrix, x, y, ed.selectedCode, ed.mirrorX, ed.mirrorY);
+          ? floodFill(ed.matrix, x, y, strokeCode)
+          : paintCell(ed.matrix, x, y, strokeCode, ed.mirrorX, ed.mirrorY);
         if (changed) {
           ed.undo.push(snap);
           ed.redo.length = 0;

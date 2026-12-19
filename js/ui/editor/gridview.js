@@ -4,8 +4,16 @@
   const BZ = (window.BZ = window.BZ || {});
   const { PALETTE, PALETTE_BY_CODE, MAX_EDITOR_COLORS, isColorBrick, countUsedColors } = BZ;
 
+  function getGuideDivisor(size) {
+    for (let d = Math.min(Math.floor(size / 2), 5); d >= 2; d--) {
+      if (size % d === 0) return d;
+    }
+    return 1;
+  }
+
   function renderEditorGrid(container, matrix, onPaint) {
     const size = matrix.length;
+    const div = getGuideDivisor(size);
     container.style.setProperty('--ed-size', String(size));
     container.innerHTML = '';
 
@@ -14,7 +22,10 @@
       for (let x = 0; x < size; x++) {
         const ch = matrix[y][x];
         const cell = document.createElement('div');
-        cell.className = 'edcell';
+        const isGuide = div > 1
+          ? ((Math.floor(x / div) + Math.floor(y / div)) % 2 === 1)
+          : (x === (size - 1) / 2 || y === (size - 1) / 2);
+        cell.className = isGuide ? 'edcell guide' : 'edcell';
         cell.dataset.x = String(x);
         cell.dataset.y = String(y);
         applyCellStyle(cell, ch);
@@ -24,15 +35,18 @@
     container.appendChild(frag);
 
     let painting = false;
+    let strokeStart = false;
     const hitAtPoint = (clientX, clientY) => {
       const el = document.elementFromPoint(clientX, clientY);
       if (!el || !el.classList.contains('edcell')) return;
-      onPaint(Number(el.dataset.x), Number(el.dataset.y));
+      onPaint(Number(el.dataset.x), Number(el.dataset.y), strokeStart);
+      strokeStart = false;
     };
 
     container.onpointerdown = (e) => {
       e.preventDefault();
       painting = true;
+      strokeStart = true;
       container.setPointerCapture?.(e.pointerId);
       hitAtPoint(e.clientX, e.clientY);
     };
@@ -40,8 +54,8 @@
       if (!painting) return;
       hitAtPoint(e.clientX, e.clientY);
     };
-    container.onpointerup = () => { painting = false; };
-    container.onpointercancel = () => { painting = false; };
+    container.onpointerup = () => { painting = false; strokeStart = false; };
+    container.onpointercancel = () => { painting = false; strokeStart = false; };
   }
 
   function applyCellStyle(cell, ch) {

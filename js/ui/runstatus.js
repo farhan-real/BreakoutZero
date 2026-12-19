@@ -2,7 +2,17 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { UPGRADE_BY_ID, formatScore, formatSeconds, iconMarkup, escapeHtml, getTotalLevels } = BZ;
+  const {
+    UPGRADE_BY_ID,
+    getUpgradeCap,
+    getUpgradeLevelDesc,
+    renderLevelThumb,
+    formatScore,
+    formatSeconds,
+    iconMarkup,
+    escapeHtml,
+    getTotalLevels
+  } = BZ;
 
   function openBuildInspector(ctx) {
     const { dialogs, state, actions, sound } = ctx;
@@ -18,17 +28,23 @@
     const rowsHtml = owned.length
       ? `<div class="buildgrid">${owned.map(([id, lvl]) => {
         const u = UPGRADE_BY_ID[id];
+        const cap = u ? getUpgradeCap(u, run.perks) : lvl;
+        const desc = u ? getUpgradeLevelDesc(u, lvl) : '';
         return `
-          <div class="buildcard ${u.category}">
+          <div class="buildcard ${u?.category || ''}">
             <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(u.name)}</span>
-              <span class="menuitemdesc">${escapeHtml(u.summary)}</span>
+              <span class="menuitemtitle">${escapeHtml(u?.name || id)}</span>
+              <span class="menuitemdesc">${escapeHtml(desc)}</span>
             </span>
-            <span class="badge primary">Lv ${lvl}</span>
+            <span class="badge primary">Lv ${lvl}/${cap}</span>
           </div>
         `;
       }).join('')}</div>`
       : '<div class="emptystate">No upgrades active yet.</div>';
+
+    const upcomingHtml = run.perks.clairvoyant && run.mode === 'normal'
+      ? '<div class="sectionhead">Upcoming Stages</div><div class="upcomingstrip" id="inspupcoming"></div>'
+      : '';
 
     const bodyHtml = `
       <div class="statstrip">
@@ -37,6 +53,7 @@
         <span class="statpill">Coins <strong>${rate}% (${run.levelCaughtCoins}/${run.levelSpawnedCoins})</strong></span>
         <span class="statpill">Time <strong>${formatSeconds(run.levelTimeMs)}</strong></span>
         <span class="statpill">Misses <strong>${effMiss}</strong></span>
+        <span class="statpill">Rerolls <strong>${run.rerolls ?? 0}</strong></span>
       </div>
 
       <div class="actionbar">
@@ -48,6 +65,7 @@
         <button type="button" class="btn" id="inspmenu">${iconMarkup('menu', 'sm')} Menu</button>
       </div>
 
+      ${upcomingHtml}
       <div class="sectionhead">Active Build (${owned.length})</div>
       ${rowsHtml}
     `;
@@ -59,6 +77,27 @@
       allowClose: true,
       bodyHtml
     });
+
+    if (run.perks.clairvoyant && run.mode === 'normal' && renderLevelThumb) {
+      const strip = body.querySelector('#inspupcoming');
+      const previewCount = Math.min(5, total === Infinity ? 5 : total - (run.levelIndex + 1));
+      for (let i = 1; i <= previewCount; i++) {
+        const lvl = run.queue[(run.levelIndex + i) % run.queue.length];
+        const wrap = document.createElement('div');
+        wrap.className = 'upcomingitem';
+        const cv = document.createElement('canvas');
+        cv.width = 64;
+        cv.height = 64;
+        cv.style.width = '48px';
+        cv.style.height = '48px';
+        renderLevelThumb(cv, lvl);
+        const lbl = document.createElement('span');
+        lbl.className = 'cardsub';
+        lbl.textContent = lvl.name;
+        wrap.append(cv, lbl);
+        strip?.appendChild(wrap);
+      }
+    }
 
     body.querySelector('#inspback')?.addEventListener('click', () => { sound.uiClick(); dialogs.close(); });
     body.querySelector('#inspbot')?.addEventListener('click', () => { sound.uiClick(); actions.toggleBot(); openBuildInspector(ctx); });

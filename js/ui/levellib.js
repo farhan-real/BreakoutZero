@@ -6,8 +6,12 @@
     getAllLevels,
     LEVEL_CATEGORIES,
     MIN_ENABLED_LEVELS,
+    loadUiPrefs,
+    saveUiPrefs,
     updateProfile,
     renderLevelThumb,
+    countLevelColors,
+    openLevelDetail,
     iconMarkup,
     escapeHtml
   } = BZ;
@@ -15,12 +19,14 @@
   function openLevelLibrary(ctx) {
     const { dialogs, state, sound, toast, actions } = ctx;
     let activeCat = 'all';
+    let sortKey = loadUiPrefs?.().levelSort || 'category';
     let query = '';
 
     function render(preserveScroll = false) {
       const allLevels = getAllLevels(state.customLevels);
       const excluded = new Set(state.profile.excludedLevels);
       const enabledCount = allLevels.filter((l) => !excluded.has(l.id)).length;
+      const lvlStats = state.profile.levelStats || {};
 
       const filtered = allLevels.filter((l) => {
         if (activeCat === 'custom' && !l.custom) return false;
@@ -32,6 +38,15 @@
         return true;
       });
 
+      filtered.sort((a, b) => {
+        if (sortKey === 'size') return (b.size - a.size) || a.name.localeCompare(b.name);
+        if (sortKey === 'bricks') return (b.stats.bricks - a.stats.bricks) || a.name.localeCompare(b.name);
+        if (sortKey === 'bombs') return ((b.stats.bombs || 0) - (a.stats.bombs || 0)) || a.name.localeCompare(b.name);
+        if (sortKey === 'colors') return (countLevelColors(b) - countLevelColors(a)) || a.name.localeCompare(b.name);
+        if (sortKey === 'clears') return ((lvlStats[b.id]?.clears || 0) - (lvlStats[a.id]?.clears || 0)) || a.name.localeCompare(b.name);
+        return (a.category || '').localeCompare(b.category || '') || a.name.localeCompare(b.name);
+      });
+
       const tabsHtml = LEVEL_CATEGORIES.map((c) => `
         <button type="button" class="tabbtn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">
           ${escapeHtml(c.label)}
@@ -41,10 +56,10 @@
       const rowsHtml = filtered.map((l) => {
         const isExcl = excluded.has(l.id);
         const bombTxt = l.stats.bombs ? `, ${l.stats.bombs} bomb${l.stats.bombs === 1 ? '' : 's'}` : '';
-        const st = state.profile.levelStats?.[l.id];
+        const st = lvlStats[l.id];
         const clearTxt = st?.clears ? ` · Cleared ${st.clears}x (best ${Math.ceil(st.bestTimeMs / 1000)}s)` : '';
         return `
-          <div class="menuitem ${isExcl ? 'excluded' : ''}">
+          <div class="menuitem ${isExcl ? 'excluded' : ''}" data-inspect="${escapeHtml(l.id)}" style="cursor:pointer">
             <canvas class="levelthumb" data-thumb="${escapeHtml(l.id)}"></canvas>
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(l.name)}</span>
@@ -61,6 +76,11 @@
         `;
       }).join('');
 
+      const sortChips = [
+        ['category', 'Category'], ['size', 'Size'], ['bricks', 'Bricks'],
+        ['bombs', 'Bombs'], ['colors', 'Colors'], ['clears', 'Most Cleared']
+      ].map(([k, lbl]) => `<button type="button" class="chip ${sortKey === k ? 'active' : ''}" data-sort="${k}">${lbl}</button>`).join('');
+
       const bodyHtml = `
         <div class="filterbar">
           <div class="searchbox">
@@ -71,6 +91,7 @@
           <button type="button" class="btn sm primary" id="lvlcreate">${iconMarkup('plus', 'sm')} New</button>
         </div>
         <div class="tabs">${tabsHtml}</div>
+        <div class="chiprow">${sortChips}</div>
         <div class="menulist">${rowsHtml || '<div class="emptystate">No levels found.</div>'}</div>
       `;
 
@@ -117,6 +138,23 @@
       body.querySelector('#lvlcreate')?.addEventListener('click', () => {
         sound.uiClick();
         actions.openEditor();
+      });
+
+      body.querySelectorAll('[data-sort]').forEach((b) => {
+        b.addEventListener('click', () => {
+          sound.uiClick();
+          sortKey = b.dataset.sort;
+          saveUiPrefs?.({ levelSort: sortKey });
+          render();
+        });
+      });
+
+      body.querySelectorAll('[data-inspect]').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          sound.uiClick();
+          openLevelDetail?.(ctx, row.dataset.inspect, filtered, () => render(true));
+        });
       });
 
       body.querySelectorAll('[data-play]').forEach((b) => {

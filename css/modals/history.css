@@ -283,6 +283,22 @@
   gap: 6px;
 }
 
+.histitem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.histdetail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--shape-sm);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+}
+
 .emptystate {
   display: flex;
   flex-direction: column;
