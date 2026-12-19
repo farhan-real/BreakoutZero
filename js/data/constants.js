@@ -56,6 +56,9 @@
     { id: 'sports', label: 'Sports' },
     { id: 'opensource', label: 'Open Source' },
     { id: 'tech', label: 'Tech' },
+    { id: 'music', label: 'Music' },
+    { id: 'buildings', label: 'Buildings' },
+    { id: 'myth', label: 'Myth' },
     { id: 'custom', label: 'Custom' }
   ];
 

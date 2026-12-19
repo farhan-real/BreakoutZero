@@ -25,6 +25,9 @@
     FLAGS_WORLDA_LEVELS,
     FLAGS_WORLDB_LEVELS,
     FLAGS_WORLDC_LEVELS,
+    MUSIC_LEVELS,
+    BUILDINGS_LEVELS,
+    MYTH_LEVELS,
     getSwatch
   } = BZ;
 
@@ -95,7 +98,10 @@
     ...TECH_CONCEPTS_LEVELS,
     ...FLAGS_WORLDA_LEVELS,
     ...FLAGS_WORLDB_LEVELS,
-    ...FLAGS_WORLDC_LEVELS
+    ...FLAGS_WORLDC_LEVELS,
+    ...MUSIC_LEVELS,
+    ...BUILDINGS_LEVELS,
+    ...MYTH_LEVELS
   ].map(analyzeLevel);
 
   function getAllLevels(customLevels = []) {
