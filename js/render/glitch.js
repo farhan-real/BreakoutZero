@@ -56,7 +56,7 @@
     return true;
   }
 
-  /* Natural horizontal scanline shear straddling one paddle end */
+  /* Organic scanline tears across any part of the paddle (caps, body, or top/bottom edges) */
   function drawPaddleBurst(ctx, rect, run, pal, seed, u) {
     const { x, y, s } = rect;
     const pad = run.paddle;
@@ -66,31 +66,63 @@
     const pw = pad.w * s;
     const ph = Math.max(12, pad.h * s);
     const padAlpha = (run.perks.passiveincome > 0 && isPaddleImmaterial && isPaddleImmaterial(run)) ? 0.35 : 1;
-    const isRight = (glitchHash(seed + 1) & 1) === 1;
-    const count = 3 + (glitchHash(seed + 2) & 1); /* 3-4 crisp tears */
-    const bandHalf = ph * 0.36;
-    const centerY = py + ph * 0.5;
+    const kind = glitchHash(seed + 1) % 3; /* 0: cap shear, 1: random body row slice, 2: random edge tear */
+    const count = 3 + (glitchHash(seed + 2) & 1);
 
-    for (let k = 0; k < count; k++) {
-      const sk = seed + 31 + k * 71;
-      const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
-      const mode = glitchHash(sk + 1) % 15; /* 1px thin & 2px medium only */
-      const h = mode < 7 ? Math.max(1, Math.round(u)) : Math.max(2, Math.round(2 * Math.min(1.2, u)));
-      const inner = (2.4 + glitchRf(sk + 2) * 1.6) * u;
-      const shift = (3.5 + glitchRf(sk + 3) * 4.5) * u;
-      const sw = inner + shift;
-
-      /* Single crisp edge notch so the leading row reads clearly against the white paddle */
-      if (k === 0) {
-        ctx.fillStyle = pal.bg || '#000000';
-        ctx.globalAlpha = 0.82 * padAlpha;
-        const nx = isRight ? (px + pw - inner * 0.9) : (px - 0.5);
-        ctx.fillRect(Math.round(nx), Math.round(centerY + oy), Math.max(2, Math.round(inner * 0.9)), h);
+    if (kind === 0) {
+      const isRight = (glitchHash(seed + 3) & 1) === 1;
+      const bandHalf = ph * 0.36;
+      const centerY = py + ph * 0.5;
+      for (let k = 0; k < count; k++) {
+        const sk = seed + 31 + k * 71;
+        const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
+        const mode = glitchHash(sk + 1) % 15;
+        const h = mode < 7 ? Math.max(1, Math.round(u)) : Math.max(2, Math.round(2 * Math.min(1.2, u)));
+        const inner = (2.4 + glitchRf(sk + 2) * 1.8) * u;
+        const shift = (3.5 + glitchRf(sk + 3) * 4.5) * u;
+        const sw = inner + shift;
+        if (k === 0) {
+          ctx.fillStyle = pal.bg || '#000000';
+          ctx.globalAlpha = 0.82 * padAlpha;
+          ctx.fillRect(Math.round(isRight ? (px + pw - inner * 0.9) : (px - 0.5)), Math.round(centerY + oy), Math.max(2, Math.round(inner * 0.9)), h);
+        }
+        drawGlitchBar(ctx, isRight ? (px + pw - inner * 0.5) : (px + inner * 0.5 - sw), centerY + oy, sw, mode, pal, sk + 4, u, padAlpha, 2);
       }
+      return true;
+    }
 
-      /* Scanline sliver shearing cleanly past the paddle cap */
-      const gx = isRight ? (px + pw - inner * 0.5) : (px + inner * 0.5 - sw);
-      drawGlitchBar(ctx, gx, centerY + oy, sw, mode, pal, sk + 4, u, padAlpha, 2);
+    if (kind === 1) {
+      /* Random horizontal slice spanning anywhere inside the paddle body */
+      const spanAnchor = px + (0.08 + glitchRf(seed + 5) * 0.72) * pw;
+      const dir = (glitchHash(seed + 6) & 1) ? 1 : -1;
+      for (let k = 0; k < count; k++) {
+        const sk = seed + 41 + k * 67;
+        const oy = py + (0.12 + glitchRf(sk) * 0.76) * ph;
+        const mode = glitchHash(sk + 1) % 15;
+        const h = mode < 7 ? Math.max(1, Math.round(u)) : Math.max(2, Math.round(2 * Math.min(1.2, u)));
+        const sw = (8 + glitchRf(sk + 2) * 18) * u;
+        const shift = dir * (2 + glitchRf(sk + 3) * 4) * u;
+        const gx = Math.max(px - 4 * u, Math.min(px + pw - sw + 4 * u, spanAnchor - sw * 0.5 + shift));
+        if (k === 0) {
+          ctx.fillStyle = pal.bg || '#000000';
+          ctx.globalAlpha = 0.78 * padAlpha;
+          ctx.fillRect(Math.round(gx - shift * 0.5), Math.round(oy), Math.max(3, Math.round(sw * 0.5)), h);
+        }
+        drawGlitchBar(ctx, gx, oy, sw, mode, pal, sk + 4, u, padAlpha, 2);
+      }
+      return true;
+    }
+
+    /* Tight random top/bottom edge tears anywhere along the paddle length */
+    const onTop = (glitchHash(seed + 7) & 1) === 1;
+    const anchorX = px + (0.1 + glitchRf(seed + 8) * 0.76) * pw;
+    for (let k = 0; k < count; k++) {
+      const sk = seed + 53 + k * 59;
+      const mode = glitchHash(sk + 1) % 15;
+      const sw = (5 + glitchRf(sk + 2) * 14) * u;
+      const gx = Math.max(px - 3 * u, Math.min(px + pw - sw + 3 * u, anchorX + (glitchRf(sk + 3) - 0.5) * 26 * u));
+      const gy = (onTop ? py : (py + ph)) + (glitchRf(sk + 4) - 0.5) * 3 * u;
+      drawGlitchBar(ctx, gx, gy, sw, mode, pal, sk + 5, u, padAlpha, 2);
     }
     return true;
   }
