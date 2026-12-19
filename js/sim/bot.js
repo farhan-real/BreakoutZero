@@ -57,7 +57,7 @@
           const tx = target.x + target.w * 0.5;
           const ty = target.y + target.h * 0.5;
           const desiredAngle = Math.atan2(tx - predX, Math.max(0.2, run.paddle.y - ty));
-          offset = Math.max(-0.72, Math.min(0.72, desiredAngle / 1.16));
+          offset = Math.max(-0.92, Math.min(0.92, Math.tan(Math.max(-0.78, Math.min(0.78, desiredAngle)))));
         }
       }
       let aimX = predX - offset * sign * run.paddle.w * 0.45;

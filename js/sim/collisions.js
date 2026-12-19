@@ -18,7 +18,7 @@
     triggerHaptic,
     getArenaBoundsX,
     getPaddleSurfaceY,
-    PADDLE_MAX_BOUNCE_RAD,
+    getPaddleBounceAngle,
     onPlusPaddleBounce
   } = BZ;
 
@@ -182,8 +182,7 @@
     }
 
     const offset = clamp((ball.x - pad.x) / Math.max(0.02, pad.w * 0.5), -1, 1);
-    const directed = p.concave ? (-offset / (1 + p.concave)) : offset;
-    const angle = directed * PADDLE_MAX_BOUNCE_RAD;
+    const angle = getPaddleBounceAngle(offset, p);
 
     const curSpeed = Math.hypot(ball.vx, ball.vy) || ball.speed;
     ball.vx = Math.sin(angle) * curSpeed;
