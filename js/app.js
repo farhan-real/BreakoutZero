@@ -8,7 +8,7 @@
     DialogController, HudController, openMainMenu, openBuildInspector,
     openUpgradeCodex, openLevelLibrary, openSettingsDialog, openSandboxDialog,
     openHistoryDialog, openLevelEditor, confirmLeaveActiveRun, startNewRunFlow, resumeAutosaveFlow,
-    startPreviewFlow, startSandboxFlow, handleLevelClearFlow, handleRunLostFlow,
+    startPreviewFlow, startSandboxFlow, flushLiveScore, handleLevelClearFlow, handleRunLostFlow,
     createRun, getAllLevels, loadUiPrefs, saveUiPrefs
   } = BZ;
 
@@ -206,6 +206,7 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           this.input.clearInputs(false);
+          flushLiveScore(this, this.state.run, true);
           this.autoPause();
         }
       });
@@ -357,6 +358,7 @@
 
       const simSettings = run.mode === 'stress' ? { ...this.state.settings, autoPlay: true } : this.state.settings;
       stepSimulation(run, dt, inputX, simSettings, this.sound);
+      if (run.scoreDirty) flushLiveScore(this, run, false);
       this.lastSimMs = performance.now() - t0;
       this.perf.recordFrame(dt * 1000, this.loop.fps, run.launched && run.mode !== 'stress');
 

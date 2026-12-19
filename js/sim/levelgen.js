@@ -24,9 +24,23 @@
       [shuffled[0], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[0]];
     }
 
+    /* Ramp only the first 3 levels loosely by brick count; keep level 4+ pure random */
+    const rampCount = Math.min(3, shuffled.length);
+    const head = shuffled.slice(0, rampCount).map((lvl) => ({
+      lvl,
+      sortKey: ((Math.random() + 3) / 3.5) * (lvl.stats?.bricks || 0)
+    }));
+    head.sort((a, b) => a.sortKey - b.sortKey);
+    const ordered = [...head.map((x) => x.lvl), ...shuffled.slice(rampCount)];
+
+    if (avoidLevelId && ordered.length > 1 && ordered[0].id === avoidLevelId) {
+      const swapIdx = 1 + Math.floor(Math.random() * Math.max(1, ordered.length - 1));
+      [ordered[0], ordered[swapIdx]] = [ordered[swapIdx], ordered[0]];
+    }
+
     const queue = [];
     for (let i = 0; i < count; i++) {
-      queue.push(shuffled[i % shuffled.length]);
+      queue.push(ordered[i % ordered.length]);
     }
     return queue;
   }

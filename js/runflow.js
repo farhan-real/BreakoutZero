@@ -5,6 +5,7 @@
   const {
     getLevelById,
     updateProfile,
+    saveProfile,
     loadAutosave,
     saveAutosave,
     recordUpgradeShown,
@@ -96,6 +97,8 @@
     });
     if (queue.length) run.queue = queue;
     run.score = snap.score || 0;
+    run.persistedScore = run.score;
+    run.beatHighScore = Boolean(snap.beatHighScore);
     run.combo = snap.combo || 1;
     run.rerolls = snap.rerolls ?? 1;
     run.offersCount = { ...(snap.offersCount || {}) };
@@ -122,6 +125,34 @@
     app.handleResize();
   }
 
+  function flushLiveScore(app, run, force = false) {
+    if (!run || run.mode !== 'normal') return;
+    const delta = run.score - (run.persistedScore || 0);
+    if (delta <= 0) {
+      run.scoreDirty = false;
+      return;
+    }
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (!force && (now - (run.lastScoreFlushMs || 0)) < 1000) return;
+
+    run.lastScoreFlushMs = now;
+    run.persistedScore = run.score;
+    run.scoreDirty = false;
+
+    const p = app.state.profile;
+    p.totalScore += delta;
+    if (run.score > p.highScore) {
+      run.beatHighScore = true;
+      p.highScore = run.score;
+    }
+    const newlyUnlocked = evaluateProfileUnlocks(p);
+    saveProfile?.(p);
+    for (const m of newlyUnlocked) {
+      app.uiCtx?.toast?.(`Milestone: ${m.name}`, 'success', 'trophy');
+      app.sound?.colorChange?.();
+    }
+  }
+
   function recordRunEndFlow(app, run, won) {
     saveAutosave(null);
     if (!Array.isArray(run.stats.levelHistory)) run.stats.levelHistory = [];
@@ -135,7 +166,9 @@
 
     if (run.mode === 'normal') {
       const p = app.state.profile;
-      isNewBest = run.score > p.highScore;
+      const delta = Math.max(0, run.score - (run.persistedScore || 0));
+      isNewBest = Boolean(run.beatHighScore || run.score > p.highScore);
+      run.persistedScore = run.score;
       const ownedPerks = {};
       for (const [k, v] of Object.entries(run.perks)) {
         if (v > 0) ownedPerks[k] = v;
@@ -175,7 +208,7 @@
       const nextProfile = {
         ...p,
         highScore: Math.max(p.highScore, run.score),
-        totalScore: p.totalScore + run.score,
+        totalScore: p.totalScore + delta,
         totalRuns: p.totalRuns + 1,
         totalWins: (p.totalWins || 0) + (won ? 1 : 0),
         totalBricks: p.totalBricks + run.stats.bricksBroken,
@@ -223,6 +256,7 @@
     }
 
     const snap = captureLevelSnapshot(run, true);
+    flushLiveScore(app, run, true);
     if (!Array.isArray(run.stats.levelHistory)) run.stats.levelHistory = [];
     run.stats.levelHistory.push(snap);
     recordLevelClearStats(app.state, run.currentLevel?.id, run.levelTimeMs, snap.catchRate / 100);
@@ -273,6 +307,7 @@
     resumeAutosaveFlow,
     startPreviewFlow,
     startSandboxFlow,
+    flushLiveScore,
     recordRunEndFlow,
     handleLevelClearFlow,
     handleRunLostFlow

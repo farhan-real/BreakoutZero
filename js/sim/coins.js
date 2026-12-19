@@ -105,6 +105,7 @@
     }
 
     run.score += gain;
+    run.scoreDirty = true;
     run.levelCaughtCoins += gain;
     run.stats.totalCoinsCaught += gain;
     run.lastScoreMs = run.levelTimeMs;

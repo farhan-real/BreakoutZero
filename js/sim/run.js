@@ -82,6 +82,10 @@
       queue,
       levelIndex: 0,
       score: 0,
+      persistedScore: 0,
+      beatHighScore: false,
+      lastScoreFlushMs: 0,
+      scoreDirty: false,
       levelStartScore: 0,
       combo: getMinCombo(perks),
       levelMaxCombo: getMinCombo(perks),
@@ -269,6 +273,7 @@
     return {
       levelIndex: run.levelIndex,
       score: run.score,
+      beatHighScore: Boolean(run.beatHighScore),
       combo: run.combo,
       rerolls: run.rerolls,
       starterPerkId: run.starterPerkId,
