@@ -87,7 +87,13 @@
           <div class="palettesection">
             <div class="palettehead">
               <span class="fieldlabel">Your Custom Levels (${customLevels.length})</span>
-              <button type="button" class="btn sm tonal" id="ednew">${iconMarkup('plus', 'sm')} New</button>
+              <div class="btngroup">
+                ${customLevels.length > 1 ? `
+                  <button type="button" class="btn sm ghost" id="edprev" title="Previous custom level">‹ Prev</button>
+                  <button type="button" class="btn sm ghost" id="ednext" title="Next custom level">Next ›</button>
+                ` : ''}
+                <button type="button" class="btn sm tonal" id="ednew">${iconMarkup('plus', 'sm')} New</button>
+              </div>
             </div>
             <div class="customlist">${customItems || '<div class="cardsub">No saved custom levels yet.</div>'}</div>
           </div>

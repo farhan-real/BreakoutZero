@@ -28,6 +28,26 @@
       this.extraBottomNorm = 0.28;
       this.playRect = { x: 0, y: 0, w: 1, h: 1, s: 1 };
       this.clientPlayRect = { left: 0, top: 0, width: 1, height: 1 };
+      this.safeProbe = null;
+    }
+
+    readSafeInsets() {
+      if (typeof document === 'undefined' || !document.body) {
+        return { top: 0, right: 0, bottom: 0, left: 0 };
+      }
+      if (!this.safeProbe) {
+        const el = document.createElement('div');
+        el.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);';
+        document.body.appendChild(el);
+        this.safeProbe = el;
+      }
+      const cs = getComputedStyle(this.safeProbe);
+      return {
+        top: parseFloat(cs.paddingTop) || 0,
+        right: parseFloat(cs.paddingRight) || 0,
+        bottom: parseFloat(cs.paddingBottom) || 0,
+        left: parseFloat(cs.paddingLeft) || 0
+      };
     }
 
     resolveDpr(settings) {
@@ -57,18 +77,21 @@
         this.canvas.height = backingH;
       }
 
-      /* Room for top pills and the drop zone below the paddle */
+      /* Room for top pills, safe-area insets, and the drop zone below the paddle */
+      const safe = this.readSafeInsets();
       const isCoarse = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
       const minTop = isCoarse ? 52 : 44;
-      const topReserve = Math.round(Math.min(60, Math.max(minTop, this.cssHeight * 0.085)) * this.dpr);
+      const topReserve = Math.round((Math.min(60, Math.max(minTop, this.cssHeight * 0.085)) + safe.top) * this.dpr);
       const isPortrait = this.cssHeight > this.cssWidth * 1.15;
       const wantBottomSpace = settings.extraBottomSpace !== false;
-      const bottomThumb = wantBottomSpace
+      const bottomBase = wantBottomSpace
         ? (isPortrait
-          ? Math.round(Math.min(200, Math.max(96, this.cssHeight * 0.2)) * this.dpr)
-          : Math.round(Math.min(130, Math.max(58, this.cssHeight * 0.13)) * this.dpr))
-        : Math.round(Math.max(10, this.cssHeight * 0.015) * this.dpr);
-      const padX = Math.round(Math.max(6, this.cssWidth * 0.015) * this.dpr);
+          ? Math.min(200, Math.max(96, this.cssHeight * 0.2))
+          : Math.min(130, Math.max(58, this.cssHeight * 0.13)))
+        : Math.max(10, this.cssHeight * 0.015);
+      const bottomThumb = Math.round((bottomBase + safe.bottom) * this.dpr);
+      const padSide = Math.max(safe.left, safe.right);
+      const padX = Math.round((Math.max(6, this.cssWidth * 0.015) + padSide) * this.dpr);
       const availW = Math.max(80, backingW - padX * 2);
       const availH = Math.max(80, backingH - topReserve - bottomThumb);
 

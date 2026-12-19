@@ -18,10 +18,17 @@
     renderEditorPalette,
     exportReadableLevelJson,
     importLevelJson,
-    buildEditorMarkup
+    buildEditorMarkup,
+    loadUiPrefs,
+    saveUiPrefs
   } = BZ;
 
   let draftState = null;
+
+  function getSavedAuthor() {
+    const saved = loadUiPrefs?.().editorAuthor;
+    return typeof saved === 'string' && saved.trim() ? saved.trim() : 'Player';
+  }
 
   function createDraftFrom(seedLevel) {
     if (seedLevel) {
@@ -29,7 +36,7 @@
       return {
         id: norm.custom ? norm.id : `custom_${Date.now().toString(36)}`,
         name: norm.custom ? norm.name : `${norm.name} Remix`,
-        author: norm.author || 'Player',
+        author: norm.author || getSavedAuthor(),
         category: norm.category || 'abstract',
         matrix: rowsToMatrix(norm.rows, norm.size),
         selectedCode: 'A',
@@ -43,7 +50,7 @@
     return {
       id: `custom_${Date.now().toString(36)}`,
       name: 'My Level',
-      author: 'Player',
+      author: getSavedAuthor(),
       category: 'abstract',
       matrix: createBlankGrid(9),
       selectedCode: 'A',
@@ -86,6 +93,7 @@
       const idx = list.findIndex((x) => x.id === lvl.id);
       if (idx >= 0) list[idx] = lvl;
       else list.unshift(lvl);
+      if (ed.author.trim()) saveUiPrefs?.({ editorAuthor: ed.author.trim() });
       updateCustomLevels(state, list);
       toast(`Saved "${lvl.name}" to Level Library`, 'success', 'check');
       return lvl;
@@ -165,6 +173,16 @@
       on('edsizeup', () => { pushUndo(); ed.matrix = resizeMatrix(ed.matrix, ed.matrix.length + 1); render(); });
       on('edclear', () => { pushUndo(); ed.matrix = createBlankGrid(ed.matrix.length); render(); });
       on('ednew', () => { draftState = createDraftFrom(null); openLevelEditor(ctx); });
+      const stepCustom = (dir) => {
+        const list = state.customLevels;
+        if (list.length < 2) return;
+        const curIdx = list.findIndex((x) => x.id === ed.id);
+        const nextIdx = curIdx < 0 ? 0 : (curIdx + dir + list.length) % list.length;
+        draftState = createDraftFrom(list[nextIdx]);
+        openLevelEditor(ctx);
+      };
+      on('edprev', () => stepCustom(-1));
+      on('ednext', () => stepCustom(1));
 
       body.querySelector('#edname')?.addEventListener('input', (e) => {
         ed.name = e.target.value;
@@ -172,6 +190,7 @@
       });
       body.querySelector('#edauthor')?.addEventListener('input', (e) => {
         ed.author = e.target.value;
+        if (ed.author.trim()) saveUiPrefs?.({ editorAuthor: ed.author.trim() });
         jsonEl.value = exportReadableLevelJson(buildCurrent());
       });
       body.querySelector('#edcat')?.addEventListener('change', (e) => {
