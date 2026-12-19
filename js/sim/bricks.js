@@ -14,6 +14,7 @@
     spawnExplosionFx,
     spawnShockwave,
     spawnBeam,
+    spawnBrickGlitch,
     addShake,
     triggerHaptic,
     spawnCoinsForBrick
@@ -190,9 +191,11 @@
 
     if (wasBomb) {
       triggerExplosion(run, cx, cy, brick.gx, brick.gy, ball, settings, sound);
+      spawnBrickGlitch(run, brick, '#ffd43b');
     } else {
       const shardCount = 5 + Math.min(run.combo, 22);
       spawnBurst(run, settings, cx, cy, origColor, shardCount, 0.48);
+      spawnBrickGlitch(run, brick, origColor);
       sound?.brickBreak(run.combo, cx);
       addShake(run, settings, 0.002);
     }

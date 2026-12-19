@@ -171,7 +171,7 @@
     }
 
     render(nowMs) {
-      this.renderer.render(this.state.run, this.state.settings);
+      this.renderer.render(this.state.run, this.state.settings, nowMs);
       this.hud.update(this.state.run, this.state.settings, this.loop, nowMs, this.quickPaused);
     }
   }

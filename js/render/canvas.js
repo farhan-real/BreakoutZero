@@ -9,13 +9,15 @@
     drawArenaBackground,
     drawEntities,
     drawEffects,
-    drawPopups
+    drawPopups,
+    drawGlitchLayer
   } = BZ;
 
   class StageRenderer {
     constructor(canvas) {
       this.canvas = canvas;
-      this.ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+      /* Avoid desynchronized front-buffer races so Clean visuals stays tear-free on mobile */
+      this.ctx = canvas.getContext('2d', { alpha: false });
       this.atlas = new SpriteAtlas();
       this.dpr = 1;
       this.cssWidth = 1;
@@ -90,7 +92,7 @@
       };
     }
 
-    render(run, settings) {
+    render(run, settings, nowMs = performance.now()) {
       const host = this.canvas.parentElement || this.canvas;
       const box = host.getBoundingClientRect();
       const sizeDrift = Math.abs(box.width - this.cssWidth) > 1 || Math.abs(box.height - this.cssHeight) > 1;
@@ -113,6 +115,9 @@
       drawArenaBackground(ctx, rect, run, pal, settings);
       drawEntities(ctx, rect, run, this.atlas, pal, settings);
       drawEffects(ctx, rect, run);
+      if (drawGlitchLayer && !settings.cleanVisuals) {
+        drawGlitchLayer(ctx, rect, run, pal, settings, nowMs);
+      }
       drawPopups(ctx, rect, run, pal);
 
       ctx.restore();

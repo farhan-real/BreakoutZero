@@ -11,7 +11,7 @@
           <span class="switchtitle">${escapeHtml(title)}</span>
           <span class="switchdesc">${escapeHtml(desc)}</span>
         </span>
-        <input class="m3switch" type="checkbox" id="set_${id}" data-key="${id}" ${checked ? 'checked' : ''}>
+        <input class="m3switch" type="checkbox" role="switch" switch id="set_${id}" data-key="${id}" ${checked ? 'checked' : ''}>
       </label>
     `;
   }
@@ -91,6 +91,7 @@
   function buildGraphicsTab(s) {
     return `
       <div class="settingslist">
+        ${switchHtml('cleanVisuals', 'Clean visuals', 'Use the originally intended clean rendering without the static glitch effect.', Boolean(s.cleanVisuals))}
         ${chipGroupHtml('resolutionScale', 'Render Resolution', [
           { v: 'auto', l: 'Auto' },
           { v: '1x', l: '1x' },
