@@ -113,6 +113,7 @@
     maxVisibleCoins: 600,
     screenShake: 75,
     comboPopups: true,
+    boldCallouts: true,
     missedTrail: true,
     paddleRails: true,
     showFps: false,

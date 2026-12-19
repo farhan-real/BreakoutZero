@@ -66,8 +66,8 @@
         this.dom.pauseLabel.classList.toggle('hidden', !showPause);
       }
 
-      /* Preview / Stress exit banner */
-      const isPreview = run.mode === 'preview' || run.mode === 'editor' || run.mode === 'stress';
+      /* Preview / Stress / Autoplay exit banner */
+      const isPreview = run.mode === 'preview' || run.mode === 'editor' || run.mode === 'stress' || run.mode === 'autoplay';
       this.dom.previewBanner.classList.toggle('hidden', !isPreview);
 
       /* Inline stats inside the top-right pill */

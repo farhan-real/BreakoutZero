@@ -3,6 +3,9 @@
 (() => {
   const BZ = (window.BZ = window.BZ || {});
   const {
+    ALL_UPGRADES,
+    UPGRADE_REQUIRES,
+    getAllLevels,
     getLevelById,
     updateProfile,
     saveProfile,
@@ -235,9 +238,43 @@
     openGameOverDialog(app.uiCtx, run, won, isNewBest, newlyUnlocked);
   }
 
+  function buildAutoplayDemoPerks() {
+    const pool = ALL_UPGRADES.filter((u) => u.id !== 'superhot');
+    const shuffled = [...pool];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const perks = {};
+    const picked = shuffled.slice(0, 10);
+    for (const u of picked) {
+      perks[u.id] = (perks[u.id] || 0) + 1;
+      const reqs = UPGRADE_REQUIRES?.[u.id];
+      if (reqs?.length && !reqs.some((r) => perks[r] > 0)) {
+        const reqId = reqs[Math.floor(Math.random() * reqs.length)];
+        if (reqId && reqId !== 'superhot') perks[reqId] = 1;
+      }
+    }
+    perks.superhot = 0;
+    return perks;
+  }
+
+  function resetDemoRun(app, run) {
+    const lvls = getAllLevels(app.state.customLevels);
+    const pick = lvls[Math.floor(Math.random() * lvls.length)];
+    const perks = run.mode === 'autoplay' ? buildAutoplayDemoPerks() : run.perks;
+    app.state.run = createRun({
+      mode: run.mode,
+      singleLevel: pick,
+      presetPerks: perks,
+      delayedStart: false
+    });
+    app.handleResize();
+  }
+
   function handleLevelClearFlow(app, run) {
-    if (run.mode === 'stress') {
-      setupLevel(run, run.levelIndex + 1, false);
+    if (run.mode === 'stress' || run.mode === 'autoplay') {
+      resetDemoRun(app, run);
       return;
     }
     if (run.mode === 'editor') {
@@ -288,8 +325,8 @@
   }
 
   function handleRunLostFlow(app, run) {
-    if (run.mode === 'stress') {
-      setupLevel(run, run.levelIndex + 1, false);
+    if (run.mode === 'stress' || run.mode === 'autoplay') {
+      resetDemoRun(app, run);
       return;
     }
     if (run.mode === 'editor') {
@@ -307,6 +344,8 @@
     resumeAutosaveFlow,
     startPreviewFlow,
     startSandboxFlow,
+    buildAutoplayDemoPerks,
+    resetDemoRun,
     flushLiveScore,
     recordRunEndFlow,
     handleLevelClearFlow,

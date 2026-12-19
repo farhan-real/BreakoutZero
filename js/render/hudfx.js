@@ -6,10 +6,11 @@
 
   const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-  function drawPopups(ctx, rect, run, pal) {
+  function drawPopups(ctx, rect, run, pal, settings) {
     if (!run || run.pools.popups.length === 0) return;
     const { x, y, s } = rect;
     const outlineColor = pal?.bg || '#000000';
+    const bold = settings?.boldCallouts !== false;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
@@ -25,7 +26,7 @@
       ctx.globalAlpha = Math.max(0, alpha);
       ctx.font = `800 ${fontPx}px ${CANVAS_MONO}`;
       ctx.lineJoin = 'round';
-      ctx.lineWidth = Math.max(3, Math.round(fontPx * 0.24));
+      ctx.lineWidth = bold ? Math.max(4, Math.round(fontPx * 0.28)) : Math.max(1.5, Math.round(fontPx * 0.1));
       ctx.strokeStyle = outlineColor;
       ctx.strokeText(pop.text, px, py);
       ctx.fillStyle = pop.color;

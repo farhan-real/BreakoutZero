@@ -129,7 +129,7 @@
       if (drawGlitchLayer && !settings.cleanVisuals) {
         drawGlitchLayer(ctx, rect, run, pal, settings, nowMs);
       }
-      drawPopups(ctx, rect, run, pal);
+      drawPopups(ctx, rect, run, pal, settings);
 
       ctx.restore();
     }

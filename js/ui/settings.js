@@ -85,10 +85,31 @@
         });
       });
 
+      const syncDependent = () => {
+        const cur = state.settings;
+        const setDisabled = (id, disabled) => {
+          const inp = body.querySelector(`#set_${id}`);
+          if (!inp) return;
+          inp.disabled = disabled;
+          const row = inp.closest('.switchrow');
+          if (row) {
+            row.classList.toggle('disabled', disabled);
+            row.style.opacity = disabled ? '0.5' : '';
+            row.style.pointerEvents = disabled ? 'none' : '';
+          }
+        };
+        const audioMuted = Number(cur.masterVolume ?? 75) === 0 || Number(cur.sfxVolume ?? 85) === 0;
+        setDisabled('missedTrail', Number(cur.particleDensity ?? 100) === 0);
+        setDisabled('boldCallouts', !cur.comboPopups);
+        setDisabled('uiSounds', audioMuted);
+        setDisabled('comboPitch', audioMuted);
+      };
+
       body.querySelectorAll('input.m3switch').forEach((inp) => {
         inp.addEventListener('change', () => {
           sound.uiClick();
           updateSettings(state, { [inp.dataset.key]: inp.checked });
+          syncDependent();
         });
       });
 
@@ -101,10 +122,15 @@
           const patch = { [key]: val };
           if (key === 'customHue' || key === 'customChroma') patch.themeId = 'custom';
           updateSettings(state, patch);
+          syncDependent();
         });
       });
 
-      /* Graphics stress test */
+      /* Graphics diagnostics */
+      body.querySelector('#setautoplaydemo')?.addEventListener('click', () => {
+        sound.uiClick();
+        actions.startAutoplayDemo?.();
+      });
       body.querySelector('#setstresstest')?.addEventListener('click', () => {
         sound.uiClick();
         actions.startStressTest?.();

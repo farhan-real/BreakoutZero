@@ -8,7 +8,7 @@
     DialogController, HudController, openMainMenu, openBuildInspector,
     openUpgradeCodex, openLevelLibrary, openSettingsDialog, openSandboxDialog,
     openHistoryDialog, openLevelEditor, confirmLeaveActiveRun, startNewRunFlow, resumeAutosaveFlow,
-    startPreviewFlow, startSandboxFlow, flushLiveScore, handleLevelClearFlow, handleRunLostFlow,
+    startPreviewFlow, startSandboxFlow, buildAutoplayDemoPerks, resetDemoRun, flushLiveScore, handleLevelClearFlow, handleRunLostFlow,
     createRun, getAllLevels, loadUiPrefs, saveUiPrefs
   } = BZ;
 
@@ -156,6 +156,24 @@
           this.cancelPauseTimer();
           this.quickPaused = false;
           startSandboxFlow(this, lvl, perks);
+        },
+        startAutoplayDemo: async () => {
+          if (!(await confirmLeaveActiveRun(this, 'Start Autoplay Demo', () => this.actions().openSettings()))) return;
+          const lvls = getAllLevels(this.state.customLevels);
+          const pick = lvls[Math.floor(Math.random() * lvls.length)];
+          this.cancelPauseTimer();
+          this.quickPaused = false;
+          this.state.run = createRun({
+            mode: 'autoplay',
+            singleLevel: pick,
+            presetPerks: buildAutoplayDemoPerks(),
+            delayedStart: false
+          });
+          this.dialogs.close();
+          this.state.paused = false;
+          this.handleResize();
+          this.perf.acquireWakeLock();
+          this.uiCtx.toast('Autoplay Demo running. Tap Return to exit.', 'info', 'bot');
         },
         startStressTest: async () => {
           if (!(await confirmLeaveActiveRun(this, 'Start Stress Test', () => this.actions().openSettings()))) return;
@@ -320,7 +338,7 @@
       this.dom.btnExitPreview.addEventListener('click', () => {
         this.sound.uiClick();
         if (this.state.run?.mode === 'editor') this.actions().openEditor();
-        else if (this.state.run?.mode === 'stress') {
+        else if (this.state.run?.mode === 'stress' || this.state.run?.mode === 'autoplay') {
           startNewRunFlow(this, true);
           this.actions().openSettings();
         } else this.actions().openLevelLib();
@@ -351,17 +369,22 @@
 
       const t0 = performance.now();
       const inputX = this.input.sampleKeyboard(dt);
-      const useBot = this.state.settings.autoPlay || run.mode === 'stress';
+      const isDemo = run.mode === 'stress' || run.mode === 'autoplay';
+      const useBot = this.state.settings.autoPlay || isDemo;
       if (useBot && !run.launched && run.countdownSec <= 0) {
         launchBalls(run);
       }
 
-      const simSettings = run.mode === 'stress' ? { ...this.state.settings, autoPlay: true } : this.state.settings;
+      const simSettings = isDemo ? { ...this.state.settings, autoPlay: true } : this.state.settings;
       stepSimulation(run, dt, inputX, simSettings, this.sound);
       if (run.scoreDirty) flushLiveScore(this, run, false);
       this.lastSimMs = performance.now() - t0;
-      this.perf.recordFrame(dt * 1000, this.loop.fps, run.launched && run.mode !== 'stress');
+      this.perf.recordFrame(dt * 1000, this.loop.fps, run.launched && !isDemo);
 
+      if (isDemo && run.levelTimeMs > 30000) {
+        resetDemoRun(this, run);
+        return;
+      }
       if (run.status === 'levelclear') handleLevelClearFlow(this, run);
       else if (run.status === 'lost') handleRunLostFlow(this, run);
     }

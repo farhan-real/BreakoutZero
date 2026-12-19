@@ -4,14 +4,14 @@
   const BZ = (window.BZ = window.BZ || {});
   const { THEME_PRESETS, iconMarkup, escapeHtml } = BZ;
 
-  function switchHtml(id, title, desc, checked) {
+  function switchHtml(id, title, desc, checked, disabled = false) {
     return `
-      <label class="switchrow" for="set_${id}">
+      <label class="switchrow${disabled ? ' disabled' : ''}" for="set_${id}" style="${disabled ? 'opacity:0.5;pointer-events:none' : ''}">
         <span class="switchinfo">
           <span class="switchtitle">${escapeHtml(title)}</span>
           <span class="switchdesc">${escapeHtml(desc)}</span>
         </span>
-        <input class="m3switch" type="checkbox" role="switch" switch id="set_${id}" data-key="${id}" ${checked ? 'checked' : ''}>
+        <input class="m3switch" type="checkbox" role="switch" switch id="set_${id}" data-key="${id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}>
       </label>
     `;
   }
@@ -103,7 +103,8 @@
         ${sliderHtml('maxVisibleCoins', 'Max coins on screen', s.maxVisibleCoins, 80, 1600, 40, '')}
         ${sliderHtml('screenShake', 'Screen shake', s.screenShake, 0, 150, 5, '%')}
         ${switchHtml('comboPopups', 'Floating combo text', 'Show combo numbers and resets on the playfield.', s.comboPopups)}
-        ${switchHtml('missedTrail', 'Missed shot trails', 'Show a red line when a shot misses all bricks.', s.missedTrail)}
+        ${switchHtml('boldCallouts', 'Bold callout text', 'Draw thicker outlines around floating text.', s.boldCallouts !== false, !s.comboPopups)}
+        ${switchHtml('missedTrail', 'Missed shot trails', 'Show a red line when a shot misses all bricks.', s.missedTrail, Number(s.particleDensity ?? 100) === 0)}
         ${switchHtml('paddleRails', 'Paddle guide lines', 'Show vertical lines above the paddle when needed.', s.paddleRails)}
         ${switchHtml('showFps', 'FPS counter', 'Show frame rate next to the score.', s.showFps)}
         ${switchHtml('showStats', 'Live stats', 'Show coin catch rate, time, and misses next to the score.', s.showStats)}
@@ -111,6 +112,13 @@
       </div>
       <div class="sectionhead">Diagnostics</div>
       <div class="menulist">
+        <button type="button" class="menuitem" id="setautoplaydemo">
+          <span class="cardicon">${iconMarkup('bot', 'sm')}</span>
+          <span class="menuitembody">
+            <span class="menuitemtitle">Random Autoplay Demo</span>
+            <span class="menuitemdesc">Watch the bot play a random stage with 10 random upgrades.</span>
+          </span>
+        </button>
         <button type="button" class="menuitem" id="setstresstest">
           <span class="cardicon pierce">${iconMarkup('bolt', 'sm')}</span>
           <span class="menuitembody">
@@ -145,8 +153,8 @@
       <div class="settingslist">
         ${sliderHtml('masterVolume', 'Master volume', s.masterVolume, 0, 100, 5, '%')}
         ${sliderHtml('sfxVolume', 'Sound effects', s.sfxVolume, 0, 100, 5, '%')}
-        ${switchHtml('comboPitch', 'Combo pitch climb', 'Raise hit note pitch as your combo grows.', s.comboPitch)}
-        ${switchHtml('uiSounds', 'Menu clicks', 'Play a quiet click on menu buttons.', s.uiSounds)}
+        ${switchHtml('comboPitch', 'Combo pitch climb', 'Raise hit note pitch as your combo grows.', s.comboPitch, Number(s.masterVolume ?? 75) === 0 || Number(s.sfxVolume ?? 85) === 0)}
+        ${switchHtml('uiSounds', 'Menu clicks', 'Play a quiet click on menu buttons.', s.uiSounds, Number(s.masterVolume ?? 75) === 0 || Number(s.sfxVolume ?? 85) === 0)}
       </div>
     `;
   }

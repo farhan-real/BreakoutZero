@@ -125,7 +125,7 @@
       drawArenaBackground(ctx, rect, run, pal, previewSettings);
       drawEntities(ctx, rect, run, atlas, pal, previewSettings);
       drawEffects(ctx, rect, run);
-      drawPopups(ctx, rect, run, pal);
+      drawPopups(ctx, rect, run, pal, previewSettings);
 
       rafId = requestAnimationFrame(tick);
     };
