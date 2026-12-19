@@ -20,21 +20,30 @@
     }
 
     const rampCount = Math.min(3, shuffled.length);
-    if (avoidLevelId && shuffled.length > rampCount) {
-      const idx = shuffled.findIndex((l, i) => i < rampCount && l.id === avoidLevelId);
-      if (idx >= 0) {
-        const swapIdx = rampCount + Math.floor(Math.random() * (shuffled.length - rampCount));
-        [shuffled[idx], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[idx]];
-      }
+    const sampleSize = Math.min(12, shuffled.length);
+    const isLight = (l) => (l.stats.bricks / Math.max(1, l.size * l.size)) < 0.85;
+
+    /* Pick a random sample of up to 12 open levels, keep the 3 lightest (jittered) for stages 1-3, then shuffle the rest */
+    const openPool = shuffled.filter((l) => l.id !== avoidLevelId && isLight(l));
+    const fallbackPool = shuffled.filter((l) => l.id !== avoidLevelId);
+    const candidateSource = openPool.length >= sampleSize ? openPool : (fallbackPool.length >= sampleSize ? fallbackPool : shuffled);
+
+    const candShuffled = [...candidateSource];
+    for (let i = candShuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [candShuffled[i], candShuffled[j]] = [candShuffled[j], candShuffled[i]];
     }
 
-    /* Ramp only the first 3 levels loosely by brick count; keep level 4+ pure random */
-    const head = shuffled.slice(0, rampCount).map((lvl) => ({
+    const head = candShuffled.slice(0, sampleSize).map((lvl) => ({
       lvl,
       sortKey: ((Math.random() + 3) / 3.5) * (lvl.stats?.bricks || 0)
     }));
     head.sort((a, b) => a.sortKey - b.sortKey);
-    const ordered = [...head.map((x) => x.lvl), ...shuffled.slice(rampCount)];
+
+    const opening = head.slice(0, rampCount).map((x) => x.lvl);
+    const openingIds = new Set(opening.map((l) => l.id));
+    const rest = shuffled.filter((l) => !openingIds.has(l.id));
+    const ordered = [...opening, ...rest];
 
     if (avoidLevelId && ordered.length > 1 && ordered[0].id === avoidLevelId) {
       [ordered[0], ordered[1]] = [ordered[1], ordered[0]];
