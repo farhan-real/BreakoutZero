@@ -49,20 +49,29 @@
     }
   }
 
+  function pushTrailPoint(ball, settings, x, y) {
+    if (settings?.missedTrail === false || ball.hitBrickThisVolley) return;
+    ball.trail.push({ x, y, vx: ball.vx, vy: ball.vy });
+    ball.trailDist = 0;
+  }
+
   function resolveWallCollisions(run, ball, settings, sound) {
     const p = run.perks;
     const r = ball.r;
 
     if (ball.x - r <= 0 && (p.leftlava || 0) < 2) {
       if (p.wrapwalls) {
+        pushTrailPoint(ball, settings, r, ball.y);
         spawnImplosionBurst(run, settings, r, ball.y, '#6262ea', 6);
         ball.x = 1 - r - 0.002;
+        pushTrailPoint(ball, settings, ball.x, ball.y);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
         rechargeBallOnWall(run, ball);
         sound?.wallHit(ball.x);
       } else {
         ball.x = r;
         ball.vx = Math.abs(ball.vx);
+        pushTrailPoint(ball, settings, ball.x, ball.y);
         rechargeBallOnWall(run, ball);
         sound?.wallHit(0.05);
         if (p.leftlava) resetCombo(run, 0.06, ball.y, 'left wall', settings, sound);
@@ -70,14 +79,17 @@
       }
     } else if (ball.x + r >= 1 && (p.rightlava || 0) < 2) {
       if (p.wrapwalls) {
+        pushTrailPoint(ball, settings, 1 - r, ball.y);
         spawnImplosionBurst(run, settings, 1 - r, ball.y, '#6262ea', 6);
         ball.x = r + 0.002;
+        pushTrailPoint(ball, settings, ball.x, ball.y);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
         rechargeBallOnWall(run, ball);
         sound?.wallHit(ball.x);
       } else {
         ball.x = 1 - r;
         ball.vx = -Math.abs(ball.vx);
+        pushTrailPoint(ball, settings, ball.x, ball.y);
         rechargeBallOnWall(run, ball);
         sound?.wallHit(0.95);
         if (p.rightlava) resetCombo(run, 0.94, ball.y, 'right wall', settings, sound);
@@ -88,16 +100,19 @@
     if (ball.y - r <= 0 && (p.skylava || 0) < 2) {
       ball.hitTopThisVolley = true;
       if (p.wraptop) {
+        pushTrailPoint(ball, settings, ball.x, r);
         spawnImplosionBurst(run, settings, ball.x, r, '#6262ea', 6);
         ball.y = run.paddle.y - run.paddle.h - r - 0.015;
         ball.x = clamp(run.paddle.x, r + 0.02, 1 - r - 0.02);
         ball.vy = -Math.abs(ball.vy);
+        pushTrailPoint(ball, settings, ball.x, ball.y);
         rechargeBallOnWall(run, ball);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 7, 0.36);
         sound?.wallHit(ball.x);
       } else {
         ball.y = r;
         ball.vy = Math.abs(ball.vy);
+        pushTrailPoint(ball, settings, ball.x, ball.y);
         rechargeBallOnWall(run, ball);
         sound?.wallHit(ball.x);
         if (p.skylava) resetCombo(run, ball.x, 0.06, 'top wall', settings, sound);
@@ -123,6 +138,7 @@
 
     /* Missed shot rule: hit top without touching brick, bricks remain, not empty-level bounce */
     if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
+      pushTrailPoint(ball, settings, ball.x, top);
       run.levelMisses++;
       if (run.levelMisses <= (p.forgiving || 0)) {
         spawnMissTrail(run, settings, ball.trail, '#00b2ff');
@@ -154,6 +170,7 @@
     ball.wallBouncesSinceHit = 0;
     ball.trail.length = 0;
     ball.trailDist = 0;
+    pushTrailPoint(ball, settings, ball.x, ball.y);
     ball.pierceLeft = (p.pierce || 0) * 2 + (p.refill || 0);
     ball.colorPierceLeft = (p.piercecolor || 0) * 3;
     ball.oppPierceLeft = (p.opportunity || 0) * 2;

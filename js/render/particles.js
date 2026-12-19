@@ -8,6 +8,42 @@
     const { x, y, s } = rect;
     const pools = run.pools;
 
+    /* Crisp post-miss trajectory trails (breaks cleanly across wrap-portal jumps) */
+    if (pools.missTrails && pools.missTrails.length > 0) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let i = 0; i < pools.missTrails.length; i++) {
+        const tr = pools.missTrails[i];
+        const pts = tr.points;
+        if (!pts || pts.length < 2) continue;
+        const t = Math.min(1, tr.age / tr.dur);
+        const fade = (1 - t) * (1 - t * 0.35);
+        ctx.globalAlpha = Math.max(0, fade * 0.88);
+        ctx.strokeStyle = tr.color || '#ff2b3a';
+        ctx.lineWidth = Math.max(2.5, s * 0.006 * (0.65 + (1 - t) * 0.45));
+        ctx.beginPath();
+        let drawing = false;
+        for (let k = 0; k < pts.length; k++) {
+          const p0 = pts[k];
+          if (k > 0) {
+            const prev = pts[k - 1];
+            if (Math.hypot(p0.x - prev.x, p0.y - prev.y) > 0.25) drawing = false;
+          }
+          const px = x + p0.x * s;
+          const py = y + p0.y * s;
+          if (!drawing) {
+            ctx.moveTo(px, py);
+            drawing = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     /* Brief crisp flat blast pop (only for bomb explosions, never bricks) */
     for (let i = 0; i < pools.blasts.length; i++) {
       const bl = pools.blasts[i];

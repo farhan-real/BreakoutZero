@@ -26,7 +26,9 @@
       popups: [],
       beams: [],
       blasts: [],
-      lasers: []
+      lasers: [],
+      missTrails: [],
+      brickGlitches: []
     };
   }
 
@@ -37,6 +39,8 @@
     pools.beams.length = 0;
     pools.blasts.length = 0;
     pools.lasers.length = 0;
+    pools.missTrails.length = 0;
+    pools.brickGlitches.length = 0;
   }
 
   function pushParticle(pools, x, y, vx, vy, size, life, color, ethereal = false) {
@@ -104,6 +108,16 @@
     for (let b = pools.beams.length - 1; b >= 0; b--) {
       pools.beams[b].age += dt;
       if (pools.beams[b].age >= pools.beams[b].dur) pools.beams.splice(b, 1);
+    }
+
+    for (let m = pools.missTrails.length - 1; m >= 0; m--) {
+      pools.missTrails[m].age += dt;
+      if (pools.missTrails[m].age >= pools.missTrails[m].dur) pools.missTrails.splice(m, 1);
+    }
+
+    for (let g = pools.brickGlitches.length - 1; g >= 0; g--) {
+      pools.brickGlitches[g].age += dt;
+      if (pools.brickGlitches[g].age >= pools.brickGlitches[g].dur) pools.brickGlitches.splice(g, 1);
     }
   }
 

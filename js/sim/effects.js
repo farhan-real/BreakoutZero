@@ -197,23 +197,28 @@
 
   function spawnMissTrail(run, settings, points, color = '#ff2b3a') {
     if (settings?.missedTrail === false || !points || points.length < 2) return;
+    const list = run.pools.missTrails;
+    if (list) {
+      if (list.length >= 12) list.shift();
+      const copy = new Array(points.length);
+      for (let i = 0; i < points.length; i++) copy[i] = { x: points[i].x, y: points[i].y };
+      list.push({ points: copy, color, age: 0, dur: 0.78 });
+    }
     const density = (settings?.particleDensity ?? 100) / 100;
     if (density <= 0) return;
-    const stride = density < 0.65 ? 2 : 1;
+    const stride = density < 0.65 ? 3 : 2;
     for (let i = 0; i < points.length; i += stride) {
       const pt = points[i];
-      pushParticle(
-        run.pools,
-        pt.x,
-        pt.y,
-        (pt.vx || 0) * 0.16,
-        (pt.vy || 0) * 0.16,
-        0.0085,
-        0.4,
-        color,
-        true
-      );
+      pushParticle(run.pools, pt.x, pt.y, (pt.vx || 0) * 0.08, (pt.vy || 0) * 0.08, 0.0075, 0.38, color, true);
     }
+  }
+
+  function spawnBrickGlitch(run, brick, color = '#ffffff') {
+    const list = run?.pools?.brickGlitches;
+    if (!list || !brick) return;
+    if (list.length >= 48) list.shift();
+    const seed = (((brick.gx + 1) * 73856093) ^ ((brick.gy + 1) * 19349663) ^ Math.floor(Math.random() * 65535)) >>> 0;
+    list.push({ x: brick.x, y: brick.y, w: brick.w, h: brick.h, color, age: 0, dur: 0.22, seed });
   }
 
   Object.assign(BZ, {
@@ -227,6 +232,7 @@
     spawnShockwave,
     spawnPopup,
     spawnBeam,
-    spawnMissTrail
+    spawnMissTrail,
+    spawnBrickGlitch
   });
 })();

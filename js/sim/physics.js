@@ -13,6 +13,7 @@
     resetCombo,
     spawnBurst,
     spawnShockwave,
+    spawnMissTrail,
     pushParticle,
     addShake,
     triggerHaptic,
@@ -157,21 +158,21 @@
       const steps = Math.max(1, Math.min(SIM_LIMITS.maxSubsteps, Math.ceil(dist / maxStep)));
       const subDt = simDt / steps;
 
-      const canRecordTrail = settings?.missedTrail !== false && (settings?.particleDensity ?? 100) > 0;
+      const canRecordTrail = settings?.missedTrail !== false;
       const stepDist = dist / steps;
       for (let s = 0; s < steps; s++) {
         ball.x += ball.vx * subDt;
         ball.y += ball.vy * subDt;
         if (canRecordTrail && !ball.hitBrickThisVolley) {
           ball.trailDist = (ball.trailDist || 0) + stepDist;
-          if (ball.trail.length === 0 || ball.trailDist >= 0.018) {
+          if (ball.trail.length === 0 || ball.trailDist >= 0.014) {
             ball.trailDist = 0;
-            const sample = { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy };
-            if (ball.trail.length < 260) {
-              ball.trail.push(sample);
-            } else {
-              ball.trail[Math.floor(Math.random() * 260)] = sample;
+            if (ball.trail.length >= 260) {
+              let w = 0;
+              for (let k = 0; k < ball.trail.length; k += 2) ball.trail[w++] = ball.trail[k];
+              ball.trail.length = w;
             }
+            ball.trail.push({ x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy });
           }
         }
         resolveWallCollisions(run, ball, settings, sound);
@@ -205,6 +206,10 @@
       const outBottom = ball.y - ball.r > ARENA_H + 0.02;
       const outVoid = ball.x < -0.14 || ball.x > 1.14 || ball.y < -0.14;
       if (outBottom || outVoid) {
+        if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
+          ball.trail.push({ x: clamp(ball.x, 0, 1), y: clamp(ball.y, 0, ARENA_H), vx: ball.vx, vy: ball.vy });
+          spawnMissTrail(run, settings, ball.trail, '#ff2b3a');
+        }
         if (run.balls.length === 1 && run.lives > 0) {
           run.lives--;
           if (outVoid) {
@@ -281,6 +286,7 @@
       b.bouncedToEmptyLevel = run.aliveCount < run.balls.length;
       b.trail.length = 0;
       b.trailDist = 0;
+      b.trail.push({ x: b.x, y: b.y, vx: b.vx, vy: b.vy });
     }
   }
 
