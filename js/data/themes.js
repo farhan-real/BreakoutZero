@@ -133,6 +133,7 @@
     comboPitch: true,
     uiSounds: true,
     autosave: true,
+    confirmPrompts: true,
     shortNumbers: true,
     sortShopByPickRate: true,
     autoPlay: false

@@ -7,7 +7,7 @@
     FrameLoop, PerfWatch, stepSimulation, launchBalls, StageRenderer, queryDom, initTooltips, showToast,
     DialogController, HudController, openMainMenu, openBuildInspector,
     openUpgradeCodex, openLevelLibrary, openSettingsDialog, openSandboxDialog,
-    openHistoryDialog, openMilestonesDialog, openLevelEditor, confirmLeaveActiveRun, startNewRunFlow, resumeAutosaveFlow,
+    openHistoryDialog, openMilestonesDialog, openLevelEditor, confirmLeaveActiveRun, discardShopRunFlow, startNewRunFlow, resumeAutosaveFlow,
     startPreviewFlow, startSandboxFlow, buildAutoplayDemoPerks, resetDemoRun, flushLiveScore, handleLevelClearFlow, handleRunLostFlow,
     createRun, getAllLevels, loadUiPrefs, saveUiPrefs
   } = BZ;
@@ -43,6 +43,10 @@
           this.loop?.wake();
         }
       }, () => {
+        if (this.dialogs.currentId === 'shop') {
+          this.actions().discardShopRun?.();
+          return true;
+        }
         if (this.dialogs.currentId === 'mainmenu' || this.dialogs.currentId === 'confirm') return false;
         if (!this.state.run || this.state.run.status !== 'playing') {
           this.actions().openMenu();
@@ -205,6 +209,7 @@
           this.quickPaused = false;
           startNewRunFlow(this, false);
         },
+        discardShopRun: () => discardShopRunFlow(this, this.uiCtx.reopenShop),
         resumeAutosave: () => { this.cancelPauseTimer(); this.quickPaused = false; resumeAutosaveFlow(this); },
         previewLevel: async (lvl, mode) => {
           if (mode === 'preview' && !(await confirmLeaveActiveRun(this, 'Play Level', () => this.actions().openLevelLib()))) return;

@@ -102,6 +102,7 @@
         subtitle = '',
         size = 'normal',
         allowClose = true,
+        closeLabel = 'Back to game',
         hideHeader = false,
         bodyHtml = '',
         footHtml = '',
@@ -135,7 +136,7 @@
       }
 
       const closeBtn = allowClose
-        ? `<button type="button" class="btn ghost sm icononly" id="dlgclosebtn" aria-label="Back to game">${iconMarkup('close', 'sm')}</button>`
+        ? `<button type="button" class="btn ghost sm icononly" id="dlgclosebtn" aria-label="${escapeHtml(closeLabel)}" title="${escapeHtml(closeLabel)}">${iconMarkup('close', 'sm')}</button>`
         : '';
 
       const headHtml = hideHeader

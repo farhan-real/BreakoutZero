@@ -54,6 +54,7 @@
   }
 
   function shouldConfirmLeaveRun(app) {
+    if (app.state.settings?.confirmPrompts === false) return false;
     const r = app.state.run;
     return Boolean(r && r.mode === 'normal' && r.status === 'playing' && r.levelIndex > 0);
   }
@@ -69,6 +70,28 @@
     });
     if (!ok && fallbackFn) fallbackFn();
     return ok;
+  }
+
+  async function discardShopRunFlow(app, reopenFn = null) {
+    const r = app.state.run;
+    if (app.state.settings?.confirmPrompts !== false && r) {
+      const ok = await openConfirmDialog(app.dialogs, {
+        title: 'Discard this run?',
+        message: `You cleared Stage ${r.levelIndex + 1} with $${r.score}. Closing the shop will discard this run.`,
+        confirmLabel: 'Discard Run',
+        cancelLabel: 'Back to Shop',
+        danger: true
+      });
+      if (!ok) {
+        reopenFn?.();
+        return;
+      }
+    }
+    app.cancelPauseTimer?.();
+    app.quickPaused = false;
+    startNewRunFlow(app, true);
+    app.uiCtx.toast('Run discarded', 'info', 'trash');
+    app.actions().openMenu();
   }
 
   function startNewRunFlow(app, silent = false) {
@@ -367,6 +390,7 @@
   Object.assign(BZ, {
     shouldConfirmLeaveRun,
     confirmLeaveActiveRun,
+    discardShopRunFlow,
     startNewRunFlow,
     resumeAutosaveFlow,
     startPreviewFlow,
