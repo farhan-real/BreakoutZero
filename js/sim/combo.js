@@ -112,9 +112,14 @@
 
   function getCoinMultiplier(run) {
     const p = run?.perks;
-    if (!p?.overdrive) return 1;
-    const speedFrac = clamp(Math.abs(run.paddle?.vx || 0) / 2.5, 0, 1);
-    return 1 + speedFrac * 0.25 * p.overdrive;
+    let mult = 1;
+    if (p?.overdrive) {
+      const speedFrac = clamp(Math.abs(run.paddle?.vx || 0) / 2.5, 0, 1);
+      mult += speedFrac * 0.25 * p.overdrive;
+    }
+    if (p?.comborush && (run.combo || 1) >= 20) mult += 0.15 * p.comborush;
+    if (p?.greed) mult += 0.5 * p.greed;
+    return mult;
   }
 
   function isPaddleImmaterial(run) {

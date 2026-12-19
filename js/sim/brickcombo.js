@@ -216,6 +216,10 @@
       }
     }
 
+    if (BZ.evalPlusBrickCombo) {
+      gain += BZ.evalPlusBrickCombo(run, brick, ball, isExplosion, settings, sound);
+    }
+
     if (shouldReset) {
       resetCombo(run, cx, cy, resetReason, settings, sound);
     } else if (gain !== 0) {

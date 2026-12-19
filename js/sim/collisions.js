@@ -35,7 +35,7 @@
     ball.vy = vy;
   }
 
-  function rechargeBallOnWall(run, ball) {
+  function rechargeBallOnWall(run, ball, settings, sound) {
     const p = run.perks;
     run.stats.wallBounces++;
     ball.wallBouncesSinceHit++;
@@ -45,6 +45,10 @@
       ball.colorPierceLeft = (p.piercecolor || 0) * 3;
       ball.oppPierceLeft = (p.opportunity || 0) * 2;
     }
+    if (p.rubberwalls) {
+      ball.speed = Math.min(run.maxBallSpeed * 1.15, ball.speed * (1 + 0.12 * p.rubberwalls));
+    }
+    if (BZ.onPlusWallOffense) BZ.onPlusWallOffense(run, settings, sound);
     if (p.discoball) {
       ball.discoIdx = (ball.discoIdx + 1) % 8;
       ball.color = cycleRainbowColor(ball.discoIdx);
@@ -69,7 +73,7 @@
         ball.x = rightBound - r - 0.002;
         pushTrailPoint(ball, settings, ball.x, ball.y);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
-        rechargeBallOnWall(run, ball);
+        rechargeBallOnWall(run, ball, settings, sound);
         sound?.wallHit(ball.x);
       } else {
         ball.x = leftBound + r;
@@ -78,7 +82,7 @@
         ball.sideWallHits = (ball.sideWallHits || 0) + 1;
         ball.topOnlyHit = false;
         pushTrailPoint(ball, settings, ball.x, ball.y);
-        rechargeBallOnWall(run, ball);
+        rechargeBallOnWall(run, ball, settings, sound);
         sound?.wallHit(0.05);
         if (p.leftlava) resetCombo(run, leftBound + 0.06, ball.y, 'left wall', settings, sound);
         if (p.trampoline) addCombo(run, -p.trampoline, leftBound + 0.06, ball.y, settings, sound);
@@ -90,15 +94,16 @@
         ball.x = leftBound + r + 0.002;
         pushTrailPoint(ball, settings, ball.x, ball.y);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
-        rechargeBallOnWall(run, ball);
+        rechargeBallOnWall(run, ball, settings, sound);
         sound?.wallHit(ball.x);
       } else {
         ball.x = rightBound - r;
         ball.vx = -Math.abs(ball.vx);
+        ball.rightGrav = true;
         ball.sideWallHits = (ball.sideWallHits || 0) + 1;
         ball.topOnlyHit = false;
         pushTrailPoint(ball, settings, ball.x, ball.y);
-        rechargeBallOnWall(run, ball);
+        rechargeBallOnWall(run, ball, settings, sound);
         sound?.wallHit(0.95);
         if (p.rightlava) resetCombo(run, rightBound - 0.06, ball.y, 'right wall', settings, sound);
         if (p.trampoline) addCombo(run, -p.trampoline, rightBound - 0.06, ball.y, settings, sound);
@@ -108,6 +113,9 @@
     if (ball.y - r <= 0 && (p.skylava || 0) < 2) {
       ball.hitTopThisVolley = true;
       ball.topGrav = true;
+      if (p.repelcorners && (ball.x < 0.16 || ball.x > 0.84)) {
+        ball.vy = Math.max(Math.abs(ball.vy), ball.speed * 0.45);
+      }
       if (!ball.sideWallHits) ball.topOnlyHit = true;
       if (p.wraptop) {
         pushTrailPoint(ball, settings, ball.x, r);
@@ -116,14 +124,14 @@
         ball.x = clamp(run.paddle.x, r + 0.02, 1 - r - 0.02);
         ball.vy = -Math.abs(ball.vy);
         pushTrailPoint(ball, settings, ball.x, ball.y);
-        rechargeBallOnWall(run, ball);
+        rechargeBallOnWall(run, ball, settings, sound);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 7, 0.36);
         sound?.wallHit(ball.x);
       } else {
         ball.y = r;
         ball.vy = Math.abs(ball.vy);
         pushTrailPoint(ball, settings, ball.x, ball.y);
-        rechargeBallOnWall(run, ball);
+        rechargeBallOnWall(run, ball, settings, sound);
         sound?.wallHit(ball.x);
         if (p.skylava) resetCombo(run, ball.x, 0.06, 'top wall', settings, sound);
         if (p.trampoline) addCombo(run, -p.trampoline, ball.x, 0.06, settings, sound);
@@ -224,6 +232,7 @@
     }
     if (p.pierceleft && hitSide === 'left') dmg += p.pierceleft;
     if (p.pierceright && hitSide === 'right') dmg += p.pierceright;
+    if (p.piercebottom && hitSide === 'bottom') dmg += p.piercebottom;
     if (p.hardhat && hitSide === 'top' && !br.isBomb) {
       dmg /= Math.pow(2, p.hardhat);
     }
@@ -232,6 +241,8 @@
     if (p.pierceleft && hitSide === 'left' && dmg > 0) {
       shouldPierce = true;
     } else if (p.pierceright && hitSide === 'right' && dmg > 0) {
+      shouldPierce = true;
+    } else if (p.piercebottom && hitSide === 'bottom' && dmg > 0) {
       shouldPierce = true;
     } else if (ball.pierceLeft > 0) {
       ball.pierceLeft--;

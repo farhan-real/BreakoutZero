@@ -97,11 +97,26 @@
       return false;
     }
 
-    const effDmg = brick.isSteel && p.steelbreak ? dmg + p.steelbreak : dmg;
+    const firstBlood = p.firstblood && (run.totalDirectBreaks || 0) < 3 && !isExplosion;
+    const effDmg = (brick.isSteel && p.steelbreak ? dmg + p.steelbreak : dmg) + (firstBlood ? p.firstblood : 0);
+    const overkillAmt = Math.max(0, effDmg - brick.hp);
     brick.hp -= effDmg;
 
     if (brick.hp > 0) {
       brick.hitFlash = 1;
+      if (ball && p.frostbite && !ball.frostUsedVolley && !isExplosion) {
+        ball.frostUsedVolley = true;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0) continue;
+            const nx = brick.gx + dx;
+            const ny = brick.gy + dy;
+            if (nx < 0 || ny < 0 || nx >= run.gridSize || ny >= run.gridSize) continue;
+            const nb = run.grid[ny * run.gridSize + nx];
+            if (nb && nb.alive && nb.hp > 1 && !nb.isBomb) nb.hp = Math.max(1, nb.hp - 1);
+          }
+        }
+      }
       sound?.brickChip(cx);
       spawnBurst(run, settings, cx, cy, brick.color, 5, 0.3);
       return false;
@@ -194,6 +209,10 @@
       spawnCoinsForBrick(run, brick, coinCount, settings, ball);
     }
     if (onPlusBrickBreak) onPlusBrickBreak(run, brick, origColor, wasBomb, ball, settings);
+    if (BZ.onPlusDirectBreakOffense && !wasBomb) BZ.onPlusDirectBreakOffense(run, brick, isExplosion, settings, sound);
+    if (!wasBomb && p.overkill && overkillAmt > 0 && BZ.addCombo) BZ.addCombo(run, overkillAmt * p.overkill, cx, cy, settings, sound);
+    if (!wasBomb && firstBlood && BZ.addCombo) BZ.addCombo(run, 3 * p.firstblood, cx, cy, settings, sound);
+    if (!wasBomb && brick.isSteel && p.bounty && BZ.addCombo) BZ.addCombo(run, 5 * p.bounty, cx, cy, settings, sound);
 
     if (wasBomb) {
       triggerExplosion(run, cx, cy, brick.gx, brick.gy, ball, settings, sound);

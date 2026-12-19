@@ -90,6 +90,10 @@
   function collectCoin(run, coin, settings, sound) {
     const p = run.perks;
     let gain = coin.value;
+    if (p.goldenpaddle && gain >= 10) gain += p.goldenpaddle;
+    if (p.alchemycolor && run.balls.length > 0 && coin.color === run.balls[0].color) {
+      gain = Math.round(gain * (1 + 0.25 * p.alchemycolor));
+    }
 
     /* Balanced Coin Split: 10% per level for +15% bonus value, zero combo exploit */
     if (p.midas && Math.random() < Math.min(0.4, 0.1 * p.midas)) {
@@ -121,6 +125,7 @@
     const bottomDrag = Math.exp(-(4.2 * dt) / (1 + (p.spacecoins || 0)));
     const windForce = p.wind ? (pad.x - 0.5) * 1.25 * p.wind : 0;
     const bottomLimit = run.bottomLimitY || (ARENA_H + 0.28);
+    if (BZ.stepPlusCoinPulse) BZ.stepPlusCoinPulse(run, dt);
 
     for (let i = run.coins.length - 1; i >= 0; i--) {
       const c = run.coins[i];
@@ -218,7 +223,7 @@
 
       c.collidedLast = Boolean(hitBrick || hitWall);
 
-      const catchHalf = pad.w * 0.5 + c.r + 0.02;
+      const catchHalf = pad.w * 0.5 + c.r + 0.02 + (p.widecatch || 0) * 0.028;
       if (!passiveBlocked && Math.abs(c.x - pad.x) <= catchHalf && c.y + c.r >= pad.y - pad.h * 0.7 && c.y - c.r <= pad.y + pad.h * 0.9) {
         collectCoin(run, c, settings, sound);
         run.coins.splice(i, 1);
@@ -228,6 +233,9 @@
       /* Splash & slow-down when crossing the paddle waterline into the bottom drop space */
       if (prevY < ARENA_H && c.y >= ARENA_H && c.vy > 0 && !c.enteredBottom) {
         c.enteredBottom = true;
+        if (p.spores && c.value >= 10) {
+          c.value = Math.round(c.value * (1 + 0.15 * p.spores));
+        }
         if (impactSpeed > 0.14) {
           spawnCoinSplash(run, settings, c.x, ARENA_H, c.vx, c.vy, c.color);
           sound?.coinDrop(c.x);

@@ -72,6 +72,20 @@
     }
   }
 
+  function stepPlusCoinPulse(run, dt) {
+    const p = run.perks;
+    if (!p.autolook || run.coins.length === 0) return;
+    run.coinPulseTimer = (run.coinPulseTimer || 0) + dt;
+    const every = Math.max(2.0, 4.5 - p.autolook * 0.6);
+    if (run.coinPulseTimer >= every) {
+      run.coinPulseTimer = 0;
+      for (let i = 0; i < run.coins.length; i++) {
+        const c = run.coins[i];
+        c.vx += (run.paddle.x - c.x) * 1.15;
+      }
+    }
+  }
+
   function stepPlusCoinBrake(run, coin, dt) {
     const p = run.perks;
     if (p.slowcoins && coin.y >= ARENA_H * 0.75) {
@@ -79,7 +93,16 @@
       coin.vx *= f;
       coin.vy *= f;
     }
+    if (p.coinmagnetball && run.balls.length > 0) {
+      for (let i = 0; i < run.balls.length; i++) {
+        const b = run.balls[i];
+        if (Math.hypot(b.x - coin.x, b.y - coin.y) < 0.16) {
+          coin.vy -= 0.45 * p.coinmagnetball * dt;
+          break;
+        }
+      }
+    }
   }
 
-  Object.assign(BZ, { onPlusBrickBreak, getPlusCoinValue, onPlusCoinHitBrick, stepPlusCoinBrake });
+  Object.assign(BZ, { onPlusBrickBreak, getPlusCoinValue, onPlusCoinHitBrick, stepPlusCoinBrake, stepPlusCoinPulse });
 })();

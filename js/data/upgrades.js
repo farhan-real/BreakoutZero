@@ -5,16 +5,22 @@
   const {
     CORE_UPGRADES,
     CORE_PLUS_UPGRADES,
+    CORE_XTRA_UPGRADES,
     COMBO_UPGRADES,
     COMBO_PLUS_UPGRADES,
+    COMBO_XTRA_UPGRADES,
     BOOSTER_UPGRADES,
     BOOST_PLUS_UPGRADES,
+    BOOST_XTRA_UPGRADES,
     PIERCE_UPGRADES,
     PIERCE_PLUS_UPGRADES,
+    PIERCE_XTRA_UPGRADES,
     PHYSICS_UPGRADES,
     PHYSICS_PLUS_UPGRADES,
+    PHYSICS_XTRA_UPGRADES,
     ALCHEMY_UPGRADES,
     ALCHEMY_PLUS_UPGRADES,
+    ALCHEMY_XTRA_UPGRADES,
     SYNERGY_PAIRS,
     CONFLICT_PAIRS,
     buildRelationMap,
@@ -25,16 +31,22 @@
   const ALL_UPGRADES = [
     ...CORE_UPGRADES,
     ...CORE_PLUS_UPGRADES,
+    ...CORE_XTRA_UPGRADES,
     ...COMBO_UPGRADES,
     ...COMBO_PLUS_UPGRADES,
+    ...COMBO_XTRA_UPGRADES,
     ...BOOSTER_UPGRADES,
     ...BOOST_PLUS_UPGRADES,
+    ...BOOST_XTRA_UPGRADES,
     ...PIERCE_UPGRADES,
     ...PIERCE_PLUS_UPGRADES,
+    ...PIERCE_XTRA_UPGRADES,
     ...PHYSICS_UPGRADES,
     ...PHYSICS_PLUS_UPGRADES,
+    ...PHYSICS_XTRA_UPGRADES,
     ...ALCHEMY_UPGRADES,
-    ...ALCHEMY_PLUS_UPGRADES
+    ...ALCHEMY_PLUS_UPGRADES,
+    ...ALCHEMY_XTRA_UPGRADES
   ];
 
   const UPGRADE_BY_ID = Object.fromEntries(ALL_UPGRADES.map((u) => [u.id, u]));
@@ -93,7 +105,8 @@
 
       const reqBonus = (UPGRADE_REQUIRES[u.id]?.length || 0) > 0 && ownedLvl === 0 ? 1 : 0;
       const seen = offersCount ? (offersCount[u.id] || 0) : 0;
-      let baseScore = (1 + synCount + ownedLvl + reqBonus) / (1 + seen + conflictCount * 1.5);
+      const luckyBoost = synCount > 0 && perks?.luckyshop ? 1 + perks.luckyshop * 0.5 : 1;
+      let baseScore = ((1 + synCount + ownedLvl + reqBonus) * luckyBoost) / (1 + seen + conflictCount * 1.5);
       if (u.id === 'chill' && ownedIds.length < 3) baseScore *= 0.25;
 
       candidates.push({

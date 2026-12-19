@@ -9,7 +9,9 @@
     personalspace: ['multiball'],
     shocks: ['multiball'],
     sacrifice: ['extralife'],
-    refill: ['pierce', 'piercecolor', 'opportunity', 'piercetop', 'pierceleft', 'pierceright']
+    refill: ['pierce', 'piercecolor', 'opportunity', 'piercetop', 'pierceleft', 'pierceright', 'piercebottom'],
+    phoenix: ['extralife'],
+    splitangle: ['multiball', 'splitter']
   };
 
   const UPGRADE_HARD_LIMITS = {

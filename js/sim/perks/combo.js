@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { ARENA_H, addCombo, spawnBurst } = BZ;
+  const { ARENA_H, addCombo, resetCombo, spawnBurst } = BZ;
 
   function onPlusBallLost(run, pad, settings, sound) {
     const p = run.perks;
@@ -22,5 +22,71 @@
     if (revived > 0) addCombo(run, 10 * p.resurrect, pad.x, ARENA_H - 0.14, settings, sound);
   }
 
-  Object.assign(BZ, { onPlusBallLost });
+  function evalPlusBrickCombo(run, brick, ball, isExplosion, settings, sound) {
+    const p = run.perks;
+    const cx = brick.x + brick.w * 0.5;
+    const cy = brick.y + brick.h * 0.5;
+    let bonus = 0;
+
+    if (p.zigzag && !isExplosion) {
+      const side = brick.gx < run.gridSize * 0.5 ? 'L' : 'R';
+      if (run.lastZigSide && run.lastZigSide !== side) {
+        run.zigSameCount = 1;
+        bonus += 2 * p.zigzag;
+      } else {
+        run.zigSameCount = (run.zigSameCount || 0) + 1;
+        if (run.zigSameCount >= 4) {
+          run.zigSameCount = 0;
+          resetCombo(run, cx, cy, 'same half streak', settings, sound);
+        }
+      }
+      run.lastZigSide = side;
+    }
+
+    if (p.centerline) {
+      const frac = (brick.gx + 0.5) / run.gridSize;
+      if (frac >= 0.33 && frac <= 0.67) bonus += 2 * p.centerline;
+    }
+
+    if (p.bombhunter) {
+      let nearBomb = false;
+      for (let dy = -1; dy <= 1 && !nearBomb; dy++) {
+        for (let dx = -1; dx <= 1 && !nearBomb; dx++) {
+          if (dx === 0 && dy === 0) continue;
+          const nx = brick.gx + dx;
+          const ny = brick.gy + dy;
+          if (nx < 0 || ny < 0 || nx >= run.gridSize || ny >= run.gridSize) continue;
+          const nb = run.grid[ny * run.gridSize + nx];
+          if (nb && nb.alive && nb.isBomb) nearBomb = true;
+        }
+      }
+      if (nearBomb) bonus += 2 * p.bombhunter;
+    }
+
+    if (p.colorchain && !brick.isSteel) {
+      if (run.lastChainColor === brick.color) {
+        run.colorChainLen = Math.min(3 * p.colorchain, (run.colorChainLen || 0) + 1);
+        bonus += run.colorChainLen;
+      } else {
+        run.lastChainColor = brick.color;
+        run.colorChainLen = 0;
+      }
+    }
+
+    if (p.airtime && ball && (ball.airtimeSec || 0) >= 2) {
+      bonus += 3 * p.airtime;
+    }
+
+    if (p.symmetry) {
+      const mx = run.gridSize - 1 - brick.gx;
+      if (mx !== brick.gx) {
+        const mb = run.grid[brick.gy * run.gridSize + mx];
+        if (!mb || !mb.alive) bonus += p.symmetry;
+      }
+    }
+
+    return bonus;
+  }
+
+  Object.assign(BZ, { onPlusBallLost, evalPlusBrickCombo });
 })();

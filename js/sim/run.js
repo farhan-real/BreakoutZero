@@ -162,6 +162,15 @@
     run.coinSpawnSeq = 0;
     run.aftershocks = [];
     run.brokenBricks = [];
+    run.safeFloorsLeft = p.safefloor || 0;
+    run.totalDirectBreaks = 0;
+    run.lastZigSide = '';
+    run.zigSameCount = 0;
+    run.lastChainColor = '';
+    run.colorChainLen = 0;
+    run.crossCounter = 0;
+    run.echoWalls = 0;
+    run.coinPulseTimer = 0;
 
     run.coins.length = 0;
     run.pendingBlasts.length = 0;

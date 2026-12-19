@@ -36,7 +36,9 @@
     const timeRamp = ((run.levelTimeMs / 30000) * 0.115) / (1 + 4 * (p.chill || 0));
     const slowReduction = (p.slowball || 0) * 0.13;
     const demonBoost = (p.speeddemon || 0) * 0.08;
-    const base = 0.71 + levelRamp + timeRamp + demonBoost - slowReduction;
+    const greedBoost = (p.greed || 0) * 0.085;
+    const headCalm = p.headstart && run.levelTimeMs < (p.headstart >= 2 ? 7000 : 4000) ? 0.11 : 0;
+    const base = 0.71 + levelRamp + timeRamp + demonBoost + greedBoost - slowReduction - headCalm;
     return Math.max(0.36, Math.min(1.42, base));
   }
 
@@ -154,6 +156,7 @@
 
     for (let bi = run.balls.length - 1; bi >= 0; bi--) {
       const ball = run.balls[bi];
+      ball.airtimeSec = (ball.airtimeSec || 0) + simDt;
       ball.speed += (targetSpeed - ball.speed) * Math.min(1, simDt * 1.4);
       normalizeBallSpeed(ball, ball.speed);
       applyBallFieldForces(run, ball, simDt);
@@ -216,7 +219,14 @@
           ball.trail.push({ x: clamp(ball.x, 0, 1), y: clamp(ball.y, 0, ARENA_H), vx: ball.vx, vy: ball.vy });
           spawnMissTrail(run, settings, ball.trail, '#ff2b3a');
         }
-        if (run.balls.length === 1 && run.lives > 0) {
+        if (outBottom && !outVoid && (run.safeFloorsLeft || 0) > 0) {
+          run.safeFloorsLeft--;
+          ball.y = ARENA_H - ball.r - 0.004;
+          ball.vy = -Math.abs(ball.vy || ball.speed);
+          normalizeBallSpeed(ball, ball.speed);
+          spawnShockwave(run, ball.x, ARENA_H, 0.18, '#38d9ff', 0.28);
+          sound?.lifeSave(ball.x);
+        } else if (run.balls.length === 1 && run.lives > 0) {
           run.lives--;
           if (outVoid) {
             ball.x = pad.x;
@@ -233,6 +243,7 @@
           triggerHaptic(settings, 18);
           spawnShockwave(run, ball.x, ball.y, 0.2, '#7de3ad', 0.32);
           if (p.sacrifice) addCombo(run, 25 * p.sacrifice, ball.x, ARENA_H - 0.1, settings, sound);
+          if (BZ.firePhoenixSweep) BZ.firePhoenixSweep(run, settings, sound);
         } else {
           run.balls.splice(bi, 1);
           run.stats.ballsLost++;

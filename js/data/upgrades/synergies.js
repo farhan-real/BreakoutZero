@@ -78,13 +78,31 @@
     ['goldstart', 'doublemint'],
     ['painter', 'pickyeater'],
     ['cornercombo', 'wrapwalls'],
-    ['mortar', 'topdown']
+    ['mortar', 'topdown'],
+    ['safefloor', 'extralife'],
+    ['phoenix', 'extralife'],
+    ['bombhunter', 'minefield'],
+    ['goldenbomb', 'kaboom'],
+    ['goldenbomb', 'novabomb'],
+    ['colorchain', 'pickyeater'],
+    ['bounty', 'transmute'],
+    ['bounty', 'steelbreak'],
+    ['overkill', 'piercebottom'],
+    ['crosscut', 'chainboost'],
+    ['splitangle', 'splitter'],
+    ['alchemycolor', 'discoball'],
+    ['alchemycolor', 'rainbowburst'],
+    ['greed', 'speeddemon'],
+    ['comborush', 'hotstart'],
+    ['firstblood', 'goldstart']
   ];
 
   const CONFLICT_PAIRS = [
     ['zen', 'sapper'],
     ['zen', 'kaboom'],
     ['zen', 'aftershock'],
+    ['zen', 'novabomb'],
+    ['zen', 'goldenbomb'],
     ['biggerpaddle', 'smallpaddle'],
     ['groupproject', 'personalspace'],
     ['pickyeater', 'varieddiet'],
@@ -94,11 +112,13 @@
     ['chill', 'extrachoice'],
     ['chill', 'rerollstock'],
     ['chill', 'twinreroll'],
+    ['chill', 'luckyshop'],
     ['sniper', 'pierce'],
     ['softtouch', 'pierce'],
     ['sidemargin', 'wrapwalls'],
     ['cornercombo', 'leftlava'],
-    ['cornercombo', 'rightlava']
+    ['cornercombo', 'rightlava'],
+    ['headstart', 'speeddemon']
   ];
 
   function buildRelationMap(pairs) {

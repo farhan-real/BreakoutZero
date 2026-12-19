@@ -80,5 +80,65 @@
     }
   }
 
-  Object.assign(BZ, { firePlusMortar, onPlusExplosion, stepPlusSpecials });
+  function firePhoenixSweep(run, settings, sound) {
+    const p = run.perks;
+    if (!p.phoenix) return;
+    let botRow = -1;
+    for (let i = 0; i < run.bricks.length; i++) {
+      if (run.bricks[i].alive && run.bricks[i].gy > botRow) botRow = run.bricks[i].gy;
+    }
+    if (botRow < 0) return;
+    for (let i = 0; i < run.bricks.length; i++) {
+      const b = run.bricks[i];
+      if (b.alive && b.gy === botRow) {
+        BZ.damageBrick?.(run, b, 99, null, 'phoenix', true, settings, sound);
+      }
+    }
+    spawnShockwave(run, 0.5, (botRow + 0.5) * run.cellH, 0.55, '#ff7b29', 0.36);
+  }
+
+  function onPlusDirectBreakOffense(run, brick, isExplosion, settings, sound) {
+    const p = run.perks;
+    if (p.crosscut && !isExplosion) {
+      run.crossCounter = (run.crossCounter || 0) + 1;
+      const every = Math.max(3, 8 - p.crosscut);
+      if (run.crossCounter >= every) {
+        run.crossCounter = 0;
+        const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        for (let i = 0; i < dirs.length; i++) {
+          const nx = brick.gx + dirs[i][0];
+          const ny = brick.gy + dirs[i][1];
+          if (nx < 0 || ny < 0 || nx >= run.gridSize || ny >= run.gridSize) continue;
+          const nb = run.grid[ny * run.gridSize + nx];
+          if (nb && nb.alive) BZ.damageBrick?.(run, nb, 1, null, 'cross', true, settings, sound);
+        }
+      }
+    }
+    if (p.rowbeam && !isExplosion) {
+      let anyLeft = false;
+      for (let x = 0; x < run.gridSize; x++) {
+        const nb = run.grid[brick.gy * run.gridSize + x];
+        if (nb && nb.alive && !nb.isBomb) { anyLeft = true; break; }
+      }
+      if (!anyLeft) {
+        const dummy = { x: 0.45, y: brick.y, w: 0.1, h: brick.h, color: '#38d9ff' };
+        BZ.spawnCoinsForBrick?.(run, dummy, 4 * p.rowbeam, settings, null);
+        spawnBeam(run, 0, brick.y + brick.h * 0.5, 1, brick.y + brick.h * 0.5, '#38d9ff');
+      }
+    }
+  }
+
+  function onPlusWallOffense(run, settings, sound) {
+    const p = run.perks;
+    if (!p.echoball || run.aliveCount <= 0) return;
+    run.echoWalls = (run.echoWalls || 0) + 1;
+    const every = Math.max(2, 5 - p.echoball);
+    if (run.echoWalls >= every) {
+      run.echoWalls = 0;
+      run.pools.lasers.push({ x: run.paddle.x, y: run.paddle.y - 0.02, vy: -1.35, hp: 1 });
+      sound?.laser(run.paddle.x);
+    }
+  }
+
+  Object.assign(BZ, { firePlusMortar, onPlusExplosion, stepPlusSpecials, firePhoenixSweep, onPlusDirectBreakOffense, onPlusWallOffense });
 })();
