@@ -19,11 +19,11 @@
       icon: 'upgrades',
       value: pickedCount,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 12, tier: 'starter' },
-        { target: 25, tier: 'regular', id: 'perks_25', name: '25 Upgrades' },
-        { target: 50, tier: 'regular' },
-        { target: 100, tier: 'veteran' },
+        { target: 10, tier: 'starter' },
+        { target: 25, tier: 'starter' },
+        { target: 50, tier: 'regular', id: 'perks_25', name: '50 Upgrades' },
+        { target: 85, tier: 'regular' },
+        { target: 125, tier: 'veteran' },
         { target: 156, tier: 'master' }
       ]
     },
@@ -35,11 +35,11 @@
       icon: 'plus',
       value: (p) => t(p).shopPicks || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 15, tier: 'starter' },
-        { target: 60, tier: 'regular' },
-        { target: 200, tier: 'veteran' },
-        { target: 500, tier: 'master' }
+        { target: 5, tier: 'starter' },
+        { target: 40, tier: 'starter' },
+        { target: 150, tier: 'regular' },
+        { target: 450, tier: 'veteran' },
+        { target: 1200, tier: 'master' }
       ]
     },
     {
@@ -50,9 +50,9 @@
       icon: 'star',
       value: (p) => (sets(p).maxedUpgrades || []).length,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 5, tier: 'veteran' },
-        { target: 15, tier: 'master' }
+        { target: 3, tier: 'regular' },
+        { target: 12, tier: 'veteran' },
+        { target: 35, tier: 'master' }
       ]
     },
     {
@@ -63,10 +63,10 @@
       icon: 'layers',
       value: (p) => b(p).maxDistinctUpgradesRun || 0,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 10, tier: 'regular' },
-        { target: 16, tier: 'veteran' },
-        { target: 24, tier: 'master' }
+        { target: 8, tier: 'starter' },
+        { target: 15, tier: 'regular' },
+        { target: 24, tier: 'veteran' },
+        { target: 36, tier: 'master' }
       ]
     },
     {
@@ -77,19 +77,19 @@
       icon: 'fill',
       value: (p) => (sets(p).upgradeCategories || []).length,
       levels: [
-        { target: 4, tier: 'starter' },
-        { target: 7, tier: 'regular' },
+        { target: 5, tier: 'starter' },
+        { target: 8, tier: 'regular' },
         { target: 9, tier: 'veteran' }
       ]
     },
     {
       id: 'synergy_pair',
       name: 'Synergy Pair',
-      desc: 'Hold a matching synergy pair in 1 run.',
+      desc: 'Finish 10 runs holding a matching synergy pair.',
       cat: 'builds',
       icon: 'sparkles',
       value: (p) => t(p).synergyRuns || 0,
-      target: 1,
+      target: 10,
       tier: 'regular'
     },
     {
@@ -100,10 +100,10 @@
       icon: 'reroll',
       value: (p) => t(p).rerollsUsed || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 10, tier: 'regular' },
-        { target: 35, tier: 'veteran' },
-        { target: 100, tier: 'master' }
+        { target: 5, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 90, tier: 'veteran' },
+        { target: 250, tier: 'master' }
       ]
     },
     {
@@ -114,8 +114,8 @@
       icon: 'reroll',
       value: (p) => b(p).maxRerollsRun || 0,
       levels: [
-        { target: 3, tier: 'regular' },
-        { target: 6, tier: 'veteran' }
+        { target: 5, tier: 'regular' },
+        { target: 10, tier: 'veteran' }
       ]
     },
     {
@@ -126,8 +126,8 @@
       icon: 'ban',
       value: (p) => t(p).shopSkips || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 5, tier: 'regular' }
+        { target: 3, tier: 'starter' },
+        { target: 15, tier: 'regular' }
       ]
     },
     {
@@ -138,9 +138,9 @@
       icon: 'menu',
       value: (p) => b(p).maxShopChoices || 0,
       levels: [
-        { target: 10, tier: 'starter' },
-        { target: 14, tier: 'regular' },
-        { target: 18, tier: 'veteran' }
+        { target: 12, tier: 'starter' },
+        { target: 18, tier: 'regular' },
+        { target: 22, tier: 'veteran' }
       ]
     },
     {
@@ -151,26 +151,26 @@
       icon: 'crown',
       value: (p) => (b(p).maxShopPicks >= 4 ? 1 : 0),
       target: 1,
-      tier: 'regular'
+      tier: 'veteran'
     },
     {
       id: 'all_in_win',
       name: 'All or Nothing Win',
-      desc: 'Win a full normal run while holding All or Nothing.',
+      desc: 'Win 3 full normal runs while holding All or Nothing.',
       cat: 'builds',
       icon: 'flame',
       value: (p) => t(p).allInWins || 0,
-      target: 1,
+      target: 3,
       tier: 'master'
     },
     {
       id: 'risky_win',
       name: 'Risky Starter Win',
-      desc: 'Win a run starting with a risk, risky, challenge, or extreme upgrade.',
+      desc: 'Win 5 runs starting with a risk, risky, challenge, or extreme upgrade.',
       cat: 'builds',
       icon: 'shield',
       value: (p) => t(p).riskyStarterWins || 0,
-      target: 1,
+      target: 5,
       tier: 'veteran'
     },
     {
@@ -181,19 +181,19 @@
       icon: 'orbit',
       value: (p) => b(p).maxEndlessStage || 0,
       levels: [
-        { target: 10, tier: 'regular' },
-        { target: 20, tier: 'veteran' },
-        { target: 40, tier: 'master' }
+        { target: 15, tier: 'regular' },
+        { target: 30, tier: 'veteran' },
+        { target: 60, tier: 'master' }
       ]
     },
     {
       id: 'extended_tour',
       name: 'Long Run Win',
-      desc: 'Win a run with More Levels at Lv 2 or higher.',
+      desc: 'Win 5 runs with Overtime at Lv 2 or higher.',
       cat: 'builds',
       icon: 'levels',
       value: (p) => t(p).overtimeWins || 0,
-      target: 1,
+      target: 5,
       tier: 'veteran'
     },
     {
@@ -204,10 +204,10 @@
       icon: 'play',
       value: starterRuns,
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular' },
-        { target: 20, tier: 'veteran' },
-        { target: 40, tier: 'master' }
+        { target: 6, tier: 'starter' },
+        { target: 18, tier: 'regular' },
+        { target: 40, tier: 'veteran' },
+        { target: 75, tier: 'master' }
       ]
     },
     {
@@ -218,9 +218,9 @@
       icon: 'trophy',
       value: starterWins,
       levels: [
-        { target: 2, tier: 'regular' },
-        { target: 6, tier: 'veteran' },
-        { target: 15, tier: 'master' }
+        { target: 5, tier: 'regular' },
+        { target: 15, tier: 'veteran' },
+        { target: 35, tier: 'master' }
       ]
     }
   ];

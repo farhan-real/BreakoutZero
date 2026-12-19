@@ -15,8 +15,9 @@
       icon: 'shield',
       value: (p) => t(p).bombsAvoidedStages || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 5, tier: 'veteran' }
+        { target: 2, tier: 'regular' },
+        { target: 10, tier: 'veteran' },
+        { target: 25, tier: 'master' }
       ]
     },
     {
@@ -27,9 +28,9 @@
       icon: 'check',
       value: (p) => t(p).bombsDisarmed || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 10, tier: 'veteran' },
-        { target: 30, tier: 'master' }
+        { target: 5, tier: 'regular' },
+        { target: 25, tier: 'veteran' },
+        { target: 75, tier: 'master' }
       ]
     },
     {
@@ -40,19 +41,19 @@
       icon: 'bomb',
       value: (p) => t(p).bombsPlanted || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 15, tier: 'regular' },
-        { target: 60, tier: 'veteran' }
+        { target: 10, tier: 'starter' },
+        { target: 50, tier: 'regular' },
+        { target: 175, tier: 'veteran' }
       ]
     },
     {
       id: 'side_door',
       name: 'Lost Out a Wall',
-      desc: 'Lose a ball out the left, right, or top wall.',
+      desc: 'Lose a ball out the left, right, or top wall 3 times.',
       cat: 'tricks',
       icon: 'arrowleft',
       value: (p) => t(p).voidLosses || 0,
-      target: 1,
+      target: 3,
       tier: 'veteran'
     },
     {
@@ -63,9 +64,9 @@
       icon: 'redo',
       value: (p) => t(p).wrapsTotal || 0,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 30, tier: 'regular' },
-        { target: 120, tier: 'veteran' }
+        { target: 25, tier: 'starter' },
+        { target: 100, tier: 'regular' },
+        { target: 350, tier: 'veteran' }
       ]
     },
     {
@@ -76,10 +77,10 @@
       icon: 'multiball',
       value: (p) => b(p).maxBallsAlive || 1,
       levels: [
-        { target: 2, tier: 'starter' },
-        { target: 4, tier: 'regular' },
-        { target: 8, tier: 'veteran' },
-        { target: 14, tier: 'master' }
+        { target: 3, tier: 'starter' },
+        { target: 7, tier: 'regular' },
+        { target: 14, tier: 'veteran' },
+        { target: 22, tier: 'master' }
       ]
     },
     {
@@ -90,8 +91,9 @@
       icon: 'bolt',
       value: (p) => t(p).shockBlasts || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 15, tier: 'veteran' }
+        { target: 10, tier: 'regular' },
+        { target: 50, tier: 'veteran' },
+        { target: 150, tier: 'master' }
       ]
     },
     {
@@ -102,50 +104,50 @@
       icon: 'heart',
       value: (p) => t(p).savesUsed || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 10, tier: 'regular' },
-        { target: 40, tier: 'veteran' }
+        { target: 5, tier: 'starter' },
+        { target: 30, tier: 'regular' },
+        { target: 120, tier: 'veteran' }
       ]
     },
     {
       id: 'double_save',
-      name: '2 Saves in 1 Stage',
-      desc: 'Use 2 or more saves in the same stage.',
+      name: '4 Saves in 1 Stage',
+      desc: 'Use 4 or more saves in the same stage.',
       cat: 'tricks',
       icon: 'heart',
       value: (p) => b(p).maxSavesStage || 0,
-      target: 2,
+      target: 4,
       tier: 'veteran'
     },
     {
       id: 'high_wire',
       name: 'Extra Life Save',
-      desc: 'Survive an All or Nothing combo reset using an extra life.',
+      desc: 'Survive an All or Nothing combo reset using an extra life 3 times.',
       cat: 'tricks',
       icon: 'shield',
       value: (p) => t(p).allOrNothingSaves || 0,
-      target: 1,
+      target: 3,
       tier: 'master'
     },
     {
       id: 'steel_finale',
       name: 'Steel Last Brick',
-      desc: 'Break a steel brick as the last brick of a stage.',
+      desc: 'Break a steel brick as the last brick of a stage 5 times.',
       cat: 'tricks',
       icon: 'shield',
       value: (p) => t(p).steelFinals || 0,
-      target: 1,
+      target: 5,
       tier: 'regular'
     },
     {
       id: 'blast_finale',
       name: 'Indirect Finish',
-      desc: 'Break the last brick with a blast, arc, shockwave, or laser.',
+      desc: 'Break the last brick with a blast, arc, shockwave, or laser 10 times.',
       cat: 'tricks',
       icon: 'bomb',
       value: (p) => t(p).indirectFinals || 0,
-      target: 1,
-      tier: 'starter'
+      target: 10,
+      tier: 'regular'
     },
     {
       id: 'fresh_coat',
@@ -155,39 +157,39 @@
       icon: 'palette',
       value: (p) => t(p).paintsTotal || 0,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 40, tier: 'regular' },
-        { target: 200, tier: 'veteran' }
+        { target: 25, tier: 'starter' },
+        { target: 150, tier: 'regular' },
+        { target: 600, tier: 'veteran' }
       ]
     },
     {
       id: 'color_picky',
       name: '5-Color Picky Clear',
-      desc: 'Clear a 5+ color stage while holding Picky Eater or Varied Diet.',
+      desc: 'Clear 5 stages with 5+ colors while holding Picky Eater or Varied Diet.',
       cat: 'tricks',
       icon: 'eye',
       value: (p) => t(p).colorPickyClears || 0,
-      target: 1,
+      target: 5,
       tier: 'veteran'
     },
     {
       id: 'timer_expire',
       name: 'Coin Timer Expired',
-      desc: 'Let the 5-second end-of-stage coin timer run out with coins left.',
+      desc: 'Let the 5-second end-of-stage coin timer run out with coins left 5 times.',
       cat: 'tricks',
       icon: 'clock',
       value: (p) => t(p).timerExpiredWithCoins || 0,
-      target: 1,
-      tier: 'starter'
+      target: 5,
+      tier: 'regular'
     },
     {
       id: 'tiny_paddle',
       name: 'Narrow Paddle Clear',
-      desc: 'Clear a stage with a paddle narrower than 2/12 of the playfield.',
+      desc: 'Clear 5 stages with a paddle narrower than 2/12 of the playfield.',
       cat: 'tricks',
       icon: 'minus',
       value: (p) => t(p).tinyPaddleClears || 0,
-      target: 1,
+      target: 5,
       tier: 'veteran'
     },
     {
@@ -198,8 +200,9 @@
       icon: 'arrowup',
       value: (p) => t(p).slingshotHits || 0,
       levels: [
-        { target: 5, tier: 'regular' },
-        { target: 35, tier: 'veteran' }
+        { target: 20, tier: 'regular' },
+        { target: 100, tier: 'veteran' },
+        { target: 300, tier: 'master' }
       ]
     }
   ];

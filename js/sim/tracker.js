@@ -138,7 +138,7 @@
     if (fullCatch) r.fullCatchStages++;
     if (ev.effectiveMisses === 0 && fullCatch) r.dryCleanStages++;
     if (ev.goldCount >= 3) r.tripleCrownStages++;
-    if (run.levelSpawnedCoins >= 20 && ev.catchRate < 0.25) r.holeInPocketStages++;
+    if (run.levelSpawnedCoins >= 30 && ev.catchRate < 0.15) r.holeInPocketStages++;
     if (s.bombsAtStart > 0 && s.bombsDetonated === 0) r.bombsAvoidedStages++;
     if (s.lastBreakWasBank) r.bankClears++;
     if (s.lastBreakWasSteel) r.steelFinals++;

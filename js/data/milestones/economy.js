@@ -16,14 +16,14 @@
       fmt: 'combo',
       value: (p) => p.bestCombo || 1,
       levels: [
-        { target: 15, tier: 'starter' },
-        { target: 30, tier: 'starter' },
-        { target: 50, tier: 'regular', id: 'combo_50', name: 'x50 Combo' },
-        { target: 100, tier: 'regular' },
-        { target: 150, tier: 'veteran', id: 'combo_150', name: 'x150 Combo' },
-        { target: 300, tier: 'veteran' },
-        { target: 600, tier: 'master' },
-        { target: 1000, tier: 'master' }
+        { target: 25, tier: 'starter' },
+        { target: 60, tier: 'starter' },
+        { target: 120, tier: 'regular', id: 'combo_50', name: 'x120 Combo' },
+        { target: 225, tier: 'regular' },
+        { target: 400, tier: 'veteran', id: 'combo_150', name: 'x400 Combo' },
+        { target: 750, tier: 'veteran' },
+        { target: 1500, tier: 'master' },
+        { target: 3000, tier: 'master' }
       ]
     },
     {
@@ -35,12 +35,12 @@
       fmt: 'int',
       value: (p) => p.totalCoinsCaught || 0,
       levels: [
-        { target: 500, tier: 'starter' },
-        { target: 5000, tier: 'starter' },
-        { target: 25000, tier: 'regular' },
-        { target: 150000, tier: 'veteran' },
-        { target: 750000, tier: 'master' },
-        { target: 3000000, tier: 'master' }
+        { target: 2000, tier: 'starter' },
+        { target: 15000, tier: 'starter' },
+        { target: 75000, tier: 'regular' },
+        { target: 400000, tier: 'veteran' },
+        { target: 2000000, tier: 'master' },
+        { target: 8000000, tier: 'master' }
       ]
     },
     {
@@ -51,10 +51,10 @@
       icon: 'magnet',
       value: (p) => b(p).bestCoinCatchStreak || 0,
       levels: [
-        { target: 25, tier: 'starter' },
-        { target: 75, tier: 'regular' },
-        { target: 200, tier: 'veteran' },
-        { target: 500, tier: 'master' }
+        { target: 50, tier: 'starter' },
+        { target: 150, tier: 'regular' },
+        { target: 400, tier: 'veteran' },
+        { target: 1000, tier: 'master' }
       ]
     },
     {
@@ -65,9 +65,9 @@
       icon: 'sparkles',
       value: (p) => t(p).midasBonuses || 0,
       levels: [
-        { target: 5, tier: 'regular' },
-        { target: 30, tier: 'veteran' },
-        { target: 120, tier: 'master' }
+        { target: 20, tier: 'regular' },
+        { target: 100, tier: 'veteran' },
+        { target: 350, tier: 'master' }
       ]
     },
     {
@@ -78,9 +78,9 @@
       icon: 'copy',
       value: (p) => t(p).doubleMintCoins || 0,
       levels: [
-        { target: 10, tier: 'regular' },
-        { target: 60, tier: 'veteran' },
-        { target: 250, tier: 'master' }
+        { target: 30, tier: 'regular' },
+        { target: 150, tier: 'veteran' },
+        { target: 600, tier: 'master' }
       ]
     },
     {
@@ -91,9 +91,9 @@
       icon: 'palette',
       value: (p) => t(p).rainbowBatches || 0,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 30, tier: 'regular' },
-        { target: 150, tier: 'veteran' }
+        { target: 15, tier: 'starter' },
+        { target: 80, tier: 'regular' },
+        { target: 350, tier: 'veteran' }
       ]
     },
     {
@@ -104,11 +104,11 @@
       icon: 'medal',
       value: (p) => p.totalGoldMedals || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 10, tier: 'regular', id: 'gold_10', name: '10 Gold Medals' },
-        { target: 35, tier: 'regular' },
-        { target: 100, tier: 'veteran' },
-        { target: 250, tier: 'master' }
+        { target: 3, tier: 'starter' },
+        { target: 20, tier: 'regular', id: 'gold_10', name: '20 Gold Medals' },
+        { target: 75, tier: 'regular' },
+        { target: 225, tier: 'veteran' },
+        { target: 600, tier: 'master' }
       ]
     },
     {
@@ -119,10 +119,10 @@
       icon: 'medal',
       value: (p) => p.totalSilverMedals || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 15, tier: 'regular' },
-        { target: 50, tier: 'veteran' },
-        { target: 150, tier: 'master' }
+        { target: 5, tier: 'starter' },
+        { target: 35, tier: 'regular' },
+        { target: 125, tier: 'veteran' },
+        { target: 350, tier: 'master' }
       ]
     },
     {
@@ -133,10 +133,10 @@
       icon: 'trophy',
       value: (p) => b(p).bestRunGold || 0,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 12, tier: 'regular' },
-        { target: 20, tier: 'veteran' },
-        { target: 28, tier: 'master' }
+        { target: 8, tier: 'starter' },
+        { target: 18, tier: 'regular' },
+        { target: 28, tier: 'veteran' },
+        { target: 40, tier: 'master' }
       ]
     },
     {
@@ -147,9 +147,9 @@
       icon: 'crown',
       value: (p) => t(p).tripleCrownStages || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 5, tier: 'veteran' },
-        { target: 20, tier: 'master' }
+        { target: 2, tier: 'regular' },
+        { target: 12, tier: 'veteran' },
+        { target: 45, tier: 'master' }
       ]
     },
     {
@@ -160,10 +160,10 @@
       icon: 'target',
       value: (p) => t(p).zeroMissStages || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 10, tier: 'regular' },
-        { target: 50, tier: 'veteran' },
-        { target: 150, tier: 'master' }
+        { target: 3, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 100, tier: 'veteran' },
+        { target: 350, tier: 'master' }
       ]
     },
     {
@@ -174,10 +174,10 @@
       icon: 'coin',
       value: (p) => t(p).fullCatchStages || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 5, tier: 'regular' },
-        { target: 25, tier: 'veteran' },
-        { target: 75, tier: 'master' }
+        { target: 3, tier: 'starter' },
+        { target: 15, tier: 'regular' },
+        { target: 60, tier: 'veteran' },
+        { target: 180, tier: 'master' }
       ]
     },
     {
@@ -188,25 +188,25 @@
       icon: 'star',
       value: (p) => t(p).dryCleanStages || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 10, tier: 'veteran' },
-        { target: 30, tier: 'master' }
+        { target: 3, tier: 'regular' },
+        { target: 20, tier: 'veteran' },
+        { target: 75, tier: 'master' }
       ]
     },
     {
       id: 'clean_run',
       name: '0 Miss Win',
-      desc: 'Win a full normal run with 0 total missed shots.',
+      desc: 'Win 3 full normal runs with 0 total missed shots.',
       cat: 'economy',
       icon: 'crown',
       value: (p) => t(p).zeroMissWins || 0,
-      target: 1,
+      target: 3,
       tier: 'master'
     },
     {
       id: 'bounce_back',
       name: 'Combo Comeback',
-      desc: 'Drop a combo of x20 or higher and reach x50 again in the same stage.',
+      desc: 'Drop a combo of x30 or higher and reach x75 again in the same stage.',
       cat: 'economy',
       icon: 'restart',
       value: (p) => t(p).bounceBacks || 0,
@@ -215,8 +215,8 @@
     },
     {
       id: 'hole_pocket',
-      name: 'Under 25% Coins',
-      desc: 'Clear a stage catching under 25% of coins (at least 20 spawned).',
+      name: 'Under 15% Coins',
+      desc: 'Clear a stage catching under 15% of coins (at least 30 spawned).',
       cat: 'economy',
       icon: 'arrowdown',
       value: (p) => t(p).holeInPocketStages || 0,
@@ -231,10 +231,10 @@
       icon: 'close',
       value: (p) => p.totalBallsLost || 0,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 25, tier: 'regular' },
-        { target: 100, tier: 'veteran' },
-        { target: 300, tier: 'master' }
+        { target: 15, tier: 'starter' },
+        { target: 75, tier: 'regular' },
+        { target: 250, tier: 'veteran' },
+        { target: 750, tier: 'master' }
       ]
     }
   ];

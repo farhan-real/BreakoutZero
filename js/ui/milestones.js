@@ -134,8 +134,14 @@
             </div>
           `
           : '';
+        const arrowHtml = group.multi
+          ? `<span class="msarrow" aria-hidden="true">${iconMarkup('chevrondown', 'sm')}</span>`
+          : '';
+        const expandAttrs = group.multi
+          ? `role="button" tabindex="0" aria-expanded="${isOpen}"`
+          : '';
         return `
-          <div class="mscard ${group.multi ? 'expandable' : ''} ${st.allDone ? 'done' : ''}" data-msid="${group.id}">
+          <div class="mscard ${group.multi ? 'expandable' : ''} ${isOpen ? 'open' : ''} ${st.allDone ? 'done' : ''}" data-msid="${group.id}" ${expandAttrs}>
             <div class="mstop">
               <span class="cardicon ${st.allDone ? 'boost' : st.doneCount > 0 ? 'physics' : ''}">${iconMarkup(st.allDone ? 'trophy' : group.icon, 'sm')}</span>
               <div class="msbody">
@@ -146,7 +152,7 @@
                 <div class="msdesc">${escapeHtml(st.active.desc)}</div>
                 ${pipHtml}
               </div>
-              <div class="msright">${lvBadge}</div>
+              <div class="msright">${lvBadge}${arrowHtml}</div>
             </div>
             <div class="msprog">
               <div class="msbar ${st.allDone ? 'gold' : ''}"><i style="inline-size:${st.pct}%"></i></div>
@@ -156,6 +162,13 @@
           </div>
         `;
       }).join('');
+
+      const statusChips = [['all', 'All'], ['progress', 'In Progress'], ['done', 'Unlocked'], ['locked', 'Locked']]
+        .map(([id, label]) => `<button type="button" class="chip ${activeStatus === id ? 'active' : ''}" data-status="${id}">${label}</button>`)
+        .join('');
+      const sortChips = [['default', 'Default'], ['nearest', 'Nearest'], ['done', 'Completed'], ['tier', 'Tier'], ['name', 'Name']]
+        .map(([id, label]) => `<button type="button" class="chip ${sortKey === id ? 'active' : ''}" data-sort="${id}">${label}</button>`)
+        .join('');
 
       const bodyHtml = `
         <div class="mssummary">
@@ -173,19 +186,8 @@
           </div>
         </div>
         <div class="tabs">${catTabs}</div>
-        <div class="chiprow">
-          <button type="button" class="chip ${activeStatus === 'all' ? 'active' : ''}" data-status="all">All</button>
-          <button type="button" class="chip ${activeStatus === 'progress' ? 'active' : ''}" data-status="progress">In Progress</button>
-          <button type="button" class="chip ${activeStatus === 'done' ? 'active' : ''}" data-status="done">Unlocked</button>
-          <button type="button" class="chip ${activeStatus === 'locked' ? 'active' : ''}" data-status="locked">Locked</button>
-        </div>
-        <div class="chiprow">
-          <button type="button" class="chip ${sortKey === 'default' ? 'active' : ''}" data-sort="default">Default</button>
-          <button type="button" class="chip ${sortKey === 'nearest' ? 'active' : ''}" data-sort="nearest">Nearest</button>
-          <button type="button" class="chip ${sortKey === 'done' ? 'active' : ''}" data-sort="done">Completed</button>
-          <button type="button" class="chip ${sortKey === 'tier' ? 'active' : ''}" data-sort="tier">Tier</button>
-          <button type="button" class="chip ${sortKey === 'name' ? 'active' : ''}" data-sort="name">Name</button>
-        </div>
+        <div class="chiprow">${statusChips}</div>
+        <div class="chiprow">${sortChips}</div>
         <div class="mslist">${cardsHtml || '<div class="emptystate">No milestones match this filter.</div>'}</div>
       `;
 
@@ -236,13 +238,20 @@
         btn.addEventListener('click', () => { sound.uiClick(); sortKey = btn.dataset.sort; render(false); });
       });
 
+      const toggleCard = (id, refocus = false) => {
+        sound.uiClick();
+        if (expandedIds.has(id)) expandedIds.delete(id);
+        else expandedIds.add(id);
+        render(true);
+        if (refocus) dialogs.el.querySelector(`.mscard[data-msid="${id}"]`)?.focus();
+      };
       body.querySelectorAll('.mscard.expandable').forEach((card) => {
-        card.addEventListener('click', () => {
-          sound.uiClick();
-          const id = card.dataset.msid;
-          if (expandedIds.has(id)) expandedIds.delete(id);
-          else expandedIds.add(id);
-          render(true);
+        card.addEventListener('click', () => toggleCard(card.dataset.msid));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard(card.dataset.msid, true);
+          }
         });
       });
 

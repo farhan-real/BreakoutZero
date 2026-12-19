@@ -15,13 +15,13 @@
       icon: 'bomb',
       value: (p) => p.totalBricks || 0,
       levels: [
-        { target: 50, tier: 'starter' },
         { target: 250, tier: 'starter' },
-        { target: 1000, tier: 'regular', id: 'bricks_1k', name: '1,000 Bricks' },
-        { target: 5000, tier: 'regular' },
-        { target: 15000, tier: 'veteran' },
-        { target: 50000, tier: 'master' },
-        { target: 150000, tier: 'master' }
+        { target: 1000, tier: 'starter' },
+        { target: 3500, tier: 'regular', id: 'bricks_1k', name: '3,500 Bricks' },
+        { target: 12000, tier: 'regular' },
+        { target: 40000, tier: 'veteran' },
+        { target: 125000, tier: 'master' },
+        { target: 400000, tier: 'master' }
       ]
     },
     {
@@ -32,10 +32,10 @@
       icon: 'layers',
       value: (p) => b(p).bestRunBricks || 0,
       levels: [
-        { target: 150, tier: 'starter' },
-        { target: 400, tier: 'regular' },
-        { target: 750, tier: 'veteran' },
-        { target: 1200, tier: 'master' }
+        { target: 350, tier: 'starter' },
+        { target: 650, tier: 'regular' },
+        { target: 1200, tier: 'veteran' },
+        { target: 2500, tier: 'master' }
       ]
     },
     {
@@ -46,10 +46,10 @@
       icon: 'bomb',
       value: (p) => t(p).bombsDetonated || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 10, tier: 'regular' },
-        { target: 50, tier: 'veteran' },
-        { target: 200, tier: 'master' }
+        { target: 5, tier: 'starter' },
+        { target: 30, tier: 'regular' },
+        { target: 125, tier: 'veteran' },
+        { target: 450, tier: 'master' }
       ]
     },
     {
@@ -60,10 +60,10 @@
       icon: 'flame',
       value: (p) => b(p).maxBlastChain || 0,
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 6, tier: 'regular' },
-        { target: 12, tier: 'veteran' },
-        { target: 24, tier: 'master' }
+        { target: 5, tier: 'starter' },
+        { target: 10, tier: 'regular' },
+        { target: 20, tier: 'veteran' },
+        { target: 36, tier: 'master' }
       ]
     },
     {
@@ -74,10 +74,10 @@
       icon: 'shield',
       value: (p) => t(p).steelBroken || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 15, tier: 'regular' },
-        { target: 75, tier: 'veteran' },
-        { target: 250, tier: 'master' }
+        { target: 5, tier: 'starter' },
+        { target: 40, tier: 'regular' },
+        { target: 175, tier: 'veteran' },
+        { target: 600, tier: 'master' }
       ]
     },
     {
@@ -88,9 +88,9 @@
       icon: 'shield',
       value: (p) => b(p).maxSteelInStage || 0,
       levels: [
-        { target: 3, tier: 'regular' },
-        { target: 8, tier: 'veteran' },
-        { target: 16, tier: 'master' }
+        { target: 6, tier: 'regular' },
+        { target: 16, tier: 'veteran' },
+        { target: 30, tier: 'master' }
       ]
     },
     {
@@ -101,9 +101,9 @@
       icon: 'sparkles',
       value: (p) => t(p).steelTransmuted || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 15, tier: 'veteran' },
-        { target: 60, tier: 'master' }
+        { target: 5, tier: 'regular' },
+        { target: 35, tier: 'veteran' },
+        { target: 150, tier: 'master' }
       ]
     },
     {
@@ -114,10 +114,10 @@
       icon: 'bolt',
       value: (p) => t(p).arcBreaks || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 25, tier: 'regular' },
-        { target: 120, tier: 'veteran' },
-        { target: 400, tier: 'master' }
+        { target: 10, tier: 'starter' },
+        { target: 60, tier: 'regular' },
+        { target: 250, tier: 'veteran' },
+        { target: 900, tier: 'master' }
       ]
     },
     {
@@ -128,10 +128,10 @@
       icon: 'orbit',
       value: (p) => t(p).novaBreaks || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 30, tier: 'regular' },
-        { target: 150, tier: 'veteran' },
-        { target: 500, tier: 'master' }
+        { target: 10, tier: 'starter' },
+        { target: 75, tier: 'regular' },
+        { target: 300, tier: 'veteran' },
+        { target: 1000, tier: 'master' }
       ]
     },
     {
@@ -142,10 +142,10 @@
       icon: 'pierce',
       value: (p) => t(p).laserShots || 0,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 40, tier: 'regular' },
-        { target: 200, tier: 'veteran' },
-        { target: 750, tier: 'master' }
+        { target: 25, tier: 'starter' },
+        { target: 125, tier: 'regular' },
+        { target: 500, tier: 'veteran' },
+        { target: 1800, tier: 'master' }
       ]
     },
     {
@@ -156,10 +156,10 @@
       icon: 'pierce',
       value: (p) => t(p).laserBreaks || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 20, tier: 'regular' },
-        { target: 100, tier: 'veteran' },
-        { target: 350, tier: 'master' }
+        { target: 10, tier: 'starter' },
+        { target: 60, tier: 'regular' },
+        { target: 250, tier: 'veteran' },
+        { target: 850, tier: 'master' }
       ]
     },
     {
@@ -170,9 +170,9 @@
       icon: 'arrowup',
       value: (p) => t(p).mortarShots || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 20, tier: 'veteran' },
-        { target: 80, tier: 'master' }
+        { target: 5, tier: 'regular' },
+        { target: 45, tier: 'veteran' },
+        { target: 180, tier: 'master' }
       ]
     },
     {
@@ -183,9 +183,9 @@
       icon: 'wind',
       value: (p) => t(p).echoShots || 0,
       levels: [
-        { target: 1, tier: 'regular' },
-        { target: 20, tier: 'veteran' },
-        { target: 80, tier: 'master' }
+        { target: 5, tier: 'regular' },
+        { target: 45, tier: 'veteran' },
+        { target: 180, tier: 'master' }
       ]
     },
     {
@@ -196,10 +196,10 @@
       icon: 'redo',
       value: (p) => t(p).revivedBricks || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 25, tier: 'regular' },
-        { target: 100, tier: 'veteran' },
-        { target: 300, tier: 'master' }
+        { target: 10, tier: 'starter' },
+        { target: 60, tier: 'regular' },
+        { target: 250, tier: 'veteran' },
+        { target: 800, tier: 'master' }
       ]
     },
     {
@@ -210,11 +210,11 @@
       icon: 'paddle',
       value: (p) => p.totalPaddleBounces || 0,
       levels: [
-        { target: 25, tier: 'starter' },
-        { target: 250, tier: 'starter' },
-        { target: 1000, tier: 'regular' },
-        { target: 4000, tier: 'veteran' },
-        { target: 15000, tier: 'master' }
+        { target: 100, tier: 'starter' },
+        { target: 750, tier: 'starter' },
+        { target: 3000, tier: 'regular' },
+        { target: 12000, tier: 'veteran' },
+        { target: 40000, tier: 'master' }
       ]
     },
     {
@@ -225,21 +225,21 @@
       icon: 'orbit',
       value: (p) => p.totalWallBounces || 0,
       levels: [
-        { target: 50, tier: 'starter' },
-        { target: 500, tier: 'starter' },
-        { target: 2500, tier: 'regular' },
-        { target: 10000, tier: 'veteran' },
-        { target: 35000, tier: 'master' }
+        { target: 250, tier: 'starter' },
+        { target: 1500, tier: 'starter' },
+        { target: 6000, tier: 'regular' },
+        { target: 25000, tier: 'veteran' },
+        { target: 85000, tier: 'master' }
       ]
     },
     {
       id: 'phoenix_sweep',
       name: 'Phoenix Sweep',
-      desc: 'Clear a row with Phoenix after a ball save.',
+      desc: 'Clear a row with Phoenix after a ball save 3 times.',
       cat: 'combat',
       icon: 'flame',
       value: (p) => t(p).phoenixSweeps || 0,
-      target: 1,
+      target: 3,
       tier: 'veteran'
     }
   ];

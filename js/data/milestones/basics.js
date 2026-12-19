@@ -27,11 +27,11 @@
       value: (p) => t(p).stagesCleared || 0,
       levels: [
         { target: 1, tier: 'starter', name: 'First Stage' },
-        { target: 5, tier: 'starter' },
-        { target: 20, tier: 'regular' },
-        { target: 60, tier: 'regular' },
-        { target: 150, tier: 'veteran' },
-        { target: 400, tier: 'master' }
+        { target: 10, tier: 'starter' },
+        { target: 40, tier: 'regular' },
+        { target: 120, tier: 'regular' },
+        { target: 350, tier: 'veteran' },
+        { target: 1000, tier: 'master' }
       ]
     },
     {
@@ -43,12 +43,12 @@
       value: (p) => p.totalRuns || 0,
       levels: [
         { target: 1, tier: 'starter', id: 'first_run', name: 'First Run' },
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular', id: 'runs_10', name: '10 Runs' },
-        { target: 25, tier: 'regular' },
-        { target: 50, tier: 'veteran' },
-        { target: 100, tier: 'veteran' },
-        { target: 250, tier: 'master' }
+        { target: 10, tier: 'starter' },
+        { target: 25, tier: 'regular', id: 'runs_10', name: '25 Runs' },
+        { target: 60, tier: 'regular' },
+        { target: 125, tier: 'veteran' },
+        { target: 250, tier: 'veteran' },
+        { target: 500, tier: 'master' }
       ]
     },
     {
@@ -60,10 +60,10 @@
       value: (p) => p.totalWins || 0,
       levels: [
         { target: 1, tier: 'regular', id: 'first_win', name: 'First Win' },
-        { target: 3, tier: 'regular' },
-        { target: 10, tier: 'veteran' },
-        { target: 25, tier: 'veteran' },
-        { target: 50, tier: 'master' }
+        { target: 5, tier: 'regular' },
+        { target: 15, tier: 'veteran' },
+        { target: 40, tier: 'veteran' },
+        { target: 100, tier: 'master' }
       ]
     },
     {
@@ -75,14 +75,14 @@
       fmt: 'money',
       value: (p) => p.highScore || 0,
       levels: [
-        { target: 500, tier: 'starter' },
         { target: 2500, tier: 'starter' },
-        { target: 10000, tier: 'starter', id: 'score_10k', name: '$10k Run' },
-        { target: 25000, tier: 'regular' },
-        { target: 100000, tier: 'regular', id: 'score_100k', name: '$100k Run' },
-        { target: 250000, tier: 'veteran' },
+        { target: 10000, tier: 'starter' },
+        { target: 35000, tier: 'starter', id: 'score_10k', name: '$35k Run' },
+        { target: 100000, tier: 'regular' },
+        { target: 300000, tier: 'regular', id: 'score_100k', name: '$300k Run' },
         { target: 1000000, tier: 'veteran' },
-        { target: 5000000, tier: 'master' }
+        { target: 3500000, tier: 'veteran' },
+        { target: 15000000, tier: 'master' }
       ]
     },
     {
@@ -94,14 +94,14 @@
       fmt: 'money',
       value: (p) => p.totalScore || 0,
       levels: [
-        { target: 5000, tier: 'starter' },
-        { target: 20000, tier: 'starter' },
-        { target: 50000, tier: 'regular', id: 'total_50k', name: '$50k Total' },
-        { target: 150000, tier: 'regular' },
-        { target: 500000, tier: 'veteran', id: 'total_500k', name: '$500k Total' },
-        { target: 1500000, tier: 'veteran' },
-        { target: 5000000, tier: 'master' },
-        { target: 20000000, tier: 'master' }
+        { target: 25000, tier: 'starter' },
+        { target: 100000, tier: 'starter' },
+        { target: 300000, tier: 'regular', id: 'total_50k', name: '$300k Total' },
+        { target: 1000000, tier: 'regular' },
+        { target: 3000000, tier: 'veteran', id: 'total_500k', name: '$3M Total' },
+        { target: 10000000, tier: 'veteran' },
+        { target: 30000000, tier: 'master' },
+        { target: 100000000, tier: 'master' }
       ]
     },
     {
@@ -113,11 +113,11 @@
       fmt: 'money',
       value: (p) => b(p).bestStageScore || 0,
       levels: [
-        { target: 500, tier: 'starter' },
-        { target: 2500, tier: 'regular' },
-        { target: 15000, tier: 'regular' },
-        { target: 75000, tier: 'veteran' },
-        { target: 300000, tier: 'master' }
+        { target: 2500, tier: 'starter' },
+        { target: 10000, tier: 'regular' },
+        { target: 45000, tier: 'regular' },
+        { target: 200000, tier: 'veteran' },
+        { target: 1000000, tier: 'master' }
       ]
     },
     {
@@ -128,12 +128,12 @@
       icon: 'levels',
       value: (p) => p.maxLevelReached || 0,
       levels: [
-        { target: 2, tier: 'starter' },
         { target: 4, tier: 'starter' },
-        { target: 7, tier: 'regular' },
+        { target: 7, tier: 'starter' },
         { target: 10, tier: 'regular' },
-        { target: 15, tier: 'veteran' },
-        { target: 25, tier: 'master' }
+        { target: 14, tier: 'regular' },
+        { target: 20, tier: 'veteran' },
+        { target: 35, tier: 'master' }
       ]
     },
     {
@@ -145,11 +145,11 @@
       fmt: 'time',
       value: (p) => p.totalPlayTimeMs || 0,
       levels: [
-        { target: 3 * 60 * 1000, tier: 'starter' },
-        { target: 15 * 60 * 1000, tier: 'starter' },
-        { target: 60 * 60 * 1000, tier: 'regular' },
-        { target: 3 * 60 * 60 * 1000, tier: 'veteran' },
-        { target: 10 * 60 * 60 * 1000, tier: 'master' }
+        { target: 10 * 60 * 1000, tier: 'starter' },
+        { target: 30 * 60 * 1000, tier: 'starter' },
+        { target: 2 * 60 * 60 * 1000, tier: 'regular' },
+        { target: 6 * 60 * 60 * 1000, tier: 'veteran' },
+        { target: 20 * 60 * 60 * 1000, tier: 'master' }
       ]
     },
     {
@@ -171,9 +171,9 @@
       value: (p) => t(p).newBestCount || 0,
       levels: [
         { target: 1, tier: 'starter' },
-        { target: 3, tier: 'regular' },
-        { target: 8, tier: 'veteran' },
-        { target: 20, tier: 'master' }
+        { target: 5, tier: 'regular' },
+        { target: 15, tier: 'veteran' },
+        { target: 35, tier: 'master' }
       ]
     },
     {
@@ -184,9 +184,9 @@
       icon: 'flame',
       value: (p) => b(p).bestWinStreak || 0,
       levels: [
-        { target: 2, tier: 'regular' },
-        { target: 4, tier: 'veteran' },
-        { target: 8, tier: 'master' }
+        { target: 3, tier: 'regular' },
+        { target: 7, tier: 'veteran' },
+        { target: 15, tier: 'master' }
       ]
     }
   ];

@@ -112,6 +112,11 @@
   border-color: var(--md-outline);
 }
 
+.mscard.expandable:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
 .mscard.done {
   border-color: var(--md-gold);
 }
@@ -152,10 +157,28 @@
 
 .msright {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
+  align-items: center;
+  gap: 5px;
   flex-shrink: 0;
+}
+
+.msarrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  opacity: 0.72;
+  transition: transform var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard);
+}
+
+.mscard.expandable:hover .msarrow,
+.mscard.open .msarrow {
+  opacity: 1;
+}
+
+.mscard.open .msarrow {
+  transform: rotate(180deg);
 }
 
 .msprog {

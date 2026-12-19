@@ -17,10 +17,10 @@
       icon: 'levels',
       value: uniqueLevelsCleared,
       levels: [
-        { target: 5, tier: 'starter' },
-        { target: 25, tier: 'regular' },
-        { target: 75, tier: 'veteran' },
-        { target: 150, tier: 'veteran' },
+        { target: 15, tier: 'starter' },
+        { target: 50, tier: 'regular' },
+        { target: 120, tier: 'veteran' },
+        { target: 225, tier: 'veteran' },
         { target: 336, tier: 'master' }
       ]
     },
@@ -32,8 +32,8 @@
       icon: 'search',
       value: (p) => (sets(p).levelCategories || []).length,
       levels: [
-        { target: 4, tier: 'starter' },
-        { target: 10, tier: 'regular' },
+        { target: 6, tier: 'starter' },
+        { target: 13, tier: 'regular' },
         { target: 19, tier: 'veteran' }
       ]
     },
@@ -45,8 +45,9 @@
       icon: 'star',
       value: (p) => catClears(p, 'flags'),
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 12, tier: 'regular' }
+        { target: 10, tier: 'starter' },
+        { target: 30, tier: 'regular' },
+        { target: 65, tier: 'veteran' }
       ]
     },
     {
@@ -57,8 +58,9 @@
       icon: 'unlock',
       value: (p) => catClears(p, 'opensource'),
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular' }
+        { target: 8, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 50, tier: 'veteran' }
       ]
     },
     {
@@ -69,8 +71,9 @@
       icon: 'sliders',
       value: (p) => catClears(p, 'tech'),
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular' }
+        { target: 8, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 50, tier: 'veteran' }
       ]
     },
     {
@@ -81,8 +84,9 @@
       icon: 'play',
       value: (p) => catClears(p, 'arcade'),
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular' }
+        { target: 8, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 50, tier: 'veteran' }
       ]
     },
     {
@@ -93,8 +97,9 @@
       icon: 'heart',
       value: (p) => catClears(p, 'animals'),
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular' }
+        { target: 8, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 50, tier: 'veteran' }
       ]
     },
     {
@@ -105,8 +110,9 @@
       icon: 'orbit',
       value: (p) => catClears(p, 'space'),
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular' }
+        { target: 8, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 50, tier: 'veteran' }
       ]
     },
     {
@@ -117,28 +123,29 @@
       icon: 'coin',
       value: (p) => catClears(p, 'food'),
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular' }
+        { target: 8, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 50, tier: 'veteran' }
       ]
     },
     {
       id: 'mono_clear',
       name: '1-Color Level',
-      desc: 'Clear a 1-color level.',
+      desc: 'Clear 5 one-color levels.',
       cat: 'explorer',
       icon: 'fill',
       value: (p) => t(p).monoClears || 0,
-      target: 1,
-      tier: 'starter'
+      target: 5,
+      tier: 'regular'
     },
     {
       id: 'spectrum_clear',
       name: '6+ Color Level',
-      desc: 'Clear a level with 6 or more brick colors.',
+      desc: 'Clear 8 levels with 6 or more brick colors.',
       cat: 'explorer',
       icon: 'palette',
       value: (p) => t(p).spectrumClears || 0,
-      target: 1,
+      target: 8,
       tier: 'regular'
     },
     {
@@ -149,9 +156,9 @@
       icon: 'bomb',
       value: (p) => t(p).bombStagesCleared || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 8, tier: 'regular' },
-        { target: 25, tier: 'veteran' }
+        { target: 5, tier: 'starter' },
+        { target: 20, tier: 'regular' },
+        { target: 60, tier: 'veteran' }
       ]
     },
     {
@@ -162,9 +169,9 @@
       icon: 'shield',
       value: (p) => t(p).steelStagesCleared || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 10, tier: 'regular' },
-        { target: 35, tier: 'veteran' }
+        { target: 5, tier: 'starter' },
+        { target: 25, tier: 'regular' },
+        { target: 75, tier: 'veteran' }
       ]
     },
     {
@@ -182,11 +189,11 @@
     {
       id: 'heavy_board',
       name: '90+ Brick Level',
-      desc: 'Clear a level that started with 90 or more bricks.',
+      desc: 'Clear 5 levels that started with 90 or more bricks.',
       cat: 'explorer',
       icon: 'layers',
       value: (p) => t(p).heavyBoardClears || 0,
-      target: 1,
+      target: 5,
       tier: 'regular'
     },
     {
@@ -197,19 +204,19 @@
       icon: 'editor',
       value: (p) => t(p).customLevelsSaved || 0,
       levels: [
-        { target: 1, tier: 'starter' },
-        { target: 5, tier: 'regular' },
-        { target: 15, tier: 'veteran' }
+        { target: 2, tier: 'starter' },
+        { target: 8, tier: 'regular' },
+        { target: 25, tier: 'veteran' }
       ]
     },
     {
       id: 'custom_hazard',
       name: 'Bomb + Steel Level',
-      desc: 'Save a custom level with at least 1 bomb and 1 steel brick.',
+      desc: 'Save 3 custom levels with at least 1 bomb and 1 steel brick.',
       cat: 'explorer',
       icon: 'bomb',
       value: (p) => t(p).customHazardSaved || 0,
-      target: 1,
+      target: 3,
       tier: 'regular'
     },
     {
@@ -230,8 +237,8 @@
       icon: 'palette',
       value: (p) => (sets(p).themesTried || []).length,
       levels: [
-        { target: 3, tier: 'starter' },
-        { target: 6, tier: 'regular' },
+        { target: 4, tier: 'starter' },
+        { target: 7, tier: 'regular' },
         { target: 10, tier: 'veteran' }
       ]
     }

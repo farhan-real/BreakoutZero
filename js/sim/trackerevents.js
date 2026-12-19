@@ -31,7 +31,7 @@
 
     if (!s.firstBreakRecorded && !brick.isBomb) {
       s.firstBreakRecorded = true;
-      if (run.levelTimeMs <= 800) r.quickFirstBreaks++;
+      if (run.levelTimeMs <= 500) r.quickFirstBreaks++;
     }
     if (!brick.isBomb) {
       s.bricksThisVolley++;
@@ -131,13 +131,13 @@
   function trackComboDrop(run, prevCombo) {
     const tr = activeTrack(run);
     if (!tr) return;
-    if (prevCombo >= 20) tr.stage.comboDroppedHigh = true;
+    if (prevCombo >= 30) tr.stage.comboDroppedHigh = true;
   }
 
   function trackComboClimb(run) {
     const tr = activeTrack(run);
     if (!tr) return;
-    if (tr.stage.comboDroppedHigh && !tr.stage.bounceBackDone && run.combo >= 50) {
+    if (tr.stage.comboDroppedHigh && !tr.stage.bounceBackDone && run.combo >= 75) {
       tr.stage.bounceBackDone = true;
       tr.run.bounceBacks++;
     }
