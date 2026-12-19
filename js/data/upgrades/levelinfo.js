@@ -2,6 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
+  const { BASE_LEVELS } = BZ;
 
   const UPGRADE_REQUIRES = {
     happyfamily: ['multiball'],
@@ -129,6 +130,11 @@
     return base;
   }
 
+  function calcMoreLevelsBonus(lvl) {
+    const n = Math.max(0, lvl || 0);
+    return (n * (n + 1)) / 2;
+  }
+
   function calcSoftPct(lvl) {
     return Math.round(Math.max(0, Math.min(1, 1 - 1.5 / (1 + lvl))) * 100);
   }
@@ -154,7 +160,10 @@
     if (id === 'babysteps') return `+${nextLevel * 2} combo per brick. Resets if a ball breaks over ${nextLevel * 2} bricks between bounces.`;
     if (id === 'sacrifice') return `Gain +${nextLevel * 25} combo whenever an extra life saves you or a spare ball drops.`;
     if (id === 'forgiving') return `Ignore the first ${nextLevel} missed shot${nextLevel > 1 ? 's' : ''} per level.`;
-    if (id === 'morelevels') return `Run length extends to ${7 + nextLevel} levels.`;
+    if (id === 'morelevels') {
+      const totalBonus = calcMoreLevelsBonus(nextLevel);
+      return `Adds +${nextLevel} level${nextLevel > 1 ? 's' : ''} (+${totalBonus} total, ${BASE_LEVELS + totalBonus} levels).`;
+    }
     if (id === 'extrachoice') return `See +${nextLevel} extra upgrade choice${nextLevel > 1 ? 's' : ''} after each level.`;
     if (id === 'rerollstock') return `Gain +${nextLevel} shop reroll${nextLevel > 1 ? 's' : ''} after every level.`;
     if (id === 'softreset') return `Keep ${calcSoftPct(nextLevel)}% of your combo above the floor on reset.`;
@@ -183,6 +192,7 @@
     LEVEL_MILESTONES,
     getMilestoneText,
     getAllMilestones,
-    getUpgradeLevelDesc
+    getUpgradeLevelDesc,
+    calcMoreLevelsBonus
   });
 })();

@@ -4,6 +4,7 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     ALL_UPGRADES,
+    BASE_LEVELS,
     getAllLevels,
     formatScore,
     iconMarkup,
@@ -65,7 +66,7 @@
           <button type="button" class="menucta" id="mnunew">
             <span class="menuctalabel">
               <span class="menuctatitle">New Run</span>
-              <span class="menuctameta">7 stages</span>
+              <span class="menuctameta">${BASE_LEVELS} stages</span>
             </span>
             ${iconMarkup('restart', 'sm')}
           </button>
@@ -77,7 +78,7 @@
           <button type="button" class="menucta primary" id="mnunew">
             <span class="menuctalabel">
               <span class="menuctatitle">Play</span>
-              <span class="menuctameta">7-stage run</span>
+              <span class="menuctameta">${BASE_LEVELS}-stage run</span>
             </span>
             ${iconMarkup('play')}
           </button>

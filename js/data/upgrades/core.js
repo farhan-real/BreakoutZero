@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'layers',
       max: 3,
-      summary: 'Adds +1 level to the default 7-level run.',
-      detail: 'Extends a normal 7-level run by +1 level per stack (8, 9, 10...), giving more upgrades and bigger late-run scores.'
+      summary: 'Adds +1 / +2 / +3 levels per stack to the 10-level run.',
+      detail: 'Extends a normal 10-level run by +1 at Lv 1 (11), +2 more at Lv 2 (13), and +3 more at Lv 3 (16). Extra stacks via Overclock add +4, +5, and so on.'
     },
     {
       id: 'limitless',

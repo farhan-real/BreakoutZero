@@ -4,6 +4,7 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     BASE_LEVELS,
+    calcMoreLevelsBonus,
     ALL_UPGRADES,
     UPGRADE_REQUIRES,
     createEmptyPerks,
@@ -21,7 +22,7 @@
   function getTotalLevels(run) {
     if (run.mode !== 'normal') return 1;
     if (run.perks.chill) return Infinity;
-    return BASE_LEVELS + (run.perks.morelevels || 0);
+    return BASE_LEVELS + calcMoreLevelsBonus(run.perks.morelevels || 0);
   }
 
   function createRun(options) {

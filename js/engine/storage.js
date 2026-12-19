@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { DEFAULT_SETTINGS } = BZ;
+  const { DEFAULT_SETTINGS, BASE_LEVELS } = BZ;
 
   const KEYS = {
     settings: 'bz_settings_v1',
@@ -16,7 +16,7 @@
 
   const PROFILE_MILESTONES = [
     { id: 'first_run', name: 'First Launch', desc: 'Complete your first run.', test: (p) => p.totalRuns >= 1 },
-    { id: 'first_win', name: 'Stage Master', desc: 'Win a full 7-level run.', test: (p) => p.totalWins >= 1 },
+    { id: 'first_win', name: 'Stage Master', desc: `Win a full ${BASE_LEVELS}-level run.`, test: (p) => p.totalWins >= 1 },
     { id: 'score_10k', name: 'Five Figures', desc: 'Reach $10,000 in a single run.', test: (p) => p.highScore >= 10000 },
     { id: 'score_100k', name: 'High Roller', desc: 'Reach $100,000 in a single run.', test: (p) => p.highScore >= 100000 },
     { id: 'total_50k', name: 'Coin Hoarder', desc: 'Earn $50,000 total score.', test: (p) => p.totalScore >= 50000 },

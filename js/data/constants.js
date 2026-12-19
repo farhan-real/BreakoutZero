@@ -4,7 +4,7 @@
   const BZ = (window.BZ = window.BZ || {});
 
   const GAME_VERSION = '1.0.0';
-  const BASE_LEVELS = 7;
+  const BASE_LEVELS = 10;
   const BASE_UPGRADE_CHOICES = 6;
   const BASE_UPGRADE_PICKS = 1;
   const MAX_UPGRADE_PICKS = 4;
