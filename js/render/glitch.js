@@ -28,20 +28,20 @@
     const by = y + ball.y * s;
     const r = Math.max(5, ball.r * s);
     const side = (glitchHash(seed + 1) & 1) ? 1 : -1;
-    const count = 2 + (glitchHash(seed + 2) % 3); /* 2-4 crisp varied lines */
+    const count = 4 + (glitchHash(seed + 2) % 3); /* 4-6 crisp varied lines */
 
-    /* Small rectangle on left OR right side, vertical band strictly inside [-0.46r, +0.46r] */
-    const bandHalf = r * 0.46;
-    const anchorX = side > 0 ? (bx + r * 0.92) : (bx - r * 0.92);
+    /* Clearly visible side rectangle outside ball edge (still excludes top & bottom poles) */
+    const bandHalf = r * 0.72;
+    const anchorX = side > 0 ? (bx + r + 2 * u) : (bx - r - 2 * u);
 
     for (let k = 0; k < count; k++) {
       const sk = seed + 23 + k * 59;
       const oy = (glitchRf(sk) * 2 - 1) * bandHalf;
       const mode = glitchHash(sk + 1) % 20;
       const sw = mode < 7
-        ? Math.max(3, (3.5 + glitchRf(sk + 2) * 6) * u)
-        : Math.max(2.5, (2.5 + glitchRf(sk + 2) * 4.2) * u);
-      const gap = (glitchRf(sk + 3) * 1.8 - 0.5) * u;
+        ? Math.max(5, r * (0.62 + glitchRf(sk + 2) * 0.7))
+        : Math.max(4, r * (0.42 + glitchRf(sk + 2) * 0.52));
+      const gap = glitchRf(sk + 3) * 4 * u;
       const gx = side > 0 ? (anchorX + gap) : (anchorX - gap - sw);
       drawGlitchBar(ctx, gx, by + oy, sw, mode, pal, sk + 4, u, alpha);
     }
@@ -59,20 +59,20 @@
     const ph = Math.max(12, pad.h * s);
     const padAlpha = (run.perks.passiveincome > 0 && isPaddleImmaterial && isPaddleImmaterial(run)) ? 0.35 : 1;
     const isRight = (glitchHash(seed + 1) & 1) === 1;
-    const count = 2 + (glitchHash(seed + 2) % 3); /* 2-4 crisp varied lines */
+    const count = 3 + (glitchHash(seed + 2) % 3); /* 3-5 crisp varied lines */
 
-    /* Small vertical band on one paddle end (middle 65%, hugging cap edge) */
-    const edgeX = isRight ? (px + pw) : px;
+    /* Clearly visible rectangle just outside one paddle end (middle 78% height) */
+    const edgeX = isRight ? (px + pw + 1.5 * u) : (px - 1.5 * u);
     const centerY = py + ph * (0.28 + glitchRf(seed + 3) * 0.44);
-    const bandHalf = ph * 0.32;
+    const bandHalf = ph * 0.39;
 
     for (let k = 0; k < count; k++) {
       const sk = seed + 31 + k * 71;
       const mode = glitchHash(sk) % 20;
       const sw = mode < 7
-        ? (3.5 + glitchRf(sk + 1) * 6.5) * u
-        : (2.5 + glitchRf(sk + 1) * 4.5) * u;
-      const gap = (glitchRf(sk + 2) * 2.0 - 0.6) * u;
+        ? (5 + glitchRf(sk + 1) * 8.5) * u
+        : (3.5 + glitchRf(sk + 1) * 6) * u;
+      const gap = glitchRf(sk + 2) * 3.2 * u;
       const gx = isRight ? (edgeX + gap) : (edgeX - gap - sw);
       const oy = centerY + (glitchRf(sk + 3) * 2 - 1) * bandHalf;
       drawGlitchBar(ctx, gx, oy, sw, mode, pal, sk + 4, u, padAlpha);
@@ -94,15 +94,15 @@
       const cx = x + c.x * s;
       const cy = y + c.y * s;
       const side = (glitchHash(sc + 1) & 1) ? 1 : -1;
-      const count = 2 + (glitchHash(sc + 2) & 1);
-      const bandHalf = coinPx * 0.28; /* middle side band only */
+      const count = 3 + (glitchHash(sc + 2) & 1);
+      const bandHalf = coinPx * 0.36; /* side band, outside coin rim */
 
       for (let k = 0; k < count; k++) {
         const sk = sc + 7 + k * 29;
         const mode = glitchHash(sk + 1) % 20;
-        const sw = Math.max(2.5, (2.2 + glitchRf(sk) * 4.2) * u);
-        const gap = (glitchRf(sk + 2) * 1.4 - 0.4) * u;
-        const gx = side > 0 ? (cx + coinPx * 0.36 + gap) : (cx - coinPx * 0.36 - gap - sw);
+        const sw = Math.max(3.5, (3 + glitchRf(sk) * 5.2) * u);
+        const gap = (1 + glitchRf(sk + 2) * 2.6) * u;
+        const gx = side > 0 ? (cx + coinPx * 0.5 + gap) : (cx - coinPx * 0.5 - gap - sw);
         const oy = cy + (glitchRf(sk + 3) * 2 - 1) * bandHalf;
         drawGlitchBar(ctx, gx, oy, sw, mode, pal, sk + 4, u, 0.96);
       }
