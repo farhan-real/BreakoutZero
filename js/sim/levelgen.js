@@ -6,7 +6,7 @@
 
   const ARENA_H = 1.38;
 
-  function buildRunQueue(customLevels, excludedIds, count = 24) {
+  function buildRunQueue(customLevels, excludedIds, count = 24, avoidLevelId = '') {
     const excluded = new Set(excludedIds || []);
     const all = getAllLevels(customLevels);
     let pool = all.filter((l) => !excluded.has(l.id) && l.stats.bricks > 0);
@@ -17,6 +17,11 @@
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    if (avoidLevelId && shuffled.length > 1 && shuffled[0].id === avoidLevelId) {
+      const swapIdx = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+      [shuffled[0], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[0]];
     }
 
     const queue = [];

@@ -236,6 +236,19 @@
     return { settings, profile, customLevels };
   }
 
+  let persistRequested = false;
+  function requestPersistentStorage() {
+    if (persistRequested) return;
+    persistRequested = true;
+    try {
+      if (navigator.storage?.persisted && navigator.storage?.persist) {
+        navigator.storage.persisted().then((granted) => {
+          if (!granted) navigator.storage.persist().catch(() => {});
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   function wipeAllData() {
     try {
       Object.values(KEYS).forEach((k) => localStorage.removeItem(k));
@@ -265,6 +278,7 @@
     evaluateProfileUnlocks,
     exportFullBackup,
     importFullBackup,
+    requestPersistentStorage,
     wipeAllData
   });
 })();

@@ -1,4 +1,4 @@
-/* Full searchable Starting Upgrade picker supporting all 92 upgrades and saved preference */
+/* Full searchable Starting Upgrade picker supporting all 156 upgrades and saved preference */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

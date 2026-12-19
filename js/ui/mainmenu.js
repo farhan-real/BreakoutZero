@@ -17,7 +17,14 @@
     const { dialogs, state, actions, sound } = ctx;
     const prof = state.profile;
     const shortNum = state.settings.shortNumbers;
-    const starter = getStarterDisplayName(prof.starterPerk);
+    const starterId = prof.starterPerk || 'random';
+    const starter = getStarterDisplayName(starterId);
+    const starterRec = starterId !== 'random' && starterId !== 'random_any'
+      ? prof.starterRecords?.[starterId]
+      : null;
+    const starterRecTxt = starterRec?.highScore
+      ? ` · $${formatScore(starterRec.highScore, shortNum)} / Lv ${starterRec.maxLevel || 1}`
+      : '';
     const hasActiveRun = Boolean(state.run && state.run.status === 'playing' && state.run.mode === 'normal');
     const autosave = !hasActiveRun ? loadAutosave() : null;
     const enabledUpg = ALL_UPGRADES.length - (prof.excludedUpgrades?.length || 0);
@@ -106,7 +113,7 @@
         <span class="starterleft">
           ${iconMarkup('flame', 'sm')}
           <span class="starterkey">Starter</span>
-          <span class="starterval">${escapeHtml(starter)}</span>
+          <span class="starterval">${escapeHtml(starter)}${escapeHtml(starterRecTxt)}</span>
         </span>
         <span class="starteraction">Change</span>
       </button>

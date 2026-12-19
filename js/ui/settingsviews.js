@@ -127,6 +127,7 @@
         ${switchHtml('delayedStart', 'Delayed start', 'Wait 3 seconds before launching the ball.', s.delayedStart)}
         ${switchHtml('haptics', 'Vibration feedback', 'Short haptics on hits when supported.', s.haptics)}
         ${switchHtml('autosave', 'Autosave', 'Save run progress between levels.', s.autosave)}
+        ${switchHtml('sortShopByPickRate', 'Sort shop by favorites', 'Push your most-picked upgrades to the top of the draft.', s.sortShopByPickRate !== false)}
         ${switchHtml('autoPlay', 'Auto-play', 'Let the computer move the paddle.', s.autoPlay)}
       </div>
       <div class="sectionhead">Audio</div>

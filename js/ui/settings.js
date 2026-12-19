@@ -9,6 +9,7 @@
     exportFullBackup,
     importFullBackup,
     wipeAllData,
+    openConfirmDialog,
     iconMarkup,
     buildThemeTab,
     buildGraphicsTab,
@@ -142,9 +143,19 @@
         render();
       });
 
-      body.querySelector('#setwipe')?.addEventListener('click', () => {
+      body.querySelector('#setwipe')?.addEventListener('click', async () => {
         sound.uiClick();
-        if (!window.confirm('Erase all Breakout Zero scores, custom levels, and settings?')) return;
+        const ok = await openConfirmDialog(dialogs, {
+          title: 'Erase All Data?',
+          message: 'This will permanently delete your Breakout Zero high scores, run history, custom levels, and saved settings.',
+          confirmLabel: 'Erase Everything',
+          cancelLabel: 'Keep Data',
+          danger: true
+        });
+        if (!ok) {
+          openSettingsDialog(ctx);
+          return;
+        }
         wipeAllData();
         window.location.reload();
       });

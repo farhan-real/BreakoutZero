@@ -131,6 +131,7 @@
     uiSounds: true,
     autosave: true,
     shortNumbers: true,
+    sortShopByPickRate: true,
     autoPlay: false
   };
 

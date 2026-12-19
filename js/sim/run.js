@@ -32,7 +32,8 @@
       excludedUpgrades = [],
       starterPerk = 'random',
       presetPerks = null,
-      singleLevel = null
+      singleLevel = null,
+      avoidLevelId = ''
     } = options;
 
     const perks = createEmptyPerks();
@@ -67,7 +68,7 @@
 
     const queue = singleLevel
       ? [singleLevel]
-      : buildRunQueue(customLevels, excludedLevels, 32);
+      : buildRunQueue(customLevels, excludedLevels, 32, avoidLevelId);
 
     const run = {
       mode,

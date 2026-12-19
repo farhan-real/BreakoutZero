@@ -107,5 +107,54 @@
     }
   }
 
-  Object.assign(BZ, { DialogController });
+  function openConfirmDialog(dialogs, opts = {}) {
+    const {
+      title = 'Are you sure?',
+      subtitle = '',
+      message = '',
+      confirmLabel = 'Confirm',
+      cancelLabel = 'Cancel',
+      danger = false
+    } = opts;
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = (val) => {
+        if (settled) return;
+        settled = true;
+        resolve(val);
+      };
+      const { body, foot } = dialogs.open({
+        title,
+        subtitle,
+        size: 'normal',
+        allowClose: true,
+        bodyHtml: `<p class="cardsub" style="font-size:0.9rem;line-height:1.5;color:var(--md-on-surface-var)">${escapeHtml(message)}</p>`,
+        footHtml: `
+          <button type="button" class="btn ghost" id="cfmcancel">${escapeHtml(cancelLabel)}</button>
+          <button type="button" class="btn ${danger ? 'danger' : 'primary'}" id="cfmok">${escapeHtml(confirmLabel)}</button>
+        `
+      });
+      const onCancel = () => {
+        dialogs.el.removeEventListener('cancel', onCancel);
+        done(false);
+      };
+      dialogs.el.addEventListener('cancel', onCancel, { once: true });
+      foot.querySelector('#cfmcancel')?.addEventListener('click', () => {
+        dialogs.el.removeEventListener('cancel', onCancel);
+        dialogs.close();
+        done(false);
+      });
+      foot.querySelector('#cfmok')?.addEventListener('click', () => {
+        dialogs.el.removeEventListener('cancel', onCancel);
+        dialogs.close();
+        done(true);
+      });
+      body.ownerDocument.getElementById('dlgclosebtn')?.addEventListener('click', () => {
+        dialogs.el.removeEventListener('cancel', onCancel);
+        done(false);
+      }, { once: true });
+    });
+  }
+
+  Object.assign(BZ, { DialogController, openConfirmDialog });
 })();

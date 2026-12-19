@@ -81,7 +81,13 @@
     return map;
   }
 
-  function rollShopUpgrades(perks, excludedIds, count, offersCount = null) {
+  function getUpgradePickRate(upgradeStats, id) {
+    const st = upgradeStats?.[id];
+    if (!st) return 0;
+    return (st.picked || 0) / (1 + (st.shown || 0));
+  }
+
+  function rollShopUpgrades(perks, excludedIds, count, offersCount = null, upgradeStats = null) {
     const excluded = new Set(excludedIds || []);
     const ownedIds = Object.keys(perks).filter((k) => perks[k] > 0);
     const candidates = [];
@@ -112,12 +118,16 @@
       candidates.push({
         upgrade: u,
         synCount,
+        pickRate: getUpgradePickRate(upgradeStats, u.id),
         score: Math.max(0.05, baseScore) * (0.35 + Math.random())
       });
     }
 
     candidates.sort((a, b) => b.score - a.score);
     const chosen = candidates.slice(0, count);
+    if (upgradeStats) {
+      chosen.sort((a, b) => b.pickRate - a.pickRate || b.score - a.score);
+    }
     if (offersCount) {
       for (let i = 0; i < chosen.length; i++) {
         const id = chosen[i].upgrade.id;
@@ -127,5 +137,5 @@
     return chosen;
   }
 
-  Object.assign(BZ, { ALL_UPGRADES, UPGRADE_BY_ID, STARTER_UPGRADES, getSynergies, getConflicts, getUpgradeCap, meetsUpgradeRequires, createEmptyPerks, rollShopUpgrades });
+  Object.assign(BZ, { ALL_UPGRADES, UPGRADE_BY_ID, STARTER_UPGRADES, getSynergies, getConflicts, getUpgradeCap, getUpgradePickRate, meetsUpgradeRequires, createEmptyPerks, rollShopUpgrades });
 })();

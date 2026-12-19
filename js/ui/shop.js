@@ -33,8 +33,16 @@
 
     let picksLeft = evalRes.picks;
     if (!run.offersCount) run.offersCount = {};
-    let offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount);
-    if (recordUpgradeShown) recordUpgradeShown(state, offers.map((o) => o.upgrade.id));
+    const statsForSort = () => (state.settings.sortShopByPickRate !== false ? state.profile.upgradeStats : null);
+    let offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort());
+    const trackShown = (list) => {
+      if (!recordUpgradeShown) return;
+      const nonMaxed = list
+        .filter((o) => (run.perks[o.upgrade.id] || 0) < getUpgradeCap(o.upgrade, run.perks))
+        .map((o) => o.upgrade.id);
+      if (nonMaxed.length) recordUpgradeShown(state, nonMaxed);
+    };
+    trackShown(offers);
 
     function render(preserveScroll = false) {
       const total = getTotalLevels(run);
@@ -84,6 +92,8 @@
         const lvlBadge = cur > 0
           ? `<span class="badge ${isMaxed ? '' : 'primary'}">${isMaxed ? `Max ${cap}` : `${cur}→${nextLvl}/${cap}`}</span>`
           : `<span class="badge">0→1/${cap}</span>`;
+        const st = state.profile.upgradeStats?.[u.id];
+        const isFav = state.settings.sortShopByPickRate !== false && (item.pickRate || 0) >= 0.45 && (st?.picked || 0) >= 2 && !isMaxed;
         const extraTag = hasSpecial
           ? `<span class="badge gold">Lv ${nextLvl} special</span>`
           : cur > 0 && !isMaxed
@@ -95,6 +105,7 @@
                 : item.synCount > 0
                   ? '<span class="badge primary">Synergy</span>'
                   : '';
+        const favTag = isFav ? '<span class="badge gold">Favorite</span>' : '';
 
         return `
           <button type="button"
@@ -106,7 +117,7 @@
               ${lvlBadge}
             </span>
             <span class="draftdesc">${escapeHtml(desc)}</span>
-            ${extraTag ? `<span class="drafttags">${extraTag}</span>` : ''}
+            ${extraTag || favTag ? `<span class="drafttags">${favTag}${extraTag}</span>` : ''}
           </button>
         `;
       }).join('');
@@ -187,8 +198,8 @@
         if (run.rerolls <= 0) return;
         sound.uiClick();
         run.rerolls--;
-        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount);
-        if (recordUpgradeShown) recordUpgradeShown(state, offers.map((o) => o.upgrade.id));
+        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort());
+        trackShown(offers);
         render(true);
       });
 

@@ -7,15 +7,19 @@
     updateProfile,
     loadAutosave,
     saveAutosave,
+    recordUpgradeShown,
+    recordUpgradePicked,
     recordLevelClearStats,
     evaluateProfileUnlocks,
+    requestPersistentStorage,
     evaluateMedals,
     createRun,
     setupLevel,
     getTotalLevels,
     serializeAutosave,
     openUpgradeShop,
-    openGameOverDialog
+    openGameOverDialog,
+    openConfirmDialog
   } = BZ;
 
   function captureLevelSnapshot(run, cleared) {
@@ -38,17 +42,42 @@
     };
   }
 
+  function shouldConfirmLeaveRun(app) {
+    const r = app.state.run;
+    return Boolean(r && r.mode === 'normal' && r.status === 'playing' && r.levelIndex > 0);
+  }
+
+  async function confirmLeaveActiveRun(app, actionLabel = 'Restart run', fallbackFn = null) {
+    if (!shouldConfirmLeaveRun(app)) return true;
+    app.quickPaused = true;
+    const ok = await openConfirmDialog(app.dialogs, {
+      title: 'Leave current run?',
+      message: `You are on Stage ${app.state.run.levelIndex + 1} with $${app.state.run.score}. Starting a new session will replace this run.`,
+      confirmLabel: actionLabel,
+      cancelLabel: 'Keep Playing'
+    });
+    if (!ok && fallbackFn) fallbackFn();
+    return ok;
+  }
+
   function startNewRunFlow(app, silent = false) {
     saveAutosave(null);
+    const avoidLevelId = app.state.run?.currentLevel?.id || '';
     app.state.run = createRun({
       mode: 'normal',
       customLevels: app.state.customLevels,
       excludedLevels: app.state.profile.excludedLevels,
       excludedUpgrades: app.state.profile.excludedUpgrades,
       starterPerk: app.state.profile.starterPerk,
-      delayedStart: app.state.settings.delayedStart
+      delayedStart: app.state.settings.delayedStart,
+      avoidLevelId
     });
     if (!silent) {
+      const startingIds = Object.keys(app.state.run.perks).filter((k) => app.state.run.perks[k] > 0);
+      if (startingIds.length) {
+        recordUpgradeShown?.(app.state, startingIds);
+        startingIds.forEach((id) => recordUpgradePicked?.(app.state, id));
+      }
       app.dialogs.close();
       app.state.paused = false;
     }
@@ -167,6 +196,7 @@
 
       newlyUnlocked = evaluateProfileUnlocks(nextProfile);
       updateProfile(app.state, nextProfile);
+      requestPersistentStorage?.();
     }
 
     openGameOverDialog(app.uiCtx, run, won, isNewBest, newlyUnlocked);
@@ -229,6 +259,8 @@
   }
 
   Object.assign(BZ, {
+    shouldConfirmLeaveRun,
+    confirmLeaveActiveRun,
     startNewRunFlow,
     resumeAutosaveFlow,
     startPreviewFlow,

@@ -7,7 +7,7 @@
     FrameLoop, stepSimulation, launchBalls, StageRenderer, queryDom, showToast,
     DialogController, HudController, openMainMenu, openBuildInspector,
     openUpgradeCodex, openLevelLibrary, openSettingsDialog, openSandboxDialog,
-    openHistoryDialog, openLevelEditor, startNewRunFlow, resumeAutosaveFlow,
+    openHistoryDialog, openLevelEditor, confirmLeaveActiveRun, startNewRunFlow, resumeAutosaveFlow,
     startPreviewFlow, startSandboxFlow, handleLevelClearFlow, handleRunLostFlow
   } = BZ;
 
@@ -68,10 +68,22 @@
           if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
           else document.exitFullscreen?.().catch(() => {});
         },
-        startNewRun: () => { this.quickPaused = false; startNewRunFlow(this, false); },
+        startNewRun: async () => {
+          if (!(await confirmLeaveActiveRun(this, 'New Run', () => this.actions().openMenu()))) return;
+          this.quickPaused = false;
+          startNewRunFlow(this, false);
+        },
         resumeAutosave: () => { this.quickPaused = false; resumeAutosaveFlow(this); },
-        previewLevel: (lvl, mode) => { this.quickPaused = false; startPreviewFlow(this, lvl, mode); },
-        startSandbox: (lvl, perks) => { this.quickPaused = false; startSandboxFlow(this, lvl, perks); }
+        previewLevel: async (lvl, mode) => {
+          if (mode === 'preview' && !(await confirmLeaveActiveRun(this, 'Play Level', () => this.actions().openLevelLib()))) return;
+          this.quickPaused = false;
+          startPreviewFlow(this, lvl, mode);
+        },
+        startSandbox: async (lvl, perks) => {
+          if (!(await confirmLeaveActiveRun(this, 'Start Creative', () => this.actions().openSandbox()))) return;
+          this.quickPaused = false;
+          startSandboxFlow(this, lvl, perks);
+        }
       };
     }
 
