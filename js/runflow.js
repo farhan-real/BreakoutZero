@@ -167,6 +167,9 @@
   }
 
   function recordRunEndFlow(app, run, won) {
+    if (run.endRecorded) return;
+    run.endRecorded = true;
+    run.status = 'ended';
     saveAutosave(null);
     if (!Array.isArray(run.stats.levelHistory)) run.stats.levelHistory = [];
     const lastSnap = run.stats.levelHistory[run.stats.levelHistory.length - 1];
@@ -291,11 +294,13 @@
       return;
     }
     if (run.mode === 'editor') {
+      run.status = 'ended';
       app.uiCtx.toast('Custom stage cleared!', 'success', 'trophy');
       app.actions().openEditor();
       return;
     }
     if (run.mode === 'preview') {
+      run.status = 'ended';
       app.uiCtx.toast('Stage cleared!', 'success', 'trophy');
       app.actions().openLevelLib();
       return;
@@ -351,6 +356,7 @@
       return;
     }
     if (run.mode === 'editor') {
+      run.status = 'ended';
       app.uiCtx.toast('Playtest ended', 'info', 'restart');
       app.actions().openEditor();
       return;

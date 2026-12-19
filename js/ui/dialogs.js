@@ -5,11 +5,13 @@
   const { iconMarkup, escapeHtml } = BZ;
 
   class DialogController {
-    constructor(dialogEl, onOpenChange) {
+    constructor(dialogEl, onOpenChange, onUserClose = null) {
       this.el = dialogEl;
       this.onOpenChange = onOpenChange;
+      this.onUserClose = onUserClose;
       this.allowClose = true;
       this.currentId = '';
+      this.lastHeadHtml = null;
       this.scrollMemo = new Map();
       this.lastFocusIdx = null;
       this.setupEvents();
@@ -18,6 +20,8 @@
     setupEvents() {
       this.el.addEventListener('cancel', (e) => {
         if (!this.allowClose) {
+          e.preventDefault();
+        } else if (this.onUserClose?.()) {
           e.preventDefault();
         }
       });
@@ -50,6 +54,35 @@
       if (region && this.el.open && region.parentElement !== this.el) {
         this.el.appendChild(region);
       }
+    }
+
+    ensureShell() {
+      let head = this.el.querySelector(':scope > .dlghead');
+      let scroller = this.el.querySelector(':scope > .dlgbody');
+      let body = scroller?.querySelector(':scope > .dlgbodyinner');
+      let foot = this.el.querySelector(':scope > .dlgfoot');
+      let footInner = foot?.querySelector(':scope > .dlgfootinner');
+
+      if (!head || !scroller || !body || !foot || !footInner) {
+        this.detachToastRegion();
+        head = document.createElement('header');
+        head.className = 'dlghead';
+        scroller = document.createElement('div');
+        scroller.className = 'dlgbody';
+        body = document.createElement('div');
+        body.className = 'dlgbodyinner';
+        body.id = 'dlgbody';
+        scroller.appendChild(body);
+        foot = document.createElement('footer');
+        foot.className = 'dlgfoot';
+        footInner = document.createElement('div');
+        footInner.className = 'dlgfootinner';
+        footInner.id = 'dlgfoot';
+        foot.appendChild(footInner);
+        this.el.replaceChildren(head, scroller, foot);
+        this.lastHeadHtml = null;
+      }
+      return { head, scroller, body, foot, footInner };
     }
 
     rememberScroll() {
@@ -86,13 +119,19 @@
         ? this.lastFocusIdx
         : null;
       this.currentId = id;
-
       this.allowClose = allowClose;
+
       const sizeCls = size === 'wide' ? ' wide' : size === 'full' ? ' full' : '';
-      this.el.className = `m3dialog${sizeCls}${hideHeader ? ' nohead' : ''}`;
+      const nextCls = `m3dialog${sizeCls}${hideHeader ? ' nohead' : ''}`;
+      if (this.el.className !== nextCls) {
+        this.el.className = nextCls;
+      }
 
       if ('closedBy' in HTMLDialogElement.prototype) {
-        this.el.setAttribute('closedby', allowClose ? 'closerequest' : 'none');
+        const closedBy = allowClose ? 'closerequest' : 'none';
+        if (this.el.getAttribute('closedby') !== closedBy) {
+          this.el.setAttribute('closedby', closedBy);
+        }
       }
 
       const closeBtn = allowClose
@@ -103,51 +142,53 @@
         ? `<h1 class="visuallyhidden" id="dlgheading">${escapeHtml(title)}</h1>`
         : stackTitle
           ? `
-            <header class="dlghead">
-              <div class="dlgheadstack">
-                <div class="dlgheadtop">
-                  <div class="dlgheadleft">${headLeftHtml}</div>
-                  ${closeBtn}
-                </div>
-                <div class="dlgtitlewrap">
-                  <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
-                  ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
-                </div>
-              </div>
-            </header>
-          `
-          : `
-            <header class="dlghead">
-              <div class="dlgheadinner">
-                <div class="dlgtitlewrap">
-                  <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
-                  ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
-                </div>
+            <div class="dlgheadstack">
+              <div class="dlgheadtop">
+                <div class="dlgheadleft">${headLeftHtml}</div>
                 ${closeBtn}
               </div>
-            </header>
+              <div class="dlgtitlewrap">
+                <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
+                ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
+              </div>
+            </div>
+          `
+          : `
+            <div class="dlgheadinner">
+              <div class="dlgtitlewrap">
+                <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
+                ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
+              </div>
+              ${closeBtn}
+            </div>
           `;
 
-      this.detachToastRegion();
-      this.el.innerHTML = `
-        ${headHtml}
-        <div class="dlgbody">
-          <div class="dlgbodyinner" id="dlgbody">${bodyHtml}</div>
-        </div>
-        ${footHtml ? `<footer class="dlgfoot"><div class="dlgfootinner" id="dlgfoot">${footHtml}</div></footer>` : ''}
-      `;
+      const { head, scroller, body, foot, footInner } = this.ensureShell();
+      head.classList.toggle('visuallyhidden', hideHeader);
+      if (headHtml !== this.lastHeadHtml) {
+        head.innerHTML = headHtml;
+        this.lastHeadHtml = headHtml;
+        const cbtn = head.querySelector('#dlgclosebtn');
+        if (cbtn) {
+          cbtn.addEventListener('click', () => {
+            if (this.onUserClose?.()) return;
+            this.close();
+          });
+        }
+      }
 
-      const cbtn = this.el.querySelector('#dlgclosebtn');
-      if (cbtn) cbtn.addEventListener('click', () => this.close());
+      body.innerHTML = bodyHtml;
+      foot.hidden = !footHtml;
+      footInner.innerHTML = footHtml;
 
       if (!this.el.open) {
         this.el.showModal();
       }
       this.attachToastRegion();
 
-      if ((preserveScroll || restoreScroll) && prevScroll > 0) {
-        const scroller = this.el.querySelector('.dlgbody');
-        if (scroller) scroller.scrollTop = prevScroll;
+      const targetScroll = (preserveScroll || restoreScroll) ? prevScroll : 0;
+      if (scroller.scrollTop !== targetScroll) {
+        scroller.scrollTop = targetScroll;
       }
 
       if (restoreFocusIdx !== null) {
@@ -157,11 +198,7 @@
       }
 
       if (this.onOpenChange) this.onOpenChange(true);
-      return {
-        head: this.el.querySelector('.dlghead'),
-        body: this.el.querySelector('#dlgbody'),
-        foot: this.el.querySelector('#dlgfoot')
-      };
+      return { head, body, foot: footInner };
     }
 
     close() {
@@ -192,6 +229,7 @@
         resolve(val);
       };
       const { body, foot } = dialogs.open({
+        id: 'confirm',
         title,
         subtitle,
         size: 'normal',

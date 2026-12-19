@@ -29,7 +29,6 @@ dialog.m3dialog.full {
 dialog.m3dialog[open] {
   display: flex;
   flex-direction: column;
-  animation: m3FadeIn var(--dur-fast) var(--ease-standard) both;
 }
 
 dialog.m3dialog:modal {

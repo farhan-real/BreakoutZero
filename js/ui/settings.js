@@ -17,51 +17,58 @@
     buildDataTab
   } = BZ;
 
+  const SETTINGS_TABS = [
+    { id: 'theme', label: 'Theme', icon: 'palette' },
+    { id: 'graphics', label: 'Graphics', icon: 'bolt' },
+    { id: 'controls', label: 'Controls & Audio', icon: 'sliders' },
+    { id: 'data', label: 'Data', icon: 'download' }
+  ];
+
   function openSettingsDialog(ctx) {
     const { dialogs, state, sound, toast, actions } = ctx;
     let tab = 'theme';
 
-    function render(preserveScroll = false) {
-      const s = state.settings;
-      const tabs = [
-        { id: 'theme', label: 'Theme', icon: 'palette' },
-        { id: 'graphics', label: 'Graphics', icon: 'bolt' },
-        { id: 'controls', label: 'Controls & Audio', icon: 'sliders' },
-        { id: 'data', label: 'Data', icon: 'download' }
-      ];
+    const tabNav = SETTINGS_TABS.map((t) => `
+      <button type="button" class="tabbtn ${tab === t.id ? 'active' : ''}" data-tab="${t.id}">
+        ${iconMarkup(t.icon, 'sm')} ${t.label}
+      </button>
+    `).join('');
 
-      const tabNav = tabs.map((t) => `
-        <button type="button" class="tabbtn ${tab === t.id ? 'active' : ''}" data-tab="${t.id}">
-          ${iconMarkup(t.icon, 'sm')} ${t.label}
-        </button>
-      `).join('');
+    const { body, foot } = dialogs.open({
+      id: 'settings',
+      title: 'Settings',
+      icon: 'settings',
+      size: 'normal',
+      allowClose: true,
+      bodyHtml: `<div class="tabs">${tabNav}</div><div id="setcontent" style="display:flex;flex-direction:column;gap:14px"></div>`,
+      footHtml: `<button type="button" class="btn primary" id="setdone">${iconMarkup('check', 'sm')} Done</button>`
+    });
 
-      const content = tab === 'theme'
-        ? buildThemeTab(s)
-        : tab === 'graphics'
-          ? buildGraphicsTab(s, ctx.loop?.detectedFps || 60)
-          : tab === 'controls'
-            ? buildControlsTab(s)
-            : buildDataTab(Boolean(BZ.isPwaUpdateReady?.()));
+    const contentEl = body.querySelector('#setcontent');
+    const scroller = dialogs.el.querySelector(':scope > .dlgbody');
 
-      const bodyHtml = `<div class="tabs">${tabNav}</div>${content}`;
-      const footHtml = `<button type="button" class="btn primary" id="setdone">${iconMarkup('check', 'sm')} Done</button>`;
+    function syncDependent() {
+      const cur = state.settings;
+      const setDisabled = (id, disabled) => {
+        const inp = contentEl.querySelector(`#set_${id}`);
+        if (!inp) return;
+        inp.disabled = disabled;
+        const row = inp.closest('.switchrow');
+        if (row) {
+          row.classList.toggle('disabled', disabled);
+          row.style.opacity = disabled ? '0.5' : '';
+          row.style.pointerEvents = disabled ? 'none' : '';
+        }
+      };
+      const audioMuted = Number(cur.masterVolume ?? 75) === 0 || Number(cur.sfxVolume ?? 85) === 0;
+      setDisabled('missedTrail', Number(cur.particleDensity ?? 100) === 0);
+      setDisabled('boldCallouts', !cur.comboPopups);
+      setDisabled('uiSounds', audioMuted);
+      setDisabled('comboPitch', audioMuted);
+    }
 
-      const { body, foot } = dialogs.open({
-        title: 'Settings',
-        icon: 'settings',
-        size: 'normal',
-        allowClose: true,
-        preserveScroll,
-        bodyHtml,
-        footHtml
-      });
-
-      body.querySelectorAll('[data-tab]').forEach((b) => {
-        b.addEventListener('click', () => { sound.uiClick(); tab = b.dataset.tab; render(); });
-      });
-
-      body.querySelectorAll('[data-preset]').forEach((b) => {
+    function bindTabContent() {
+      contentEl.querySelectorAll('[data-preset]').forEach((b) => {
         b.addEventListener('click', () => {
           sound.uiClick();
           const preset = THEME_PRESETS.find((t) => t.id === b.dataset.preset);
@@ -76,39 +83,19 @@
           if (BZ.recordMetaEvent) {
             BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'themeTried', preset.id));
           }
-          render(true);
+          renderContent(true);
         });
       });
 
-      body.querySelectorAll('[data-chip-key]').forEach((b) => {
+      contentEl.querySelectorAll('[data-chip-key]').forEach((b) => {
         b.addEventListener('click', () => {
           sound.uiClick();
           updateSettings(state, { [b.dataset.chipKey]: b.dataset.chipVal });
-          render(true);
+          renderContent(true);
         });
       });
 
-      const syncDependent = () => {
-        const cur = state.settings;
-        const setDisabled = (id, disabled) => {
-          const inp = body.querySelector(`#set_${id}`);
-          if (!inp) return;
-          inp.disabled = disabled;
-          const row = inp.closest('.switchrow');
-          if (row) {
-            row.classList.toggle('disabled', disabled);
-            row.style.opacity = disabled ? '0.5' : '';
-            row.style.pointerEvents = disabled ? 'none' : '';
-          }
-        };
-        const audioMuted = Number(cur.masterVolume ?? 75) === 0 || Number(cur.sfxVolume ?? 85) === 0;
-        setDisabled('missedTrail', Number(cur.particleDensity ?? 100) === 0);
-        setDisabled('boldCallouts', !cur.comboPopups);
-        setDisabled('uiSounds', audioMuted);
-        setDisabled('comboPitch', audioMuted);
-      };
-
-      body.querySelectorAll('input.m3switch').forEach((inp) => {
+      contentEl.querySelectorAll('input.m3switch').forEach((inp) => {
         inp.addEventListener('change', () => {
           sound.uiClick();
           updateSettings(state, { [inp.dataset.key]: inp.checked });
@@ -116,11 +103,11 @@
         });
       });
 
-      body.querySelectorAll('input.m3slider').forEach((inp) => {
+      contentEl.querySelectorAll('input.m3slider').forEach((inp) => {
         inp.addEventListener('input', () => {
           const val = Number(inp.value);
           const key = inp.dataset.key;
-          const badge = body.querySelector(`#val_${key}`);
+          const badge = contentEl.querySelector(`#val_${key}`);
           if (key === 'targetFps') {
             const maxFps = Number(inp.dataset.maxFps) || ctx.loop?.detectedFps || 60;
             const storedVal = val >= maxFps ? 0 : val;
@@ -136,18 +123,16 @@
         });
       });
 
-      /* Graphics diagnostics */
-      body.querySelector('#setautoplaydemo')?.addEventListener('click', () => {
+      contentEl.querySelector('#setautoplaydemo')?.addEventListener('click', () => {
         sound.uiClick();
         actions.startAutoplayDemo?.();
       });
-      body.querySelector('#setstresstest')?.addEventListener('click', () => {
+      contentEl.querySelector('#setstresstest')?.addEventListener('click', () => {
         sound.uiClick();
         actions.startStressTest?.();
       });
 
-      /* Data tab handlers */
-      body.querySelector('#setupdate')?.addEventListener('click', async (ev) => {
+      contentEl.querySelector('#setupdate')?.addEventListener('click', async (ev) => {
         sound.uiClick();
         if (BZ.isPwaUpdateReady?.()) {
           actions.applyUpdate?.(true);
@@ -161,13 +146,13 @@
         btn.disabled = false;
         if (status === 'ready') {
           toast('Update ready. Tap Reload to apply.', 'success', 'restart');
-          render(true);
+          renderContent(true);
         } else if (status === 'downloading') {
           if (titleEl) titleEl.textContent = 'Downloading update...';
           toast('Downloading update...', 'info', 'download');
           const off = BZ.onPwaUpdateReady?.(() => {
             off?.();
-            if (dialogs.isOpen() && body.isConnected && tab === 'data') render(true);
+            if (dialogs.isOpen() && contentEl.isConnected && tab === 'data') renderContent(true);
           });
         } else if (status === 'uptodate') {
           if (titleEl) titleEl.textContent = 'Check for Updates';
@@ -181,7 +166,7 @@
         }
       });
 
-      body.querySelector('#setexport')?.addEventListener('click', () => {
+      contentEl.querySelector('#setexport')?.addEventListener('click', () => {
         sound.uiClick();
         const json = exportFullBackup(state.settings, state.profile, state.customLevels);
         const blob = new Blob([json], { type: 'application/json' });
@@ -194,8 +179,8 @@
         toast('Backup JSON downloaded', 'success', 'download');
       });
 
-      const fileInput = body.querySelector('#setfileinput');
-      body.querySelector('#setimport')?.addEventListener('click', () => {
+      const fileInput = contentEl.querySelector('#setfileinput');
+      contentEl.querySelector('#setimport')?.addEventListener('click', () => {
         sound.uiClick();
         fileInput?.click();
       });
@@ -212,14 +197,14 @@
         }
       });
 
-      body.querySelector('#setdefaults')?.addEventListener('click', () => {
+      contentEl.querySelector('#setdefaults')?.addEventListener('click', () => {
         sound.uiClick();
         updateSettings(state, { ...DEFAULT_SETTINGS });
         toast('Default settings restored', 'success', 'restart');
-        render();
+        renderContent(false);
       });
 
-      body.querySelector('#setwipe')?.addEventListener('click', async () => {
+      contentEl.querySelector('#setwipe')?.addEventListener('click', async () => {
         sound.uiClick();
         const ok = await openConfirmDialog(dialogs, {
           title: 'Erase All Data?',
@@ -235,15 +220,43 @@
         wipeAllData();
         window.location.reload();
       });
-
-      foot.querySelector('#setdone')?.addEventListener('click', () => {
-        sound.uiClick();
-        dialogs.close();
-        if (!state.run) actions.openMenu();
-      });
     }
 
-    render();
+    function renderContent(preserveScroll = false) {
+      const prevTop = preserveScroll && scroller ? scroller.scrollTop : 0;
+      const s = state.settings;
+      contentEl.innerHTML = tab === 'theme'
+        ? buildThemeTab(s)
+        : tab === 'graphics'
+          ? buildGraphicsTab(s, ctx.loop?.detectedFps || 60)
+          : tab === 'controls'
+            ? buildControlsTab(s)
+            : buildDataTab(Boolean(BZ.isPwaUpdateReady?.()));
+      bindTabContent();
+      if (scroller && scroller.scrollTop !== prevTop) {
+        scroller.scrollTop = prevTop;
+      }
+    }
+
+    body.querySelectorAll('[data-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (tab === b.dataset.tab) return;
+        sound.uiClick();
+        tab = b.dataset.tab;
+        body.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        renderContent(false);
+      });
+    });
+
+    foot.querySelector('#setdone')?.addEventListener('click', () => {
+      sound.uiClick();
+      if (!state.run || state.run.status !== 'playing') actions.openMenu();
+      else dialogs.close();
+    });
+
+    renderContent(false);
   }
 
   Object.assign(BZ, { openSettingsDialog });

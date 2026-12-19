@@ -8,7 +8,6 @@
     UPGRADE_CATEGORIES,
     updateProfile,
     saveStarterPerk,
-    formatScore,
     iconMarkup,
     escapeHtml
   } = BZ;
@@ -36,8 +35,6 @@
 
     function render(preserveScroll = false) {
       const current = state.profile.starterPerk || 'random';
-      const records = state.profile.starterRecords || {};
-      const shortNum = state.settings.shortNumbers;
       const q = query.trim().toLowerCase();
 
       const catLabels = Object.fromEntries(UPGRADE_CATEGORIES.map((c) => [c.id, c.label.toLowerCase()]));
@@ -63,10 +60,6 @@
       const renderUpgradeRow = (u) => {
         const isSelected = current === u.id;
         const isRecommended = u.id === RECOMMENDED_STARTER_ID;
-        const rec = records[u.id];
-        const recBadge = rec?.highScore
-          ? `<span class="badge">$${formatScore(rec.highScore, shortNum)} · Lv ${rec.maxLevel || 1}</span>`
-          : '';
         return `
           <button type="button" class="menuitem ${isSelected ? 'primary' : ''}" data-pick="${u.id}">
             <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
@@ -74,10 +67,7 @@
               <span class="menuitemtitle">${escapeHtml(u.name)}${isRecommended ? ' <span class="badge success" style="vertical-align:middle">Recommended</span>' : ''}</span>
               <span class="menuitemdesc">${escapeHtml(u.summary)}</span>
             </span>
-            <span class="menuitemend">
-              ${recBadge}
-              ${isSelected ? '<span class="badge primary">Selected</span>' : ''}
-            </span>
+            ${isSelected ? '<span class="menuitemend"><span class="badge primary">Selected</span></span>' : ''}
           </button>
         `;
       };

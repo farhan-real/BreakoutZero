@@ -42,6 +42,13 @@
           }
           this.loop?.wake();
         }
+      }, () => {
+        if (this.dialogs.currentId === 'mainmenu' || this.dialogs.currentId === 'confirm') return false;
+        if (!this.state.run || this.state.run.status !== 'playing') {
+          this.actions().openMenu();
+          return true;
+        }
+        return false;
       });
       this.loop = new FrameLoop(
         (dt) => this.tick(dt),
