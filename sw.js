@@ -1,6 +1,6 @@
 /* Offline-first Service Worker with localhost network-first dev handling */
 
-const CACHE_NAME = 'breakout-zero-v13';
+const CACHE_NAME = 'breakout-zero-v14';
 const MANIFEST_KEY = './__bz_manifest__';
 const FALLBACK_SHELL = ['./', './index.html', './manifest.webmanifest', './asset-manifest.json'];
 
@@ -91,13 +91,16 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      if (!IS_LOCAL_DEV) {
+        const cached = (await cache.match('./')) || (await cache.match('./index.html'));
+        if (cached) return cached;
+      }
       try {
         const res = await fetch(new Request('./', { cache: 'no-cache' }));
         if (res && res.ok) {
           const clean = cleanResponse(res);
           await cache.put('./', clean.clone());
           await cache.put('./index.html', clean.clone());
-          if (!IS_LOCAL_DEV) precacheFromManifest(cache);
           return clean;
         }
       } catch (_) {}
