@@ -1,4 +1,4 @@
-/* Level medal evaluator driving 1-4 picks and 3-12+ choices */
+/* Level medal evaluator driving 1-4 picks and 6-18+ choices */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});

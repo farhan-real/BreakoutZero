@@ -5,7 +5,7 @@
 
   const GAME_VERSION = '1.0.0';
   const BASE_LEVELS = 7;
-  const BASE_UPGRADE_CHOICES = 3;
+  const BASE_UPGRADE_CHOICES = 6;
   const BASE_UPGRADE_PICKS = 1;
   const MAX_UPGRADE_PICKS = 4;
 
@@ -22,8 +22,8 @@
   };
 
   const MEDAL_REWARDS = {
-    gold: { choices: 3, picks: 1 },
-    silver: { choices: 1, picks: 1 },
+    gold: { choices: 4, picks: 1 },
+    silver: { choices: 2, picks: 1 },
     none: { choices: 0, picks: 0 }
   };
 

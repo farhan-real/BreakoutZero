@@ -57,11 +57,10 @@
 
       const medalCardsHtml = evalRes.items.map((m) => {
         const tierLabel = m.tier === 'gold' ? 'Gold' : m.tier === 'silver' ? 'Silver' : 'None';
-        const gainText = m.tier === 'gold'
-          ? '+1 pick · +3 choices'
-          : m.tier === 'silver'
-            ? '+1 pick · +1 choice'
-            : 'No bonus';
+        const r = m.reward;
+        const gainText = m.tier === 'none'
+          ? 'No bonus'
+          : `+${r.picks} pick${r.picks === 1 ? '' : 's'} · +${r.choices} choice${r.choices === 1 ? '' : 's'}`;
         return `
           <div class="medalrow ${m.tier}">
             <div class="medalrowtop">
