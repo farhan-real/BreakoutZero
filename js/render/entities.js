@@ -10,7 +10,6 @@
     isPaddleImmaterial,
     drawBalls,
     getPaddleTopMetrics,
-    paddleCurveOffset,
     traceBrickPath
   } = BZ;
 
@@ -195,22 +194,17 @@
     const pm = getPaddleTopMetrics(pad, p);
     const centerTopPx = y + pm.centerY * s + bounceOff;
     const edgeTopPx = y + pm.edgeY * s + bounceOff;
+    const ctrlTopPx = centerTopPx - pm.drop * s;
     const botPx = y + pm.bot * s + bounceOff;
     const centerH = Math.max(12, botPx - centerTopPx);
-    const br = Math.max(1, Math.min(4, (botPx - edgeTopPx) * 0.45));
+    const br = Math.max(1, Math.min(3, (botPx - edgeTopPx) * 0.25));
     const passiveDim = p.passiveincome > 0 && isPaddleImmaterial(run);
 
     if (passiveDim) ctx.globalAlpha = 0.35;
     ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#ffd43b' : pal.paddle;
     ctx.beginPath();
-    const segs = 28;
-    for (let i = 0; i <= segs; i++) {
-      const f = i / segs;
-      const sx = px + f * pw;
-      const sy = centerTopPx + paddleCurveOffset(f * 2 - 1, pm.halfW, pm.k) * s;
-      if (i === 0) ctx.moveTo(sx, sy);
-      else ctx.lineTo(sx, sy);
-    }
+    ctx.moveTo(px, edgeTopPx);
+    ctx.quadraticCurveTo(px + pw * 0.5, ctrlTopPx, px + pw, edgeTopPx);
     ctx.lineTo(px + pw, botPx - br);
     ctx.quadraticCurveTo(px + pw, botPx, px + pw - br, botPx);
     ctx.lineTo(px + br, botPx);
