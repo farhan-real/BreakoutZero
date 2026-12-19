@@ -193,7 +193,8 @@
         title: `Stage ${run.levelIndex + 1} / ${totalLabel} Cleared`,
         subtitle: `${evalRes.picks} pick${evalRes.picks > 1 ? 's' : ''} · ${offers.length} choices`,
         size: 'wide',
-        allowClose: false,
+        allowClose: true,
+        closeLabel: 'Discard run',
         preserveScroll,
         restoreScroll,
         bodyHtml
@@ -296,6 +297,7 @@
       });
     }
 
+    ctx.reopenShop = () => render(false, true);
     render(false);
   }
 
