@@ -6,6 +6,7 @@
     getCanvasPalette,
     ARENA_H,
     SpriteAtlas,
+    CoinSpriteCache,
     BrickLayerCache,
     drawArenaBackground,
     drawEntities,
@@ -19,6 +20,7 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext('2d', { alpha: false });
       this.atlas = new SpriteAtlas();
+      this.coinSprites = CoinSpriteCache ? new CoinSpriteCache() : null;
       this.brickLayer = BrickLayerCache ? new BrickLayerCache() : null;
       this.dpr = 1;
       this.cssWidth = 1;
@@ -156,7 +158,7 @@
       }
 
       drawArenaBackground(ctx, rect, run, pal, settings);
-      drawEntities(ctx, rect, run, this.atlas, pal, settings, this.brickLayer, shakeX, shakeY);
+      drawEntities(ctx, rect, run, this.atlas, pal, settings, this.brickLayer, shakeX, shakeY, this.coinSprites);
       drawEffects(ctx, rect, run);
       if (drawGlitchLayer && !settings.cleanVisuals) {
         drawGlitchLayer(ctx, rect, run, pal, settings, nowMs);

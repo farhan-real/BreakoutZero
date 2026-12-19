@@ -15,7 +15,7 @@
 
   const CANVAS_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-  function drawEntities(ctx, rect, run, atlas, pal, settings, brickLayer = null, shakeX = 0, shakeY = 0) {
+  function drawEntities(ctx, rect, run, atlas, pal, settings, brickLayer = null, shakeX = 0, shakeY = 0, coinSprites = null) {
     if (!run) return;
     const { x, y, s } = rect;
     const cw = ctx.canvas.width;
@@ -97,73 +97,77 @@
       ctx.setLineDash([]);
     }
 
-    /* 2. Rotating coins (setTransform avoids save/restore stack per coin) */
+    /* 2. Rotating coins (sub-pixel blits from pre-baked 128-angle 2D sprite grid) */
     const coins = run.coins;
     if (coins.length > 0) {
       const coinPx = Math.max(12, Math.round(s * 0.026));
       const halfCoin = coinPx * 0.5;
       const ascDanger = comboActive && Boolean(p.asceticism);
       const hasMeta = p.metamorphosis > 0;
-      const hollowR = Math.max(3, halfCoin - 1.5);
-      const hollowLw = Math.max(1.8, coinPx * 0.14);
       const cullMinX = -coinPx - shakeX;
       const cullMaxX = cw + coinPx - shakeX;
       const cullMinY = -coinPx - shakeY;
       const cullMaxY = ch + coinPx - shakeY;
       const isLight = pal.isLight;
 
-      let lastColor = '';
-      let lastSpr = null;
-      let didTransform = false;
-      let ascRingCoords = ascDanger ? [] : null;
-      const coinSprPx = atlas.ensureCoin(coinPx, isLight);
+      if (coinSprites) {
+        coinSprites.ensure(coinPx, isLight, ascDanger);
+        let lastColor = '';
+        let lastGrid = null;
+        let lastHollowCol = '';
+        let lastHollowSpr = null;
 
-      for (let i = 0; i < coins.length; i++) {
-        const c = coins[i];
-        const cx = x + c.x * s;
-        const cy = y + c.y * s;
-        if (cx < cullMinX || cx > cullMaxX || cy < cullMinY || cy > cullMaxY) continue;
+        for (let i = 0; i < coins.length; i++) {
+          const c = coins[i];
+          const cx = x + c.x * s;
+          const cy = y + c.y * s;
+          if (cx < cullMinX || cx > cullMaxX || cy < cullMinY || cy > cullMaxY) continue;
 
-        if (hasMeta && c.stainLeft <= 0) {
-          if (didTransform) {
-            ctx.setTransform(1, 0, 0, 1, shakeX, shakeY);
-            didTransform = false;
+          const dx = cx - halfCoin;
+          const dy = cy - halfCoin;
+          if (hasMeta && c.stainLeft <= 0) {
+            if (c.color !== lastHollowCol) {
+              lastHollowCol = c.color;
+              lastHollowSpr = coinSprites.getHollow(c.color);
+            }
+            ctx.drawImage(lastHollowSpr, dx - 1, dy - 1);
+            continue;
           }
-          ctx.strokeStyle = ascDanger ? '#ef3340' : c.color;
-          ctx.lineWidth = hollowLw;
-          ctx.beginPath();
-          ctx.arc(cx, cy, hollowR, 0, Math.PI * 2);
-          ctx.stroke();
-          continue;
-        }
 
-        if (c.color !== lastColor) {
-          lastColor = c.color;
-          lastSpr = atlas.getCoinDirect(c.color, coinSprPx, isLight);
+          if (c.color !== lastColor) {
+            lastColor = c.color;
+            lastGrid = coinSprites.getGrid(c.color);
+          }
+          if (lastGrid.steps === 1) {
+            ctx.drawImage(lastGrid.canvas, 1, 1, coinPx, coinPx, dx, dy, coinPx, coinPx);
+          } else {
+            const slot = coinSprites.slotForAngle(c.a);
+            const sx = (slot & 15) * lastGrid.cell + 1;
+            const sy = (slot >> 4) * lastGrid.cell + 1;
+            ctx.drawImage(lastGrid.canvas, sx, sy, coinPx, coinPx, dx, dy, coinPx, coinPx);
+          }
         }
-        const cos = Math.cos(c.a);
-        const sin = Math.sin(c.a);
-        ctx.setTransform(cos, sin, -sin, cos, cx + shakeX, cy + shakeY);
-        ctx.drawImage(lastSpr, -halfCoin, -halfCoin, coinPx, coinPx);
-        didTransform = true;
-        if (ascRingCoords) ascRingCoords.push(cx, cy);
-      }
-
-      if (didTransform) ctx.setTransform(1, 0, 0, 1, shakeX, shakeY);
-
-      if (ascRingCoords && ascRingCoords.length > 0) {
-        ctx.strokeStyle = '#ef3340';
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        for (let i = 0; i < ascRingCoords.length; i += 2) {
-          const rx = ascRingCoords[i];
-          const ry = ascRingCoords[i + 1];
-          ctx.moveTo(rx + halfCoin, ry);
-          ctx.arc(rx, ry, halfCoin, 0, Math.PI * 2);
+      } else {
+        const coinSprPx = atlas.ensureCoin(coinPx, isLight);
+        let lastColor = '';
+        let lastSpr = null;
+        let didTransform = false;
+        for (let i = 0; i < coins.length; i++) {
+          const c = coins[i];
+          const cx = x + c.x * s;
+          const cy = y + c.y * s;
+          if (cx < cullMinX || cx > cullMaxX || cy < cullMinY || cy > cullMaxY) continue;
+          if (c.color !== lastColor) {
+            lastColor = c.color;
+            lastSpr = atlas.getCoinDirect(c.color, coinSprPx, isLight);
+          }
+          const cos = Math.cos(c.a);
+          const sin = Math.sin(c.a);
+          ctx.setTransform(cos, sin, -sin, cos, cx + shakeX, cy + shakeY);
+          ctx.drawImage(lastSpr, -halfCoin, -halfCoin, coinPx, coinPx);
+          didTransform = true;
         }
-        ctx.stroke();
-        ctx.setLineDash([]);
+        if (didTransform) ctx.setTransform(1, 0, 0, 1, shakeX, shakeY);
       }
     }
 
