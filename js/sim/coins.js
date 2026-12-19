@@ -1,4 +1,4 @@
-/* Rigid-body coin spawner, forces, paddle catch effects, and buoy handling */
+/* Coin spawner, forces, adaptive collision stepping, and paddle catch effects */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -31,7 +31,7 @@
     const p = run.perks;
     const maxVisible = settings?.maxVisibleCoins ?? 600;
     const cx = brick.x + brick.w * 0.5;
-    const cy = p.trickledown ? 0.018 : brick.y + brick.h * 0.5;
+    let cy = brick.y + brick.h * 0.5;
 
     const rainbowChance = p.rainbow > 0 ? p.rainbow / (1 + p.rainbow) : 0;
     const isRainbow = rainbowChance > 0 && Math.random() < rainbowChance;
@@ -47,6 +47,11 @@
 
     const useBrickColor = Boolean(p.metamorphosis || p.stickycoins || settings.colorfulCoins);
     const spaceFactor = 5 / (5 + (p.spacecoins || 0));
+    const maxOffX = Math.max(0, brick.w * 0.5 - COIN_RADIUS - 0.002) * 0.85;
+    const maxOffY = Math.max(0, brick.h * 0.5 - COIN_RADIUS - 0.002) * 0.85;
+    const bounds = getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
+    const minSpawnX = bounds.left + COIN_RADIUS + 0.001;
+    const maxSpawnX = bounds.right - COIN_RADIUS - 0.001;
 
     for (let i = 0; i < desired; i++) {
       const rawVal = perCoin + (remainder > 0 ? 1 : 0);
@@ -69,6 +74,16 @@
         vy = Math.sin(a) * sp - 0.1;
       }
 
+      let spawnX = cx + (Math.random() * 2 - 1) * maxOffX;
+      if (spawnX < minSpawnX) spawnX = minSpawnX;
+      else if (spawnX > maxSpawnX) spawnX = maxSpawnX;
+
+      let spawnY = cy + (Math.random() * 2 - 1) * maxOffY;
+      if (p.trickledown) {
+        const topCell = run.grid[(spawnX * run.gridSize) | 0];
+        spawnY = topCell && topCell.alive ? -COIN_RADIUS - 0.001 : COIN_RADIUS + 0.002;
+      }
+
       const weight = (0.8 + Math.random() * 0.25 + Math.min(0.6, val * 0.008)) * spaceFactor;
       const color = twin.isTwin
         ? '#ffe066'
@@ -77,8 +92,8 @@
           : (useBrickColor ? brick.color : '#ffd43b');
 
       run.coins.push({
-        x: cx + (Math.random() - 0.5) * Math.max(0.01, brick.w - COIN_RADIUS * 2) * 0.75,
-        y: cy + (Math.random() - 0.5) * Math.max(0.01, brick.h - COIN_RADIUS * 2) * 0.75,
+        x: spawnX,
+        y: spawnY,
         vx,
         vy,
         r: COIN_RADIUS,
@@ -136,7 +151,7 @@
     const passiveBlocked = p.passiveincome > 0 && isPaddleImmaterial(run);
     const spaceCoins = p.spacecoins || 0;
     const baseGrav = spaceCoins ? 0 : 1.18;
-    const bounceDamp = spaceCoins ? 0.96 : 0.72;
+    const bounceDamp = spaceCoins ? 0.96 : 0.56;
     const airDrag = spaceCoins ? 1 : Math.exp(-(0.14 + (p.viscosity || 0) * 1.9) * dt);
     const bottomDrag = airDrag * Math.exp(-(4.2 * dt) / (1 + spaceCoins));
     const windDt = p.wind ? (pad.x - 0.5) * 1.25 * p.wind * dt : 0;
@@ -151,9 +166,11 @@
     const leftOpen = (p.leftlava || 0) < 2;
     const rightOpen = (p.rightlava || 0) < 2;
     const topOpen = (p.skylava || 0) < 2;
+    const wallClamp = !wrapWalls && leftOpen && rightOpen;
+    const allowTopExit = Boolean(p.trickledown) || !topOpen || wrapTop;
 
     const roundMode = Boolean(p.roundbricks);
-    const ghostSlow = p.ghostcoins ? Math.max(0.4, 1 - 0.35 / p.ghostcoins) : 0;
+    const ghostRate = p.ghostcoins ? 2.4 / p.ghostcoins : 0;
     const stickyLvl = p.stickycoins || 0;
     const hasCoinHitBrick = Boolean(p.midastouch);
     const hasCoinBrake = Boolean(stepPlusCoinBrake && (p.slowcoins || p.coinmagnetball));
@@ -261,13 +278,33 @@
       }
       c.vx = vx;
       c.vy = vy;
-      c.x = prevX + vx * dt;
-      c.y = prevY + vy * dt;
       c.a += c.sa * dt;
       if (hasCoinBrake) stepPlusCoinBrake(run, c, dt);
 
-      const hitWall = resolveCoinWalls(run, c, bounceDamp, leftBound, rightBound, wrapWalls, wrapTop, leftOpen, rightOpen, topOpen);
-      const hitBrick = resolveCoinBricks(run, c, prevX, prevY, bounceDamp, grid, n, cell, roundMode, ghostSlow, stickyLvl, hasCoinHitBrick);
+      /* Substep fast coins so low FPS never lets them tunnel into bricks */
+      const absX = c.vx < 0 ? -c.vx : c.vx;
+      const absY = c.vy < 0 ? -c.vy : c.vy;
+      const maxMove = (absX > absY ? absX : absY) * dt;
+      const maxStep = cr * 0.9;
+      const steps = maxMove > maxStep ? (maxMove > maxStep * 4 ? 5 : Math.ceil(maxMove / maxStep)) : 1;
+      const subDt = dt / steps;
+      const ghostDrag = ghostRate > 0 ? Math.exp(-ghostRate * subDt) : 1;
+
+      let hitWall = false;
+      let hitBrick = null;
+      for (let s = 0; s < steps; s++) {
+        c.x += c.vx * subDt;
+        c.y += c.vy * subDt;
+        if (resolveCoinWalls(run, c, bounceDamp, leftBound, rightBound, wrapWalls, wrapTop, leftOpen, rightOpen, topOpen)) {
+          hitWall = true;
+        }
+        const br = resolveCoinBricks(
+          run, c, subDt, bounceDamp, spaceCoins, grid, n, cell, roundMode,
+          ghostDrag, stickyLvl, hasCoinHitBrick, leftBound, rightBound, wallClamp, allowTopExit
+        );
+        if (br) hitBrick = br;
+        if (c.stuckBrickId >= 0) break;
+      }
 
       if ((hitBrick || hitWall) && !c.collidedLast && impactSpeed > 0.28) {
         sound?.coinBounce(c.x);
