@@ -111,7 +111,7 @@
   "./js/sim/collisions.js": "ec67c77b81f4",
   "./js/sim/combo.js": "dd7f2e984da9",
   "./js/sim/effects.js": "9c538bff5e06",
-  "./js/sim/levelgen.js": "7b117cf6fda4",
+  "./js/sim/levelgen.js": "0dacf5330b0f",
   "./js/sim/medals.js": "20b2c520a547",
   "./js/sim/perks/alchemy.js": "974dbaec53f0",
   "./js/sim/perks/bounds.js": "091d734eeeb2",
