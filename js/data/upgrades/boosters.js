@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'layers',
       max: 7,
-      summary: 'Raises minimum and reset combo floor (+3 at Lv 1, +4 at Lv 2...).',
-      detail: 'Raises both your starting combo and combo reset floor progressively: x4 at Lv 1, x8 at Lv 2, x13 at Lv 3, x19 at Lv 4, x26 at Lv 5, x34 at Lv 6, x43 at Lv 7.'
+      summary: 'Raises starting and reset combo floor.',
+      detail: 'Sets your combo floor to x4, x8, x13, x19, x26, x34, or x43 (by stack).'
     },
     {
       id: 'softreset',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 3,
-      summary: 'Keep 25% / 50% / 62.5% of your combo whenever it resets.',
-      detail: 'Keeps 25% of your combo above the floor on reset at Lv 1, 50% at Lv 2, and 62.5% at Lv 3.'
+      summary: 'Keeps 25% / 50% / 62.5% of combo on reset.',
+      detail: 'Saves part of your combo above the floor whenever it resets (25% / 50% / 62.5% by stack).'
     },
     {
       id: 'shunt',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
-      summary: 'Carry 25% / 50% / 62.5% of your combo into the next level.',
-      detail: 'Carries part of your ending combo directly into the next stage (25% at Lv 1, 50% at Lv 2, 62.5% at Lv 3). Stacks with Head start.'
+      summary: 'Carries 25% / 50% / 62.5% of combo to the next stage.',
+      detail: 'Brings part of your ending combo into the next stage (25% / 50% / 62.5% by stack). Stacks with Head start.'
     },
     {
       id: 'doubleornothing',
@@ -41,8 +41,8 @@
       risk: 'extreme',
       icon: 'crown',
       max: 1,
-      summary: 'Combo climbs 2x faster, but any combo reset ends the run.',
-      detail: 'Doubles all positive combo gains. Triggering a combo reset while above your minimum floor consumes an Extra life or ends the run immediately.'
+      summary: '2x combo gains. Any combo reset ends the run.',
+      detail: 'Doubles combo gains. Resetting above the floor uses an Extra life or ends the run right away.'
     },
     {
       id: 'smallpaddle',
@@ -51,8 +51,8 @@
       risk: 'risky',
       icon: 'minus',
       max: 2,
-      summary: 'Shrinks paddle by 1/12 width, +50% faster combo rise per level.',
-      detail: 'Reduces paddle width by 1/12 of the playfield per level in exchange for +50% additive combo growth speed per level.'
+      summary: 'Shrinks paddle by 1/12, +50% combo gain per stack.',
+      detail: 'Cuts paddle width by 1/12 per stack. Combo climbs +50% faster per stack.'
     },
     {
       id: 'sturdybricks',
@@ -61,8 +61,8 @@
       risk: 'risky',
       icon: 'lock',
       max: 4,
-      summary: '+1 HP to all bricks, +50% faster combo rise per level.',
-      detail: 'Adds +1 hit point to every normal brick per level (showing cracks as damaged) in exchange for +50% additive combo growth per level.'
+      summary: '+1 HP to bricks, +50% combo gain per stack.',
+      detail: 'Adds +1 HP to normal bricks per stack. Combo climbs +50% faster per stack.'
     },
     {
       id: 'minefield',
@@ -71,8 +71,8 @@
       risk: 'risky',
       icon: 'bomb',
       max: 3,
-      summary: '+10% combo growth per level for every intact bomb on screen.',
-      detail: 'Each intact bomb brick on the playfield adds +10% per level to your combo growth multiplier. Leave bombs unbroken to keep the bonus.'
+      summary: '+10% combo gain per stack for each live bomb.',
+      detail: 'Every intact bomb on screen adds +10% per stack to combo gains.'
     },
     {
       id: 'vibrant',
@@ -81,8 +81,8 @@
       risk: 'risky',
       icon: 'palette',
       max: 1,
-      summary: '+1 combo per different-colored neighbor; resets in same-color clusters.',
-      detail: 'Breaking a brick adds +1 combo for each different-colored neighbor (3x3). Resets combo if all neighbors match its color while multiple colors remain.'
+      summary: '+1 combo per different-color neighbor.',
+      detail: 'Adds +1 combo per different-colored neighbor (3x3). Resets if all neighbors match and 2+ colors remain.'
     },
     {
       id: 'varieddiet',
@@ -91,8 +91,8 @@
       risk: 'risky',
       icon: 'sparkles',
       max: 3,
-      summary: '+1 combo on a different color than the ball, -2 on the same color.',
-      detail: 'Breaking a brick of a different color than your ball adds +1 combo per level; breaking the same color subtracts 2 per level (while >1 color remains).'
+      summary: '+1 combo on a different color, -2 on the same.',
+      detail: 'Different color from the ball: +1 combo per stack. Same color: -2 per stack (while 2+ colors remain).'
     },
     {
       id: 'trampoline',
@@ -101,8 +101,8 @@
       risk: 'risky',
       icon: 'arrowup',
       max: 1,
-      summary: '+1 combo per paddle bounce, -1 per wall bounce.',
-      detail: 'Adds +1 combo per level on every paddle bounce and subtracts 1 per level on every wall bounce.'
+      summary: '+1 combo on paddle hit, -1 on wall hit.',
+      detail: 'Adds +1 combo per stack when hitting the paddle. Subtracts 1 per stack when hitting a wall.'
     },
     {
       id: 'fountaintoss',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 7,
-      summary: 'Missed coins have a chance to add +1 combo (up to x30/level).',
-      detail: 'Whenever coins sink off the bottom while your combo is below 30 per level, each missed coin value has a (level / combo) chance to add +1 combo.'
+      summary: 'Missed coins can add +1 combo (up to x30/stack).',
+      detail: 'While combo is under 30 per stack, each missed coin can randomly add +1 combo.'
     },
     {
       id: 'sacrifice',
@@ -121,8 +121,8 @@
       risk: 'risky',
       icon: 'heart',
       max: 7,
-      summary: 'Losing an extra life or spare ball adds +25 combo per level.',
-      detail: 'Requires Extra life. Whenever an Extra life saves you or a spare Multi ball drops off-screen, gain +25 combo per level immediately.'
+      summary: 'Losing a life or spare ball adds +25 combo.',
+      detail: 'Requires Extra life. Adds +25 combo per stack when an Extra life saves you or a spare ball drops.'
     },
     {
       id: 'transparency',
@@ -131,8 +131,8 @@
       risk: 'risky',
       icon: 'eye',
       max: 3,
-      summary: 'Ball fades near the top of the screen; +50% combo rise per level.',
-      detail: 'Makes the ball fade out near the upper arena (starting lower at higher stacks) in exchange for +50% additive combo growth per level.'
+      summary: 'Ball fades near the top. +50% combo gain per stack.',
+      detail: 'Fades the ball near the top (lower at higher stacks). Combo climbs +50% faster per stack.'
     },
     {
       id: 'happyfamily',
@@ -141,8 +141,8 @@
       risk: 'challenge',
       icon: 'multiball',
       max: 1,
-      summary: '+1 combo per extra ball on paddle bounce. Resets if a ball drops.',
-      detail: 'Requires Multi ball. Each paddle bounce adds +1 combo per extra ball in play per level, but losing any ball resets your combo.'
+      summary: '+1 combo per extra ball on paddle hit. Losing one resets.',
+      detail: 'Requires Multi ball. Paddle hits add +1 combo per extra ball per stack. Dropping any ball resets combo.'
     },
     {
       id: 'hardhat',
@@ -151,8 +151,8 @@
       risk: 'risky',
       icon: 'shield',
       max: 1,
-      summary: 'Bricks take half damage from above (50% at Lv 1, 25% at Lv 2).',
-      detail: 'Halves ball damage on the top face of normal bricks (50% at Lv 1, 25% at Lv 2 via Overclock). Keeps balls bouncing above the grid longer for No touch or High ground.'
+      summary: 'Bricks take less damage from above (50% / 25%).',
+      detail: 'Top brick hits deal 50% damage at Lv 1 (25% at Lv 2 via Overclock). Keeps balls up top longer.'
     }
   ];
 

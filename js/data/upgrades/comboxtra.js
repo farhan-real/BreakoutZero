@@ -11,8 +11,8 @@
       risk: 'risk',
       icon: 'mirrorx',
       max: 2,
-      summary: 'Alternating left and right hits add +2 combo; 4 same-side resets.',
-      detail: 'Alternating brick breaks between the left and right halves of the board adds +2 combo per stack. Four straight hits on one half resets combo.'
+      summary: 'Switch left and right hits for +2 combo. 4 same-side resets.',
+      detail: 'Alternating breaks between left and right halves adds +2 combo per stack. 4 straight hits on one half resets combo.'
     },
     {
       id: 'centerline',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 3,
-      summary: 'Breaking bricks in the middle third grants +2 bonus combo.',
-      detail: 'Any brick broken in the middle third of the board adds +2 extra combo per stack.'
+      summary: 'Breaks in the middle third add +2 combo.',
+      detail: 'Every brick broken in the middle third of the board adds +2 combo per stack.'
     },
     {
       id: 'bombhunter',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'bomb',
       max: 3,
-      summary: 'Breaking a brick adjacent to a live bomb grants +2 combo.',
-      detail: 'Breaking any brick touching a live bomb adds +2 bonus combo per stack.'
+      summary: 'Breaking a brick touching a bomb adds +2 combo.',
+      detail: 'Every break next to a live bomb (including corners) adds +2 combo per stack.'
     },
     {
       id: 'colorchain',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'palette',
       max: 3,
-      summary: 'Consecutive same-color breaks build an escalating bonus.',
-      detail: 'Breaking matching colors in a row stacks bonus combo (+1, +2, +3 up to 3x stack). Switching colors resets the streak counter.'
+      summary: 'Same-color breaks in a row add growing combo.',
+      detail: 'Adds +1, +2, +3... combo (up to 3 per stack) for consecutive matching colors. A new color resets the streak.'
     },
     {
       id: 'airtime',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'wind',
       max: 3,
-      summary: 'Bricks broken after 2s+ airborne grant +3 bonus combo.',
-      detail: 'Every brick broken while a ball has been in the air for over 2 seconds adds +3 combo per stack.'
+      summary: 'Breaks after 2s+ in the air add +3 combo.',
+      detail: 'Adds +3 combo per stack when a ball breaks a brick after 2s+ since its last paddle hit.'
     },
     {
       id: 'symmetry',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'mirrory',
       max: 3,
-      summary: '+1 combo when the horizontal mirror cell is already broken.',
-      detail: 'Whenever you break a brick whose opposite-side mirror cell is empty, you get +1 extra combo per stack.'
+      summary: '+1 combo when the mirror spot is already empty.',
+      detail: 'Adds +1 combo per stack if the opposite left/right brick cell is already broken.'
     }
   ];
 

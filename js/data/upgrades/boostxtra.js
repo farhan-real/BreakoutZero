@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'flame',
       max: 3,
-      summary: 'Excess damage past a brick HP grants +1 bonus combo.',
-      detail: 'Every point of damage past what a brick has left adds +1 bonus combo per stack.'
+      summary: 'Extra damage past brick HP adds +1 combo.',
+      detail: 'Each point of damage past what a brick has left adds +1 combo per stack.'
     },
     {
       id: 'comborush',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
-      summary: 'While combo is 20+, coin drops grow by +15% per stack.',
-      detail: 'Once your combo hits 20 or higher, your brick coin drop multiplier goes up by +15% per stack.'
+      summary: 'At 20+ combo, bricks drop +15% more coins.',
+      detail: 'While combo is 20 or higher, coin drops rise by +15% per stack.'
     },
     {
       id: 'phoenix',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'heart',
       max: 2,
-      summary: 'Saving a ball with an extra life sweeps the lowest brick row.',
-      detail: 'When an extra life saves a ball, a shockwave clears the remaining bricks in the lowest row.'
+      summary: 'Extra life saves also clear the bottom brick row.',
+      detail: 'Requires Extra life. Saving your last ball wipes out the lowest brick row.'
     },
     {
       id: 'greed',
@@ -41,8 +41,8 @@
       risk: 'risk',
       icon: 'trophy',
       max: 3,
-      summary: '+50% brick coin drops, but ball speed ramps faster.',
-      detail: 'Boosts coin drop multiplier by +50% per stack, while target ball speed goes up +12%.'
+      summary: '+50% coin drops, but balls move faster.',
+      detail: 'Raises brick coin drops by +50% per stack. Target ball speed rises by ~12% per stack.'
     },
     {
       id: 'firstblood',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'star',
       max: 3,
-      summary: 'First 3 brick breaks per stage deal +1 damage and +3 combo.',
-      detail: 'Your first 3 brick breaks in every stage deal +1 damage and add +3 combo.'
+      summary: 'First 3 breaks per stage: +1 damage and +3 combo.',
+      detail: 'First 3 direct breaks each stage deal +1 damage and add +3 combo per stack.'
     },
     {
       id: 'bounty',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'crown',
       max: 3,
-      summary: 'Destroying steel bricks grants +5 bonus combo per stack.',
-      detail: 'Every steel brick you break adds a flat +5 combo per stack.'
+      summary: 'Breaking a steel brick adds +5 combo per stack.',
+      detail: 'Every steel brick broken grants +5 combo per stack.'
     }
   ];
 

@@ -12,8 +12,8 @@
       icon: 'palette',
       max: 1,
       starter: true,
-      summary: '+1 combo per other brick color on screen; resets at 1 color.',
-      detail: 'Each brick break adds +1 combo per other color still on screen. Breaking a brick when only one color is left resets your combo.'
+      summary: '+1 combo per other brick color left. Resets at 1.',
+      detail: 'Adds +1 combo per other color still on screen. Breaking a brick with only 1 color left resets combo.'
     },
     {
       id: 'speeddemon',
@@ -22,8 +22,8 @@
       risk: 'risk',
       icon: 'flame',
       max: 3,
-      summary: 'Faster ball speed, +1 extra combo per break above base speed.',
-      detail: 'Raises target ball speed by +8% per stack and adds +1 bonus combo per stack on breaks while moving above base speed.'
+      summary: 'Faster ball, +1 combo per break above base speed.',
+      detail: 'Raises target ball speed by +0.08 per stack. Adds +1 combo per stack while moving above starting speed.'
     },
     {
       id: 'minimalist',
@@ -32,8 +32,8 @@
       risk: 'benefit',
       icon: 'crown',
       max: 3,
-      summary: 'Bonus combo per brick when fewer than 35% of bricks remain.',
-      detail: 'Once fewer than 35% of the stage bricks are left, every break adds +1 bonus combo per stack (+2 below 15%).'
+      summary: 'Extra combo per brick below 35% bricks left.',
+      detail: 'Below 35% bricks left: +1 combo per stack on each break (+2 below 15%).'
     },
     {
       id: 'sniper',
@@ -42,8 +42,8 @@
       risk: 'risk',
       icon: 'target',
       max: 2,
-      summary: '1 brick per volley grants +3 combo; breaking 3+ resets.',
-      detail: 'Breaking your first brick after a paddle bounce adds +3 combo per stack. Breaking 3 or more before bouncing resets combo.'
+      summary: 'First break after a paddle hit: +3 combo. 3+ resets.',
+      detail: 'Your first break after each paddle hit adds +3 combo per stack. Breaking 3+ before bouncing resets combo.'
     },
     {
       id: 'cornercombo',
@@ -52,8 +52,8 @@
       risk: 'risk',
       icon: 'mirrorx',
       max: 2,
-      summary: 'Side wall bounces before bricks add combo; top-only resets.',
-      detail: 'Grants +2 combo per stack when breaking a brick after bouncing off the left or right walls. Direct top-wall shots without a side bank reset combo.'
+      summary: 'Side wall bounce before breaks adds +2 combo.',
+      detail: 'Adds +2 combo per stack if the ball hit a side wall first. Top-wall-only shots reset combo.'
     }
   ];
 

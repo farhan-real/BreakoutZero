@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'paddle',
       max: 2,
-      summary: 'Widens paddle by 1/12 of the playfield per level.',
-      detail: 'Widens your paddle by 1/12 of the playfield width per level (base 3/12), making ball rebounds and coin catches easier.'
+      summary: 'Widens paddle by 1/12 of the screen per stack.',
+      detail: 'Makes your paddle wider by 1/12 per stack (starts at 3/12).'
     },
     {
       id: 'biggerball',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 2,
-      summary: 'Increases ball diameter by +25% per level.',
-      detail: 'Increases ball diameter by +25% per level, helping you clip neighboring bricks and hit tight gaps.'
+      summary: 'Makes balls 25% wider per stack.',
+      detail: 'Increases ball size by +25% per stack.'
     },
     {
       id: 'slowball',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'clock',
       max: 2,
-      summary: 'Reduces ball speed by ~18% per level.',
-      detail: 'Lowers ball speed by 0.13 arena-widths per second per level, keeping fast late-stage rallies controllable.'
+      summary: 'Slows balls by ~18% per stack.',
+      detail: 'Lowers ball speed by 0.13 arena-widths/sec per stack.'
     },
     {
       id: 'extralife',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'heart',
       max: 7,
-      summary: 'Saves your final ball once per level per stack.',
-      detail: 'Bounces your last ball back up from the bottom line once per level per stack (also saves you from All or nothing resets). Shows as bars under the paddle.'
+      summary: 'Saves your last ball once per stage per stack.',
+      detail: 'Bounces your last ball up from the bottom (or stops All or nothing resets). Shown as bars under the paddle.'
     },
     {
       id: 'multiball',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'multiball',
       max: 6,
-      summary: 'Start every level with +1 extra ball.',
-      detail: 'Adds one extra ball at the start of every level (2 at Lv 1, 3 at Lv 2). Lost balls return on the next level.'
+      summary: 'Start each stage with +1 extra ball.',
+      detail: 'Adds 1 extra ball at the start of every stage (2 at Lv 1, 3 at Lv 2).'
     },
     {
       id: 'coinmagnet',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'magnet',
       max: 3,
-      summary: 'Paddle pulls nearby falling coins toward itself.',
-      detail: 'Pulls nearby coins toward your paddle, even lifting sinking coins back up from just below the bottom line.'
+      summary: 'Paddle pulls nearby coins in.',
+      detail: 'Pulls falling and sinking coins toward your paddle. Higher stacks pull farther and harder.'
     },
     {
       id: 'buoy',
@@ -71,8 +71,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 3,
-      summary: 'Coins bob along the bottom line for 0.65s per level.',
-      detail: 'Coins stay bobbing along the bottom line for 0.65 seconds per level before sinking, giving you time to scoop them up.'
+      summary: 'Coins float at the bottom for 0.65s per stack.',
+      detail: 'Coins stay on the bottom line for 0.65s per stack before sinking.'
     },
     {
       id: 'viscosity',
@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'wind',
       max: 3,
-      summary: 'Thick air drag makes falling coins drift more slowly.',
-      detail: 'Adds strong air resistance to coins across the playfield, turning fast coin bursts into easy-to-catch showers.'
+      summary: 'Coins fall much slower.',
+      detail: 'Adds strong air drag so falling coins drift slowly.'
     },
     {
       id: 'cleanup',
@@ -91,8 +91,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 7,
-      summary: 'Auto-destroys the last 1 brick per level per stack.',
-      detail: 'When only 1 normal brick remains per level of this upgrade (1 at Lv 1, 2 at Lv 2, up to 7), it self-destructs immediately.'
+      summary: 'Breaks the last normal brick per stack automatically.',
+      detail: 'When remaining normal bricks reach your stack count, they break on their own.'
     },
     {
       id: 'extrachoice',
@@ -101,8 +101,8 @@
       risk: 'benefit',
       icon: 'plus',
       max: 3,
-      summary: '+1 extra upgrade choice after each level.',
-      detail: 'Adds 1 more option to every post-level upgrade menu without changing how many upgrades you can pick.'
+      summary: '+1 shop choice after each stage.',
+      detail: 'Adds 1 more option to each shop menu. Same number of picks.'
     },
     {
       id: 'morelevels',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'layers',
       max: 3,
-      summary: 'Adds +1 / +2 / +3 levels per stack to the 10-level run.',
-      detail: 'Extends a normal 10-level run by +1 at Lv 1 (11), +2 more at Lv 2 (13), and +3 more at Lv 3 (16). Extra stacks via Overclock add +4, +5, and so on.'
+      summary: 'Adds +1 / +2 / +3 stages to the 10-stage run.',
+      detail: 'Makes the 10-stage run longer: 11 at Lv 1, 13 at Lv 2, 16 at Lv 3.'
     },
     {
       id: 'limitless',
@@ -122,7 +122,7 @@
       icon: 'crown',
       max: 1,
       summary: 'Raises every upgrade max level by +1.',
-      detail: 'Increases the maximum level cap of every upgrade by +1, including Overclock itself, unlocking special Lv 2+ milestones.'
+      detail: 'Adds +1 to the max level of all upgrades, including itself.'
     },
     {
       id: 'clairvoyant',
@@ -131,8 +131,8 @@
       risk: 'benefit',
       icon: 'eye',
       max: 1,
-      summary: 'Previews upcoming levels, brick HP, and launch aim line.',
-      detail: 'Shows upcoming stages in the shop, displays brick HP numbers, and draws a launch aim line. Higher levels via Overclock outline bricks and show live flight lines.'
+      summary: 'Shows upcoming stages, brick HP, and launch aim.',
+      detail: 'Shows next stages in the shop, brick HP numbers, and a launch line. Lv 2 outlines bricks; Lv 3 shows live flight lines.'
     },
     {
       id: 'forgiving',
@@ -141,8 +141,8 @@
       risk: 'benefit',
       icon: 'check',
       max: 1,
-      summary: 'Ignores your first missed shot per level per stack.',
-      detail: 'Forgives your first missed shot each level without resetting combo or costing you the gold accuracy medal. Potential-miss trails turn cyan while protected.'
+      summary: 'Ignores your first missed shot per stage per stack.',
+      detail: 'Skips combo reset and gold medal loss on missed shots. Safe trails turn cyan.'
     },
     {
       id: 'rerollstock',
@@ -151,8 +151,8 @@
       risk: 'benefit',
       icon: 'reroll',
       max: 2,
-      summary: 'Gain +1 shop reroll after every level per stack.',
-      detail: 'Grants +1 extra reroll per level of this upgrade whenever you enter the post-level upgrade menu.'
+      summary: '+1 shop reroll after every stage.',
+      detail: 'Gives +1 extra reroll per stack each time the shop opens.'
     },
     {
       id: 'cornershot',
@@ -161,8 +161,8 @@
       risk: 'benefit',
       icon: 'arrowright',
       max: 1,
-      summary: 'Paddle can overhang left and right walls by 1 brick per level.',
-      detail: 'Lets your paddle slide 1 brick-width past each wall per level so you can aim sharper corner rebounds.'
+      summary: 'Paddle slides 1 brick past each wall per stack.',
+      detail: 'Lets your paddle overhang side walls by 1 brick width per stack.'
     }
   ];
 

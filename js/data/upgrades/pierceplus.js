@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'arrowright',
       max: 3,
-      summary: 'Hits on a brick left face deal +1 damage and pierce.',
-      detail: 'Strikes landing on the left side of a brick deal +1 bonus damage per stack and let the ball carry straight through.'
+      summary: 'Left-side brick hits deal +1 damage and pass through.',
+      detail: 'Hitting the left side of a brick deals +1 damage per stack and goes straight through without bouncing.'
     },
     {
       id: 'pierceright',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'arrowleft',
       max: 3,
-      summary: 'Hits on a brick right face deal +1 damage and pierce.',
-      detail: 'Strikes landing on the right side of a brick deal +1 bonus damage per stack and let the ball carry straight through.'
+      summary: 'Right-side brick hits deal +1 damage and pass through.',
+      detail: 'Hitting the right side of a brick deals +1 damage per stack and goes straight through without bouncing.'
     },
     {
       id: 'aftershock',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
-      summary: 'Explosions trigger a smaller secondary shockwave 0.45s later.',
-      detail: 'Every bomb blast leaves an unstable pulse that bursts again 0.45s later, damaging nearby bricks and nudging nearby coins.'
+      summary: 'Bombs burst again 0.45s later in a smaller ring.',
+      detail: 'Each bomb triggers a second blast 0.45s later (1 damage, 2 at Lv 3) and pushes nearby coins.'
     },
     {
       id: 'splitter',
@@ -42,8 +42,8 @@
       icon: 'multiball',
       max: 2,
       starter: true,
-      summary: 'First paddle bounce per stage splits the lead ball into two.',
-      detail: 'Creates a fresh twin ball on your first paddle return each stage (twice per stage at Lv 2, respecting the ball cap).'
+      summary: 'First paddle hit each stage splits the ball into two.',
+      detail: 'Makes a copy of the ball on your first paddle hit each stage (first 2 hits at Lv 2).'
     },
     {
       id: 'mortar',
@@ -52,8 +52,8 @@
       risk: 'benefit',
       icon: 'arrowup',
       max: 3,
-      summary: 'Every 5 paddle bounces fires a bolt at the highest brick row.',
-      detail: 'Charges every paddle return (5 bounces at Lv 1, 4 at Lv 2, 3 at Lv 3) and launches a vertical bolt at a random brick in the top surviving row.'
+      summary: 'Every 5 paddle hits fires a bolt at the top row.',
+      detail: 'Every 5 paddle hits (4 at Lv 2, 3 at Lv 3) shoots a random brick in the highest row.'
     }
   ];
 

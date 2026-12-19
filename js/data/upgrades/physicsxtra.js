@@ -11,8 +11,8 @@
       risk: 'risk',
       icon: 'wind',
       max: 3,
-      summary: 'Touching the right wall gives balls downward gravity.',
-      detail: 'Mirrors Air anchor: banking off the right wall curves the ball heavily downward until returning to your paddle.'
+      summary: 'Right wall hits give the ball downward gravity.',
+      detail: 'After hitting the right wall, gravity pulls the ball down until your next paddle hit.'
     },
     {
       id: 'rubberwalls',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
-      summary: 'Wall bounces briefly surge ball speed by +12% per stack.',
-      detail: 'Adds +12% ball speed per stack after bouncing off a side or top wall.'
+      summary: 'Wall bounces add +12% ball speed per stack.',
+      detail: 'Raises ball speed by +12% per stack after hitting a side or top wall (up to the speed cap).'
     },
     {
       id: 'bumperpaddle',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'paddle',
       max: 3,
-      summary: 'Moving paddle imparts extra horizontal kick on bounce.',
-      detail: 'Moving the paddle during a bounce kicks the ball harder left or right.'
+      summary: 'Moving paddle adds sideways speed on bounce.',
+      detail: 'Sliding your paddle during a hit pushes the ball harder left or right.'
     },
     {
       id: 'floatzone',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'eye',
       max: 3,
-      summary: 'Gently softens vertical speed near the top of the arena.',
-      detail: 'Reduces upward momentum slightly inside the top band so balls linger longer between high brick rows.'
+      summary: 'Slows rising balls near the top.',
+      detail: 'Reduces upward ball speed near the ceiling so balls stay longer in upper rows.'
     },
     {
       id: 'repelcorners',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'arrowdown',
       max: 2,
-      summary: 'Nudges balls gently out of shallow upper corner traps.',
-      detail: 'Adds a sharp downward deflection if a ball lingers too flatly in the top-left or top-right corners.'
+      summary: 'Pushes balls steeper down out of top corners.',
+      detail: 'Top wall hits near either side push the ball downward harder.'
     },
     {
       id: 'splitangle',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'multiball',
       max: 3,
-      summary: 'Multi-ball splits fan out at wider distinct trajectories.',
-      detail: 'Boosts angle separation on Split shot and launch spreads so multiple balls cover the entire board faster.'
+      summary: 'Split shot balls fan out at a wider angle.',
+      detail: 'Requires Multi ball or Split shot. Makes split balls launch farther apart.'
     }
   ];
 

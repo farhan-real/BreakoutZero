@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'palette',
       max: 3,
-      summary: 'Every 10th break paints 3 random bricks to match its color.',
-      detail: 'Makes multi-color boards easier by painting 3 surviving bricks to match every tenth break.'
+      summary: 'Every 10th break paints 3 random bricks.',
+      detail: 'Every 10th direct break paints up to 3 normal bricks to match its color.'
     },
     {
       id: 'coinmagnetball',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'orbit',
       max: 3,
-      summary: 'Coins near a ball gain gentle lift to stay airborne longer.',
-      detail: 'Slows gravity slightly for coins passing close to an active ball so they stay in the air longer.'
+      summary: 'Coins near a ball fall slower.',
+      detail: 'Adds upward lift to coins close to any ball so they stay in the air longer.'
     },
     {
       id: 'goldenbomb',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 3,
-      summary: 'Bomb explosions burst +4 bonus coins per stack.',
-      detail: 'Every bomb blast drops 4 extra coins per stack on top of the bricks it breaks.'
+      summary: 'Bomb blasts drop +4 bonus coins per stack.',
+      detail: 'Each bomb explosion spawns +4 extra coins per stack.'
     },
     {
       id: 'alchemycolor',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
-      summary: 'Coins matching the lead ball color are worth +25% more.',
-      detail: 'Pairs with Color pierce, Prism ball, and colorful drops for bigger coin catches.'
+      summary: 'Coins matching the first ball color pay +25%.',
+      detail: 'Caught coins that match your first ball color give +25% value per stack.'
     },
     {
       id: 'spores',
@@ -51,8 +51,8 @@
       risk: 'benefit',
       icon: 'plus',
       max: 3,
-      summary: 'Big coins (10+) entering the bottom zone split bonus value.',
-      detail: 'Adds +15% bonus value per stack when big coins pass below the paddle line.'
+      summary: 'Big coins (10+) gain +15% value passing the bottom.',
+      detail: 'Coins worth 10+ gain +15% value per stack when they drop past the bottom line.'
     },
     {
       id: 'transmute',
@@ -61,8 +61,8 @@
       risk: 'benefit',
       icon: 'fill',
       max: 2,
-      summary: 'Breaking a brick next to steel softens that steel to 1 HP.',
-      detail: 'Turns neighboring steel bricks into normal golden 1 HP bricks when you break a brick beside them.'
+      summary: 'Breaking a brick next to steel turns it 1 HP.',
+      detail: 'Turns touching steel bricks (up, down, left, right) into 1-HP yellow bricks.'
     }
   ];
 
