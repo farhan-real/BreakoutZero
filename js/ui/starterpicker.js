@@ -13,10 +13,12 @@
     escapeHtml
   } = BZ;
 
+  const RECOMMENDED_STARTER_ID = 'pierce';
+
   function getStarterDisplayName(starterId) {
     if (starterId === 'random_any') return 'Random any upgrade';
-    if (!starterId || starterId === 'random') return 'Random combo upgrade';
-    return UPGRADE_BY_ID[starterId]?.name || 'Random combo upgrade';
+    if (!starterId || starterId === 'random') return 'Random starter upgrade';
+    return UPGRADE_BY_ID[starterId]?.name || 'Random starter upgrade';
   }
 
   function openStarterPicker(ctx) {
@@ -53,12 +55,37 @@
         </button>
       `).join('');
 
-      const randomRows = (!q && activeCat === 'all') ? `
+      const recommended = UPGRADE_BY_ID[RECOMMENDED_STARTER_ID];
+      const showPinned = !q && activeCat === 'all';
+
+      const renderUpgradeRow = (u) => {
+        const isSelected = current === u.id;
+        const isRecommended = u.id === RECOMMENDED_STARTER_ID;
+        const rec = records[u.id];
+        const recBadge = rec?.highScore
+          ? `<span class="badge">$${formatScore(rec.highScore, shortNum)} · Lv ${rec.maxLevel || 1}</span>`
+          : '';
+        return `
+          <button type="button" class="menuitem ${isSelected ? 'primary' : ''}" data-pick="${u.id}">
+            <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
+            <span class="menuitembody">
+              <span class="menuitemtitle">${escapeHtml(u.name)}${isRecommended ? ' <span class="badge success" style="vertical-align:middle">Recommended</span>' : ''}</span>
+              <span class="menuitemdesc">${escapeHtml(u.summary)}</span>
+            </span>
+            <span class="menuitemend">
+              ${recBadge}
+              ${isSelected ? '<span class="badge primary">Selected</span>' : ''}
+            </span>
+          </button>
+        `;
+      };
+
+      const pinnedRows = showPinned ? `
         <button type="button" class="menuitem ${current === 'random' ? 'primary' : ''}" data-pick="random">
           <span class="cardicon combo">${iconMarkup('reroll')}</span>
           <span class="menuitembody">
-            <span class="menuitemtitle">Random combo upgrade</span>
-            <span class="menuitemdesc">Start each run with a random combo rule (classic mode).</span>
+            <span class="menuitemtitle">Random starter upgrade</span>
+            <span class="menuitemdesc">Start each run with a random starter upgrade (classic mode).</span>
           </span>
           ${current === 'random' ? '<span class="badge primary">Selected</span>' : ''}
         </button>
@@ -70,28 +97,14 @@
           </span>
           ${current === 'random_any' ? '<span class="badge primary">Selected</span>' : ''}
         </button>
+        ${recommended ? renderUpgradeRow(recommended) : ''}
       ` : '';
 
-      const rowsHtml = filtered.map((u) => {
-        const isSelected = current === u.id;
-        const rec = records[u.id];
-        const recBadge = rec?.highScore
-          ? `<span class="badge">$${formatScore(rec.highScore, shortNum)} · Lv ${rec.maxLevel || 1}</span>`
-          : '';
-        return `
-          <button type="button" class="menuitem ${isSelected ? 'primary' : ''}" data-pick="${u.id}">
-            <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
-            <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(u.name)}</span>
-              <span class="menuitemdesc">${escapeHtml(u.summary)}</span>
-            </span>
-            <span class="menuitemend">
-              ${recBadge}
-              ${isSelected ? '<span class="badge primary">Selected</span>' : ''}
-            </span>
-          </button>
-        `;
-      }).join('');
+      const listUpgrades = showPinned
+        ? filtered.filter((u) => u.id !== RECOMMENDED_STARTER_ID)
+        : filtered;
+
+      const rowsHtml = listUpgrades.map(renderUpgradeRow).join('');
 
       const bodyHtml = `
         <div class="filterbar">
@@ -101,7 +114,7 @@
           </div>
         </div>
         <div class="tabs">${tabsHtml}</div>
-        <div class="menulist">${randomRows}${rowsHtml || '<div class="emptystate">No upgrades match your search.</div>'}</div>
+        <div class="menulist">${pinnedRows}${rowsHtml || (showPinned ? '' : '<div class="emptystate">No upgrades match your search.</div>')}</div>
       `;
 
       const footHtml = `

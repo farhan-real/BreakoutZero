@@ -145,7 +145,7 @@
   "./js/ui/settingsviews.js": "052b6e5d2050",
   "./js/ui/shop.js": "9f7d32a53f55",
   "./js/ui/stagecharts.js": "27a4177ad302",
-  "./js/ui/starterpicker.js": "cc59eab33aeb",
+  "./js/ui/starterpicker.js": "cb48f97c1bd5",
   "./js/ui/toast.js": "b3abc11fc370",
   "./js/ui/tooltip.js": "2d53d6ecf94a"
 }
