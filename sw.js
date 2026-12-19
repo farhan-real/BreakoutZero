@@ -1,6 +1,7 @@
 /* Offline-first Service Worker with localhost network-first dev handling */
 
-const CACHE_NAME = 'breakout-zero-v20';
+const CACHE_NAME = 'breakout-zero-v21';
+const CACHE_PREFIX = 'breakout-zero-';
 const MANIFEST_KEY = './__bz_manifest__';
 const FALLBACK_SHELL = ['./', './index.html', './manifest.webmanifest', './asset-manifest.json'];
 
@@ -19,47 +20,95 @@ function cleanResponse(res) {
   });
 }
 
+function cacheVersionNumber(name) {
+  const m = name.match(/-v(\d+)$/);
+  return m ? Number(m[1]) : -1;
+}
+
+async function openPreviousCache() {
+  const keys = (await caches.keys())
+    .filter((k) => k !== CACHE_NAME && k.startsWith(CACHE_PREFIX))
+    .sort((a, b) => cacheVersionNumber(b) - cacheVersionNumber(a));
+  if (!keys.length) return null;
+  return caches.open(keys[0]);
+}
+
+async function matchFromCache(cache, u) {
+  const abs = new URL(u, self.location.href).href;
+  return (await cache.match(u)) || (await cache.match(abs));
+}
+
 async function precacheFromManifest(cache) {
+  const prevCache = await openPreviousCache();
   try {
     const res = await fetch('./asset-manifest.json', { cache: 'no-cache' });
-    if (!res || !res.ok) return;
-    const next = await res.clone().json();
-    const prevRes = await cache.match(MANIFEST_KEY);
+    if (!res || !res.ok) {
+      if (prevCache) throw new Error(`Manifest fetch failed: ${res ? res.status : 'no response'}`);
+      return;
+    }
 
-    if (prevRes && prevRes.ok) {
-      const prev = await prevRes.json();
-      const paths = new Set([...Object.keys(prev), ...Object.keys(next)]);
-      const stale = [];
-      for (const p of paths) {
-        if (prev[p] !== next[p]) {
-          stale.push(cache.delete(p));
-          stale.push(cache.delete(new URL(p, self.location.href).href));
-          if (p === './index.html') {
-            stale.push(cache.delete('./'));
-            stale.push(cache.delete(new URL('./', self.location.href).href));
-          }
-        }
-      }
-      await Promise.all(stale);
+    const next = await res.clone().json();
+    let prev = null;
+    if (prevCache) {
+      const prevRes = await prevCache.match(MANIFEST_KEY);
+      if (prevRes && prevRes.ok) prev = await prevRes.json();
     }
 
     const urls = ['./', ...Object.keys(next)];
-    const batchSize = 12;
-    for (let i = 0; i < urls.length; i += batchSize) {
-      const slice = urls.slice(i, i + batchSize);
+    const saved = {};
+    const toFetch = [];
+
+    for (const u of urls) {
+      const key = u === './' ? './index.html' : u;
+      const hash = next[key];
+      const existing = await matchFromCache(cache, u);
+      if (existing && existing.ok) {
+        if (hash) saved[key] = hash;
+        continue;
+      }
+
+      if (prevCache && prev && hash && prev[key] === hash) {
+        const reused = await matchFromCache(prevCache, u);
+        if (reused && reused.ok) {
+          await cache.put(u, reused);
+          saved[key] = hash;
+          continue;
+        }
+      }
+
+      toFetch.push(u);
+    }
+
+    const batchSize = 6;
+    const failed = new Set();
+    for (let i = 0; i < toFetch.length; i += batchSize) {
+      const slice = toFetch.slice(i, i + batchSize);
       await Promise.allSettled(
         slice.map(async (u) => {
-          const hit = await cache.match(u);
-          if (hit) return;
-          const fetched = await fetch(new Request(u, { cache: 'no-cache' }));
-          if (fetched && fetched.ok) await cache.put(u, cleanResponse(fetched));
+          const key = u === './' ? './index.html' : u;
+          try {
+            const fetched = await fetch(new Request(u, { cache: 'no-cache' }));
+            if (fetched && fetched.ok) {
+              await cache.put(u, cleanResponse(fetched));
+              if (next[key] && !failed.has(key)) saved[key] = next[key];
+            } else {
+              failed.add(key);
+              delete saved[key];
+            }
+          } catch (_) {
+            failed.add(key);
+            delete saved[key];
+          }
         })
       );
     }
 
-    await cache.put('./asset-manifest.json', res.clone());
-    await cache.put(MANIFEST_KEY, res);
-  } catch (_) {
+    await cache.put('./asset-manifest.json', res);
+    await cache.put(MANIFEST_KEY, new Response(JSON.stringify(saved), {
+      headers: { 'Content-Type': 'application/json' }
+    }));
+  } catch (err) {
+    if (prevCache) throw err;
     await Promise.allSettled(
       FALLBACK_SHELL.map(async (u) => {
         const fetched = await fetch(new Request(u, { cache: 'no-cache' }));
