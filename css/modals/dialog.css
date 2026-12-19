@@ -62,6 +62,29 @@ dialog.m3dialog::backdrop {
   padding: 13px 18px;
 }
 
+.dlgheadstack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  inline-size: 100%;
+  max-inline-size: var(--page-max-w);
+  margin-inline: auto;
+  padding: 10px 18px 12px;
+}
+
+.dlgheadtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dlgheadleft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .dlgtitlewrap {
   display: flex;
   flex-direction: column;
@@ -134,6 +157,7 @@ dialog.m3dialog.nohead .dlgbodyinner {
 
 @media (max-width: 560px) {
   .dlgheadinner,
+  .dlgheadstack,
   .dlgbodyinner,
   .dlgfootinner {
     padding-inline: 14px;

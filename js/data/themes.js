@@ -6,7 +6,7 @@
   const THEME_PRESETS = [
     {
       id: 'amoledblue',
-      name: 'AMOLED Blue',
+      name: 'Black Blue',
       hue: 218,
       chroma: 13,
       surface: 'amoled',
@@ -15,7 +15,7 @@
     },
     {
       id: 'slateblue',
-      name: 'Slate Blue',
+      name: 'Dark Blue',
       hue: 222,
       chroma: 12,
       surface: 'dark',
@@ -24,7 +24,7 @@
     },
     {
       id: 'terracotta',
-      name: 'Warm Terracotta',
+      name: 'Orange',
       hue: 18,
       chroma: 13,
       surface: 'dark',
@@ -33,7 +33,7 @@
     },
     {
       id: 'forestgreen',
-      name: 'Forest Green',
+      name: 'Green',
       hue: 145,
       chroma: 11,
       surface: 'dark',
@@ -42,7 +42,7 @@
     },
     {
       id: 'deeppurple',
-      name: 'Muted Plum',
+      name: 'Purple',
       hue: 274,
       chroma: 12,
       surface: 'amoled',
@@ -51,7 +51,7 @@
     },
     {
       id: 'warmgold',
-      name: 'Warm Ochre',
+      name: 'Gold',
       hue: 42,
       chroma: 13,
       surface: 'dark',
@@ -60,7 +60,7 @@
     },
     {
       id: 'darkred',
-      name: 'Brick Red',
+      name: 'Red',
       hue: 354,
       chroma: 13,
       surface: 'amoled',
@@ -69,7 +69,7 @@
     },
     {
       id: 'coolteal',
-      name: 'Ocean Teal',
+      name: 'Teal',
       hue: 188,
       chroma: 12,
       surface: 'dark',
@@ -78,7 +78,7 @@
     },
     {
       id: 'lightpaper',
-      name: 'Light Paper',
+      name: 'Light',
       hue: 218,
       chroma: 12,
       surface: 'light',
@@ -87,7 +87,7 @@
     },
     {
       id: 'monochrome',
-      name: 'Monochrome',
+      name: 'Gray',
       hue: 220,
       chroma: 2,
       surface: 'amoled',

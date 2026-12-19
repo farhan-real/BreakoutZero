@@ -13,7 +13,7 @@
   const BUILD_MILESTONES = [
     {
       id: 'distinct_upgs',
-      name: 'Upgrade Catalog',
+      name: 'Upgrades Tried',
       desc: 'Pick {t} different upgrade{s} across runs.',
       cat: 'builds',
       icon: 'upgrades',
@@ -21,7 +21,7 @@
       levels: [
         { target: 5, tier: 'starter' },
         { target: 12, tier: 'starter' },
-        { target: 25, tier: 'regular', id: 'perks_25', name: 'Build Crafter' },
+        { target: 25, tier: 'regular', id: 'perks_25', name: '25 Upgrades' },
         { target: 50, tier: 'regular' },
         { target: 100, tier: 'veteran' },
         { target: 156, tier: 'master' }
@@ -29,7 +29,7 @@
     },
     {
       id: 'total_picks',
-      name: 'Shopper',
+      name: 'Upgrades Picked',
       desc: 'Pick {t} upgrade{s} total in shops.',
       cat: 'builds',
       icon: 'plus',
@@ -44,7 +44,7 @@
     },
     {
       id: 'upgrade_maxed',
-      name: 'Maxed Out',
+      name: 'Upgrades Maxed',
       desc: 'Reach the level cap on {t} different upgrade{s} in normal runs.',
       cat: 'builds',
       icon: 'star',
@@ -57,8 +57,8 @@
     },
     {
       id: 'full_shelf',
-      name: 'Packed Build',
-      desc: 'Hold {t} distinct upgrades in a single run.',
+      name: 'Upgrades in 1 Run',
+      desc: 'Hold {t} different upgrades in 1 run.',
       cat: 'builds',
       icon: 'layers',
       value: (p) => b(p).maxDistinctUpgradesRun || 0,
@@ -71,8 +71,8 @@
     },
     {
       id: 'all_categories',
-      name: 'Balanced Diet',
-      desc: 'Pick upgrades from {t} of 9 gameplay categories.',
+      name: 'Categories Tried',
+      desc: 'Pick upgrades from {t} of 9 categories.',
       cat: 'builds',
       icon: 'fill',
       value: (p) => (sets(p).upgradeCategories || []).length,
@@ -84,8 +84,8 @@
     },
     {
       id: 'synergy_pair',
-      name: 'Good Chemistry',
-      desc: 'Hold an active synergy pair in a single run.',
+      name: 'Synergy Pair',
+      desc: 'Hold a matching synergy pair in 1 run.',
       cat: 'builds',
       icon: 'sparkles',
       value: (p) => t(p).synergyRuns || 0,
@@ -94,7 +94,7 @@
     },
     {
       id: 'rerolls',
-      name: 'Roll Again',
+      name: 'Rerolls Used',
       desc: 'Use {t} shop reroll{s}.',
       cat: 'builds',
       icon: 'reroll',
@@ -108,8 +108,8 @@
     },
     {
       id: 'run_rerolls',
-      name: 'Indecisive',
-      desc: 'Use {t} rerolls in one run.',
+      name: 'Rerolls in 1 Run',
+      desc: 'Use {t} rerolls in 1 run.',
       cat: 'builds',
       icon: 'reroll',
       value: (p) => b(p).maxRerollsRun || 0,
@@ -120,7 +120,7 @@
     },
     {
       id: 'shop_skips',
-      name: 'Walk Away',
+      name: 'Shops Skipped',
       desc: 'Skip an upgrade shop without picking anything {t} time{s}.',
       cat: 'builds',
       icon: 'ban',
@@ -132,8 +132,8 @@
     },
     {
       id: 'big_menu',
-      name: 'Big Menu',
-      desc: 'See {t} or more upgrade choices in one shop.',
+      name: 'Shop Choices',
+      desc: 'See {t} or more upgrade choices in 1 shop.',
       cat: 'builds',
       icon: 'menu',
       value: (p) => b(p).maxShopChoices || 0,
@@ -145,8 +145,8 @@
     },
     {
       id: 'quad_pick',
-      name: 'Quad Pick',
-      desc: 'Earn 4 upgrade picks from a single shop.',
+      name: '4 Picks in 1 Shop',
+      desc: 'Get 4 upgrade picks in a single shop.',
       cat: 'builds',
       icon: 'crown',
       value: (p) => (b(p).maxShopPicks >= 4 ? 1 : 0),
@@ -155,7 +155,7 @@
     },
     {
       id: 'all_in_win',
-      name: 'All In',
+      name: 'All or Nothing Win',
       desc: 'Win a full normal run while holding All or Nothing.',
       cat: 'builds',
       icon: 'flame',
@@ -165,8 +165,8 @@
     },
     {
       id: 'risky_win',
-      name: 'Against the Grain',
-      desc: 'Win a run starting with a risk, risky, challenge, or extreme starter.',
+      name: 'Risky Starter Win',
+      desc: 'Win a run starting with a risk, risky, challenge, or extreme upgrade.',
       cat: 'builds',
       icon: 'shield',
       value: (p) => t(p).riskyStarterWins || 0,
@@ -175,8 +175,8 @@
     },
     {
       id: 'endless_drift',
-      name: 'Endless Drift',
-      desc: 'Reach Stage {t} in Endless (Chill) mode.',
+      name: 'Endless Mode',
+      desc: 'Reach Stage {t} with Chill active.',
       cat: 'builds',
       icon: 'orbit',
       value: (p) => b(p).maxEndlessStage || 0,
@@ -188,7 +188,7 @@
     },
     {
       id: 'extended_tour',
-      name: 'Overtime Tour',
+      name: 'Long Run Win',
       desc: 'Win a run with More Levels at Lv 2 or higher.',
       cat: 'builds',
       icon: 'levels',
@@ -198,7 +198,7 @@
     },
     {
       id: 'starters_tried',
-      name: 'Starter Sampler',
+      name: 'Starters Played',
       desc: 'Finish runs with {t} different starters.',
       cat: 'builds',
       icon: 'play',
@@ -212,7 +212,7 @@
     },
     {
       id: 'starters_won',
-      name: 'Starter Specialist',
+      name: 'Starters Won',
       desc: 'Win runs with {t} different starters.',
       cat: 'builds',
       icon: 'trophy',

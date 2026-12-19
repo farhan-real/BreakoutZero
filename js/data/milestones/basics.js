@@ -10,8 +10,8 @@
   const BASIC_MILESTONES = [
     {
       id: 'first_brick',
-      name: 'First Crack',
-      desc: 'Break your first brick in a normal run.',
+      name: 'First Brick',
+      desc: 'Break 1 brick in a normal run.',
       cat: 'basics',
       icon: 'target',
       value: (p) => p.totalBricks || 0,
@@ -20,13 +20,13 @@
     },
     {
       id: 'first_stage',
-      name: 'Board Cleared',
+      name: 'Stages Cleared',
       desc: 'Clear {t} total stage{s}.',
       cat: 'basics',
       icon: 'check',
       value: (p) => t(p).stagesCleared || 0,
       levels: [
-        { target: 1, tier: 'starter', name: 'Board Cleared' },
+        { target: 1, tier: 'starter', name: 'First Stage' },
         { target: 5, tier: 'starter' },
         { target: 20, tier: 'regular' },
         { target: 60, tier: 'regular' },
@@ -36,15 +36,15 @@
     },
     {
       id: 'runs',
-      name: 'Run Log',
+      name: 'Runs Played',
       desc: 'Finish {t} normal run{s}.',
       cat: 'basics',
       icon: 'play',
       value: (p) => p.totalRuns || 0,
       levels: [
-        { target: 1, tier: 'starter', id: 'first_run', name: 'First Launch' },
+        { target: 1, tier: 'starter', id: 'first_run', name: 'First Run' },
         { target: 3, tier: 'starter' },
-        { target: 10, tier: 'regular', id: 'runs_10', name: 'Regular Player' },
+        { target: 10, tier: 'regular', id: 'runs_10', name: '10 Runs' },
         { target: 25, tier: 'regular' },
         { target: 50, tier: 'veteran' },
         { target: 100, tier: 'veteran' },
@@ -53,13 +53,13 @@
     },
     {
       id: 'wins',
-      name: 'Winner Circle',
+      name: 'Runs Won',
       desc: `Win {t} full ${BASE_LEVELS}-stage run{s}.`,
       cat: 'basics',
       icon: 'crown',
       value: (p) => p.totalWins || 0,
       levels: [
-        { target: 1, tier: 'regular', id: 'first_win', name: 'Stage Master' },
+        { target: 1, tier: 'regular', id: 'first_win', name: 'First Win' },
         { target: 3, tier: 'regular' },
         { target: 10, tier: 'veteran' },
         { target: 25, tier: 'veteran' },
@@ -68,8 +68,8 @@
     },
     {
       id: 'run_score',
-      name: 'Single Run Payout',
-      desc: 'Reach {t} in a single run.',
+      name: 'Best Run Score',
+      desc: 'Score {t} in a single run.',
       cat: 'basics',
       icon: 'coin',
       fmt: 'money',
@@ -77,9 +77,9 @@
       levels: [
         { target: 500, tier: 'starter' },
         { target: 2500, tier: 'starter' },
-        { target: 10000, tier: 'starter', id: 'score_10k', name: 'Five Figures' },
+        { target: 10000, tier: 'starter', id: 'score_10k', name: '$10k Run' },
         { target: 25000, tier: 'regular' },
-        { target: 100000, tier: 'regular', id: 'score_100k', name: 'High Roller' },
+        { target: 100000, tier: 'regular', id: 'score_100k', name: '$100k Run' },
         { target: 250000, tier: 'veteran' },
         { target: 1000000, tier: 'veteran' },
         { target: 5000000, tier: 'master' }
@@ -87,8 +87,8 @@
     },
     {
       id: 'total_score',
-      name: 'Lifetime Bank',
-      desc: 'Earn {t} total across all runs.',
+      name: 'Total Score',
+      desc: 'Earn {t} across all runs.',
       cat: 'basics',
       icon: 'trophy',
       fmt: 'money',
@@ -96,9 +96,9 @@
       levels: [
         { target: 5000, tier: 'starter' },
         { target: 20000, tier: 'starter' },
-        { target: 50000, tier: 'regular', id: 'total_50k', name: 'Coin Hoarder' },
+        { target: 50000, tier: 'regular', id: 'total_50k', name: '$50k Total' },
         { target: 150000, tier: 'regular' },
-        { target: 500000, tier: 'veteran', id: 'total_500k', name: 'Vault Keeper' },
+        { target: 500000, tier: 'veteran', id: 'total_500k', name: '$500k Total' },
         { target: 1500000, tier: 'veteran' },
         { target: 5000000, tier: 'master' },
         { target: 20000000, tier: 'master' }
@@ -106,8 +106,8 @@
     },
     {
       id: 'stage_score',
-      name: 'Big Stage Haul',
-      desc: 'Earn {t} on a single stage.',
+      name: 'Best Stage Score',
+      desc: 'Score {t} on one stage.',
       cat: 'basics',
       icon: 'sparkles',
       fmt: 'money',
@@ -122,7 +122,7 @@
     },
     {
       id: 'max_stage',
-      name: 'Deep Run',
+      name: 'Stage Reached',
       desc: 'Reach Stage {t} in a run.',
       cat: 'basics',
       icon: 'levels',
@@ -138,7 +138,7 @@
     },
     {
       id: 'play_time',
-      name: 'Table Time',
+      name: 'Time Played',
       desc: 'Play for {t} total in normal runs.',
       cat: 'basics',
       icon: 'clock',
@@ -154,8 +154,8 @@
     },
     {
       id: 'first_loss',
-      name: 'Gravity Wins',
-      desc: 'Drop your last ball and end a run.',
+      name: 'First Loss',
+      desc: 'Lose your last ball and end a run.',
       cat: 'basics',
       icon: 'arrowdown',
       value: (p) => Math.max(0, (p.totalRuns || 0) - (p.totalWins || 0)),
@@ -164,8 +164,8 @@
     },
     {
       id: 'beat_best',
-      name: 'New Record',
-      desc: 'Beat your personal best score {t} time{s}.',
+      name: 'New High Score',
+      desc: 'Beat your best score {t} time{s}.',
       cat: 'basics',
       icon: 'arrowup',
       value: (p) => t(p).newBestCount || 0,
@@ -178,7 +178,7 @@
     },
     {
       id: 'win_streak',
-      name: 'Hot Run',
+      name: 'Win Streak',
       desc: 'Win {t} normal runs in a row.',
       cat: 'basics',
       icon: 'flame',

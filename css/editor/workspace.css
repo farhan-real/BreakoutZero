@@ -2,7 +2,7 @@
 
 .editorlayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-columns: minmax(0, 1fr) 316px;
   gap: 18px;
   align-items: start;
 }
@@ -10,7 +10,7 @@
 .editormain {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 12px;
   min-inline-size: 0;
 }
@@ -22,10 +22,28 @@
   min-inline-size: 0;
 }
 
-.editortools {
+.editortoolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.editortoolrow {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toolgroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
@@ -43,6 +61,15 @@
 
 .fieldgroup.wide {
   grid-column: 1 / -1;
+}
+
+.edsizerow {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-start: 4px;
 }
 
 .fieldlabel {

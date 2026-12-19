@@ -19,6 +19,7 @@
     exportReadableLevelJson,
     importLevelJson,
     buildEditorMarkup,
+    openEditorLoadPicker,
     loadUiPrefs,
     saveUiPrefs
   } = BZ;
@@ -98,24 +99,39 @@
       if (BZ.recordMetaEvent) {
         BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'editorSave', lvl));
       }
-      toast(`Saved "${lvl.name}" to Level Library`, 'success', 'check');
+      toast(`Saved "${lvl.name}" to Level Library`, 'success', 'save');
       return lvl;
     };
 
+    const exportLevelFile = (lvl, jsonOverride = null) => {
+      const slug = (lvl?.name || 'level').toLowerCase().replace(/[^a-z0-9]+/g, '') || 'level';
+      const content = jsonOverride !== null ? jsonOverride : exportReadableLevelJson(lvl);
+      const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: `${slug}.json` });
+      a.click();
+      URL.revokeObjectURL(url);
+      toast(`Exported "${lvl.name}"`, 'success', 'download');
+    };
+
     function render() {
-      const { bodyHtml, footHtml } = buildEditorMarkup(ed, state.customLevels, exportReadableLevelJson(buildCurrent()));
-      const { body, foot } = dialogs.open({
+      const { headLeftHtml, bodyHtml, footHtml } = buildEditorMarkup(ed, state.customLevels, exportReadableLevelJson(buildCurrent()));
+      const { head, body, foot } = dialogs.open({
         title: 'Level Editor',
-        subtitle: '32 colors available (max 10 colors per level)',
+        subtitle: '30 colors, Bomb, Steel, Erase (max 10 colors per level)',
         icon: 'editor',
         size: 'full',
         allowClose: true,
+        stackTitle: true,
+        headLeftHtml,
         bodyHtml,
         footHtml
       });
 
       const gridEl = body.querySelector('#edgrid');
       const palEl = body.querySelector('#edpal');
+      const palTopEl = body.querySelector('#edpaltop');
+      const palBotEl = body.querySelector('#edpalbot');
+      const palSelEl = body.querySelector('#edtilesel');
       const palCountEl = body.querySelector('#edpalcount');
       const jsonEl = body.querySelector('#edjson');
 
@@ -125,7 +141,7 @@
           sound.uiClick();
           ed.selectedCode = code;
           refreshLive();
-        });
+        }, palTopEl, palBotEl, palSelEl);
         jsonEl.value = exportReadableLevelJson(buildCurrent());
       };
 
@@ -149,7 +165,7 @@
         sound.uiClick();
         ed.selectedCode = code;
         refreshLive();
-      });
+      }, palTopEl, palBotEl, palSelEl);
 
       const on = (id, fn) => body.querySelector(`#${id}`)?.addEventListener('click', () => { sound.uiClick(); fn(); });
       on('edbrush', () => { ed.tool = 'brush'; render(); });
@@ -175,6 +191,12 @@
       on('edsizedown', () => { pushUndo(); ed.matrix = resizeMatrix(ed.matrix, ed.matrix.length - 1); render(); });
       on('edsizeup', () => { pushUndo(); ed.matrix = resizeMatrix(ed.matrix, ed.matrix.length + 1); render(); });
       on('edclear', () => { pushUndo(); ed.matrix = createBlankGrid(ed.matrix.length); render(); });
+      on('edloadany', () => {
+        openEditorLoadPicker?.(ctx, (lvl) => {
+          draftState = createDraftFrom(lvl);
+          openLevelEditor(ctx);
+        }, () => render());
+      });
       on('ednew', () => { draftState = createDraftFrom(null); openLevelEditor(ctx); });
       const stepCustom = (dir) => {
         const list = state.customLevels;
@@ -212,14 +234,7 @@
         }
       });
 
-      on('eddl', () => {
-        const slug = (ed.name || 'level').toLowerCase().replace(/[^a-z0-9]+/g, '') || 'level';
-        const url = URL.createObjectURL(new Blob([jsonEl.value], { type: 'application/json' }));
-        const a = Object.assign(document.createElement('a'), { href: url, download: `${slug}.json` });
-        a.click();
-        URL.revokeObjectURL(url);
-        toast('Level JSON file exported', 'success', 'download');
-      });
+      on('eddl', () => exportLevelFile(buildCurrent(), jsonEl.value));
 
       on('edimp', () => {
         try { draftState = createDraftFrom(importLevelJson(jsonEl.value)); toast(`Imported "${draftState.name}"`, 'success', 'check'); openLevelEditor(ctx); }
@@ -243,6 +258,14 @@
         });
       });
 
+      body.querySelectorAll('[data-export]').forEach((b) => {
+        b.addEventListener('click', () => {
+          sound.uiClick();
+          const found = state.customLevels.find((x) => x.id === b.dataset.export);
+          if (found) exportLevelFile(found);
+        });
+      });
+
       body.querySelectorAll('[data-del]').forEach((b) => {
         b.addEventListener('click', () => {
           sound.uiClick();
@@ -252,7 +275,8 @@
         });
       });
 
-      foot.querySelector('#edmenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
+      head?.querySelector('#edmenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
+      foot.querySelector('#edexport')?.addEventListener('click', () => { sound.uiClick(); exportLevelFile(buildCurrent(), jsonEl.value); });
       foot.querySelector('#edsave')?.addEventListener('click', () => { sound.uiClick(); if (saveToLibrary()) render(); });
       foot.querySelector('#edplay')?.addEventListener('click', () => {
         sound.uiClick();

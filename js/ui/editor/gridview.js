@@ -1,4 +1,4 @@
-/* Interactive drag-to-paint grid and 32-swatch palette DOM renderers */
+/* Interactive drag-to-paint grid and Tiles palette renderer */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -79,44 +79,73 @@
     }
   }
 
-  function renderEditorPalette(container, countEl, matrix, selectedCode, onSelect) {
+  function buildSpecialTileBtn(code, text, label, bg, fg, selectedCode, onSelect) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `palspecialbtn ${selectedCode === code ? 'selected' : ''}`;
+    btn.title = label;
+    const box = document.createElement('span');
+    box.className = 'palbtn';
+    box.style.background = bg;
+    box.style.color = fg;
+    box.textContent = text;
+    const txt = document.createElement('span');
+    txt.textContent = label;
+    btn.append(box, txt);
+    btn.addEventListener('click', () => onSelect(code));
+    return btn;
+  }
+
+  function updateSelectedTileDisplay(selEl, selectedCode) {
+    if (!selEl) return;
+    const sw = PALETTE_BY_CODE[selectedCode];
+    const swatch = selEl.querySelector('.tileswatch');
+    const nameEl = selEl.querySelector('.tilename');
+    if (selectedCode === '.') {
+      if (swatch) { swatch.style.background = 'var(--md-surface-0)'; swatch.style.color = 'var(--md-on-surface)'; swatch.textContent = 'X'; }
+      if (nameEl) nameEl.textContent = 'Erase';
+      return;
+    }
+    if (swatch) {
+      swatch.style.background = sw ? sw.hex : '#4d96ff';
+      swatch.style.color = sw?.special === 'bomb' ? '#ff7b29' : sw?.special === 'steel' ? '#0d1322' : 'transparent';
+      swatch.textContent = sw?.special === 'bomb' ? 'B' : sw?.special === 'steel' ? 'S' : '';
+    }
+    if (nameEl) nameEl.textContent = sw ? sw.name : 'Blue';
+  }
+
+  function renderEditorPalette(container, countEl, matrix, selectedCode, onSelect, topEl, botEl, selEl) {
     const used = countUsedColors(matrix);
-    if (countEl) {
-      countEl.textContent = `${used.size} / ${MAX_EDITOR_COLORS} colors`;
+    if (countEl) countEl.textContent = `${used.size} / ${MAX_EDITOR_COLORS} colors`;
+    updateSelectedTileDisplay(selEl, selectedCode);
+
+    if (topEl) {
+      topEl.innerHTML = '';
+      topEl.appendChild(buildSpecialTileBtn('.', 'X', 'Erase', 'var(--md-surface-0)', 'var(--md-on-surface)', selectedCode, onSelect));
     }
 
     container.innerHTML = '';
     const frag = document.createDocumentFragment();
-
-    /* Eraser swatch */
-    const er = document.createElement('button');
-    er.type = 'button';
-    er.className = `palbtn ${selectedCode === '.' ? 'selected' : ''}`;
-    er.style.background = 'var(--md-surface-0)';
-    er.title = 'Eraser';
-    er.textContent = 'X';
-    er.addEventListener('click', () => onSelect('.'));
-    frag.appendChild(er);
-
     for (const sw of PALETTE) {
+      if (sw.special) continue;
       const capped = isColorBrick(sw.code) && !used.has(sw.code) && used.size >= MAX_EDITOR_COLORS;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `palbtn ${selectedCode === sw.code ? 'selected' : ''} ${capped ? 'capped' : ''}`;
       btn.style.background = sw.hex;
       btn.title = sw.name;
+      btn.setAttribute('aria-label', sw.name);
       btn.disabled = capped;
-      if (sw.special === 'bomb') {
-        btn.style.color = '#ff7b29';
-        btn.textContent = 'B';
-      } else if (sw.special === 'steel') {
-        btn.style.color = '#0d1322';
-        btn.textContent = 'S';
-      }
       btn.addEventListener('click', () => onSelect(sw.code));
       frag.appendChild(btn);
     }
     container.appendChild(frag);
+
+    if (botEl) {
+      botEl.innerHTML = '';
+      botEl.appendChild(buildSpecialTileBtn('B', 'B', 'Bomb', '#141720', '#ff7b29', selectedCode, onSelect));
+      botEl.appendChild(buildSpecialTileBtn('S', 'S', 'Steel', '#b8c4d9', '#0d1322', selectedCode, onSelect));
+    }
   }
 
   Object.assign(BZ, { renderEditorGrid, applyCellStyle, syncGridCells, renderEditorPalette });

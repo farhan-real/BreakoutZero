@@ -9,7 +9,7 @@
   const ECONOMY_MILESTONES = [
     {
       id: 'best_combo',
-      name: 'Combo Ladder',
+      name: 'Best Combo',
       desc: 'Reach {t} combo in a run.',
       cat: 'economy',
       icon: 'flame',
@@ -18,9 +18,9 @@
       levels: [
         { target: 15, tier: 'starter' },
         { target: 30, tier: 'starter' },
-        { target: 50, tier: 'regular', id: 'combo_50', name: 'Hot Streak' },
+        { target: 50, tier: 'regular', id: 'combo_50', name: 'x50 Combo' },
         { target: 100, tier: 'regular' },
-        { target: 150, tier: 'veteran', id: 'combo_150', name: 'Unstoppable' },
+        { target: 150, tier: 'veteran', id: 'combo_150', name: 'x150 Combo' },
         { target: 300, tier: 'veteran' },
         { target: 600, tier: 'master' },
         { target: 1000, tier: 'master' }
@@ -28,7 +28,7 @@
     },
     {
       id: 'coins_caught',
-      name: 'Coin Catcher',
+      name: 'Coins Caught',
       desc: 'Catch {t} total coin value.',
       cat: 'economy',
       icon: 'coin',
@@ -45,8 +45,8 @@
     },
     {
       id: 'catch_streak',
-      name: 'Open Tray',
-      desc: 'Catch {t} coin drops in a row on one stage without letting one sink.',
+      name: 'Coin Catch Streak',
+      desc: 'Catch {t} coins in a row on 1 stage before dropping any.',
       cat: 'economy',
       icon: 'magnet',
       value: (p) => b(p).bestCoinCatchStreak || 0,
@@ -59,7 +59,7 @@
     },
     {
       id: 'midas_bonus',
-      name: 'Extra Shaving',
+      name: 'Midas Bonuses',
       desc: 'Trigger Midas bonus coins {t} times.',
       cat: 'economy',
       icon: 'sparkles',
@@ -72,7 +72,7 @@
     },
     {
       id: 'doublemint',
-      name: 'Twin Mint',
+      name: 'Doubled Coins',
       desc: 'Spawn {t} doubled coins with Double Mint.',
       cat: 'economy',
       icon: 'copy',
@@ -85,7 +85,7 @@
     },
     {
       id: 'rainbow_coins',
-      name: 'Color Shower',
+      name: 'Rainbow Drops',
       desc: 'Spawn {t} rainbow coin batches.',
       cat: 'economy',
       icon: 'palette',
@@ -98,14 +98,14 @@
     },
     {
       id: 'gold_medals',
-      name: 'Gold Tray',
-      desc: 'Earn {t} lifetime gold medal{s}.',
+      name: 'Gold Medals',
+      desc: 'Earn {t} gold medal{s} total.',
       cat: 'economy',
       icon: 'medal',
       value: (p) => p.totalGoldMedals || 0,
       levels: [
         { target: 1, tier: 'starter' },
-        { target: 10, tier: 'regular', id: 'gold_10', name: 'Gold Collector' },
+        { target: 10, tier: 'regular', id: 'gold_10', name: '10 Gold Medals' },
         { target: 35, tier: 'regular' },
         { target: 100, tier: 'veteran' },
         { target: 250, tier: 'master' }
@@ -113,8 +113,8 @@
     },
     {
       id: 'silver_medals',
-      name: 'Silver Tray',
-      desc: 'Earn {t} lifetime silver medal{s}.',
+      name: 'Silver Medals',
+      desc: 'Earn {t} silver medal{s} total.',
       cat: 'economy',
       icon: 'medal',
       value: (p) => p.totalSilverMedals || 0,
@@ -127,7 +127,7 @@
     },
     {
       id: 'run_gold',
-      name: 'Heavy Neck',
+      name: 'Gold in One Run',
       desc: 'Earn {t} gold medals in a single run.',
       cat: 'economy',
       icon: 'trophy',
@@ -141,7 +141,7 @@
     },
     {
       id: 'triple_crown',
-      name: 'All Three Gold',
+      name: '3 Gold Stage',
       desc: 'Earn 3 gold medals on the same stage {t} time{s}.',
       cat: 'economy',
       icon: 'crown',
@@ -154,7 +154,7 @@
     },
     {
       id: 'zero_miss_stage',
-      name: 'Clean Shot',
+      name: '0 Miss Stages',
       desc: 'Clear {t} stage{s} with 0 missed shots.',
       cat: 'economy',
       icon: 'target',
@@ -168,7 +168,7 @@
     },
     {
       id: 'perfect_catch_stage',
-      name: 'Every Coin',
+      name: '100% Coin Stages',
       desc: 'Clear {t} stage{s} catching 100% of spawned coins.',
       cat: 'economy',
       icon: 'coin',
@@ -182,7 +182,7 @@
     },
     {
       id: 'dry_clean',
-      name: 'Dry Clean',
+      name: 'Perfect Stages',
       desc: 'Clear a stage with 0 misses and 100% coins caught.',
       cat: 'economy',
       icon: 'star',
@@ -195,7 +195,7 @@
     },
     {
       id: 'clean_run',
-      name: 'Zero Miss Run',
+      name: '0 Miss Win',
       desc: 'Win a full normal run with 0 total missed shots.',
       cat: 'economy',
       icon: 'crown',
@@ -205,8 +205,8 @@
     },
     {
       id: 'bounce_back',
-      name: 'Bounce Back',
-      desc: 'Drop a combo of x20 or higher and climb back past x50 in the same stage.',
+      name: 'Combo Comeback',
+      desc: 'Drop a combo of x20 or higher and reach x50 again in the same stage.',
       cat: 'economy',
       icon: 'restart',
       value: (p) => t(p).bounceBacks || 0,
@@ -215,7 +215,7 @@
     },
     {
       id: 'hole_pocket',
-      name: 'Hole in the Pocket',
+      name: 'Under 25% Coins',
       desc: 'Clear a stage catching under 25% of coins (at least 20 spawned).',
       cat: 'economy',
       icon: 'arrowdown',
@@ -225,8 +225,8 @@
     },
     {
       id: 'balls_lost',
-      name: 'Butterfingers',
-      desc: 'Lose {t} balls lifetime.',
+      name: 'Balls Lost',
+      desc: 'Lose {t} balls total.',
       cat: 'economy',
       icon: 'close',
       value: (p) => p.totalBallsLost || 0,

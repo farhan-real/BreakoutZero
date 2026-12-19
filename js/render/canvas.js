@@ -100,8 +100,10 @@
       const wantBottomSpace = settings.extraBottomSpace !== false;
       const bottomBase = wantBottomSpace
         ? (isPortrait
-          ? Math.min(200, Math.max(96, this.cssHeight * 0.2))
-          : Math.min(130, Math.max(58, this.cssHeight * 0.13)))
+          ? Math.min(148, Math.max(66, this.cssHeight * 0.14))
+          : isCoarse
+            ? Math.min(96, Math.max(46, this.cssHeight * 0.1))
+            : Math.min(130, Math.max(58, this.cssHeight * 0.13)))
         : Math.max(10, this.cssHeight * 0.015);
       const bottomThumb = Math.round((bottomBase + safe.bottom) * this.dpr);
       const padSide = Math.max(safe.left, safe.right);

@@ -9,8 +9,8 @@
   const TRICK_MILESTONES = [
     {
       id: 'glass_jaw',
-      name: 'Glass Jaw',
-      desc: 'Lose a run on Stage 1 with fewer than 10 bricks broken.',
+      name: 'Early Loss',
+      desc: 'Lose on Stage 1 with fewer than 10 bricks broken.',
       cat: 'tricks',
       icon: 'close',
       value: (p) => t(p).glassJawCount || 0,
@@ -19,8 +19,8 @@
     },
     {
       id: 'pacifist_paddle',
-      name: 'Hands Off',
-      desc: 'Break {t} bricks between two paddle hits.',
+      name: 'Bricks per Volley',
+      desc: 'Break {t} bricks between 2 paddle hits.',
       cat: 'tricks',
       icon: 'wind',
       value: (p) => b(p).maxBricksInVolley || 0,
@@ -33,8 +33,8 @@
     },
     {
       id: 'corner_pocket',
-      name: 'Corner Pocket',
-      desc: 'Hit a side wall, then break {t} brick{s} before returning to the paddle.',
+      name: 'Wall Bank Volley',
+      desc: 'Hit a side wall, then break {t} brick{s} before hitting the paddle.',
       cat: 'tricks',
       icon: 'arrowright',
       value: (p) => b(p).maxWallBricksInVolley || 0,
@@ -46,8 +46,8 @@
     },
     {
       id: 'edge_dancer',
-      name: 'Edge Dancer',
-      desc: 'Hit the outer 20% edges of the paddle 10 times in one stage.',
+      name: 'Paddle Edge Hits',
+      desc: 'Hit the outer 20% edges of the paddle 10 times in 1 stage.',
       cat: 'tricks',
       icon: 'paddle',
       value: (p) => b(p).maxEdgeHitsStage || 0,
@@ -56,8 +56,8 @@
     },
     {
       id: 'dead_center',
-      name: 'Dead Center',
-      desc: 'Hit the middle of the paddle 8 times in one stage.',
+      name: 'Paddle Center Hits',
+      desc: 'Hit the middle of the paddle 8 times in 1 stage.',
       cat: 'tricks',
       icon: 'target',
       value: (p) => b(p).maxCenterHitsStage || 0,
@@ -66,7 +66,7 @@
     },
     {
       id: 'side_streak',
-      name: 'Flank Shot',
+      name: 'Side Hit Streak',
       desc: 'Hit bricks on their left or right face {t} times in a row.',
       cat: 'tricks',
       icon: 'arrowleft',
@@ -78,8 +78,8 @@
     },
     {
       id: 'bank_clear',
-      name: 'Bank Shot Clear',
-      desc: 'Break the final brick of a stage after a wall bounce in the same volley.',
+      name: 'Wall Bank Finish',
+      desc: 'Break the last brick of a stage after a wall bounce in the same volley.',
       cat: 'tricks',
       icon: 'mirrorx',
       value: (p) => t(p).bankClears || 0,
@@ -88,7 +88,7 @@
     },
     {
       id: 'fast_clear',
-      name: 'Quick Board',
+      name: 'Fast Clear',
       desc: 'Clear a stage in under {t} seconds.',
       cat: 'tricks',
       icon: 'bolt',
@@ -108,15 +108,15 @@
         };
       },
       levels: [
-        { target: 8000, tier: 'starter', name: 'Swift Clear', desc: 'Clear a stage in under 12s.' },
-        { target: 12000, tier: 'regular', name: 'Blink Clear', desc: 'Clear a stage in under 8s.' },
-        { target: 15000, tier: 'veteran', name: 'Photo Finish', desc: 'Clear a stage in under 5s.' }
+        { target: 8000, tier: 'starter', name: 'Under 12s', desc: 'Clear a stage in under 12s.' },
+        { target: 12000, tier: 'regular', name: 'Under 8s', desc: 'Clear a stage in under 8s.' },
+        { target: 15000, tier: 'veteran', name: 'Under 5s', desc: 'Clear a stage in under 5s.' }
       ]
     },
     {
       id: 'slow_cook',
-      name: 'Long Siege',
-      desc: 'Spend at least {t} seconds on one stage and still clear it.',
+      name: 'Slow Clear',
+      desc: 'Spend {t} seconds or more on 1 stage and clear it.',
       cat: 'tricks',
       icon: 'clock',
       fmt: 'sec',
@@ -128,7 +128,7 @@
     },
     {
       id: 'first_blood_fast',
-      name: 'Quick Open',
+      name: 'Fast First Brick',
       desc: 'Break the first brick within 0.8s of launch.',
       cat: 'tricks',
       icon: 'bolt',
@@ -138,7 +138,7 @@
     },
     {
       id: 'speedrun_win',
-      name: 'Four-Minute Run',
+      name: 'Win Under 4 Min',
       desc: 'Win a full normal run in under 4 minutes.',
       cat: 'tricks',
       icon: 'clock',

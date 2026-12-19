@@ -11,7 +11,7 @@
   const EXPLORER_MILESTONES = [
     {
       id: 'unique_levels',
-      name: 'World Tour',
+      name: 'Levels Cleared',
       desc: 'Clear {t} different built-in levels.',
       cat: 'explorer',
       icon: 'levels',
@@ -26,7 +26,7 @@
     },
     {
       id: 'level_categories',
-      name: 'Category Tourist',
+      name: 'Level Categories',
       desc: 'Clear levels from {t} different categories.',
       cat: 'explorer',
       icon: 'search',
@@ -39,7 +39,7 @@
     },
     {
       id: 'cat_flags',
-      name: 'Flag Bearer',
+      name: 'Flags Cleared',
       desc: 'Clear {t} Flags levels.',
       cat: 'explorer',
       icon: 'star',
@@ -51,7 +51,7 @@
     },
     {
       id: 'cat_opensource',
-      name: 'Open Source Fan',
+      name: 'Open Source Cleared',
       desc: 'Clear {t} Open Source levels.',
       cat: 'explorer',
       icon: 'unlock',
@@ -63,7 +63,7 @@
     },
     {
       id: 'cat_tech',
-      name: 'Tech Stack',
+      name: 'Tech Cleared',
       desc: 'Clear {t} Tech levels.',
       cat: 'explorer',
       icon: 'sliders',
@@ -75,7 +75,7 @@
     },
     {
       id: 'cat_arcade',
-      name: 'Arcade Kid',
+      name: 'Arcade Cleared',
       desc: 'Clear {t} Arcade levels.',
       cat: 'explorer',
       icon: 'play',
@@ -87,7 +87,7 @@
     },
     {
       id: 'cat_animals',
-      name: 'Animal Crossing',
+      name: 'Animals Cleared',
       desc: 'Clear {t} Animals levels.',
       cat: 'explorer',
       icon: 'heart',
@@ -99,7 +99,7 @@
     },
     {
       id: 'cat_space',
-      name: 'Star Gazer',
+      name: 'Space Cleared',
       desc: 'Clear {t} Space levels.',
       cat: 'explorer',
       icon: 'orbit',
@@ -111,7 +111,7 @@
     },
     {
       id: 'cat_food',
-      name: 'Food Critic',
+      name: 'Food Cleared',
       desc: 'Clear {t} Food levels.',
       cat: 'explorer',
       icon: 'coin',
@@ -123,7 +123,7 @@
     },
     {
       id: 'mono_clear',
-      name: 'One Color',
+      name: '1-Color Level',
       desc: 'Clear a 1-color level.',
       cat: 'explorer',
       icon: 'fill',
@@ -133,7 +133,7 @@
     },
     {
       id: 'spectrum_clear',
-      name: 'Full Spectrum',
+      name: '6+ Color Level',
       desc: 'Clear a level with 6 or more brick colors.',
       cat: 'explorer',
       icon: 'palette',
@@ -143,7 +143,7 @@
     },
     {
       id: 'bomb_stages',
-      name: 'Blast Field',
+      name: 'Bomb Levels',
       desc: 'Clear {t} level{s} that started with bombs.',
       cat: 'explorer',
       icon: 'bomb',
@@ -156,7 +156,7 @@
     },
     {
       id: 'steel_stages',
-      name: 'Iron Curtain',
+      name: 'Steel Levels',
       desc: 'Clear {t} level{s} that started with steel bricks.',
       cat: 'explorer',
       icon: 'shield',
@@ -169,8 +169,8 @@
     },
     {
       id: 'grid_sizes',
-      name: 'Size Matters',
-      desc: 'Clear a compact 7x7 level and a large 12x12 level.',
+      name: '7x7 and 12x12',
+      desc: 'Clear a 7x7 level and a 12x12 level.',
       cat: 'explorer',
       icon: 'layers',
       value: (p) => ((t(p).smallGridClears || 0) > 0 ? 1 : 0) + ((t(p).bigGridClears || 0) > 0 ? 1 : 0),
@@ -181,7 +181,7 @@
     },
     {
       id: 'heavy_board',
-      name: 'Full Grid',
+      name: '90+ Brick Level',
       desc: 'Clear a level that started with 90 or more bricks.',
       cat: 'explorer',
       icon: 'layers',
@@ -191,7 +191,7 @@
     },
     {
       id: 'editor_saves',
-      name: 'Level Architect',
+      name: 'Custom Levels',
       desc: 'Save {t} custom level{s} in the Level Editor.',
       cat: 'explorer',
       icon: 'editor',
@@ -204,8 +204,8 @@
     },
     {
       id: 'custom_hazard',
-      name: 'Trap Builder',
-      desc: 'Save a custom level with at least one bomb and one steel brick.',
+      name: 'Bomb + Steel Level',
+      desc: 'Save a custom level with at least 1 bomb and 1 steel brick.',
       cat: 'explorer',
       icon: 'bomb',
       value: (p) => t(p).customHazardSaved || 0,
@@ -214,8 +214,8 @@
     },
     {
       id: 'sandbox_open',
-      name: 'Sandbox Tinker',
-      desc: 'Launch a build in Creative Mode.',
+      name: 'Creative Mode',
+      desc: 'Start a build in Creative Mode.',
       cat: 'explorer',
       icon: 'sandbox',
       value: (p) => t(p).sandboxRuns || 0,
@@ -224,7 +224,7 @@
     },
     {
       id: 'themes_tried',
-      name: 'Theme Collector',
+      name: 'Themes Tried',
       desc: 'Pick {t} different color themes in Settings.',
       cat: 'explorer',
       icon: 'palette',

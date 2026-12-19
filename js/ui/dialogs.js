@@ -57,6 +57,8 @@
         hideHeader = false,
         bodyHtml = '',
         footHtml = '',
+        headLeftHtml = '',
+        stackTitle = false,
         preserveScroll = false,
         restoreScroll = false
       } = options;
@@ -84,17 +86,32 @@
 
       const headHtml = hideHeader
         ? `<h1 class="visuallyhidden" id="dlgheading">${escapeHtml(title)}</h1>`
-        : `
-          <header class="dlghead">
-            <div class="dlgheadinner">
-              <div class="dlgtitlewrap">
-                <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
-                ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
+        : stackTitle
+          ? `
+            <header class="dlghead">
+              <div class="dlgheadstack">
+                <div class="dlgheadtop">
+                  <div class="dlgheadleft">${headLeftHtml}</div>
+                  ${closeBtn}
+                </div>
+                <div class="dlgtitlewrap">
+                  <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
+                  ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
+                </div>
               </div>
-              ${closeBtn}
-            </div>
-          </header>
-        `;
+            </header>
+          `
+          : `
+            <header class="dlghead">
+              <div class="dlgheadinner">
+                <div class="dlgtitlewrap">
+                  <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
+                  ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
+                </div>
+                ${closeBtn}
+              </div>
+            </header>
+          `;
 
       this.el.innerHTML = `
         ${headHtml}
@@ -124,6 +141,7 @@
 
       if (this.onOpenChange) this.onOpenChange(true);
       return {
+        head: this.el.querySelector('.dlghead'),
         body: this.el.querySelector('#dlgbody'),
         foot: this.el.querySelector('#dlgfoot')
       };

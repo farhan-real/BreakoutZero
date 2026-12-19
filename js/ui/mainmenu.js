@@ -48,7 +48,7 @@
           <button type="button" class="menucta" id="mnunew">
             <span class="menuctalabel">
               <span class="menuctatitle">New Run</span>
-              <span class="menuctameta">Restart fresh</span>
+              <span class="menuctameta">Start over</span>
             </span>
             ${iconMarkup('restart', 'sm')}
           </button>
@@ -101,7 +101,7 @@
             <span style="background:#4dabf7"></span>
             <i></i>
           </div>
-          <div class="menutitle">BREAKOUT ZERO</div>
+          <div class="menutitle">Breakout Zero</div>
         </div>
         <div class="menurecord">
           <span class="menurecordlbl">${recordLbl}</span>
@@ -140,7 +140,7 @@
         <button type="button" class="menutile" id="mnueditor">
           <span class="menutiletop">
             ${iconMarkup('editor', 'sm')}
-            <span class="menutilecount">${customCount ? `${customCount} custom` : 'JSON'}</span>
+            <span class="menutilecount">${customCount ? `${customCount} saved` : 'Make levels'}</span>
           </span>
           <span class="menutiletitle">Level Editor</span>
         </button>
@@ -148,7 +148,7 @@
         <button type="button" class="menutile" id="mnusandbox">
           <span class="menutiletop">
             ${iconMarkup('sandbox', 'sm')}
-            <span class="menutilecount">Free build</span>
+            <span class="menutilecount">Test builds</span>
           </span>
           <span class="menutiletitle">Creative Mode</span>
         </button>
@@ -164,7 +164,7 @@
         <button type="button" class="menutile" id="mnusettings">
           <span class="menutiletop">
             ${iconMarkup('settings', 'sm')}
-            <span class="menutilecount">Display & Audio</span>
+            <span class="menutilecount">Sound & display</span>
           </span>
           <span class="menutiletitle">Settings</span>
         </button>

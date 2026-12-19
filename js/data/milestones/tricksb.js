@@ -9,8 +9,8 @@
   const TRICK_EXTRA_MILESTONES = [
     {
       id: 'sweep_around',
-      name: 'Sweep Around',
-      desc: 'Clear a stage that started with bombs without detonating any.',
+      name: 'No Bombs Hit',
+      desc: 'Clear a stage that started with bombs without setting off any.',
       cat: 'tricks',
       icon: 'shield',
       value: (p) => t(p).bombsAvoidedStages || 0,
@@ -21,7 +21,7 @@
     },
     {
       id: 'bomb_defuser',
-      name: 'Bomb Squad',
+      name: 'Bombs Disarmed',
       desc: 'Disarm {t} bomb{s} with Ottawa Treaty.',
       cat: 'tricks',
       icon: 'check',
@@ -34,7 +34,7 @@
     },
     {
       id: 'sapper_chaos',
-      name: 'Mine Layer',
+      name: 'Bombs Planted',
       desc: 'Plant {t} live bomb{s} with Sapper.',
       cat: 'tricks',
       icon: 'bomb',
@@ -47,7 +47,7 @@
     },
     {
       id: 'side_door',
-      name: 'Side Door',
+      name: 'Lost Out a Wall',
       desc: 'Lose a ball out the left, right, or top wall.',
       cat: 'tricks',
       icon: 'arrowleft',
@@ -57,8 +57,8 @@
     },
     {
       id: 'wrap_loop',
-      name: 'Portal Loop',
-      desc: 'Wrap balls through walls or ceiling {t} times.',
+      name: 'Wall Wraps',
+      desc: 'Wrap balls through walls or top {t} times.',
       cat: 'tricks',
       icon: 'redo',
       value: (p) => t(p).wrapsTotal || 0,
@@ -70,7 +70,7 @@
     },
     {
       id: 'multiball_peak',
-      name: 'Crowded Sky',
+      name: 'Balls at Once',
       desc: 'Have {t} balls in play at once.',
       cat: 'tricks',
       icon: 'multiball',
@@ -84,8 +84,8 @@
     },
     {
       id: 'bumper_cars',
-      name: 'Bumper Cars',
-      desc: 'Trigger Shocks ball-to-ball blasts {t} times.',
+      name: 'Ball Shocks',
+      desc: 'Trigger Shocks ball blasts {t} times.',
       cat: 'tricks',
       icon: 'bolt',
       value: (p) => t(p).shockBlasts || 0,
@@ -96,8 +96,8 @@
     },
     {
       id: 'ball_saves',
-      name: 'Second Chance',
-      desc: 'Stay alive from Safe Floor or Extra Life {t} time{s}.',
+      name: 'Saves Used',
+      desc: 'Stay alive with Safe Floor or Extra Life {t} time{s}.',
       cat: 'tricks',
       icon: 'heart',
       value: (p) => t(p).savesUsed || 0,
@@ -109,7 +109,7 @@
     },
     {
       id: 'double_save',
-      name: 'Stubborn Ball',
+      name: '2 Saves in 1 Stage',
       desc: 'Use 2 or more saves in the same stage.',
       cat: 'tricks',
       icon: 'heart',
@@ -119,7 +119,7 @@
     },
     {
       id: 'high_wire',
-      name: 'High Wire',
+      name: 'Extra Life Save',
       desc: 'Survive an All or Nothing combo reset using an extra life.',
       cat: 'tricks',
       icon: 'shield',
@@ -129,7 +129,7 @@
     },
     {
       id: 'steel_finale',
-      name: 'Hard Finish',
+      name: 'Steel Last Brick',
       desc: 'Break a steel brick as the last brick of a stage.',
       cat: 'tricks',
       icon: 'shield',
@@ -139,8 +139,8 @@
     },
     {
       id: 'blast_finale',
-      name: 'Walk Away',
-      desc: 'Clear the final brick of a stage with a blast, arc, pulse, or laser.',
+      name: 'Indirect Finish',
+      desc: 'Break the last brick with a blast, arc, shockwave, or laser.',
       cat: 'tricks',
       icon: 'bomb',
       value: (p) => t(p).indirectFinals || 0,
@@ -149,7 +149,7 @@
     },
     {
       id: 'fresh_coat',
-      name: 'Fresh Coat',
+      name: 'Bricks Repainted',
       desc: 'Repaint {t} bricks using paint perks.',
       cat: 'tricks',
       icon: 'palette',
@@ -162,7 +162,7 @@
     },
     {
       id: 'color_picky',
-      name: 'Picky Clear',
+      name: '5-Color Picky Clear',
       desc: 'Clear a 5+ color stage while holding Picky Eater or Varied Diet.',
       cat: 'tricks',
       icon: 'eye',
@@ -172,7 +172,7 @@
     },
     {
       id: 'timer_expire',
-      name: 'Left on the Floor',
+      name: 'Coin Timer Expired',
       desc: 'Let the 5-second end-of-stage coin timer run out with coins left.',
       cat: 'tricks',
       icon: 'clock',
@@ -182,7 +182,7 @@
     },
     {
       id: 'tiny_paddle',
-      name: 'Toothpick',
+      name: 'Narrow Paddle Clear',
       desc: 'Clear a stage with a paddle narrower than 2/12 of the playfield.',
       cat: 'tricks',
       icon: 'minus',
@@ -192,7 +192,7 @@
     },
     {
       id: 'slingshot_ace',
-      name: 'Slingshot Ace',
+      name: 'Slingshot Boosts',
       desc: 'Trigger Slingshot edge boosts {t} times.',
       cat: 'tricks',
       icon: 'arrowup',

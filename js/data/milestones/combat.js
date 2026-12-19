@@ -9,7 +9,7 @@
   const COMBAT_MILESTONES = [
     {
       id: 'total_bricks',
-      name: 'Demolition',
+      name: 'Bricks Broken',
       desc: 'Break {t} total bricks.',
       cat: 'combat',
       icon: 'bomb',
@@ -17,7 +17,7 @@
       levels: [
         { target: 50, tier: 'starter' },
         { target: 250, tier: 'starter' },
-        { target: 1000, tier: 'regular', id: 'bricks_1k', name: 'Demolitionist' },
+        { target: 1000, tier: 'regular', id: 'bricks_1k', name: '1,000 Bricks' },
         { target: 5000, tier: 'regular' },
         { target: 15000, tier: 'veteran' },
         { target: 50000, tier: 'master' },
@@ -26,7 +26,7 @@
     },
     {
       id: 'run_bricks',
-      name: 'Heavy Shift',
+      name: 'Bricks in One Run',
       desc: 'Break {t} bricks in a single run.',
       cat: 'combat',
       icon: 'layers',
@@ -40,7 +40,7 @@
     },
     {
       id: 'bombs_detonated',
-      name: 'Fuse Lighter',
+      name: 'Bombs Set Off',
       desc: 'Detonate {t} bomb{s} in normal runs.',
       cat: 'combat',
       icon: 'bomb',
@@ -54,8 +54,8 @@
     },
     {
       id: 'blast_chain',
-      name: 'Blast Radius',
-      desc: 'Break {t} bricks from one bomb explosion chain.',
+      name: 'Bomb Chain',
+      desc: 'Break {t} bricks from 1 bomb blast.',
       cat: 'combat',
       icon: 'flame',
       value: (p) => b(p).maxBlastChain || 0,
@@ -68,7 +68,7 @@
     },
     {
       id: 'steel_broken',
-      name: 'Iron Breaker',
+      name: 'Steel Broken',
       desc: 'Break {t} steel brick{s}.',
       cat: 'combat',
       icon: 'shield',
@@ -82,7 +82,7 @@
     },
     {
       id: 'steel_stage',
-      name: 'Foundry Clear',
+      name: 'Steel in One Stage',
       desc: 'Break {t} steel bricks in one stage.',
       cat: 'combat',
       icon: 'shield',
@@ -95,7 +95,7 @@
     },
     {
       id: 'steel_transmuted',
-      name: 'Lead to Gold',
+      name: 'Steel to Gold',
       desc: 'Turn {t} steel brick{s} into gold with Transmute or Midas Touch.',
       cat: 'combat',
       icon: 'sparkles',
@@ -108,7 +108,7 @@
     },
     {
       id: 'arc_breaks',
-      name: 'Chain Shock',
+      name: 'Lightning Breaks',
       desc: 'Break {t} brick{s} with lightning arcs.',
       cat: 'combat',
       icon: 'bolt',
@@ -122,8 +122,8 @@
     },
     {
       id: 'nova_breaks',
-      name: 'Pulse Wave',
-      desc: 'Break {t} brick{s} with Shockwave pulses.',
+      name: 'Shockwave Breaks',
+      desc: 'Break {t} brick{s} with Shockwave.',
       cat: 'combat',
       icon: 'orbit',
       value: (p) => t(p).novaBreaks || 0,
@@ -136,7 +136,7 @@
     },
     {
       id: 'laser_shots',
-      name: 'Side Turret',
+      name: 'Lasers Fired',
       desc: 'Fire {t} side laser bolt{s}.',
       cat: 'combat',
       icon: 'pierce',
@@ -150,7 +150,7 @@
     },
     {
       id: 'laser_breaks',
-      name: 'Clean Slice',
+      name: 'Laser Breaks',
       desc: 'Break {t} brick{s} with lasers.',
       cat: 'combat',
       icon: 'pierce',
@@ -164,7 +164,7 @@
     },
     {
       id: 'mortar_shots',
-      name: 'Top Shell',
+      name: 'Mortars Fired',
       desc: 'Fire {t} mortar shot{s}.',
       cat: 'combat',
       icon: 'arrowup',
@@ -177,7 +177,7 @@
     },
     {
       id: 'echo_shots',
-      name: 'Wall Volley',
+      name: 'Echo Lasers',
       desc: 'Fire {t} Echo Ball laser{s}.',
       cat: 'combat',
       icon: 'wind',
@@ -190,8 +190,8 @@
     },
     {
       id: 'revived_bricks',
-      name: 'Second Act',
-      desc: 'See {t} broken brick{s} come back via Respawn or Resurrect.',
+      name: 'Bricks Revived',
+      desc: 'See {t} brick{s} return from Respawn or Resurrect.',
       cat: 'combat',
       icon: 'redo',
       value: (p) => t(p).revivedBricks || 0,
@@ -204,7 +204,7 @@
     },
     {
       id: 'paddle_bounces',
-      name: 'Paddle Duty',
+      name: 'Paddle Bounces',
       desc: 'Bounce balls off the paddle {t} times.',
       cat: 'combat',
       icon: 'paddle',
@@ -219,8 +219,8 @@
     },
     {
       id: 'wall_bounces',
-      name: 'Wall Pinball',
-      desc: 'Bounce balls off the walls or ceiling {t} times.',
+      name: 'Wall Bounces',
+      desc: 'Bounce balls off walls or top {t} times.',
       cat: 'combat',
       icon: 'orbit',
       value: (p) => p.totalWallBounces || 0,
@@ -234,8 +234,8 @@
     },
     {
       id: 'phoenix_sweep',
-      name: 'Ash Line',
-      desc: 'Trigger a Phoenix row sweep after saving a ball.',
+      name: 'Phoenix Sweep',
+      desc: 'Clear a row with Phoenix after a ball save.',
       cat: 'combat',
       icon: 'flame',
       value: (p) => t(p).phoenixSweeps || 0,

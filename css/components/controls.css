@@ -212,8 +212,17 @@
 .chiprow {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
+  align-items: center;
   gap: 6px;
+}
+
+.sortlbl {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--md-on-surface-muted);
+  white-space: nowrap;
+  margin-inline-end: 2px;
 }
 
 .chip {

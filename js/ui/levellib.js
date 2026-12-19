@@ -67,7 +67,6 @@
             </span>
             <span class="rowactions">
               <button type="button" class="btn sm icononly tonal" data-play="${escapeHtml(l.id)}" title="Play level">${iconMarkup('play', 'sm')}</button>
-              <button type="button" class="btn sm icononly ghost" data-edit="${escapeHtml(l.id)}" title="Open in editor">${iconMarkup('editor', 'sm')}</button>
               <button type="button" class="btn sm icononly ${isExcl ? 'danger' : 'ghost'}" data-toggle="${escapeHtml(l.id)}" title="${isExcl ? 'Include level' : 'Exclude level'}">
                 ${iconMarkup(isExcl ? 'ban' : 'check', 'sm')}
               </button>
@@ -91,7 +90,7 @@
           <button type="button" class="btn sm primary" id="lvlcreate">${iconMarkup('plus', 'sm')} New</button>
         </div>
         <div class="tabs">${tabsHtml}</div>
-        <div class="chiprow">${sortChips}</div>
+        <div class="chiprow"><span class="sortlbl">Sort by</span>${sortChips}</div>
         <div class="menulist">${rowsHtml || '<div class="emptystate">No levels found.</div>'}</div>
       `;
 
@@ -162,14 +161,6 @@
           sound.uiClick();
           const lvl = mapById.get(b.dataset.play);
           if (lvl) actions.previewLevel(lvl, 'preview');
-        });
-      });
-
-      body.querySelectorAll('[data-edit]').forEach((b) => {
-        b.addEventListener('click', () => {
-          sound.uiClick();
-          const lvl = mapById.get(b.dataset.edit);
-          if (lvl) actions.openEditor(lvl);
         });
       });
 

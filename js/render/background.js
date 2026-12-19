@@ -93,8 +93,8 @@
       const hintY = y + h + (ch - (y + h)) * 0.48;
       const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
       const label = isTouch ? 'Hold & drag to launch' : 'Click or Space to launch';
-      const fontPx = Math.max(12, Math.round(Math.min(18, w * 0.036)));
-      ctx.fillStyle = pal.isLight ? 'rgba(0,0,0,0.42)' : 'rgba(255,255,255,0.42)';
+      const fontPx = Math.max(14, Math.round(Math.min(21, w * 0.044)));
+      ctx.fillStyle = pal.isLight ? 'rgba(0,0,0,0.52)' : 'rgba(255,255,255,0.52)';
       ctx.font = `700 ${fontPx}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
