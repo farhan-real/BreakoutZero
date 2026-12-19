@@ -49,6 +49,7 @@
           const blastR = 0.14 + (p.shocks - 1) * 0.08;
           const blastR2 = blastR * blastR;
           spawnShockwave(run, mx, my, blastR, '#ff8a96', 0.3);
+          BZ.trackEvent?.(run, 'shockBlast');
           addShake(run, settings, 0.009 + (p.shocks - 1) * 0.004);
           sound?.explosion(mx);
           for (let k = 0; k < run.bricks.length; k++) {

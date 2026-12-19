@@ -44,6 +44,9 @@
       if (nonMaxed.length) recordUpgradeShown(state, nonMaxed);
     };
     trackShown(offers);
+    if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
+      BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopOpen', { choices: offers.length, picks: evalRes.picks }));
+    }
 
     function render(preserveScroll = false, restoreScroll = false) {
       const total = getTotalLevels(run);
@@ -237,13 +240,22 @@
         if (run.rerolls <= 0) return;
         sound.uiClick();
         run.rerolls--;
+        if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
+          BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopReroll', { run }));
+        }
         offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort());
         trackShown(offers);
+    if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
+      BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopOpen', { choices: offers.length, picks: evalRes.picks }));
+    }
         render(true);
       });
 
       body.querySelector('#shopskip')?.addEventListener('click', () => {
         sound.uiClick();
+        if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
+          BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopSkip'));
+        }
         dialogs.close();
         onComplete();
       });
@@ -268,6 +280,10 @@
           run.perks[id] = (run.perks[id] || 0) + 1;
           run.stats.upgradesPicked++;
           if (recordUpgradePicked) recordUpgradePicked(state, id);
+          if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
+            const maxed = run.perks[id] >= cap;
+            BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'upgradePick', { id, maxed }));
+          }
           picksLeft--;
           const remainingPickable = offers.filter((o) => (run.perks[o.upgrade.id] || 0) < getUpgradeCap(o.upgrade, run.perks)).length;
           if (picksLeft <= 0 || run.perks.chill || remainingPickable === 0) {

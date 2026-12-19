@@ -16,6 +16,7 @@
         br.hp = br.maxHp;
         if (!br.isBomb) run.aliveCount++;
         spawnBurst(run, settings, br.x + br.w * 0.5, br.y + br.h * 0.5, br.color, 4, 0.24);
+        BZ.trackEvent?.(run, 'revive');
         revived++;
       }
     }

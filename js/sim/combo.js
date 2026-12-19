@@ -50,6 +50,7 @@
       if (scaled <= 0) return;
       const prev = run.combo;
       run.combo += scaled;
+      BZ.trackComboClimb?.(run);
       if (run.combo > run.stats.maxCombo) run.stats.maxCombo = run.combo;
       if (run.combo > (run.levelMaxCombo || 1)) run.levelMaxCombo = run.combo;
       run.stats.comboSamples++;
@@ -85,6 +86,7 @@
     if (perks.doubleornothing && run.mode === 'normal') {
       if (run.lives > 0) {
         run.lives--;
+        BZ.trackEvent?.(run, 'allOrNothingSave');
         sound?.lifeSave(x ?? 0.5);
         addShake(run, settings, 0.01);
         triggerHaptic(settings, 18);
@@ -105,6 +107,7 @@
     run.combo = nextCombo;
 
     if (lost > 0) {
+      BZ.trackComboDrop?.(run, prev);
       sound?.comboReset(lost, x ?? 0.5);
       if (settings.comboPopups && x !== undefined) {
         const label = keepRatio > 0 ? `Soft x${formatScore(nextCombo, settings.shortNumbers)}` : 'Combo reset';

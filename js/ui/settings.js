@@ -73,6 +73,9 @@
             surfaceMode: preset.surface,
             shapeStyle: preset.shape
           });
+          if (BZ.recordMetaEvent) {
+            BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'themeTried', preset.id));
+          }
           render(true);
         });
       });

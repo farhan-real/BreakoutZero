@@ -95,6 +95,9 @@
       else list.unshift(lvl);
       if (ed.author.trim()) saveUiPrefs?.({ editorAuthor: ed.author.trim() });
       updateCustomLevels(state, list);
+      if (BZ.recordMetaEvent) {
+        BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'editorSave', lvl));
+      }
       toast(`Saved "${lvl.name}" to Level Library`, 'success', 'check');
       return lvl;
     };

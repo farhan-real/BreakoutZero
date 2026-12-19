@@ -23,7 +23,10 @@
         const ny = brick.gy + dirs[i][1];
         if (nx < 0 || ny < 0 || nx >= run.gridSize || ny >= run.gridSize) continue;
         const nb = run.grid[ny * run.gridSize + nx];
-        if (nb && nb.alive && !nb.isBomb && !nb.isSteel) nb.color = origColor;
+        if (nb && nb.alive && !nb.isBomb && !nb.isSteel && nb.color !== origColor) {
+          nb.color = origColor;
+          BZ.trackEvent?.(run, 'paint');
+        }
       }
     }
 
@@ -39,6 +42,7 @@
           nb.hp = 1;
           nb.maxHp = 1;
           nb.color = '#ffd43b';
+          BZ.trackEvent?.(run, 'steelTransmute');
         }
       }
     }
@@ -48,6 +52,7 @@
       for (let i = 0; i < Math.min(3, alive.length); i++) {
         const pick = alive[Math.floor(Math.random() * alive.length)];
         pick.color = origColor;
+        BZ.trackEvent?.(run, 'paint');
       }
     }
   }
@@ -57,7 +62,10 @@
     if (!p.doublemint) return { val: baseVal, isTwin: false };
     run.coinSpawnSeq = (run.coinSpawnSeq || 0) + 1;
     const every = Math.max(2, 6 - p.doublemint);
-    if (run.coinSpawnSeq % every === 0) return { val: baseVal * 2, isTwin: true };
+    if (run.coinSpawnSeq % every === 0) {
+      BZ.trackEvent?.(run, 'doublemint');
+      return { val: baseVal * 2, isTwin: true };
+    }
     return { val: baseVal, isTwin: false };
   }
 
@@ -68,6 +76,7 @@
       hitBrick.hp = 1;
       hitBrick.maxHp = 1;
       hitBrick.color = '#ffd43b';
+      BZ.trackEvent?.(run, 'steelTransmute');
       if (p.midastouch >= 2) coin.value += 1;
     }
   }

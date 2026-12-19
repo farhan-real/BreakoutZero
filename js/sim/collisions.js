@@ -76,6 +76,7 @@
         pushTrailPoint(ball, settings, leftBound + r, ball.y);
         spawnImplosionBurst(run, settings, leftBound + r, ball.y, '#6262ea', 6);
         ball.x = rightBound - r - 0.002;
+        BZ.trackEvent?.(run, 'wrap');
         pushTrailPoint(ball, settings, ball.x, ball.y);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
         rechargeBallOnWall(run, ball, settings, sound);
@@ -97,6 +98,7 @@
         pushTrailPoint(ball, settings, rightBound - r, ball.y);
         spawnImplosionBurst(run, settings, rightBound - r, ball.y, '#6262ea', 6);
         ball.x = leftBound + r + 0.002;
+        BZ.trackEvent?.(run, 'wrap');
         pushTrailPoint(ball, settings, ball.x, ball.y);
         spawnBurst(run, settings, ball.x, ball.y, '#6262ea', 6, 0.34);
         rechargeBallOnWall(run, ball, settings, sound);
@@ -126,6 +128,7 @@
         pushTrailPoint(ball, settings, ball.x, r);
         spawnImplosionBurst(run, settings, ball.x, r, '#6262ea', 6);
         ball.y = run.paddle.y - run.paddle.h - r - 0.015;
+        BZ.trackEvent?.(run, 'wrap');
         ball.x = clamp(run.paddle.x, r + 0.02, 1 - r - 0.02);
         ball.vy = -Math.abs(ball.vy);
         pushTrailPoint(ball, settings, ball.x, ball.y);
@@ -186,6 +189,7 @@
     ball.y = top - ball.r - 0.001;
 
     run.stats.paddleBounces++;
+    BZ.trackPaddleHit?.(run, offset);
     ball.hitBrickThisVolley = false;
     ball.hitTopThisVolley = false;
     ball.bouncedToEmptyLevel = run.aliveCount < run.balls.length;

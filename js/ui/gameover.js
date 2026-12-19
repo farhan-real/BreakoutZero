@@ -29,21 +29,24 @@
     const levelsPlayed = Math.max(1, run.levelIndex + 1);
     const avgLvlSec = Math.round(totalTimeMs / 1000 / levelsPlayed);
 
+    const shownUnlocks = newlyUnlocked.slice(0, 12);
+    const extraUnlocks = Math.max(0, newlyUnlocked.length - shownUnlocks.length);
     const unlocksHtml = newlyUnlocked.length
       ? `
         <div class="sectionhead">Unlocked Milestones (${newlyUnlocked.length})</div>
         <div class="menulist">
-          ${newlyUnlocked.map((m) => `
+          ${shownUnlocks.map((m) => `
             <div class="menuitem highlight">
               <span class="cardicon boost">${iconMarkup('trophy', 'sm')}</span>
               <span class="menuitembody">
-                <span class="menuitemtitle">${escapeHtml(m.name)}</span>
+                <span class="menuitemtitle">${escapeHtml(m.name)} ${BZ.renderTierBadge ? BZ.renderTierBadge(m.tier) : ''}</span>
                 <span class="menuitemdesc">${escapeHtml(m.desc)}</span>
               </span>
               <span class="badge gold">Unlocked</span>
             </div>
           `).join('')}
         </div>
+        ${extraUnlocks > 0 ? `<button type="button" class="btn tonal sm" id="gomilestones">${iconMarkup('trophy', 'sm')} +${extraUnlocks} more in Milestones</button>` : ''}
       `
       : '';
 
@@ -151,6 +154,7 @@
       ctx.perf?.dismiss?.();
       body.querySelector('#goperfbanner')?.remove();
     });
+    body.querySelector('#gomilestones')?.addEventListener('click', () => { sound.uiClick(); actions.openMilestones(); });
     body.querySelector('#gomenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
     body.querySelector('#goretry')?.addEventListener('click', () => { sound.uiClick(); actions.startNewRun(); });
   }

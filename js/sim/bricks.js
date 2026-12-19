@@ -45,6 +45,8 @@
     if (onPlusExplosion) onPlusExplosion(run, cx, cy, worldR, settings, sound);
 
     const forceSign = p.implosion ? -1 : 1;
+    const blastId = run.activeBlastId || BZ.startBlastGroup?.(run) || 0;
+    BZ.trackEvent?.(run, 'bombDetonate');
     const blastForce = (p.kaboom ? 1.35 : 0.95) * forceSign;
     const coinBlastR = worldR * 2.4;
     const coinBlastR2 = coinBlastR * coinBlastR;
@@ -72,9 +74,12 @@
         const nb = run.grid[ny * run.gridSize + nx];
         if (!nb || !nb.alive) continue;
         if (p.instantblast) {
+          const prevBlast = run.activeBlastId;
+          run.activeBlastId = blastId;
           damageBrick(run, nb, 1, ball, 'blast', true, settings, sound);
+          run.activeBlastId = prevBlast;
         } else {
-          run.pendingBlasts.push({ brick: nb, dmg: 1, ball, delay: 0.02 + Math.random() * 0.13 });
+          run.pendingBlasts.push({ brick: nb, dmg: 1, ball, blastId, delay: 0.02 + Math.random() * 0.13 });
         }
       }
     }
@@ -91,6 +96,7 @@
       ball.softBrushLeft--;
       brick.color = ball.color;
       brick.hitFlash = 1;
+      BZ.trackEvent?.(run, 'paint');
       spawnBurst(run, settings, cx, cy, ball.color, 5, 0.28);
       if (settings?.comboPopups && BZ.spawnPopup) {
         BZ.spawnPopup(run, cx, cy, 'Painted', ball.color, false, -0.08, 0.78, 0.45);
@@ -138,6 +144,10 @@
     brick.hitFlash = 0;
     if (!wasBomb) run.aliveCount--;
     run.stats.bricksBroken++;
+    const blastChain = (isExplosion && run.activeBlastId)
+      ? (BZ.recordBlastGroupHit?.(run, run.activeBlastId) || 0)
+      : 0;
+    BZ.trackBreak?.(run, hitSide, brick, ball, blastChain);
     run.novaCounter++;
     run.lightningCounter = (run.lightningCounter || 0) + 1;
 
@@ -166,6 +176,7 @@
             nb.hp = 1 + (p.sturdybricks || 0);
             nb.maxHp = nb.hp;
             run.aliveCount++;
+            BZ.trackEvent?.(run, 'bombDisarm');
             if (ball) ball.sapperLeft = 0;
             sound?.colorChange(nb.x + nb.w * 0.5);
             disarms--;
@@ -183,6 +194,7 @@
       brick.color = '#141720';
       brick.hp = 1;
       brick.maxHp = 1;
+      BZ.trackEvent?.(run, 'bombPlant');
     }
 
     /* Fumes paints bricks above (and in row at Lv 2+) */
@@ -207,6 +219,7 @@
       if (paintedAny && settings?.comboPopups && BZ.spawnPopup) {
         BZ.spawnPopup(run, cx, cy, 'Painted', brick.color, false, -0.08, 0.78, 0.45);
       }
+      if (paintedAny) BZ.trackEvent?.(run, 'paint');
     }
 
     /* Color sync across all balls when color perks are active */

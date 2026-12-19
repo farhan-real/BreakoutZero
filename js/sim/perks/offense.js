@@ -22,6 +22,7 @@
     const target = rowBricks[Math.floor(Math.random() * rowBricks.length)];
     run.pools.lasers.push({ x: target.x + target.w * 0.5, y: run.paddle.y - 0.02, vy: -1.45, hp: 1 });
     spawnBeam(run, run.paddle.x, run.paddle.y - 0.02, target.x + target.w * 0.5, target.y + target.h * 0.5, '#ff7b29');
+    BZ.trackEvent?.(run, 'mortarShot');
     sound?.laser(run.paddle.x);
   }
 
@@ -95,6 +96,7 @@
       }
     }
     spawnShockwave(run, 0.5, (botRow + 0.5) * run.cellH, 0.55, '#ff7b29', 0.36);
+    BZ.trackEvent?.(run, 'phoenixSweep');
   }
 
   function onPlusDirectBreakOffense(run, brick, isExplosion, settings, sound) {
@@ -136,6 +138,7 @@
     if (run.echoWalls >= every) {
       run.echoWalls = 0;
       run.pools.lasers.push({ x: run.paddle.x, y: run.paddle.y - 0.02, vy: -1.35, hp: 1 });
+      BZ.trackEvent?.(run, 'echoShot');
       sound?.laser(run.paddle.x);
     }
   }

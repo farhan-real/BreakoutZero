@@ -15,6 +15,13 @@
     recordUpgradePicked,
     recordLevelClearStats,
     evaluateProfileUnlocks,
+    buildEvalSnapshot,
+    mergeStageProgress,
+    mergeRunProgress,
+    queueUnlockToasts,
+    finalizeStageTracker,
+    hydrateTracker,
+    markBotUsed,
     requestPersistentStorage,
     evaluateMedals,
     createRun,
@@ -76,6 +83,7 @@
       delayedStart: app.state.settings.delayedStart,
       avoidLevelId
     });
+    if (app.state.settings.autoPlay) markBotUsed?.(app.state.run);
     if (!silent) {
       const startingIds = Object.keys(app.state.run.perks).filter((k) => app.state.run.perks[k] > 0);
       if (startingIds.length) {
@@ -108,6 +116,8 @@
     run.starterPerkId = snap.starterPerkId || null;
     run.stats = { ...run.stats, ...(snap.stats || {}) };
     setupLevel(run, snap.levelIndex || 0, app.state.settings.delayedStart);
+    hydrateTracker?.(run, snap.track);
+    if (app.state.settings.autoPlay) markBotUsed?.(run);
     app.state.run = run;
     app.dialogs.close();
     app.state.paused = false;
@@ -148,12 +158,12 @@
       run.beatHighScore = true;
       p.highScore = run.score;
     }
-    const newlyUnlocked = evaluateProfileUnlocks(p);
-    saveProfile?.(p);
-    for (const m of newlyUnlocked) {
-      app.uiCtx?.toast?.(`Milestone: ${m.name}`, 'success', 'trophy');
-      app.sound?.colorChange?.();
+    if (!run.track?.wasBotUsed) {
+      const snapView = buildEvalSnapshot ? buildEvalSnapshot(p, run) : p;
+      const newlyUnlocked = evaluateProfileUnlocks(p, snapView);
+      queueUnlockToasts?.(app.uiCtx, newlyUnlocked);
     }
+    saveProfile?.(p);
   }
 
   function recordRunEndFlow(app, run, won) {
@@ -230,7 +240,10 @@
         history: [entry, ...p.history].slice(0, 100)
       };
 
-      newlyUnlocked = evaluateProfileUnlocks(nextProfile);
+      if (!run.track?.wasBotUsed) {
+        mergeRunProgress?.(nextProfile, run, won, isNewBest);
+        newlyUnlocked = evaluateProfileUnlocks(nextProfile);
+      }
       updateProfile(app.state, nextProfile);
       requestPersistentStorage?.();
     }
@@ -293,10 +306,18 @@
     }
 
     const snap = captureLevelSnapshot(run, true);
+    const stageEv = evaluateMedals(run);
     flushLiveScore(app, run, true);
     if (!Array.isArray(run.stats.levelHistory)) run.stats.levelHistory = [];
     run.stats.levelHistory.push(snap);
     recordLevelClearStats(app.state, run.currentLevel?.id, run.levelTimeMs, snap.catchRate / 100);
+    if (!run.track?.wasBotUsed) {
+      finalizeStageTracker?.(run, true, stageEv);
+      mergeStageProgress?.(app.state.profile, run, snap, stageEv);
+      const liveUnlocks = evaluateProfileUnlocks(app.state.profile, buildEvalSnapshot?.(app.state.profile, run));
+      queueUnlockToasts?.(app.uiCtx, liveUnlocks);
+      saveProfile?.(app.state.profile);
+    }
     if (run.perks.twinreroll && snap.gold > 0) {
       run.rerolls += run.perks.twinreroll;
     }

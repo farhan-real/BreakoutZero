@@ -146,6 +146,7 @@
     };
 
     setupLevel(run, 0, options.delayedStart);
+    BZ.initRunTracker?.(run);
     return run;
   }
 
@@ -266,6 +267,7 @@
         trailDist: 0
       });
     }
+    BZ.resetStageTracker?.(run);
   }
 
   function serializeAutosave(run) {
@@ -281,6 +283,7 @@
       offersCount: { ...(run.offersCount || {}) },
       queueIds: run.queue.map((l) => l.id),
       stats: { ...run.stats },
+      track: BZ.serializeTracker ? BZ.serializeTracker(run) : null,
       startedAt: run.startedAt
     };
   }

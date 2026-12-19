@@ -32,6 +32,7 @@
     const allLvls = getAllLevels(state.customLevels);
     const enabledLvls = allLvls.length - (prof.excludedLevels?.length || 0);
     const customCount = state.customLevels?.length || 0;
+    const msSum = BZ.buildMilestoneSummaryData ? BZ.buildMilestoneSummaryData(prof) : { goalsDone: (prof.unlockedMilestones || []).length, goalsTotal: (BZ.PROFILE_MILESTONES || []).length, pct: 0 };
 
     let ctaHtml = '';
     if (hasActiveRun) {
@@ -167,6 +168,15 @@
           </span>
           <span class="menutiletitle">Settings</span>
         </button>
+
+        <button type="button" class="menutile wide" id="mnumilestones">
+          <span class="menutiletop">
+            ${iconMarkup('trophy', 'sm')}
+            <span class="menutilecount">${msSum.goalsDone}/${msSum.goalsTotal} · ${msSum.pct}%</span>
+          </span>
+          <span class="menutiletitle">Milestones</span>
+          <span class="menutilebar"><i style="inline-size:${msSum.pct}%"></i></span>
+        </button>
       </div>
     `;
 
@@ -192,6 +202,7 @@
     bind('mnueditor', () => actions.openEditor());
     bind('mnusandbox', () => actions.openSandbox());
     bind('mnuhistory', () => actions.openHistory());
+    bind('mnumilestones', () => actions.openMilestones());
     bind('mnusettings', () => actions.openSettings());
   }
 

@@ -7,7 +7,7 @@
     FrameLoop, PerfWatch, stepSimulation, launchBalls, StageRenderer, queryDom, initTooltips, showToast,
     DialogController, HudController, openMainMenu, openBuildInspector,
     openUpgradeCodex, openLevelLibrary, openSettingsDialog, openSandboxDialog,
-    openHistoryDialog, openLevelEditor, confirmLeaveActiveRun, startNewRunFlow, resumeAutosaveFlow,
+    openHistoryDialog, openMilestonesDialog, openLevelEditor, confirmLeaveActiveRun, startNewRunFlow, resumeAutosaveFlow,
     startPreviewFlow, startSandboxFlow, buildAutoplayDemoPerks, resetDemoRun, flushLiveScore, handleLevelClearFlow, handleRunLostFlow,
     createRun, getAllLevels, loadUiPrefs, saveUiPrefs
   } = BZ;
@@ -134,6 +134,7 @@
         openSettings: () => openSettingsDialog(this.uiCtx),
         openSandbox: () => openSandboxDialog(this.uiCtx),
         openHistory: () => openHistoryDialog(this.uiCtx),
+        openMilestones: () => openMilestonesDialog(this.uiCtx),
         openEditor: (seed) => openLevelEditor(this.uiCtx, seed),
         toggleBot: () => {
           updateSettings(this.state, { autoPlay: !this.state.settings.autoPlay });
@@ -168,6 +169,8 @@
           if (!(await confirmLeaveActiveRun(this, 'Start Creative', () => this.actions().openSandbox()))) return;
           this.cancelPauseTimer();
           this.quickPaused = false;
+          const metaUnlocks = BZ.recordMetaEvent?.(this.state, 'sandboxOpen');
+          BZ.queueUnlockToasts?.(this.uiCtx, metaUnlocks);
           startSandboxFlow(this, lvl, perks);
         },
         startAutoplayDemo: async () => {

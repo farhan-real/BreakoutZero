@@ -4,7 +4,10 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     UPGRADE_BY_ID,
-    PROFILE_MILESTONES,
+    MILESTONE_GROUPS,
+    buildMilestoneSummaryData,
+    getGroupState,
+    renderTierBadge,
     loadUiPrefs,
     saveUiPrefs,
     loadSandboxState,
@@ -26,7 +29,6 @@
       const prof = state.profile;
       const shortNum = state.settings.shortNumbers;
       const rows = [...prof.history].sort((a, b) => sortDir * ((a[sortKey] || 0) - (b[sortKey] || 0)));
-      const unlockedSet = new Set(prof.unlockedMilestones || []);
 
       const listHtml = rows.map((r) => {
         const catchPct = r.coinsSpawned > 0 ? Math.round((r.coinsCaught / r.coinsSpawned) * 100) : null;
@@ -72,19 +74,23 @@
         `;
       }).join('');
 
-      const milestoneHtml = (PROFILE_MILESTONES || []).map((m) => {
-        const done = unlockedSet.has(m.id);
-        return `
-          <div class="menuitem ${done ? '' : 'excluded'}">
-            <span class="cardicon ${done ? 'boost' : ''}">${iconMarkup(done ? 'trophy' : 'lock', 'sm')}</span>
-            <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(m.name)}</span>
-              <span class="menuitemdesc">${escapeHtml(m.desc)}</span>
-            </span>
-            <span class="badge ${done ? 'gold' : ''}">${done ? 'Unlocked' : 'Locked'}</span>
-          </div>
-        `;
-      }).join('');
+      const msSum = buildMilestoneSummaryData(prof);
+      const unlockedSet = msSum.unlockedSet;
+      const nearest = (MILESTONE_GROUPS || [])
+        .map((g) => ({ g, st: getGroupState(g, prof, unlockedSet) }))
+        .filter((x) => !x.st.allDone)
+        .sort((a, b) => b.st.pct - a.st.pct)
+        .slice(0, 3);
+      const milestoneHtml = nearest.map(({ g, st }) => `
+        <div class="menuitem">
+          <span class="cardicon">${iconMarkup(g.icon, 'sm')}</span>
+          <span class="menuitembody">
+            <span class="menuitemtitle">${escapeHtml(g.multi ? g.name : st.active.name)} ${renderTierBadge(st.active.tier)}</span>
+            <span class="menuitemdesc">${escapeHtml(st.active.desc)} (${escapeHtml(st.label)})</span>
+          </span>
+          <span class="badge">${st.pct}%</span>
+        </div>
+      `).join('');
 
       const catchAvg = prof.totalCoinsSpawned > 0
         ? `${Math.round((prof.totalCoinsCaught / prof.totalCoinsSpawned) * 100)}%`
@@ -113,15 +119,23 @@
           <div class="menulist">${listHtml}</div>
         ` : '<div class="emptystate">Finish a run to see your history here.</div>'}
 
-        <div class="sectionhead">Milestones & Unlocks (${unlockedSet.size} / ${(PROFILE_MILESTONES || []).length})</div>
-        <div class="menulist">${milestoneHtml}</div>
+        <div class="sectionhead">Milestones (${msSum.goalsDone} / ${msSum.goalsTotal})</div>
+        <div class="mssummary">
+          <div class="mssummarytop">
+            <span class="mssummaryval">${msSum.goalsDone} / ${msSum.goalsTotal} goals</span>
+            <span class="mssummarypct">${msSum.pct}%</span>
+          </div>
+          <div class="msbar gold"><i style="inline-size:${msSum.pct}%"></i></div>
+          <button type="button" class="btn tonal sm" id="histmilestones">${iconMarkup('trophy', 'sm')} View All Milestones</button>
+        </div>
+        ${milestoneHtml ? `<div class="menulist">${milestoneHtml}</div>` : ''}
       `;
 
       const footHtml = `<button type="button" class="btn tonal" id="histback">${iconMarkup('arrowleft', 'sm')} Menu</button>`;
 
       const { body, foot } = dialogs.open({
         title: 'History & Stats',
-        subtitle: `${unlockedSet.size} of ${(PROFILE_MILESTONES || []).length} milestones unlocked`,
+        subtitle: `${msSum.goalsDone} of ${msSum.goalsTotal} milestone goals unlocked`,
         icon: 'history',
         size: 'normal',
         allowClose: true,
@@ -164,6 +178,7 @@
         });
       });
 
+      body.querySelector('#histmilestones')?.addEventListener('click', () => { sound.uiClick(); actions.openMilestones(); });
       foot.querySelector('#histback')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
     }
 

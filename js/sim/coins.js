@@ -35,6 +35,7 @@
 
     const rainbowChance = p.rainbow > 0 ? p.rainbow / (1 + p.rainbow) : 0;
     const isRainbow = rainbowChance > 0 && Math.random() < rainbowChance;
+    if (isRainbow) BZ.trackEvent?.(run, 'rainbow');
     const finalTotal = Math.max(1, Math.round(totalValue));
     run.levelSpawnedCoins += finalTotal;
     run.stats.totalCoinsSpawned += finalTotal;
@@ -124,6 +125,7 @@
       gain += bonus;
       run.levelSpawnedCoins += bonus;
       run.stats.totalCoinsSpawned += bonus;
+      BZ.trackEvent?.(run, 'midas');
       spawnBurst(run, settings, coin.x, coin.y, '#ffd43b', 4, 0.3);
     }
 
@@ -131,6 +133,7 @@
     run.scoreDirty = true;
     run.levelCaughtCoins += gain;
     run.stats.totalCoinsCaught += gain;
+    BZ.trackEvent?.(run, 'coinCatch');
     run.lastScoreMs = run.levelTimeMs;
     run.paddle.catchFlash = 1;
     spawnCoinCatchFx(run, settings, coin.x, coin.y, coin.color);
@@ -329,6 +332,7 @@
 
       if (prevY < ARENA_H && c.y >= ARENA_H && c.vy > 0 && !c.enteredBottom) {
         c.enteredBottom = true;
+        BZ.trackEvent?.(run, 'coinDrop');
         if (spores && c.value >= 10) c.value = Math.round(c.value * (1 + 0.15 * spores));
         if (impactSpeed > 0.14) {
           spawnCoinSplash(run, settings, c.x, ARENA_H, c.vx, c.vy, c.color);

@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { DEFAULT_SETTINGS, BASE_LEVELS } = BZ;
+  const { DEFAULT_SETTINGS, createDefaultProgress, normalizeProgress } = BZ;
 
   const KEYS = {
     settings: 'bz_settings_v1',
@@ -13,21 +13,6 @@
     sandbox: 'bz_sandbox_v1',
     uiPrefs: 'bz_uiprefs_v1'
   };
-
-  const PROFILE_MILESTONES = [
-    { id: 'first_run', name: 'First Launch', desc: 'Complete your first run.', test: (p) => p.totalRuns >= 1 },
-    { id: 'first_win', name: 'Stage Master', desc: `Win a full ${BASE_LEVELS}-level run.`, test: (p) => p.totalWins >= 1 },
-    { id: 'score_10k', name: 'Five Figures', desc: 'Reach $10,000 in a single run.', test: (p) => p.highScore >= 10000 },
-    { id: 'score_100k', name: 'High Roller', desc: 'Reach $100,000 in a single run.', test: (p) => p.highScore >= 100000 },
-    { id: 'total_50k', name: 'Coin Hoarder', desc: 'Earn $50,000 total score.', test: (p) => p.totalScore >= 50000 },
-    { id: 'total_500k', name: 'Vault Keeper', desc: 'Earn $500,000 total score.', test: (p) => p.totalScore >= 500000 },
-    { id: 'combo_50', name: 'Hot Streak', desc: 'Reach x50 combo in a run.', test: (p) => p.bestCombo >= 50 },
-    { id: 'combo_150', name: 'Unstoppable', desc: 'Reach x150 combo in a run.', test: (p) => p.bestCombo >= 150 },
-    { id: 'gold_10', name: 'Gold Collector', desc: 'Earn 10 lifetime gold medals.', test: (p) => p.totalGoldMedals >= 10 },
-    { id: 'bricks_1k', name: 'Demolitionist', desc: 'Break 1,000 total bricks.', test: (p) => p.totalBricks >= 1000 },
-    { id: 'runs_10', name: 'Regular Player', desc: 'Complete 10 total runs.', test: (p) => p.totalRuns >= 10 },
-    { id: 'perks_25', name: 'Build Crafter', desc: 'Pick 25 different upgrades across runs.', test: (p) => Object.keys(p.upgradeStats || {}).filter((k) => (p.upgradeStats[k]?.picked || 0) > 0).length >= 25 }
-  ];
 
   function createDefaultProfile() {
     return {
@@ -52,6 +37,7 @@
       upgradeStats: {},
       levelStats: {},
       unlockedMilestones: [],
+      progress: createDefaultProgress(),
       excludedUpgrades: [],
       excludedLevels: [],
       history: []
@@ -112,6 +98,7 @@
       upgradeStats: saved.upgradeStats && typeof saved.upgradeStats === 'object' ? saved.upgradeStats : {},
       levelStats: saved.levelStats && typeof saved.levelStats === 'object' ? saved.levelStats : {},
       unlockedMilestones: Array.isArray(saved.unlockedMilestones) ? saved.unlockedMilestones : [],
+      progress: normalizeProgress(saved.progress),
       excludedUpgrades: Array.isArray(saved.excludedUpgrades) ? saved.excludedUpgrades : [],
       excludedLevels: Array.isArray(saved.excludedLevels) ? saved.excludedLevels : [],
       history: Array.isArray(saved.history) ? saved.history : []
@@ -195,19 +182,6 @@
     saveProfile(state.profile);
   }
 
-  function evaluateProfileUnlocks(profile) {
-    const unlocked = new Set(profile.unlockedMilestones || []);
-    const newlyUnlocked = [];
-    for (const m of PROFILE_MILESTONES) {
-      if (!unlocked.has(m.id) && m.test(profile)) {
-        unlocked.add(m.id);
-        newlyUnlocked.push(m);
-      }
-    }
-    profile.unlockedMilestones = [...unlocked];
-    return newlyUnlocked;
-  }
-
   function exportFullBackup(settings, profile, customLevels) {
     return JSON.stringify({
       format: 'breakout-zero-save-v1',
@@ -227,6 +201,7 @@
     }
     const settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
     const profile = { ...createDefaultProfile(), ...(data.profile || {}) };
+    profile.progress = normalizeProgress(data.profile?.progress);
     const customLevels = Array.isArray(data.customLevels) ? data.customLevels : [];
     saveSettings(settings);
     saveProfile(profile);
@@ -256,7 +231,6 @@
   }
 
   Object.assign(BZ, {
-    PROFILE_MILESTONES,
     createDefaultProfile,
     loadSettings,
     saveSettings,
@@ -275,7 +249,6 @@
     recordUpgradeShown,
     recordUpgradePicked,
     recordLevelClearStats,
-    evaluateProfileUnlocks,
     exportFullBackup,
     importFullBackup,
     requestPersistentStorage,

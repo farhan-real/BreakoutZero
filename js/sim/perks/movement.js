@@ -76,6 +76,7 @@
       ball.speed = Math.min(run.maxBallSpeed * 1.15, ball.speed * boost);
       ball.vx *= boost;
       ball.vy *= boost;
+      BZ.trackEvent?.(run, 'slingshot');
       spawnBurst(run, settings, ball.x, run.paddle.y - run.paddle.h * 0.5, '#ffd43b', 4, 0.36);
     }
 

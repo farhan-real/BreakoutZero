@@ -109,6 +109,7 @@
     const pad = run.paddle;
 
     const desired = settings.autoPlay ? computeBotTargetX(run) : inputX;
+    if (settings.autoPlay && BZ.markBotUsed) BZ.markBotUsed(run);
     const overhang = (p.cornershot || 0) * run.cellW;
     const { left: leftBound, right: rightBound } = getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
     const minX = leftBound + pad.w * 0.5 - overhang;
@@ -161,6 +162,7 @@
     /* Smooth speed convergence toward level+time target */
     const targetSpeed = computeTargetBallSpeed(run);
     run.maxBallSpeed = Math.min(1.42, targetSpeed + 0.35);
+    BZ.trackBallPeak?.(run);
 
     for (let bi = run.balls.length - 1; bi >= 0; bi--) {
       const ball = run.balls[bi];
@@ -232,6 +234,7 @@
         }
         if (outBottom && !outVoid && (run.safeFloorsLeft || 0) > 0) {
           run.safeFloorsLeft--;
+          BZ.trackEvent?.(run, 'save');
           ball.y = ARENA_H - ball.r - 0.004;
           ball.vy = -Math.abs(ball.vy || ball.speed);
           normalizeBallSpeed(ball, ball.speed);
@@ -239,6 +242,7 @@
           sound?.lifeSave(ball.x);
         } else if (run.balls.length === 1 && run.lives > 0) {
           run.lives--;
+          BZ.trackEvent?.(run, 'save');
           if (outVoid) {
             ball.x = pad.x;
             ball.y = pad.y - pad.h - ball.r - 0.01;
@@ -256,6 +260,7 @@
           if (p.sacrifice) addCombo(run, 25 * p.sacrifice, ball.x, ARENA_H - 0.1, settings, sound);
           if (BZ.firePhoenixSweep) BZ.firePhoenixSweep(run, settings, sound);
         } else {
+          if (outVoid) BZ.trackEvent?.(run, 'voidLoss');
           run.balls.splice(bi, 1);
           run.stats.ballsLost++;
           sound?.lifeLost?.(clamp(ball.x, 0.05, 0.95));
@@ -291,6 +296,7 @@
     }
 
     if (bricksCleared && (run.coins.length === 0 || run.winCountdownSec <= 0 || run.balls.length === 0)) {
+      if (run.winCountdownSec <= 0 && run.coins.length > 0) BZ.trackEvent?.(run, 'timerExpiredWithCoins');
       run.coins.length = 0;
       run.winCountdownSec = 0;
       run.status = 'levelclear';

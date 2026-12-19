@@ -14,7 +14,10 @@
       if (item.delay <= 0) {
         run.pendingBlasts.splice(i, 1);
         if (item.brick.alive) {
+          const prevBlast = run.activeBlastId;
+          run.activeBlastId = item.blastId || 0;
           damageBrick(run, item.brick, item.dmg || 1, item.ball || null, 'blast', true, settings, sound);
+          run.activeBlastId = prevBlast;
         }
       }
     }
@@ -32,6 +35,7 @@
           rq.brick.alive = true;
           rq.brick.hp = rq.brick.maxHp;
           run.aliveCount++;
+          BZ.trackEvent?.(run, 'revive');
           spawnBurst(run, settings, rq.brick.x + rq.brick.w * 0.5, rq.brick.y + rq.brick.h * 0.5, rq.brick.color, 5, 0.2);
         }
       } else if (density > 0 && Math.random() < dt * 10 * density) {
@@ -83,8 +87,10 @@
         if (p.laserpaddle >= 2) {
           run.pools.lasers.push({ x: run.paddle.x - half, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
           run.pools.lasers.push({ x: run.paddle.x + half, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
+          BZ.trackEvent?.(run, 'laserShot', 2);
         } else {
           run.pools.lasers.push({ x: run.paddle.x, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
+          BZ.trackEvent?.(run, 'laserShot', 1);
         }
         sound?.laser(run.paddle.x);
       }

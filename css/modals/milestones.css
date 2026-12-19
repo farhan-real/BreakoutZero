@@ -1,0 +1,252 @@
+/* Milestones browser, level pips, progress bars, and Main Menu tile bar */
+
+.menutile.wide {
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.menutilebar {
+  inline-size: 100%;
+  block-size: 5px;
+  border-radius: 999px;
+  background: var(--md-surface-4);
+  overflow: clip;
+}
+
+.menutilebar > i {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--md-gold);
+  transition: inline-size var(--dur-fast) var(--ease-standard);
+}
+
+.mssummary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.mssummarytop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mssummaryval {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--md-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.mssummarypct {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.mstiergrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mstierbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: var(--shape-sm);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-outline-subtle);
+  color: var(--md-on-surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mstierbtn strong {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mstierbtn.active {
+  border-color: var(--md-primary);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.mslist {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mscard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: var(--shape-md);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+}
+
+.mscard.expandable {
+  cursor: pointer;
+}
+
+.mscard.expandable:hover {
+  background: var(--md-surface-2);
+  border-color: var(--md-outline);
+}
+
+.mscard.done {
+  border-color: var(--md-gold);
+}
+
+.mstop {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.msbody {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mstitlerow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mstitle {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.msdesc {
+  font-size: 0.8rem;
+  color: var(--md-on-surface-var);
+  line-height: 1.3;
+}
+
+.msright {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.msprog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msbar {
+  flex: 1 1 auto;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--md-surface-4);
+  overflow: clip;
+}
+
+.msbar > i {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--md-primary);
+}
+
+.msbar.gold > i {
+  background: var(--md-gold);
+}
+
+.msproglbl {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--md-on-surface-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mspips {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.mspip {
+  inline-size: 10px;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--md-surface-4);
+}
+
+.mspip.filled {
+  background: var(--md-gold);
+}
+
+.mslevels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--md-outline-subtle);
+}
+
+.mslevelrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  padding: 4px 6px;
+  border-radius: var(--shape-xs);
+  background: var(--md-surface-2);
+  color: var(--md-on-surface-var);
+}
+
+.mslevelrow.done {
+  color: var(--md-on-surface);
+}
+
+.mslevelleft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.tierchip.starter { background: var(--md-surface-3); color: var(--md-on-surface-var); }
+.tierchip.regular { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.tierchip.veteran { background: var(--md-warning-container); color: var(--md-warning); }
+.tierchip.master { background: var(--md-gold); color: var(--md-on-gold); }
+
+@media (max-width: 480px) {
+  .mstiergrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
