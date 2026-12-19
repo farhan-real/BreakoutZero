@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { addCombo, resetCombo, damageBrick, collectCoin, spawnBurst, pushParticle } = BZ;
+  const { addCombo, resetCombo, damageBrick, collectCoin, spawnBurst, pushParticle, stepPlusSpecials } = BZ;
 
   function stepSpecials(run, dt, settings, sound) {
     const p = run.perks;
@@ -134,6 +134,8 @@
       const b = run.bricks[i];
       if (b.hitFlash > 0) b.hitFlash = Math.max(0, b.hitFlash - dt * 6);
     }
+
+    if (stepPlusSpecials) stepPlusSpecials(run, dt, settings, sound);
   }
 
   Object.assign(BZ, { stepSpecials });

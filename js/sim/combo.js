@@ -31,6 +31,10 @@
       mult += bombs * 0.1 * perks.minefield;
     }
 
+    if (perks.bloodlust && run?.balls?.length === 1 && (run.lives || 0) <= 0) {
+      mult *= 1 + 0.5 * perks.bloodlust;
+    }
+
     return mult * (1 + (perks.doubleornothing || 0));
   }
 
@@ -106,9 +110,11 @@
     return lost;
   }
 
-  function getCoinMultiplier() {
-    /* Coins spawned per brick equal the active combo directly */
-    return 1;
+  function getCoinMultiplier(run) {
+    const p = run?.perks;
+    if (!p?.overdrive) return 1;
+    const speedFrac = clamp(Math.abs(run.paddle?.vx || 0) / 2.5, 0, 1);
+    return 1 + speedFrac * 0.25 * p.overdrive;
   }
 
   function isPaddleImmaterial(run) {

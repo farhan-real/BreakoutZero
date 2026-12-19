@@ -154,6 +154,14 @@
     run.cellW = field.cellW;
     run.cellH = field.cellH;
     run.aliveCount = field.aliveCount;
+    run.initialAliveCount = Math.max(1, field.aliveCount);
+    run.firstBreakDone = false;
+    run.splitsUsed = 0;
+    run.mortarBounces = 0;
+    run.chainBlastCount = 0;
+    run.coinSpawnSeq = 0;
+    run.aftershocks = [];
+    run.brokenBricks = [];
 
     run.coins.length = 0;
     run.pendingBlasts.length = 0;

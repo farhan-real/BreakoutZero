@@ -58,12 +58,33 @@
     ['respawn', 'addiction'],
     ['respawn', 'hotstart'],
     ['shockwave', 'implosion'],
-    ['superhot', 'steering']
+    ['superhot', 'steering'],
+    ['palette', 'vibrant'],
+    ['palette', 'rainbow'],
+    ['softtouch', 'aura'],
+    ['softtouch', 'opportunity'],
+    ['resurrect', 'multiball'],
+    ['resurrect', 'addiction'],
+    ['pierceleft', 'righthanded'],
+    ['pierceright', 'lefthanded'],
+    ['aftershock', 'kaboom'],
+    ['aftershock', 'chainboost'],
+    ['splitter', 'happyfamily'],
+    ['splitter', 'shocks'],
+    ['midastouch', 'sturdybricks'],
+    ['steelbreak', 'sturdybricks'],
+    ['speeddemon', 'hotstart'],
+    ['minimalist', 'cleanup'],
+    ['goldstart', 'doublemint'],
+    ['painter', 'pickyeater'],
+    ['cornercombo', 'wrapwalls'],
+    ['mortar', 'topdown']
   ];
 
   const CONFLICT_PAIRS = [
     ['zen', 'sapper'],
     ['zen', 'kaboom'],
+    ['zen', 'aftershock'],
     ['biggerpaddle', 'smallpaddle'],
     ['groupproject', 'personalspace'],
     ['pickyeater', 'varieddiet'],
@@ -71,7 +92,13 @@
     ['spacecoins', 'viscosity'],
     ['chill', 'morelevels'],
     ['chill', 'extrachoice'],
-    ['chill', 'rerollstock']
+    ['chill', 'rerollstock'],
+    ['chill', 'twinreroll'],
+    ['sniper', 'pierce'],
+    ['softtouch', 'pierce'],
+    ['sidemargin', 'wrapwalls'],
+    ['cornercombo', 'leftlava'],
+    ['cornercombo', 'rightlava']
   ];
 
   function buildRelationMap(pairs) {

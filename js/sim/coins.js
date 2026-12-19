@@ -14,7 +14,9 @@
     spawnCoinSplash,
     findNearestBall,
     resolveCoinWalls,
-    resolveCoinBricks
+    resolveCoinBricks,
+    getPlusCoinValue,
+    stepPlusCoinBrake
   } = BZ;
 
   const COIN_RADIUS = 0.0125;
@@ -38,8 +40,10 @@
     let remainder = finalTotal - perCoin * desired;
 
     for (let i = 0; i < desired; i++) {
-      const val = perCoin + (remainder > 0 ? 1 : 0);
+      const rawVal = perCoin + (remainder > 0 ? 1 : 0);
       if (remainder > 0) remainder--;
+      const twin = getPlusCoinValue ? getPlusCoinValue(run, rawVal) : { val: rawVal, isTwin: false };
+      const val = twin.val;
 
       let vx;
       let vy;
@@ -57,9 +61,11 @@
       }
 
       const weight = (0.8 + Math.random() * 0.25 + Math.min(0.6, val * 0.008)) * (5 / (5 + (p.spacecoins || 0)));
-      const color = isRainbow
-        ? RAINBOW_HEXES[Math.floor((run.levelTimeMs * 0.004 + i) % RAINBOW_HEXES.length)]
-        : (p.metamorphosis || p.stickycoins || settings.colorfulCoins ? brick.color : '#ffd43b');
+      const color = twin.isTwin
+        ? '#ffe066'
+        : isRainbow
+          ? RAINBOW_HEXES[Math.floor((run.levelTimeMs * 0.004 + i) % RAINBOW_HEXES.length)]
+          : (p.metamorphosis || p.stickycoins || settings.colorfulCoins ? brick.color : '#ffd43b');
 
       run.coins.push({
         x: cx + (Math.random() - 0.5) * Math.max(0.01, brick.w - COIN_RADIUS * 2) * 0.75,
@@ -192,6 +198,7 @@
       c.x += c.vx * dt;
       c.y += c.vy * dt;
       c.a += c.sa * dt;
+      if (stepPlusCoinBrake) stepPlusCoinBrake(run, c, dt);
 
       const hitWall = resolveCoinWalls(run, c, bounceDamp);
       const hitBrick = resolveCoinBricks(run, c, prevX, prevY, bounceDamp);

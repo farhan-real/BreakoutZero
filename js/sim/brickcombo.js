@@ -179,6 +179,43 @@
       resetReason = 'outside paddle column';
     }
 
+    if (p.palette && !brick.isBomb && !brick.isSteel) {
+      if (pre.distinctColors <= 1) {
+        shouldReset = true;
+        resetReason = 'only one color';
+      } else {
+        gain += pre.distinctColors - 1;
+      }
+    }
+
+    if (p.speeddemon && ball && ball.speed > 0.71) {
+      gain += p.speeddemon;
+    }
+
+    if (p.minimalist) {
+      const frac = run.aliveCount / Math.max(1, run.initialAliveCount || 1);
+      if (frac < 0.15) gain += 2 * p.minimalist;
+      else if (frac < 0.35) gain += p.minimalist;
+    }
+
+    if (p.sniper && ball && !isExplosion) {
+      ball.volleyBreaks = (ball.volleyBreaks || 0) + 1;
+      if (ball.volleyBreaks === 1) gain += 3 * p.sniper;
+      else if (ball.volleyBreaks >= 3) {
+        shouldReset = true;
+        resetReason = 'too many breaks';
+      }
+    }
+
+    if (p.cornercombo && ball && !isExplosion) {
+      if ((ball.sideWallHits || 0) > 0) {
+        gain += 2 * p.cornercombo;
+      } else if (ball.topOnlyHit) {
+        shouldReset = true;
+        resetReason = 'direct top shot';
+      }
+    }
+
     if (shouldReset) {
       resetCombo(run, cx, cy, resetReason, settings, sound);
     } else if (gain !== 0) {

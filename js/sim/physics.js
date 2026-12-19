@@ -22,7 +22,10 @@
     resolvePaddleCollision,
     resolveBrickCollisions,
     resolveBallToBall,
-    computeBotTargetX
+    computeBotTargetX,
+    getArenaBoundsX,
+    applyPlusBallForces,
+    onPlusBallLost
   } = BZ;
 
   /* Target ball speed normalized to arena-widths per second */
@@ -32,8 +35,9 @@
     const levelRamp = (run.levelIndex * 0.038) / chillScale;
     const timeRamp = ((run.levelTimeMs / 30000) * 0.115) / (1 + 4 * (p.chill || 0));
     const slowReduction = (p.slowball || 0) * 0.13;
-    const base = 0.71 + levelRamp + timeRamp - slowReduction;
-    return Math.max(0.36, Math.min(1.32, base));
+    const demonBoost = (p.speeddemon || 0) * 0.08;
+    const base = 0.71 + levelRamp + timeRamp + demonBoost - slowReduction;
+    return Math.max(0.36, Math.min(1.42, base));
   }
 
   function applyBallFieldForces(run, ball, dt) {
@@ -96,8 +100,9 @@
 
     const desired = settings.autoPlay ? computeBotTargetX(run) : inputX;
     const overhang = (p.cornershot || 0) * run.cellW;
-    const minX = pad.w * 0.5 - overhang;
-    const maxX = 1 - pad.w * 0.5 + overhang;
+    const { left: leftBound, right: rightBound } = getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
+    const minX = leftBound + pad.w * 0.5 - overhang;
+    const maxX = rightBound - pad.w * 0.5 + overhang;
     const clampedTarget = clamp(desired, minX, maxX);
 
     const prevX = pad.x;
@@ -152,6 +157,7 @@
       ball.speed += (targetSpeed - ball.speed) * Math.min(1, simDt * 1.4);
       normalizeBallSpeed(ball, ball.speed);
       applyBallFieldForces(run, ball, simDt);
+      if (applyPlusBallForces && applyPlusBallForces(run, ball, simDt, normalizeBallSpeed)) continue;
 
       const dist = Math.hypot(ball.vx, ball.vy) * simDt;
       const maxStep = Math.max(0.005, ball.r * SIM_LIMITS.maxStepDistRatio);
@@ -181,7 +187,7 @@
         if (run.status !== 'playing') return;
       }
 
-      /* B71-style short ethereal sparks when pierce or sapper is armed */
+      /* Short ethereal sparks when pierce or sapper is armed */
       const density = (settings?.particleDensity ?? 100) / 100;
       const hasSapper = (ball.sapperLeft || 0) > 0;
       const hasPierce = (ball.pierceLeft || 0) > 0 || (ball.colorPierceLeft || 0) > 0;
@@ -233,6 +239,7 @@
           spawnBurst(run, settings, clamp(ball.x, 0.04, 0.96), clamp(ball.y, 0.04, ARENA_H - 0.02), '#ff8a96', 10, 0.4);
           if (p.sacrifice && run.balls.length > 0) addCombo(run, 25 * p.sacrifice, pad.x, ARENA_H - 0.1, settings, sound);
           if (p.happyfamily && run.balls.length > 0) resetCombo(run, pad.x, ARENA_H - 0.1, 'ball lost', settings, sound);
+          if (onPlusBallLost) onPlusBallLost(run, pad, settings, sound);
         }
       }
     }

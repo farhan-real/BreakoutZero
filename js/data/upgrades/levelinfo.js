@@ -9,7 +9,7 @@
     personalspace: ['multiball'],
     shocks: ['multiball'],
     sacrifice: ['extralife'],
-    refill: ['pierce', 'piercecolor', 'opportunity', 'piercetop']
+    refill: ['pierce', 'piercecolor', 'opportunity', 'piercetop', 'pierceleft', 'pierceright']
   };
 
   const UPGRADE_HARD_LIMITS = {
@@ -38,7 +38,18 @@
     laserpaddle: 4,
     shockwave: 4,
     orbitball: 4,
-    midas: 4
+    midas: 4,
+    palette: 1,
+    softtouch: 1,
+    sidemargin: 2,
+    stickycatch: 2,
+    topgravity: 3,
+    leftgravity: 3,
+    splitter: 2,
+    twinreroll: 3,
+    aftershock: 3,
+    doublemint: 4,
+    mortar: 3
   };
 
   const LEVEL_MILESTONES = {

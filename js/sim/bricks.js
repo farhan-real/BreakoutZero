@@ -17,7 +17,9 @@
     spawnBrickGlitch,
     addShake,
     triggerHaptic,
-    spawnCoinsForBrick
+    spawnCoinsForBrick,
+    onPlusExplosion,
+    onPlusBrickBreak
   } = BZ;
 
   function triggerExplosion(run, cx, cy, gx, gy, ball, settings, sound) {
@@ -40,6 +42,7 @@
       run.zenTimer = 0;
       resetCombo(run, cx, cy, 'explosion', settings, sound);
     }
+    if (onPlusExplosion) onPlusExplosion(run, cx, cy, worldR, settings, sound);
 
     const forceSign = p.implosion ? -1 : 1;
     const blastForce = (p.kaboom ? 1.35 : 0.95) * forceSign;
@@ -94,7 +97,8 @@
       return false;
     }
 
-    brick.hp -= dmg;
+    const effDmg = brick.isSteel && p.steelbreak ? dmg + p.steelbreak : dmg;
+    brick.hp -= effDmg;
 
     if (brick.hp > 0) {
       brick.hitFlash = 1;
@@ -117,7 +121,8 @@
 
     /* Coins spawn using current combo before combo increments */
     const mult = getCoinMultiplier(run);
-    const coinCount = wasBomb ? 0 : Math.max(1, Math.round(run.combo * mult));
+    const steelMult = brick.isSteel && p.steelbreak ? 2 * p.steelbreak : 1;
+    const coinCount = wasBomb ? 0 : Math.max(1, Math.round(run.combo * mult * steelMult));
 
     if (!wasBomb) {
       applyBrickComboEffects(run, brick, ball, hitSide, isExplosion, pre, settings, sound);
@@ -188,6 +193,7 @@
     if (coinCount > 0) {
       spawnCoinsForBrick(run, brick, coinCount, settings, ball);
     }
+    if (onPlusBrickBreak) onPlusBrickBreak(run, brick, origColor, wasBomb, ball, settings);
 
     if (wasBomb) {
       triggerExplosion(run, cx, cy, brick.gx, brick.gy, ball, settings, sound);

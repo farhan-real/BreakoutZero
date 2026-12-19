@@ -48,6 +48,12 @@
     { id: 'objects', label: 'Objects' },
     { id: 'flags', label: 'Flags' },
     { id: 'space', label: 'Space' },
+    { id: 'food', label: 'Food' },
+    { id: 'logos', label: 'Logos' },
+    { id: 'vehicles', label: 'Vehicles' },
+    { id: 'nature', label: 'Nature' },
+    { id: 'portraits', label: 'Portraits' },
+    { id: 'sports', label: 'Sports' },
     { id: 'custom', label: 'Custom' }
   ];
 

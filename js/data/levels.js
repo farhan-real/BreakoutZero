@@ -11,6 +11,13 @@
     OBJECT_LEVELS,
     FLAG_LEVELS,
     SPACE_LEVELS,
+    FOOD_LEVELS,
+    LOGOS_LEVELS,
+    VEHICLES_LEVELS,
+    NATURE_LEVELS,
+    PORTRAITS_LEVELS,
+    SPORTS_LEVELS,
+    EXTRAS_LEVELS,
     getSwatch
   } = BZ;
 
@@ -67,7 +74,14 @@
     ...LANDSCAPE_LEVELS,
     ...OBJECT_LEVELS,
     ...FLAG_LEVELS,
-    ...SPACE_LEVELS
+    ...SPACE_LEVELS,
+    ...FOOD_LEVELS,
+    ...LOGOS_LEVELS,
+    ...VEHICLES_LEVELS,
+    ...NATURE_LEVELS,
+    ...PORTRAITS_LEVELS,
+    ...SPORTS_LEVELS,
+    ...EXTRAS_LEVELS
   ].map(analyzeLevel);
 
   function getAllLevels(customLevels = []) {

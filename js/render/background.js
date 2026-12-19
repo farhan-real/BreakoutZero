@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { getMinCombo } = BZ;
+  const { getMinCombo, getArenaBoundsX } = BZ;
 
   function drawArenaBackground(ctx, rect, run, pal, settings) {
     const { x, y, w, h } = rect;
@@ -11,8 +11,8 @@
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-    /* Paddle column rails when Aura, Opportunity window, or Helium is active */
-    if (run && settings.paddleRails && (run.perks.aura || run.perks.opportunity || run.perks.helium)) {
+    /* Paddle column rails when Aura, Opportunity window, Gentle bounce, or Helium is active */
+    if (run && settings.paddleRails && (run.perks.aura || run.perks.opportunity || run.perks.softtouch || run.perks.helium)) {
       const px = Math.round(x + (run.paddle.x - run.paddle.w * 0.5) * w);
       const pw = Math.round(run.paddle.w * w);
       ctx.fillStyle = pal.isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.035)';
@@ -54,11 +54,19 @@
 
     /* Side rails extend down through the bottom drop zone; horizontal line marks paddle level */
     const railEndY = Math.max(y + h, ctx.canvas.height);
+    const bounds = run && getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
+    const leftRailX = x + bounds.left * w;
+    const rightRailX = x + bounds.right * w;
+    if (run && bounds.left > 0) {
+      ctx.fillStyle = pal.isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.04)';
+      ctx.fillRect(x, y, bounds.left * w, railEndY - y);
+      ctx.fillRect(rightRailX, y, (1 - bounds.right) * w, railEndY - y);
+    }
     if (!run || (run.perks.leftlava || 0) < 2) {
-      drawEdge(x - 0.5, y, x - 0.5, railEndY, leftDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftDanger || wrapSides);
+      drawEdge(leftRailX - 0.5, y, leftRailX - 0.5, railEndY, leftDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, leftDanger || wrapSides);
     }
     if (!run || (run.perks.rightlava || 0) < 2) {
-      drawEdge(x + w + 0.5, y, x + w + 0.5, railEndY, rightDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightDanger || wrapSides);
+      drawEdge(rightRailX + 0.5, y, rightRailX + 0.5, railEndY, rightDanger ? '#ef3340' : wrapSides ? '#4d96ff' : pal.rail, rightDanger || wrapSides);
     }
     if (!run || (run.perks.skylava || 0) < 2) {
       drawEdge(x, y - 0.5, x + w, y - 0.5, topDanger ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topDanger || wrapTop);

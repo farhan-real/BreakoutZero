@@ -192,6 +192,9 @@
     if (!Array.isArray(run.stats.levelHistory)) run.stats.levelHistory = [];
     run.stats.levelHistory.push(snap);
     recordLevelClearStats(app.state, run.currentLevel?.id, run.levelTimeMs, snap.catchRate / 100);
+    if (run.perks.twinreroll && snap.gold > 0) {
+      run.rerolls += run.perks.twinreroll;
+    }
 
     const total = getTotalLevels(run);
     if (run.levelIndex + 1 >= total) {

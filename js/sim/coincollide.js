@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { findCollidingBrick } = BZ;
+  const { findCollidingBrick, getArenaBoundsX, onPlusCoinHitBrick } = BZ;
 
   function findNearestBall(run, x, y) {
     let best = null;
@@ -18,22 +18,23 @@
   function resolveCoinWalls(run, c, bounceDamp) {
     const p = run.perks;
     const pad = run.paddle;
+    const { left: leftBound, right: rightBound } = getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
     let hitWall = false;
 
-    if (c.x - c.r < 0 && (p.leftlava || 0) < 2) {
+    if (c.x - c.r < leftBound && (p.leftlava || 0) < 2) {
       hitWall = true;
       if (p.wrapwalls >= 2) {
-        c.x = 1 - c.r - 0.002;
+        c.x = rightBound - c.r - 0.002;
       } else {
-        c.x = c.r;
+        c.x = leftBound + c.r;
         c.vx = Math.abs(c.vx) * bounceDamp;
       }
-    } else if (c.x + c.r > 1 && (p.rightlava || 0) < 2) {
+    } else if (c.x + c.r > rightBound && (p.rightlava || 0) < 2) {
       hitWall = true;
       if (p.wrapwalls >= 2) {
-        c.x = c.r + 0.002;
+        c.x = leftBound + c.r + 0.002;
       } else {
-        c.x = 1 - c.r;
+        c.x = rightBound - c.r;
         c.vx = -Math.abs(c.vx) * bounceDamp;
       }
     }
@@ -95,6 +96,7 @@
       hitBrick.color = c.color;
       c.stainLeft--;
     }
+    if (onPlusCoinHitBrick) onPlusCoinHitBrick(run, c, hitBrick);
 
     if (p.stickycoins && !hitBrick.isBomb && (p.stickycoins >= 2 || hitBrick.color === c.color)) {
       c.vx = 0;
