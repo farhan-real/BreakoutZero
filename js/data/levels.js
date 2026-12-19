@@ -18,6 +18,8 @@
     PORTRAITS_LEVELS,
     SPORTS_LEVELS,
     EXTRAS_LEVELS,
+    OPENSOURCE_OS_LEVELS,
+    OPENSOURCE_APPS_LEVELS,
     getSwatch
   } = BZ;
 
@@ -81,7 +83,9 @@
     ...NATURE_LEVELS,
     ...PORTRAITS_LEVELS,
     ...SPORTS_LEVELS,
-    ...EXTRAS_LEVELS
+    ...EXTRAS_LEVELS,
+    ...OPENSOURCE_OS_LEVELS,
+    ...OPENSOURCE_APPS_LEVELS
   ].map(analyzeLevel);
 
   function getAllLevels(customLevels = []) {
