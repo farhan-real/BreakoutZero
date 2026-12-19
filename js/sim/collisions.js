@@ -41,9 +41,14 @@
     ball.wallBouncesSinceHit++;
     ball.bricksSinceBounce = 0;
     if (p.refill) {
-      ball.pierceLeft = (p.pierce || 0) * 2 + p.refill;
+      const maxPierce = (p.pierce || 0) * 2 + p.refill;
+      const wasSpent = (ball.pierceLeft || 0) < maxPierce;
+      ball.pierceLeft = maxPierce;
       ball.colorPierceLeft = (p.piercecolor || 0) * 3;
       ball.oppPierceLeft = (p.opportunity || 0) * 2;
+      if (wasSpent && settings?.comboPopups) {
+        spawnPopup(run, ball.x, ball.y, 'Refill', ball.color || '#ffffff', false, -0.08, 0.82, 0.45);
+      }
     }
     if (p.rubberwalls) {
       ball.speed = Math.min(run.maxBallSpeed * 1.15, ball.speed * (1 + 0.12 * p.rubberwalls));

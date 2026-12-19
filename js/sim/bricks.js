@@ -88,6 +88,9 @@
       brick.color = ball.color;
       brick.hitFlash = 1;
       spawnBurst(run, settings, cx, cy, ball.color, 5, 0.28);
+      if (settings?.comboPopups && BZ.spawnPopup) {
+        BZ.spawnPopup(run, cx, cy, 'Painted', ball.color, false, -0.08, 0.78, 0.45);
+      }
       sound?.colorChange(cx);
       return false;
     }
@@ -180,15 +183,25 @@
 
     /* Fumes paints bricks above (and in row at Lv 2+) */
     if (p.fumes && !wasBomb && !brick.isSteel) {
+      let paintedAny = false;
       for (let y = 0; y < brick.gy; y++) {
         const nb = run.grid[y * run.gridSize + brick.gx];
-        if (nb && nb.alive && !nb.isBomb && !nb.isSteel) nb.color = brick.color;
+        if (nb && nb.alive && !nb.isBomb && !nb.isSteel && nb.color !== brick.color) {
+          nb.color = brick.color;
+          paintedAny = true;
+        }
       }
       if (p.fumes >= 2) {
         for (let x = 0; x < run.gridSize; x++) {
           const nb = run.grid[brick.gy * run.gridSize + x];
-          if (nb && nb.alive && !nb.isBomb && !nb.isSteel) nb.color = brick.color;
+          if (nb && nb.alive && !nb.isBomb && !nb.isSteel && nb.color !== brick.color) {
+            nb.color = brick.color;
+            paintedAny = true;
+          }
         }
+      }
+      if (paintedAny && settings?.comboPopups && BZ.spawnPopup) {
+        BZ.spawnPopup(run, cx, cy, 'Painted', brick.color, false, -0.08, 0.78, 0.45);
       }
     }
 

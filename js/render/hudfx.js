@@ -17,7 +17,8 @@
       const pop = run.pools.popups[i];
       const t = Math.min(1, pop.age / pop.dur);
       const alpha = t < 0.65 ? 1 : (1 - t) / 0.35;
-      const fontPx = Math.max(16, Math.round(s * (pop.strong ? 0.056 : 0.044)));
+      const sc = pop.scale || 1;
+      const fontPx = Math.max(16, Math.round(s * (pop.strong ? 0.056 : 0.044) * sc));
       const px = Math.round(x + pop.x * s);
       const py = Math.round(y + pop.y * s);
       ctx.save();

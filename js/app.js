@@ -24,7 +24,10 @@
       this.hud = new HudController(this.dom);
       this.dialogs = new DialogController(this.dom.dialog, (isOpen) => {
         this.state.paused = isOpen;
-        if (isOpen && document.pointerLockElement) document.exitPointerLock?.();
+        if (isOpen) {
+          this.sound.suspendSoon?.();
+          if (document.pointerLockElement) document.exitPointerLock?.();
+        }
       });
       this.loop = new FrameLoop(
         (dt) => this.tick(dt),
@@ -123,6 +126,7 @@
         const s = this.state.settings;
         if (s.pauseOnTouchLift !== false && !s.autoPlay && this.state.run?.launched && this.state.run.status === 'playing' && !this.dialogs.isOpen()) {
           this.quickPaused = true;
+          this.sound.suspendSoon?.();
         }
       };
 

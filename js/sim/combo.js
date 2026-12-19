@@ -48,14 +48,18 @@
       const fl = Math.floor(exact);
       const scaled = fl + (exact - fl > Math.random() ? 1 : 0);
       if (scaled <= 0) return;
+      const prev = run.combo;
       run.combo += scaled;
       if (run.combo > run.stats.maxCombo) run.stats.maxCombo = run.combo;
       if (run.combo > (run.levelMaxCombo || 1)) run.levelMaxCombo = run.combo;
       run.stats.comboSamples++;
       run.stats.comboSum += run.combo;
       if (settings.comboPopups && x !== undefined) {
+        const punch = clamp(scaled / Math.max(10, prev + 10), 0, 1.5);
+        const scale = 1 + punch * 0.28;
+        const dur = 0.56 + punch * 0.34;
         const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
-        spawnPopup(run, x, y, label, '#ffd43b', false, -0.11);
+        spawnPopup(run, x, y, label, '#ffd43b', false, -0.11, scale, dur);
       }
     } else {
       const prev = run.combo;

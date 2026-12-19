@@ -73,8 +73,13 @@
         || (vibrantDanger && !b.isBomb && !b.isSteel && evalVibrantNeighbors(run, b, distinctColors) < 0);
       if (isDanger) {
         ctx.save();
+        const lw = Math.max(1.5, Math.round(brickPx * 0.06));
+        ctx.strokeStyle = pal.isLight ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)';
+        ctx.lineWidth = lw + 1.5;
+        traceBrickPath(ctx, bx, by, brickPx, brickStyle, roundMode);
+        ctx.stroke();
         ctx.strokeStyle = '#ef3340';
-        ctx.lineWidth = Math.max(1.5, Math.round(brickPx * 0.06));
+        ctx.lineWidth = lw;
         ctx.setLineDash([5, 4]);
         ctx.lineDashOffset = -dashOffset;
         traceBrickPath(ctx, bx, by, brickPx, brickStyle, roundMode);
@@ -128,15 +133,18 @@
       }
     }
 
-    /* 3. Extra life bars under paddle */
+    /* 3. Extra life bars under paddle (dimmed during multiball since only last ball saves) */
     const pad = run.paddle;
     if (run.lives > 0) {
       const pw = pad.w * s;
+      ctx.save();
+      ctx.globalAlpha = run.balls.length > 1 ? 0.25 : 1;
+      ctx.fillStyle = pal.paddle;
       for (let l = 0; l < run.lives; l++) {
         const ly = Math.round(y + (pad.y + pad.h * 0.5 + 0.01 + l * 0.01) * s);
-        ctx.fillStyle = pal.paddle;
         ctx.fillRect(Math.round(x + pad.x * s - pw * 0.45), ly, Math.round(pw * 0.9), Math.max(2, Math.round(s * 0.004)));
       }
+      ctx.restore();
     }
 
     /* 4. Crisp solid paddle */
@@ -172,15 +180,31 @@
 
     if (run.combo > 1 && !passiveDim) {
       const label = `x${formatScore(run.combo, settings.shortNumbers)}`;
-      ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#10141c' : pal.paddleText;
-      ctx.font = `800 ${Math.max(13, Math.round(ph * 0.78))}px ${CANVAS_MONO}`;
+      const fontPx = Math.max(13, Math.round(ph * 0.78));
+      const coinDotR = Math.max(3, Math.round(ph * 0.24));
+      const approxTextW = label.length * fontPx * 0.6;
+      const fitsDot = (approxTextW + coinDotR * 3.2) < pw;
+      const centerX = px + pw * 0.5;
+      const centerY = py + ph * 0.53;
+      ctx.globalAlpha = comboActive ? 1 : 0.38;
+      ctx.font = `800 ${fontPx}px ${CANVAS_MONO}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, px + pw * 0.5, py + ph * 0.53);
+      if (fitsDot) {
+        ctx.fillStyle = '#ffd43b';
+        ctx.beginPath();
+        ctx.arc(centerX - approxTextW * 0.5 - coinDotR * 0.9, py + ph * 0.5, coinDotR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#10141c' : pal.paddleText;
+        ctx.fillText(label, centerX + coinDotR * 0.85, centerY);
+      } else {
+        ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#10141c' : pal.paddleText;
+        ctx.fillText(label, centerX, centerY);
+      }
     }
     ctx.restore();
 
-    /* 5. Paddle helper orbiters & Clairvoyant launch line */
+    /* 5. Paddle helper orbiters */
     if (p.orbitball && run.launched) {
       const orbitRx = pad.w * 0.54 + 0.02;
       for (let d = 0; d < p.orbitball; d++) {
@@ -190,18 +214,6 @@
         ctx.arc(x + (pad.x + Math.cos(a) * orbitRx) * s, y + (pad.y - 0.02 + Math.sin(a) * 0.044) * s, Math.max(4, s * 0.01), 0, Math.PI * 2);
         ctx.fill();
       }
-    }
-    if (!run.launched && p.clairvoyant >= 1 && run.balls.length > 0) {
-      const b0 = run.balls[0];
-      ctx.save();
-      ctx.setLineDash([6, 6]);
-      ctx.strokeStyle = pal.paddle;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(x + b0.x * s, y + b0.y * s);
-      ctx.lineTo(x + b0.x * s, y + Math.max(0.08, b0.y - 0.42) * s);
-      ctx.stroke();
-      ctx.restore();
     }
 
     /* 6. Clean solid balls */

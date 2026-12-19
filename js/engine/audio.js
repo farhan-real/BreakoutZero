@@ -10,6 +10,8 @@
       this.noiseBuf = null;
       this.settings = null;
       this.shepardStep = 6;
+      this.lastCombo = NaN;
+      this.suspendTimer = 0;
       this.lastCoinMs = 0;
       this.lastCoinBounceMs = 0;
       this.lastCoinDropMs = 0;
@@ -32,9 +34,24 @@
         this.master.connect(this.ctx.destination);
         this.syncGain();
       }
+      if (this.suspendTimer) {
+        clearTimeout(this.suspendTimer);
+        this.suspendTimer = 0;
+      }
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
+    }
+
+    suspendSoon(delayMs = 1200) {
+      if (!this.ctx || this.ctx.state !== 'running') return;
+      if (this.suspendTimer) clearTimeout(this.suspendTimer);
+      this.suspendTimer = setTimeout(() => {
+        this.suspendTimer = 0;
+        if (this.ctx && this.ctx.state === 'running') {
+          this.ctx.suspend().catch(() => {});
+        }
+      }, delayMs);
     }
 
     syncGain() {
@@ -99,7 +116,15 @@
       if (t - this.lastBrickMs < 20) return;
       this.lastBrickMs = t;
       if (this.settings?.comboPitch) {
-        this.shepardStepPlay(1, 0.24, normX);
+        let dir = 0;
+        if (!Number.isNaN(this.lastCombo)) {
+          if (combo > this.lastCombo) dir = 1;
+          else if (combo < this.lastCombo) dir = -1;
+        } else {
+          dir = 1;
+        }
+        this.lastCombo = combo;
+        this.shepardStepPlay(dir, 0.24, normX);
       } else {
         const f = 440 + Math.min(260, combo * 4);
         this.tone(f, 'triangle', 0.085, 0.28, f * 1.12, normX);
@@ -114,7 +139,8 @@
     }
 
     colorChange(normX = 0.5) {
-      this.tone(620, 'sine', 0.07, 0.16, 880, normX);
+      this.tone(400, 'sine', 0.14, 0.16, 400, normX);
+      this.tone(800, 'square', 0.06, 0.07, 800, normX);
     }
 
     coinCatch(combo = 1, normX = 0.5) {
@@ -204,6 +230,28 @@
     lifeSave(normX = 0.5) {
       this.tone(330, 'triangle', 0.12, 0.28, 660, normX);
       setTimeout(() => this.tone(523, 'sine', 0.18, 0.28, 784, normX), 70);
+    }
+
+    lifeLost(normX = 0.5) {
+      if (!this.canPlay()) return;
+      this.tone(3000, 'square', 0.14, 0.05, 1800, normX);
+      this.tone(4500, 'square', 0.12, 0.035, 2200, normX);
+      if (!this.noiseBuf) {
+        const len = Math.floor(this.ctx.sampleRate * 0.28);
+        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      const now = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+      src.connect(g);
+      g.connect(this.panNode(normX));
+      src.start(now);
+      src.stop(now + 0.19);
     }
 
     levelClear(goldCount = 0) {

@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { addCombo, resetCombo, damageBrick, collectCoin, spawnBurst, pushParticle, stepPlusSpecials } = BZ;
+  const { addCombo, resetCombo, damageBrick, collectCoin, spawnBurst, pushParticle, stepPlusSpecials, stepAmbientFx } = BZ;
 
   function stepSpecials(run, dt, settings, sound) {
     const p = run.perks;
@@ -135,6 +135,7 @@
       if (b.hitFlash > 0) b.hitFlash = Math.max(0, b.hitFlash - dt * 6);
     }
 
+    if (stepAmbientFx) stepAmbientFx(run, dt, settings);
     if (stepPlusSpecials) stepPlusSpecials(run, dt, settings, sound);
   }
 

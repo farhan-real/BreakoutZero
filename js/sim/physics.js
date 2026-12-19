@@ -190,14 +190,17 @@
         if (run.status !== 'playing') return;
       }
 
-      /* Short ethereal sparks when pierce or sapper is armed */
+      /* Short ethereal sparks when pierce/sapper armed, or descending miss warning */
       const density = (settings?.particleDensity ?? 100) / 100;
       const hasSapper = (ball.sapperLeft || 0) > 0;
       const hasPierce = (ball.pierceLeft || 0) > 0 || (ball.colorPierceLeft || 0) > 0;
-      if ((hasSapper || hasPierce) && density > 0 && Math.random() < Math.min(1, simDt * 32 * density)) {
-        const sparkCol = hasSapper
-          ? (Math.random() > 0.5 ? '#ffb92a' : '#ff2b3a')
-          : (ball.color && ball.color !== '#ffffff' ? ball.color : '#ffffff');
+      const isMissWarn = ball.vy > 0 && !ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0;
+      if ((isMissWarn || hasSapper || hasPierce) && density > 0 && Math.random() < Math.min(1, simDt * (isMissWarn ? 42 : 32) * density)) {
+        const sparkCol = isMissWarn
+          ? (run.levelMisses < (p.forgiving || 0) ? '#00b2ff' : '#ff2b3a')
+          : hasSapper
+            ? (Math.random() > 0.5 ? '#ffb92a' : '#ff2b3a')
+            : (ball.color && ball.color !== '#ffffff' ? ball.color : '#ffffff');
         const jitter = ball.speed * 0.22;
         pushParticle(
           run.pools,
@@ -247,6 +250,7 @@
         } else {
           run.balls.splice(bi, 1);
           run.stats.ballsLost++;
+          sound?.lifeLost?.(clamp(ball.x, 0.05, 0.95));
           spawnBurst(run, settings, clamp(ball.x, 0.04, 0.96), clamp(ball.y, 0.04, ARENA_H - 0.02), '#ff8a96', 10, 0.4);
           if (p.sacrifice && run.balls.length > 0) addCombo(run, 25 * p.sacrifice, pad.x, ARENA_H - 0.1, settings, sound);
           if (p.happyfamily && run.balls.length > 0) resetCombo(run, pad.x, ARENA_H - 0.1, 'ball lost', settings, sound);
@@ -286,14 +290,21 @@
     }
   }
 
+  function getForcedLaunchAngle(run) {
+    const p = run?.perks || {};
+    if (p.concave) return 0;
+    if (p.leftlava || p.righthanded || p.pierceright) return 0.72;
+    if (p.rightlava || p.lefthanded || p.pierceleft) return -0.72;
+    return null;
+  }
+
   function launchBalls(run) {
     if (!run || run.launched) return;
     run.launched = true;
     run.countdownSec = 0;
     const p = run.perks;
-    const preferRight = p.leftlava || p.righthanded;
-    const preferLeft = p.rightlava || p.lefthanded;
-    const baseDir = p.concave ? 0 : preferRight ? 0.72 : preferLeft ? -0.72 : (Math.random() > 0.5 ? 0.65 : -0.65);
+    const forced = getForcedLaunchAngle(run);
+    const baseDir = forced !== null ? forced : (Math.random() > 0.5 ? 0.65 : -0.65);
 
     for (let i = 0; i < run.balls.length; i++) {
       const b = run.balls[i];
@@ -308,5 +319,5 @@
     }
   }
 
-  Object.assign(BZ, { computeTargetBallSpeed, stepSimulation, launchBalls });
+  Object.assign(BZ, { computeTargetBallSpeed, getForcedLaunchAngle, stepSimulation, launchBalls });
 })();

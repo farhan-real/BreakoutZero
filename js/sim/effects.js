@@ -169,7 +169,7 @@
     run.pools.shockwaves.push({ x, y, maxRadius, color, age: 0, dur, inward });
   }
 
-  function spawnPopup(run, x, y, text, color = '#ffd43b', strong = false, vy = null) {
+  function spawnPopup(run, x, y, text, color = '#ffd43b', strong = false, vy = null, scale = 1, durOverride = null) {
     if (run.pools.popups.length >= SIM_LIMITS.maxPopups) {
       run.pools.popups.shift();
     }
@@ -183,8 +183,9 @@
       text,
       color,
       strong,
+      scale,
       age: 0,
-      dur: strong ? 0.85 : 0.62
+      dur: durOverride !== null ? durOverride : (strong ? 0.85 : 0.62)
     });
   }
 

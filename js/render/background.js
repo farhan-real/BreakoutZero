@@ -72,6 +72,21 @@
       drawEdge(x, y - 0.5, x + w, y - 0.5, topDanger ? '#ef3340' : wrapTop ? '#38d9ff' : pal.rail, topDanger || wrapTop);
     }
     drawEdge(x, y + h + 0.5, x + w, y + h + 0.5, floorRisk ? '#ef3340' : pal.rail, floorRisk);
+
+    /* Subtle launch hint in bottom thumb-zone when idle before launch */
+    if (run && !run.launched && settings.extraBottomSpace !== false && ctx.canvas.height > y + h + 32) {
+      const hintY = y + h + (ctx.canvas.height - (y + h)) * 0.48;
+      const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const label = isTouch ? 'Hold & drag to launch' : 'Click or Space to launch';
+      const fontPx = Math.max(12, Math.round(Math.min(18, w * 0.036)));
+      ctx.save();
+      ctx.fillStyle = pal.isLight ? 'rgba(0,0,0,0.42)' : 'rgba(255,255,255,0.42)';
+      ctx.font = `700 ${fontPx}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x + w * 0.5, hintY);
+      ctx.restore();
+    }
   }
 
   Object.assign(BZ, { drawArenaBackground });
