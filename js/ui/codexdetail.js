@@ -26,7 +26,8 @@
     }
   }
 
-  function openUpgradeDetail(ctx, upgradeId, orderedList = ALL_UPGRADES, onReturn = null) {
+  function openUpgradeDetail(ctx, upgradeId, orderedList = ALL_UPGRADES, onReturn = null, opts = {}) {
+    const { backLabel = 'Back to Upgrades', allowClose = true } = opts;
     const { dialogs, state, sound, toast } = ctx;
     const u = UPGRADE_BY_ID[upgradeId];
     if (!u) return;
@@ -96,13 +97,14 @@
       </div>
     `;
 
-    const footHtml = `<button type="button" class="btn tonal" id="detback">${iconMarkup('arrowleft', 'sm')} Back to Upgrades</button>`;
+    const footHtml = `<button type="button" class="btn tonal" id="detback">${iconMarkup('arrowleft', 'sm')} ${escapeHtml(backLabel)}</button>`;
 
     const { body, foot } = dialogs.open({
+      id: 'codexdetail',
       title: u.name,
       subtitle: u.summary,
       size: 'normal',
-      allowClose: true,
+      allowClose,
       bodyHtml,
       footHtml
     });
@@ -121,18 +123,18 @@
     body.querySelector('#detprev')?.addEventListener('click', () => {
       if (!prevItem) return;
       sound.uiClick();
-      openUpgradeDetail(ctx, prevItem.id, list, onReturn);
+      openUpgradeDetail(ctx, prevItem.id, list, onReturn, opts);
     });
     body.querySelector('#detnext')?.addEventListener('click', () => {
       if (!nextItem) return;
       sound.uiClick();
-      openUpgradeDetail(ctx, nextItem.id, list, onReturn);
+      openUpgradeDetail(ctx, nextItem.id, list, onReturn, opts);
     });
 
     body.querySelectorAll('[data-jump]').forEach((btn) => {
       btn.addEventListener('click', () => {
         sound.uiClick();
-        openUpgradeDetail(ctx, btn.dataset.jump, list, onReturn);
+        openUpgradeDetail(ctx, btn.dataset.jump, list, onReturn, opts);
       });
     });
 
@@ -141,7 +143,7 @@
       const nextId = state.profile.starterPerk === u.id ? 'random' : u.id;
       updateProfile(state, { starterPerk: nextId });
       toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${u.name}`, 'success', 'star');
-      openUpgradeDetail(ctx, u.id, list, onReturn);
+      openUpgradeDetail(ctx, u.id, list, onReturn, opts);
     });
 
     body.querySelector('#dettoggle')?.addEventListener('click', () => {
@@ -157,7 +159,7 @@
         next.add(u.id);
       }
       updateProfile(state, { excludedUpgrades: [...next] });
-      openUpgradeDetail(ctx, u.id, list, onReturn);
+      openUpgradeDetail(ctx, u.id, list, onReturn, opts);
     });
 
     foot.querySelector('#detback')?.addEventListener('click', () => {

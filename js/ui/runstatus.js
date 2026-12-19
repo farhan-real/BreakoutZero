@@ -31,7 +31,7 @@
         const cap = u ? getUpgradeCap(u, run.perks) : lvl;
         const desc = u ? getUpgradeLevelDesc(u, lvl) : '';
         return `
-          <div class="buildcard ${u?.category || ''}">
+          <div class="buildcard ${u?.category || ''}" data-tooltip="${escapeHtml(desc)}" data-help-tip="${escapeHtml(desc)}">
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(u?.name || id)}</span>
               <span class="menuitemdesc">${escapeHtml(desc)}</span>
@@ -85,6 +85,8 @@
         const lvl = run.queue[(run.levelIndex + i) % run.queue.length];
         const wrap = document.createElement('div');
         wrap.className = 'upcomingitem';
+        wrap.setAttribute('data-tooltip', lvl.name);
+        wrap.setAttribute('data-help-tip', lvl.name);
         const cv = document.createElement('canvas');
         cv.width = 64;
         cv.height = 64;

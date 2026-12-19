@@ -60,7 +60,7 @@
         const clearTxt = st?.clears ? ` · Cleared ${st.clears}x (best ${Math.ceil(st.bestTimeMs / 1000)}s)` : '';
         return `
           <div class="menuitem ${isExcl ? 'excluded' : ''}" data-inspect="${escapeHtml(l.id)}" style="cursor:pointer">
-            <canvas class="levelthumb" data-thumb="${escapeHtml(l.id)}"></canvas>
+            <canvas class="levelthumb" data-thumb="${escapeHtml(l.id)}" data-tooltip="${escapeHtml(l.name)}"></canvas>
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(l.name)}</span>
               <span class="menuitemdesc">${l.size}x${l.size}, ${l.stats.bricks} bricks${bombTxt}${clearTxt}</span>

@@ -17,6 +17,7 @@
     medalIconMarkup,
     escapeHtml,
     renderLevelThumb,
+    openUpgradeDetail,
     recordUpgradeShown,
     recordUpgradePicked
   } = BZ;
@@ -44,7 +45,7 @@
     };
     trackShown(offers);
 
-    function render(preserveScroll = false) {
+    function render(preserveScroll = false, restoreScroll = false) {
       const total = getTotalLevels(run);
       const totalLabel = total === Infinity ? 'Endless' : String(total);
       const shortNum = state.settings.shortNumbers;
@@ -70,7 +71,7 @@
           ? 'No bonus'
           : `+${r.picks} pick${r.picks === 1 ? '' : 's'} · +${r.choices} choice${r.choices === 1 ? '' : 's'}`;
         return `
-          <div class="medalrow ${m.tier}">
+          <div class="medalrow ${m.tier}" data-tooltip="${escapeHtml(m.ruleText)}" data-help-tip="${escapeHtml(m.ruleText)}">
             <div class="medalrowtop">
               <span class="medaldot">${medalIconMarkup(m.tier)}</span>
               <span class="badge ${m.tier === 'gold' ? 'gold' : m.tier === 'silver' ? 'silver' : 'none'}">${tierLabel}</span>
@@ -88,7 +89,9 @@
         const isMaxed = cur >= cap;
         const nextLvl = Math.min(cap, cur + 1);
         const desc = isMaxed ? 'Max level reached.' : getUpgradeLevelDesc(u, nextLvl);
-        const hasSpecial = !isMaxed && Boolean(getMilestoneText(u.id, nextLvl));
+        const msText = !isMaxed ? getMilestoneText(u.id, nextLvl) : '';
+        const hasSpecial = Boolean(msText);
+        const cardTip = `${u.detail}${msText ? ` Next milestone: ${msText}` : ''}`;
         const lvlBadge = cur > 0
           ? `<span class="badge ${isMaxed ? '' : 'primary'}">${isMaxed ? `Max ${cap}` : `${cur}→${nextLvl}/${cap}`}</span>`
           : `<span class="badge">0→1/${cap}</span>`;
@@ -111,6 +114,7 @@
           <button type="button"
             class="draftcard ${u.category} ${isMaxed ? 'picked' : ''} ${(hasSpecial || item.synCount > 0) && !isMaxed ? 'highlight' : ''}"
             data-uid="${u.id}"
+            data-tooltip="${escapeHtml(cardTip)}"
             ${isMaxed ? 'disabled' : ''}>
             <span class="drafttop">
               <span class="draftname">${iconMarkup(u.icon, 'sm')} <span>${escapeHtml(u.name)}</span></span>
@@ -126,12 +130,14 @@
         ? '<div class="sectionhead">Upcoming Stages</div><div class="upcomingstrip" id="shopupcoming"></div>'
         : '';
 
-      const ownedRows = Object.entries(run.perks)
+      const ownedList = Object.entries(run.perks)
         .filter(([, v]) => v > 0)
-        .map(([id, v]) => {
-          const u = UPGRADE_BY_ID[id];
+        .map(([id, v]) => ({ u: UPGRADE_BY_ID[id], id, v }));
+      const ownedRows = ownedList
+        .map(({ u, id, v }) => {
           const cap = u ? getUpgradeCap(u, run.perks) : v;
-          return `<span class="badge">${escapeHtml(u?.name || id)} ${v}/${cap}</span>`;
+          const desc = u ? getUpgradeLevelDesc(u, v) : '';
+          return `<button type="button" class="badge" data-inspect-uid="${id}" data-tooltip="${escapeHtml(desc)}" style="cursor:pointer;border:1px solid var(--md-outline-var)">${escapeHtml(u?.name || id)} ${v}/${cap}</button>`;
         })
         .join('');
 
@@ -180,11 +186,13 @@
       `;
 
       const { body } = dialogs.open({
+        id: 'shop',
         title: `Stage ${run.levelIndex + 1} / ${totalLabel} Cleared`,
         subtitle: `${evalRes.picks} pick${evalRes.picks > 1 ? 's' : ''} · ${offers.length} choices`,
         size: 'wide',
         allowClose: false,
         preserveScroll,
+        restoreScroll,
         bodyHtml
       });
 
@@ -195,6 +203,8 @@
           const lvl = run.queue[(run.levelIndex + i) % run.queue.length];
           const wrap = document.createElement('div');
           wrap.className = 'upcomingitem';
+          wrap.setAttribute('data-tooltip', lvl.name);
+          wrap.setAttribute('data-help-tip', lvl.name);
           const cv = document.createElement('canvas');
           cv.width = 64;
           cv.height = 64;
@@ -238,6 +248,15 @@
         onComplete();
       });
 
+      body.querySelectorAll('[data-inspect-uid]').forEach((badge) => {
+        badge.addEventListener('click', () => {
+          if (!openUpgradeDetail) return;
+          sound.uiClick();
+          const list = ownedList.map((o) => o.u).filter(Boolean);
+          openUpgradeDetail(ctx, badge.dataset.inspectUid, list, () => render(false, true), { backLabel: 'Back to Shop', allowClose: false });
+        });
+      });
+
       body.querySelectorAll('[data-uid]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.uid;
@@ -250,7 +269,8 @@
           run.stats.upgradesPicked++;
           if (recordUpgradePicked) recordUpgradePicked(state, id);
           picksLeft--;
-          if (picksLeft <= 0 || run.perks.chill) {
+          const remainingPickable = offers.filter((o) => (run.perks[o.upgrade.id] || 0) < getUpgradeCap(o.upgrade, run.perks)).length;
+          if (picksLeft <= 0 || run.perks.chill || remainingPickable === 0) {
             dialogs.close();
             onComplete();
           } else {

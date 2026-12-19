@@ -9,6 +9,9 @@
       this.el = dialogEl;
       this.onOpenChange = onOpenChange;
       this.allowClose = true;
+      this.currentId = '';
+      this.scrollMemo = new Map();
+      this.lastFocusIdx = null;
       this.setupEvents();
     }
 
@@ -19,10 +22,25 @@
         }
       });
 
+      this.el.addEventListener('click', (e) => {
+        const btn = e.target?.closest?.('button');
+        if (!btn) return;
+        const buttons = [...this.el.querySelectorAll('button')];
+        const idx = buttons.indexOf(btn);
+        if (idx >= 0) this.lastFocusIdx = idx;
+      }, true);
+
       this.el.addEventListener('close', () => {
+        this.rememberScroll();
         this.el.returnValue = '';
         if (this.onOpenChange) this.onOpenChange(false);
       });
+    }
+
+    rememberScroll() {
+      if (this.currentId && this.el.open) {
+        this.scrollMemo.set(this.currentId, this.getScrollTop());
+      }
     }
 
     getScrollTop() {
@@ -31,6 +49,7 @@
 
     open(options) {
       const {
+        id = '',
         title = '',
         subtitle = '',
         size = 'normal',
@@ -38,10 +57,18 @@
         hideHeader = false,
         bodyHtml = '',
         footHtml = '',
-        preserveScroll = false
+        preserveScroll = false,
+        restoreScroll = false
       } = options;
 
-      const prevScroll = preserveScroll && this.el.open ? this.getScrollTop() : 0;
+      this.rememberScroll();
+      const prevScroll = preserveScroll && this.el.open
+        ? this.getScrollTop()
+        : (restoreScroll && id ? (this.scrollMemo.get(id) || 0) : 0);
+      const restoreFocusIdx = preserveScroll && this.el.open && id && id === this.currentId
+        ? this.lastFocusIdx
+        : null;
+      this.currentId = id;
 
       this.allowClose = allowClose;
       const sizeCls = size === 'wide' ? ' wide' : size === 'full' ? ' full' : '';
@@ -84,9 +111,15 @@
         this.el.showModal();
       }
 
-      if (preserveScroll && prevScroll > 0) {
+      if ((preserveScroll || restoreScroll) && prevScroll > 0) {
         const scroller = this.el.querySelector('.dlgbody');
         if (scroller) scroller.scrollTop = prevScroll;
+      }
+
+      if (restoreFocusIdx !== null) {
+        const buttons = this.el.querySelectorAll('button:not(:disabled)');
+        const target = buttons[restoreFocusIdx];
+        if (target) target.focus({ preventScroll: true });
       }
 
       if (this.onOpenChange) this.onOpenChange(true);
