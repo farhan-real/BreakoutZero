@@ -14,12 +14,12 @@
     return (glitchHash(seed) & 0xffff) / 65536;
   }
 
-  /* Neutral white/silver/gray static + slight glitch red/blue (no entity color) */
+  /* Neutral white/silver/gray static + very subtle red/blue (no entity color) */
   function glitchTone(seed, pal) {
     const r = glitchHash(seed) % 100;
-    if (r < 50) return pal.isLight ? '#1c2230' : '#f1f5fb';
-    if (r < 76) return pal.isLight ? '#4b5568' : '#a8b3c7';
-    if (r < 88) return pal.isLight ? '#d92638' : '#ff3548';
+    if (r < 56) return pal.isLight ? '#1c2230' : '#f1f5fb';
+    if (r < 86) return pal.isLight ? '#4b5568' : '#a8b3c7';
+    if (r < 93) return pal.isLight ? '#d92638' : '#ff3548';
     return pal.isLight ? '#2563eb' : '#3898ff';
   }
 
@@ -29,17 +29,19 @@
     return (glitchHash((bucket * 2654435761) ^ salt) % 100) < chancePct;
   }
 
-  /* Draws a crisp, high-readability thin (1px) or thick (2-3px) horizontal micro-line */
-  function drawGlitchBar(ctx, x, y, len, thick, pal, seed, u, alphaScale = 1) {
-    const h = thick
-      ? Math.max(2, Math.round((2 + glitchRf(seed) * 1.1) * u))
-      : Math.max(1, Math.round(1.0 * u));
+  /* Draws a crisp horizontal glitch bar (medium 1.5-2px or bold 3-4.5px) */
+  function drawGlitchBar(ctx, x, y, len, thick, pal, seed, u, alphaScale = 1, hOverride = 0) {
+    const h = hOverride > 0
+      ? Math.max(2, Math.round(hOverride))
+      : thick
+        ? Math.max(3, Math.round((3 + glitchRf(seed) * 1.6) * u))
+        : Math.max(1.5, Math.round((1.5 + glitchRf(seed) * 0.6) * u));
     ctx.fillStyle = glitchTone(seed + 1, pal);
-    ctx.globalAlpha = Math.min(0.86, (0.54 + glitchRf(seed + 2) * 0.3) * alphaScale);
+    ctx.globalAlpha = Math.min(0.88, (0.56 + glitchRf(seed + 2) * 0.3) * alphaScale);
     ctx.fillRect(Math.round(x), Math.round(y), Math.max(2, Math.round(len)), h);
   }
 
-  /* Tight thin/thick micro-lines hugging a dynamic line (never arena borders) */
+  /* Tight horizontal glitch bars hugging a dynamic line (never arena borders) */
   function drawLineGlitch(ctx, x1, y1, x2, y2, pal, seedBase, u, count) {
     const dx = x2 - x1;
     const dy = y2 - y1;
@@ -52,11 +54,11 @@
       const s0 = seedBase + i * 257;
       const t = 0.08 + glitchRf(s0 + 1) * 0.84;
       const side = (glitchHash(s0 + 2) & 1) ? 1 : -1;
-      const off = (0.8 + glitchRf(s0 + 3) * 2.2) * u * side;
+      const off = (1 + glitchRf(s0 + 3) * 2.4) * u * side;
       const ox = x1 + dx * t + nx * off;
       const oy = y1 + dy * t + ny * off;
-      const thick = (glitchHash(s0 + 4) % 3) === 0;
-      const sw = (3 + glitchRf(s0 + 5) * 4.2) * u;
+      const thick = (glitchHash(s0 + 4) & 1) === 0;
+      const sw = (3.5 + glitchRf(s0 + 5) * 4.5) * u;
       drawGlitchBar(ctx, ox - sw * 0.5, oy, sw, thick, pal, s0 + 6, u, 0.96);
     }
   }
@@ -106,7 +108,7 @@
           const py = y + pts[k].y * s;
           const side = (glitchHash(sk + 1) & 1) ? 1 : -1;
           const sw = (3 + glitchRf(sk + 2) * 4.5) * u;
-          const thick = (glitchHash(sk + 3) % 3) === 0;
+          const thick = (glitchHash(sk + 3) & 1) === 0;
           drawGlitchBar(ctx, px + side * (1 + glitchRf(sk + 4) * 2.2) * u - sw * 0.5, py + (glitchRf(sk + 5) - 0.5) * 2 * u, sw, thick, pal, sk + 6, u, fade);
         }
       }
@@ -130,16 +132,16 @@
       const bh = g.h * s;
       const seed = (g.seed ^ ((tick >> 1) * 8191)) >>> 0;
 
-      /* 3-5 crisp thin & thick horizontal lines kept tightly inside/at the brick edge */
-      const lines = t < 0.5 ? 5 : 3;
+      /* 4-6 bold horizontal scanline bands kept tightly inside/at the brick edge */
+      const lines = t < 0.55 ? 6 : 4;
       for (let k = 0; k < lines; k++) {
         const sk = seed + k * 89;
-        const oy = (0.08 + glitchRf(sk) * 0.84) * bh;
+        const bhBand = bh * (0.06 + glitchRf(sk + 3) * 0.1);
+        const oy = (0.05 + glitchRf(sk) * 0.84) * bh;
         const shift = (glitchRf(sk + 1) - 0.5) * bw * 0.28;
-        const sw = bw * (0.2 + glitchRf(sk + 2) * 0.34) * (1 - t * 0.2);
-        const thick = (k % 3) === 0;
-        const x0 = Math.max(bx - 2.5 * u, Math.min(bx + bw - sw + 2.5 * u, bx + (bw - sw) * 0.5 + shift));
-        drawGlitchBar(ctx, x0, by + oy, sw, thick, pal, sk + 4, u, fade);
+        const sw = bw * (0.28 + glitchRf(sk + 2) * 0.42) * (1 - t * 0.18);
+        const x0 = Math.max(bx - 3 * u, Math.min(bx + bw - sw + 3 * u, bx + (bw - sw) * 0.5 + shift));
+        drawGlitchBar(ctx, x0, by + oy, sw, k % 2 === 0, pal, sk + 4, u, fade, bhBand);
       }
     }
   }

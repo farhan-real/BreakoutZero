@@ -45,8 +45,8 @@
         const side = (k < count - 1) ? baseSide : -baseSide;
         const oy = (glitchRf(sk) - 0.5) * r * 1.75;
         const halfChord = Math.sqrt(Math.max(0, r * r - Math.min(r * r, oy * oy)));
-        const sw = Math.max(3, r * (0.38 + glitchRf(sk + 1) * 0.42));
-        const thick = (glitchHash(sk + 2) % 3) === 0;
+        const sw = Math.max(3.5, r * (0.42 + glitchRf(sk + 1) * 0.44));
+        const thick = (glitchHash(sk + 2) & 1) === 0;
         const gap = (glitchRf(sk + 3) * 2.2 - 0.8) * u;
         const gx = side > 0 ? (bx + halfChord + gap) : (bx - halfChord - gap - sw);
         drawGlitchBar(ctx, gx, by + oy, sw, thick, pal, sk + 4, u, alpha);
@@ -92,8 +92,8 @@
     /* Tight cluster of thin/thick lines hugging paddle ends and top/bottom edge */
     for (let k = 0; k < count; k++) {
       const sk = seed + 17 + k * 71;
-      const thick = (glitchHash(sk) % 3) === 0;
-      const sw = (4 + glitchRf(sk + 1) * 5.5) * u;
+      const thick = (glitchHash(sk) & 1) === 0;
+      const sw = (4.5 + glitchRf(sk + 1) * 5.5) * u;
       if (k >= count - 2 && (glitchHash(sk + 2) & 1)) {
         const gx = px + glitchRf(sk + 3) * Math.max(4, pw - sw);
         const gy = (glitchHash(sk + 4) & 1) ? (py - 1.5 * u) : (py + ph - 0.5 * u);
@@ -130,8 +130,8 @@
       const count = 2 + (glitchHash(sc + 2) & 1);
       for (let k = 0; k < count; k++) {
         const sk = sc + 7 + k * 29;
-        const sw = Math.max(3, (2.8 + glitchRf(sk) * 3.6) * u);
-        const thick = k === 0 && (glitchHash(sk + 1) % 2) === 0;
+        const sw = Math.max(3.5, (3 + glitchRf(sk) * 3.8) * u);
+        const thick = k === 0 || (glitchHash(sk + 1) % 3) === 0;
         const gap = (glitchRf(sk + 2) * 1.8 - 0.6) * u;
         const gx = side > 0 ? (cx + coinPx * 0.34 + gap) : (cx - coinPx * 0.34 - gap - sw);
         const oy = (glitchRf(sk + 3) - 0.5) * coinPx * 0.72;
