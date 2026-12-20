@@ -1,4 +1,4 @@
-/* Long descriptions and per-level stats for core upgrades */
+/* Long descriptions and per-level stats for paddle and safety upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -40,71 +40,45 @@
       perLevel: (n) => `Start each stage with ${n + 1} balls (+${n} extra).`,
       notes: ['Required to unlock Full house, Ball flock, Ball repel, and Collider.']
     },
-    coinmagnet: {
-      desc: 'Pulls falling and sinking coins toward the center of your paddle. Higher levels pull from farther away and with stronger force. The pull turns off briefly while Still hands makes your paddle immaterial.',
-      perLevel: (n) => {
-        const range = Math.round((0.28 + n * 0.14) * 100);
-        const pull = (2.3 + n * 1.3).toFixed(1);
-        return `Pull range is ${range}% of playfield width; pull strength is ${pull}.`;
-      },
-      notes: ['Works on coins both above and below the bottom edge so sinking coins can still be saved.']
-    },
-    floaters: {
-      desc: 'Keeps coins floating near the bottom edge before they sink out of reach. Once a coin drops below the bottom line, an upward push holds it there for 0.65 seconds per level. With Zero waste active, coins only reset your combo once they sink away for good.',
-      perLevel: (n) => `Coins float at the bottom for ${(n * 0.65).toFixed(2)}s before sinking.`,
-      notes: ['Also stops the end-of-stage timer from rushing down to 0.9s while coins remain.']
-    },
-    heavyair: {
-      desc: 'Adds strong air drag to coins so they drift down much slower and spread less after brick breaks. Helps you catch big coin showers from high combos. Has no effect while Zero gravity removes gravity and drag.',
-      perLevel: (n) => `Air drag factor is ${(0.14 + n * 1.9).toFixed(2)} (base is 0.14).`,
-      notes: ['Slows both sideways and downward coin motion.']
-    },
     autofinish: {
       desc: 'Automatically breaks the last remaining normal bricks in a stage once the count reaches your level. Bombs are ignored by this count and left intact. Auto-broken bricks still spawn coins and count as breaks.',
       perLevel: (n) => `Breaks the last ${n} normal brick${n === 1 ? '' : 's'} automatically.`,
       notes: ['Does not count bombs toward the remaining brick threshold.']
-    },
-    extrachoice: {
-      desc: 'Adds 1 extra upgrade card to every post-stage shop menu per level. Your number of picks stays the same, so you simply see more options to pick from each time.',
-      perLevel: (n) => `+${n} shop choice${n === 1 ? '' : 's'} per stage (base is 6 plus medal bonuses).`,
-      notes: ['Hard cap is Lv 6 even with Overclock.']
-    },
-    overtime: {
-      desc: 'Extends a normal 10-stage run so you can earn more upgrades and chase a higher score. Each new level adds more stages than the previous level (triangular growth: +1, then +2 more, then +3 more).',
-      perLevel: (n) => {
-        const bonus = (n * (n + 1)) / 2;
-        return `+${n} stage${n === 1 ? '' : 's'} at this level (+${bonus} total, ${10 + bonus} stages in the run).`;
-      },
-      notes: ['Has no effect if Endless zen is active, since stages are already unlimited.']
-    },
-    overclock: {
-      desc: 'Raises the normal max level of every upgrade by +1 per stack, including Overclock itself. Some upgrades still stop at a hard safety cap (such as 1-level toggle rules like All or nothing, Color match, and Endless zen).',
-      perLevel: (n) => `Adds +${n} to max level of all upgrades (unless capped by a hard limit).`,
-      notes: ['Unlocks Lv 2 effects on No left wall, No right wall, Low ceiling, Rising tint, Sticky coins, Coin warp, Wrap sides, and Wrap up.']
-    },
-    foresight: {
-      desc: 'Shows extra planning information during a run and in menus. At Lv 1, you see the next 5 stages in the shop and build screen, exact HP numbers on bricks, and a longer launch aim line before starting each stage. Lv 2 switches bricks to outlined style so coins and balls behind them remain visible. Lv 3 adds live flight direction lines on moving balls.',
-      perLevel: (n) => {
-        if (n === 1) return 'Shows up to 5 upcoming stages, brick HP numbers, and a long launch aim line.';
-        if (n === 2) return 'Also draws bricks as outlines and keeps HP numbers clear inside them.';
-        return 'Also draws live flight direction lines on every moving ball.';
-      },
-      notes: ['Extra levels above Lv 1 require Overclock.']
     },
     forgiving: {
       desc: 'Ignores your first missed shot per stage per level. A missed shot happens when a ball hits the top wall and returns to the paddle without touching a brick while bricks remain. Forgiven misses keep your combo intact and do not count against the Accuracy medal. Safe ball trails turn cyan.',
       perLevel: (n) => `Forgives the first ${n} missed shot${n === 1 ? '' : 's'} each stage.`,
       notes: ['Resets at the start of every stage.']
     },
-    extrarerolls: {
-      desc: 'Adds extra shop rerolls every time the upgrade shop opens after a stage. Rerolls carry over if you do not spend them right away.',
-      perLevel: (n) => `+${n} reroll${n === 1 ? '' : 's'} added after every cleared stage.`,
-      notes: ['Hard cap is Lv 4 even with Overclock.']
-    },
     cornershot: {
       desc: 'Lets your paddle slide 1 brick width past both the left and right playfield walls per level. Makes it much easier to catch steep wall-hugging coins and aim sharp angled shots into side columns.',
       perLevel: (n) => `Paddle can overhang each side wall by ${n} brick width${n === 1 ? '' : 's'}.`,
       notes: ['Works with Side gutter by overhanging past the moved-in walls.']
+    },
+    catchandaim: {
+      desc: 'Briefly holds a ball onto your paddle when it lands so you can slide left or right before it launches. The launch angle matches where the ball sits on the paddle (center shoots straight up, outer edges shoot angled). Has a 1.6s cooldown per ball so it never freezes rapid volleys.',
+      perLevel: (n) => `Holds the ball for ${(0.25 + (n - 1) * 0.2).toFixed(2)}s on catch (1.6s cooldown).`,
+      notes: ['Hard cap is Lv 2.', 'Only activates while bricks remain alive.']
+    },
+    safetybounce: {
+      desc: 'Gives you bottom-edge rescue bounces each stage. When a ball falls past the bottom edge, it bounces straight back upward instead of being lost. Triggers before Extra life and does not cost an Extra life charge. Only rescues bottom drops, not balls flying out of open side or top walls.',
+      perLevel: (n) => `Bounces a dropped ball back ${n} time${n === 1 ? '' : 's'} per stage.`,
+      notes: ['Resets at the start of every stage.', 'Does not trigger Martyr or Second wave since the ball is not lost.']
+    },
+    gentlelaunch: {
+      desc: 'Lowers target ball speed by 0.11 arena widths per second during the opening seconds of every stage. Gives you a calm start to line up your first breaks and avoid early missed shots.',
+      perLevel: (n) => `-0.11 ball speed for the first ${n >= 2 ? 7 : 4}s of each stage.`,
+      notes: ['Stacks with Slower ball; speed floor stays at 0.36.']
+    },
+    foundationsacrifice: {
+      desc: 'Makes Extra life saves fight back. Whenever an Extra life saves your last ball, it fires a wave that destroys every brick in the lowest remaining row (dealing 99 damage to each).',
+      perLevel: () => 'Extra life save clears the lowest remaining brick row.',
+      notes: ['Requires Extra life.', 'Triggers on ball-drop saves. All or nothing saves do not trigger it.']
+    },
+    splitshot: {
+      desc: 'Copies your ball into two on the first paddle hits of each stage. Split balls fan out at an angle (widened by Wide spread) and inherit the original ball speed and perks. Stops splitting if you hit the 24-ball cap.',
+      perLevel: (n) => `First ${n} paddle hit${n === 1 ? '' : 's'} per stage copy the ball into two.`,
+      notes: ['Hard cap is Lv 2.', 'Resets at the start of every stage.']
     }
   });
 })();

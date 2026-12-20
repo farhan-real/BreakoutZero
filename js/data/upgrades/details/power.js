@@ -1,34 +1,14 @@
-/* Long descriptions and per-level stats for core pierce and power upgrades */
+/* Long descriptions and per-level stats for bombs and bolts upgrades */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
   const D = (BZ.UPGRADE_DETAILS = BZ.UPGRADE_DETAILS || {});
 
   Object.assign(D, {
-    piercing: {
-      desc: 'Lets each ball pass straight through bricks without bouncing off them. Charges refill every time a ball hits your paddle (and on wall hits if you own Wall reload). Armed balls emit sparks as a visual cue.',
-      perLevel: (n) => `Passes through ${n * 2} bricks per paddle hit.`,
-      notes: ['Charges are separate for each ball in Multi ball.']
-    },
-    colorpierce: {
-      desc: 'Lets each ball pass through bricks matching its own color without bouncing. Charges refill on every paddle hit (and on wall hits with Wall reload). Your ball switches to the color of the last normal brick it broke.',
-      perLevel: (n) => `Passes through ${n * 3} matching-color bricks per paddle hit.`,
-      notes: ['Does not spend charges on bombs or wrong-color bricks.']
-    },
-    sweetspot: {
-      desc: 'Rewards breaking bricks positioned directly above your paddle width. Those bricks take extra damage, and if a hit kills one while you have pass-through charges left, the ball keeps flying straight through. Charges refill on every paddle hit (and on wall hits with Wall reload).',
-      perLevel: (n) => `Above paddle: +${n} damage and ${n * 2} pass-through kills per volley.`,
-      notes: ['Bigger paddle widens the active column.']
-    },
-    topslam: {
-      desc: 'Hitting the top face of any brick deals bonus damage and bumps the ball speed up by +0.03 arena widths per second (up to the speed cap). Unlike Left edge, Right edge, and Bottom drill, Top slam does not pass through bricks.',
-      perLevel: (n) => `Top-face brick hits deal +${n} damage and +0.03 ball speed.`,
-      notes: ['Pairs with Wrap up, Top wall bounces, and Armored tops.']
-    },
-    wallreload: {
-      desc: 'Every wall bounce (or wall wrap) refills your Piercing, Color pierce, and Sweet spot pass-through charges and adds +1 bonus Piercing hit (even if you only own a different pierce perk). Shows a quick Refill popup when empty charges come back.',
-      perLevel: (n) => `Wall bounces refill all pierce charges and grant +${n} bonus pass-through hit.`,
-      notes: ['Hard cap is Lv 1 even with Overclock.', 'Requires at least one pierce upgrade.']
+    chainreaction: {
+      desc: 'Rewards chaining multiple bomb blasts during a single volley. Every bomb explosion before your next paddle hit adds increasing combo (+2, +4, +6, multiplied by level). The chain count resets when a ball hits your paddle.',
+      perLevel: (n) => `Bomb blasts before paddle hit add +${n * 2}, +${n * 4}, +${n * 6}... combo.`,
+      notes: ['Works well with Cluster bomb, Blast radius, and Chain flash.']
     },
     bombplanter: {
       desc: 'The first direct brick breaks after each paddle hit break normally (spawning coins and combo), then place a live bomb in that exact spot. Great for setting up chain explosions and Demolition bonuses, risky with Pacifist.',
@@ -85,6 +65,48 @@
         return `Every ${every} breaks: 1-damage pulse (${rad}% width radius)${n >= 2 ? ' that nudges coins toward your paddle' : ''}.`;
       },
       notes: ['Hard cap is Lv 4.']
+    },
+    aftershock: {
+      desc: 'Every bomb explosion schedules a second burst 0.45 seconds later at the same spot. The aftershock covers 72% of the original blast radius, damages bricks inside it, and pushes nearby coins outward.',
+      perLevel: (n) => `0.45s after every bomb: 72% radius burst for ${n >= 3 ? 2 : 1} damage.`,
+      notes: ['Hard cap is Lv 3.', 'Stacks with Blast radius since it uses 72% of the final blast size.']
+    },
+    topmortar: {
+      desc: 'Every few paddle hits, fires a fast bolt from your paddle aimed at a random intact brick in the highest remaining row. Great for finishing awkward top corners.',
+      perLevel: (n) => {
+        const every = Math.max(2, 6 - n);
+        return `Every ${every} paddle hits: fires a 1-damage bolt at the top remaining row.`;
+      },
+      notes: ['Hard cap is Lv 3.']
+    },
+    crossblast: {
+      desc: 'Every few direct brick breaks, damages the 4 side-adjacent neighbors (up, down, left, right) for 1 damage each. Diagonal bricks are not hit. Explosions do not advance the counter.',
+      perLevel: (n) => {
+        const every = Math.max(3, 8 - n);
+        return `Every ${every}${every === 2 ? 'nd' : every === 3 ? 'rd' : 'th'} direct break hits up, down, left, and right neighbors for 1 damage.`;
+      },
+      notes: ['Counter keeps going across paddle hits.']
+    },
+    echoshot: {
+      desc: 'Every few wall bounces (including wall wraps), fires 1 bolt straight upward from the center of your paddle for 1 damage. Works well with fast balls and narrow arenas like Side gutter.',
+      perLevel: (n) => {
+        const every = Math.max(2, 5 - n);
+        return `Every ${every} wall bounces: fires 1 upward laser (1 damage) from your paddle.`;
+      },
+      notes: ['Only fires while bricks remain alive.']
+    },
+    clusterbomb: {
+      desc: 'Gives every bomb explosion a chance to turn 1 nearby normal brick (within 2.1x blast radius) into a new live bomb. Steel bricks and existing bombs cannot be converted.',
+      perLevel: (n) => {
+        const pct = Math.min(65, 25 * n);
+        return `${pct}% chance per explosion to turn 1 nearby normal brick into a bomb.`;
+      },
+      notes: ['Chance caps at 65%.']
+    },
+    gildedblast: {
+      desc: 'Every bomb explosion spawns extra bonus gold coins straight from the blast center. Works well with Bomb planter, Aftershock, and Cluster bomb.',
+      perLevel: (n) => `Each bomb blast drops +${n * 4} bonus coins.`,
+      notes: ['Bonus coins use your normal coin value multipliers.']
     }
   });
 })();

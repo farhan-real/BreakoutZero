@@ -1,4 +1,4 @@
-/* Long descriptions and per-level stats for core combo upgrades */
+/* Long descriptions and per-level stats for combo upgrades (part 1) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -88,20 +88,6 @@
       desc: 'Raises your combo on every brick break, and resets your combo if a ball hits the right side of a brick. Starts your ball angled left on launch to help line up clean hits.',
       perLevel: (n) => `+${n} combo per break. Hitting the right face of a brick resets combo.`,
       notes: ['Explosion breaks are ignored.']
-    },
-    pacifist: {
-      desc: 'Steadily adds combo every 3 seconds while bricks remain alive. Any bomb explosion anywhere on the board resets your combo and restarts the 3-second timer. Pairs well with Bomb squad.',
-      perLevel: (n) => `+${n} combo every 3.0s while bricks remain. Any bomb blast resets combo.`,
-      notes: ['Stops ticking once all normal bricks are cleared.']
-    },
-    stillhands: {
-      desc: 'Raises your combo on every brick break, but moving your paddle makes it briefly immaterial so coins pass straight through it. At Lv 2 and above, balls pass through your moving paddle too. Your paddle turns semi-transparent while immaterial.',
-      perLevel: (n) => {
-        const ms = 100 * n - 50;
-        const hits = n >= 2 ? 'coins and balls' : 'coins only';
-        return `+${n} combo per break. Moving makes paddle skip ${hits} for ${ms}ms.`;
-      },
-      notes: ['Hold still right before a catch to keep your paddle solid.', 'Coin magnet also pauses during the immaterial window.']
     }
   });
 })();

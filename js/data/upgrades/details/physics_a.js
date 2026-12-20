@@ -1,4 +1,4 @@
-/* Long descriptions and per-level stats for core physics upgrades */
+/* Long descriptions and per-level stats for ball and arena physics upgrades (part 1) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -72,19 +72,6 @@
       desc: 'Switches ball and coin collision against bricks from flat rectangles to circular bumpers. Produces wild angled rebounds off brick edges and corners.',
       perLevel: () => 'Bricks use circular bumper bounce normals.',
       notes: ['Hard cap is Lv 1 even with Overclock.']
-    },
-    bullettime: {
-      desc: 'Slows down game time (balls, coins, timers, and animations) whenever your paddle stops moving. Sliding fast runs at full 100% speed; holding completely still drops time down to a slow crawl.',
-      perLevel: (n) => {
-        const pct = Math.round(Math.max(0.06, 0.22 / n) * 100);
-        return `Time slows down to ${pct}% speed when your paddle stops moving.`;
-      },
-      notes: ['Stage clock slows down along with the simulation.']
-    },
-    paddlehelper: {
-      desc: 'Adds orbiting helper orbs that circle around your paddle and catch coins automatically. Helpers ignore balls, bricks, and bombs.',
-      perLevel: (n) => `${n} orbiting coin-catcher${n === 1 ? '' : 's'} (orbit speed ${(2.2 + n * 0.3).toFixed(1)} rad/s).`,
-      notes: ['Hard cap is Lv 4.']
     }
   });
 })();

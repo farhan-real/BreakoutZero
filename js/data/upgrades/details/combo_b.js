@@ -1,24 +1,28 @@
-/* Long descriptions and per-level stats for combo plus and extra upgrades */
+/* Long descriptions and per-level stats for combo upgrades (part 2) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
   const D = (BZ.UPGRADE_DETAILS = BZ.UPGRADE_DETAILS || {});
 
   Object.assign(D, {
+    pacifist: {
+      desc: 'Steadily adds combo every 3 seconds while bricks remain alive. Any bomb explosion anywhere on the board resets your combo and restarts the 3-second timer. Pairs well with Bomb squad.',
+      perLevel: (n) => `+${n} combo every 3.0s while bricks remain. Any bomb blast resets combo.`,
+      notes: ['Stops ticking once all normal bricks are cleared.']
+    },
+    stillhands: {
+      desc: 'Raises your combo on every brick break, but moving your paddle makes it briefly immaterial so coins pass straight through it. At Lv 2 and above, balls pass through your moving paddle too. Your paddle turns semi-transparent while immaterial.',
+      perLevel: (n) => {
+        const ms = 100 * n - 50;
+        const hits = n >= 2 ? 'coins and balls' : 'coins only';
+        return `+${n} combo per break. Moving makes paddle skip ${hits} for ${ms}ms.`;
+      },
+      notes: ['Hold still right before a catch to keep your paddle solid.', 'Coin magnet also pauses during the immaterial window.']
+    },
     colorspectrum: {
       desc: 'Adds combo equal to the number of other normal brick colors still left on the board. As soon as only 1 normal brick color remains, breaking any normal brick resets your combo. Try to keep at least 2 colors alive until the end.',
       perLevel: () => 'Adds (distinct brick colors - 1) combo per normal brick break. Resets when only 1 color remains.',
       notes: ['Hard cap is Lv 1 even with Overclock.', 'Steel bricks and bombs do not count as brick colors.']
-    },
-    speeddemon: {
-      desc: 'Raises your target ball speed by 0.08 arena widths per second per level. Whenever a ball breaks a brick while moving faster than base speed (0.71), you gain bonus combo.',
-      perLevel: (n) => `+${(n * 0.08).toFixed(2)} target ball speed. +${n} combo per break while above 0.71 speed.`,
-      notes: ['Speed still caps at 1.42 arena widths per second.']
-    },
-    endgame: {
-      desc: 'Gives extra combo on every break near the end of a stage, based on the fraction of initial normal bricks remaining.',
-      perLevel: (n) => `+${n} combo per break below 35% bricks left; +${n * 2} combo per break below 15% bricks left.`,
-      notes: ['Initial brick count is captured when the stage begins (bombs excluded).']
     },
     oneshot: {
       desc: 'Rewards clean single-break volleys. Your first direct brick break after each paddle hit adds a big combo boost. Breaking a second brick gives no bonus or penalty, and breaking a third brick before touching the paddle resets your combo.',
@@ -59,6 +63,26 @@
       desc: 'Adds bonus combo when you break a brick whose horizontal mirror cell (same row, opposite column) is already empty. Encourages clearing one side of symmetrical boards first.',
       perLevel: (n) => `+${n} combo per break when the mirrored cell across the board is empty.`,
       notes: ['On odd-width boards, the exact center column never triggers this bonus.']
+    },
+    contrast: {
+      desc: 'When you break a normal brick, counts every touching brick (all 8 neighbors, including diagonals) that has a different color. Each different-color neighbor adds +1 combo. If all touching normal bricks match the broken brick color and 2 or more colors remain on the board, your combo resets.',
+      perLevel: (n) => `+${n} combo per different-color touching brick. Resets if neighbors only match while 2+ colors remain.`,
+      notes: ['Hard cap is Lv 1 even with Overclock.', 'Bombs and steel bricks are ignored when checking neighbor colors.']
+    },
+    colorswap: {
+      desc: 'Rewards hitting bricks that differ from your ball color. Breaking a different color adds combo; breaking a matching color subtracts combo (only while 2 or more normal brick colors remain). Your ball changes to the color of the last normal brick it broke.',
+      perLevel: (n) => `Different color: +${n} combo. Same color: -${n * 2} combo (when 2+ colors remain).`,
+      notes: ['Hard cap is Lv 9.', 'Combo never drops below your Base floor.']
+    },
+    paddlerhythm: {
+      desc: 'Adds combo every time a ball bounces off your paddle, and subtracts combo every time a ball hits a side or top wall. Rewards keeping volleys tight between your paddle and the bricks.',
+      perLevel: (n) => `+${n} combo on paddle hit. -${n} combo on any wall hit.`,
+      notes: ['Combo never drops below your Base floor.']
+    },
+    fullhouse: {
+      desc: 'Rewards keeping all Multi ball balls alive. Every paddle hit adds +1 combo per extra ball currently on screen. Dropping any ball while another remains resets your combo.',
+      perLevel: (n) => `+${n} combo per extra ball on every paddle hit. Losing a ball resets combo.`,
+      notes: ['Requires Multi ball.']
     }
   });
 })();

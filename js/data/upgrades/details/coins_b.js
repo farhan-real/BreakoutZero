@@ -1,4 +1,4 @@
-/* Long descriptions and per-level stats for core alchemy upgrades */
+/* Long descriptions and per-level stats for coin upgrades (part 2) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -50,43 +50,6 @@
       },
       notes: ['Slide your paddle under a floating coin to let gravity drop it to you.']
     },
-    paintcoins: {
-      desc: 'Colors spawned coins to match their brick. Each coin can paint normal bricks it touches to match the coin color, spending 1 stain charge per painted brick.',
-      perLevel: (n) => `Each coin paints the first ${n} normal brick${n === 1 ? '' : 's'} it touches.`,
-      notes: ['Pairs very well with Rainbow and Color match.']
-    },
-    risingtint: {
-      desc: 'Whenever you break a normal brick, paints every normal brick in the same column above it to match that brick color. At Lv 2 (via Overclock), paints every normal brick in the same row too.',
-      perLevel: (n) => n >= 2 ? 'Breaking a brick paints all bricks above it and in the same row.' : 'Breaking a brick paints all normal bricks above it in the same column.',
-      notes: ['Hard cap is Lv 2.', 'Bombs and steel bricks are skipped.']
-    },
-    colorcoat: {
-      desc: 'After each paddle hit, the first wrong-color normal brick hit(s) repaint that brick to match your ball color instead of dealing damage. Charges refill on every paddle hit.',
-      perLevel: (n) => `First ${n} wrong-color hit${n === 1 ? '' : 's'} after a paddle hit paint${n === 1 ? 's' : ''} instead of breaking.`,
-      notes: ['Helps protect Color match combos from accidental wrong-color breaks.']
-    },
-    rainbow: {
-      desc: 'Gives every brick break a chance (formula: level / (1 + level)) to spawn coins cycling through rainbow colors. Pairs nicely with Paint coins to recolor the board.',
-      perLevel: (n) => {
-        const pct = Math.round((n / (1 + n)) * 100);
-        return `${pct}% of coin bursts cycle through rainbow colors.`;
-      },
-      notes: ['Approaches 100% slowly with diminishing gains.']
-    },
-    discoball: {
-      desc: 'Every time a ball hits a wall (or wraps through a wall portal), it switches to the next color in the 8-color rainbow cycle. Overrides normal brick-break color syncing.',
-      perLevel: () => 'Wall bounces cycle the ball through 8 rainbow colors.',
-      notes: ['Hard cap is Lv 1 even with Overclock.']
-    },
-    respawn: {
-      desc: 'Broken normal bricks have a diminishing chance (formula: 1 - 1.5 / (1 + level)) to regenerate at full HP after a short countdown. Converging sparks telegraph where each brick will return.',
-      perLevel: (n) => {
-        const pct = Math.round(Math.max(0, Math.min(1, 1 - 1.5 / (1 + n))) * 1000) / 10;
-        const sec = (3 / n).toFixed(2);
-        return `${pct}% chance for broken bricks to return after ${sec}s.`;
-      },
-      notes: ['Pending respawns cancel automatically if you clear all remaining bricks in the stage.']
-    },
     luckypayout: {
       desc: 'Gives every caught coin a random chance to pay an extra +15% bonus value (minimum +1). Bonus coins also count toward your stage coin catch stats.',
       perLevel: (n) => {
@@ -95,10 +58,29 @@
       },
       notes: ['Hard cap is Lv 4 (40% max chance).']
     },
-    endlesszen: {
-      desc: 'Removes the stage limit and disables post-stage shop menus, locking in your current build for an endless run. Ball speed grows much slower across stages (11x slower per-stage ramp, 5x slower per-stage time ramp).',
-      perLevel: () => 'Unlimited stages, no shop menus, much slower speed ramp.',
-      notes: ['Hard cap is Lv 1 even with Overclock.', 'Overrides Overtime.']
+    twincoin: {
+      desc: 'Doubles the value of coins spawned on a repeating counter inside each stage. Doubled coins glow bright pale gold so you can spot them in a shower.',
+      perLevel: (n) => {
+        const every = Math.max(2, 6 - n);
+        const suf = every === 2 ? 'nd' : every === 3 ? 'rd' : 'th';
+        return `Every ${every}${suf} coin spawned is worth 2x value.`;
+      },
+      notes: ['Hard cap is Lv 4 (every 2nd coin).', 'Counter resets at the start of each stage.']
+    },
+    ballsslowcoins: {
+      desc: 'Any coin passing close to a ball (within 16% playfield width) receives a gentle upward lift, slowing its fall and keeping it suspended in the air longer.',
+      perLevel: (n) => `Coins within 16% width of any ball gain ${(n * 0.45).toFixed(2)} upward lift.`,
+      notes: ['Useful for juggling coins above your paddle.']
+    },
+    hueshift: {
+      desc: 'When you catch a coin whose color matches your first (primary) ball color, its value increases by a percentage per level. Pairs well with Paint coins, Color match, and Color swap.',
+      perLevel: (n) => `Coins matching your first ball color give +${n * 25}% value.`,
+      notes: ['Applied before Lucky payout bonus checks.']
+    },
+    latebonus: {
+      desc: 'Coins worth 10 or more gain extra value the instant they drop past the bottom edge of the playfield. Works great with Floaters and Coin magnet so you can rescue boosted coins.',
+      perLevel: (n) => `Coins worth 10+ gain +${n * 15}% value when crossing the bottom edge.`,
+      notes: ['Only triggers once per coin on its first drop past the bottom edge.']
     }
   });
 })();

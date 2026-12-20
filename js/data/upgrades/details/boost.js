@@ -15,6 +15,16 @@
   }
 
   Object.assign(D, {
+    speeddemon: {
+      desc: 'Raises your target ball speed by 0.08 arena widths per second per level. Whenever a ball breaks a brick while moving faster than base speed (0.71), you gain bonus combo.',
+      perLevel: (n) => `+${(n * 0.08).toFixed(2)} target ball speed. +${n} combo per break while above 0.71 speed.`,
+      notes: ['Speed still caps at 1.42 arena widths per second.']
+    },
+    endgame: {
+      desc: 'Gives extra combo on every break near the end of a stage, based on the fraction of initial normal bricks remaining.',
+      perLevel: (n) => `+${n} combo per break below 35% bricks left; +${n * 2} combo per break below 15% bricks left.`,
+      notes: ['Initial brick count is captured when the stage begins (bombs excluded).']
+    },
     basefloor: {
       desc: 'Permanently raises your minimum combo floor. You start every stage at or above this floor, and combo resets cannot push you below it. Each level adds more floor than the previous level (+3, +4, +5, and so on).',
       perLevel: (n) => `Sets starting and reset combo floor to x${calcMinCombo(n)}.`,
@@ -53,21 +63,6 @@
       perLevel: (n) => `+${n * 10}% combo gain for each intact bomb on screen.`,
       notes: ['Pairs well with Bomb planter and Bomb squad.']
     },
-    contrast: {
-      desc: 'When you break a normal brick, counts every touching brick (all 8 neighbors, including diagonals) that has a different color. Each different-color neighbor adds +1 combo. If all touching normal bricks match the broken brick color and 2 or more colors remain on the board, your combo resets.',
-      perLevel: (n) => `+${n} combo per different-color touching brick. Resets if neighbors only match while 2+ colors remain.`,
-      notes: ['Hard cap is Lv 1 even with Overclock.', 'Bombs and steel bricks are ignored when checking neighbor colors.']
-    },
-    colorswap: {
-      desc: 'Rewards hitting bricks that differ from your ball color. Breaking a different color adds combo; breaking a matching color subtracts combo (only while 2 or more normal brick colors remain). Your ball changes to the color of the last normal brick it broke.',
-      perLevel: (n) => `Different color: +${n} combo. Same color: -${n * 2} combo (when 2+ colors remain).`,
-      notes: ['Hard cap is Lv 9.', 'Combo never drops below your Base floor.']
-    },
-    paddlerhythm: {
-      desc: 'Adds combo every time a ball bounces off your paddle, and subtracts combo every time a ball hits a side or top wall. Rewards keeping volleys tight between your paddle and the bricks.',
-      perLevel: (n) => `+${n} combo on paddle hit. -${n} combo on any wall hit.`,
-      notes: ['Combo never drops below your Base floor.']
-    },
     wishingwell: {
       desc: 'Turns missed coins into a small comeback chance. Whenever a coin drops off the bottom while your combo is below 30 times your level, it has a random chance (level * coin value / current combo) to add +1 combo.',
       perLevel: (n) => `Missed coins can add +1 combo while combo is under x${n * 30}.`,
@@ -86,18 +81,25 @@
       },
       notes: ['Only affects ball visibility; physics and collision are unchanged.']
     },
-    fullhouse: {
-      desc: 'Rewards keeping all Multi ball balls alive. Every paddle hit adds +1 combo per extra ball currently on screen. Dropping any ball while another remains resets your combo.',
-      perLevel: (n) => `+${n} combo per extra ball on every paddle hit. Losing a ball resets combo.`,
-      notes: ['Requires Multi ball.']
+    laststand: {
+      desc: 'Turns high-pressure moments into huge combo growth. Whenever you have exactly 1 ball left in play and 0 Extra life charges remaining, all positive combo gains are multiplied.',
+      perLevel: (n) => `At 1 ball and 0 Extra lives: ${((1 + n * 0.5)).toFixed(1)}x total combo gain.`,
+      notes: ['Multiplies on top of other combo boosters like Sturdy bricks and All or nothing.']
     },
-    armoredtops: {
-      desc: 'Reduces damage when a ball hits the top face of a brick, cutting damage in half per level. Keeps balls bouncing above the brick formation longer to rack up upper hits.',
-      perLevel: (n) => {
-        const pct = Math.round(100 / Math.pow(2, n));
-        return `Top-face hits deal ${pct}% damage (1/${Math.pow(2, n)}).`;
-      },
-      notes: ['Hard cap is Lv 3.', 'Does not reduce damage against bombs.']
+    overkill: {
+      desc: 'Converts wasted damage into combo. Whenever a hit deals more damage than a brick has HP left, every excess point of damage turns into bonus combo.',
+      perLevel: (n) => `+${n} combo per point of excess damage past remaining brick HP.`,
+      notes: ['Bombs do not trigger Overkill.']
+    },
+    openingstrike: {
+      desc: 'Empowers the first 3 direct brick breaks of every stage with bonus damage and bonus combo. Gives you a fast start on tough multi-HP boards.',
+      perLevel: (n) => `First 3 direct breaks per stage: +${n} damage and +${n * 3} combo.`,
+      notes: ['Resets at the start of each stage. Explosions do not count toward the 3 breaks.']
+    },
+    steelbounty: {
+      desc: 'Awards a flat combo bonus every time a steel brick is broken, whether by ball hits, bombs, or lasers.',
+      perLevel: (n) => `+${n * 5} combo whenever a steel brick breaks.`,
+      notes: ['Pairs well with Armor breaker.']
     }
   });
 })();

@@ -1,10 +1,18 @@
-/* Long descriptions and per-level stats for physics plus and extra upgrades */
+/* Long descriptions and per-level stats for ball and arena physics upgrades (part 2) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
   const D = (BZ.UPGRADE_DETAILS = BZ.UPGRADE_DETAILS || {});
 
   Object.assign(D, {
+    bullettime: {
+      desc: 'Slows down game time (balls, coins, timers, and animations) whenever your paddle stops moving. Sliding fast runs at full 100% speed; holding completely still drops time down to a slow crawl.',
+      perLevel: (n) => {
+        const pct = Math.round(Math.max(0.06, 0.22 / n) * 100);
+        return `Time slows down to ${pct}% speed when your paddle stops moving.`;
+      },
+      notes: ['Stage clock slows down along with the simulation.']
+    },
     gentlebounce: {
       desc: 'Stops balls from damaging normal bricks outside your paddle width. Bricks directly above your paddle take normal damage; bricks elsewhere simply bounce the ball away harmlessly. Bombs still detonate when hit.',
       perLevel: () => 'Ball damage becomes 0 against normal bricks outside your paddle column.',
