@@ -59,20 +59,20 @@
       const idx = Math.min(COIN_STEPS.length - 1, Math.max(0, Math.round(this.coinStep * 0.68 + this.coinCharge * 2.6)));
       const base = COIN_BASE_HZ * Math.pow(SEMI_RATIO, COIN_STEPS[idx]) * jitter;
       const big = totalValue >= 10 || count >= 3;
-      const vol = (big ? 0.44 : 0.38) * (1 - this.coinCharge * 0.16);
+      const vol = (big ? 0.5 : 0.44) * (1 - this.coinCharge * 0.16);
 
       /* Pure additive crystal-bell droplet (fast upper partial decay, no buzz) */
-      this.sine(base, big ? 0.175 : 0.145, vol, { normX, attack: 0.002, high: true });
-      this.sine(base * 2, 0.065, vol * 0.25, { normX, attack: 0.0015 });
-      this.sine(base * 3, 0.022, vol * 0.09, { normX, attack: 0.001 });
+      this.sine(base, big ? 0.19 : 0.16, vol, { normX, attack: 0.002, hold: 0.01, high: true });
+      this.sine(base * 2, 0.075, vol * 0.26, { normX, attack: 0.0015, hold: 0.004 });
+      this.sine(base * 3, 0.028, vol * 0.1, { normX, attack: 0.001 });
 
       /* Warm low cushion for big coins or multi-coin same-frame bursts */
       if (big) {
-        this.sine(base * 0.5, 0.15, vol * 0.24, { normX, attack: 0.003 });
+        this.sine(base * 0.5, 0.16, vol * 0.26, { normX, attack: 0.003, hold: 0.008 });
       }
       /* Soft fifth harmonic bloom every 6th pickup in an active streak */
       if (this.coinCharge > 0.5 && this.coinStreak >= 6 && this.coinStreak % 6 < count) {
-        this.sine(base * 1.498, 0.2, vol * 0.18, { normX, attack: 0.008, high: true });
+        this.sine(base * 1.498, 0.21, vol * 0.2, { normX, attack: 0.008, hold: 0.01, high: true });
       }
     }
   });

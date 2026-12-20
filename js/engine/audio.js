@@ -68,7 +68,7 @@
       const ctx = this.ctx;
       /* Bus -> highpass -> smooth lowpass -> peak limiter -> master gain */
       this.bus = ctx.createGain();
-      this.bus.gain.value = 1;
+      this.bus.gain.value = 1.4;
       this.lowCut = ctx.createBiquadFilter();
       this.lowCut.type = 'highpass';
       this.lowCut.frequency.value = 40;
@@ -78,11 +78,11 @@
       this.warmth.frequency.value = 6800;
       this.warmth.Q.value = 0.7;
       this.limiter = ctx.createDynamicsCompressor();
-      this.limiter.threshold.value = -3;
-      this.limiter.knee.value = 6;
-      this.limiter.ratio.value = 12;
-      this.limiter.attack.value = 0.002;
-      this.limiter.release.value = 0.09;
+      this.limiter.threshold.value = -1.5;
+      this.limiter.knee.value = 3;
+      this.limiter.ratio.value = 16;
+      this.limiter.attack.value = 0.0015;
+      this.limiter.release.value = 0.08;
       this.master = ctx.createGain();
       this.master.gain.value = 0;
       this.bus.connect(this.lowCut);
@@ -108,7 +108,7 @@
       const m = Math.max(0, Math.min(100, this.settings.masterVolume ?? 75)) / 100;
       const s = Math.max(0, Math.min(100, this.settings.sfxVolume ?? 85)) / 100;
       const raw = m * s;
-      const target = raw <= 0 ? 0 : Math.min(1, Math.pow(raw, 0.65) * 0.98);
+      const target = raw <= 0 ? 0 : Math.min(1, Math.pow(raw, 0.55) * 0.98);
       if (this.ctx.state !== 'running') {
         this.master.gain.setValueAtTime(target, this.ctx.currentTime);
       } else {
@@ -150,7 +150,9 @@
       const now = this.ctx.currentTime + (opts?.delay || 0);
       const normX = opts?.normX ?? 0.5;
       const attack = opts?.attack ?? 0.002;
+      const hold = opts?.hold ?? 0;
       const slideTo = opts?.slideTo ?? null;
+      const end = Math.max(attack + hold + 0.008, dur);
 
       const osc = this.ctx.createOscillator();
       osc.type = 'sine';
@@ -162,7 +164,8 @@
       const g = this.ctx.createGain();
       g.gain.setValueAtTime(0.0001, now);
       g.gain.linearRampToValueAtTime(peak, now + attack);
-      g.gain.exponentialRampToValueAtTime(0.0005, now + Math.max(attack + 0.005, dur));
+      if (hold > 0) g.gain.setValueAtTime(peak, now + attack + hold);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + end);
 
       osc.connect(g);
       g.connect(this.panNode(normX));
@@ -172,7 +175,7 @@
         if (this.activeVoices > 0) this.activeVoices--;
       };
       osc.start(now);
-      osc.stop(now + dur + 0.015);
+      osc.stop(now + end + 0.015);
     }
   }
 
