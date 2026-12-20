@@ -118,14 +118,13 @@
               ? '<span class="badge primary">Synergy</span>'
               : '';
     const favTag = isFav ? '<span class="badge gold">Favorite</span>' : '';
-    const btnText = isMaxed ? 'Maxed' : (cur > 0 ? 'Upgrade' : 'Pick');
+    const pickLabel = isMaxed
+      ? `${u.name}, maxed`
+      : (cur > 0 ? `Upgrade ${u.name} to level ${nextLvl}` : `Pick ${u.name}`);
 
     return `
-      <div class="draftcard ${u.category} ${isMaxed ? 'picked' : ''} ${(hasSpecial || item.synCount > 0) && !isMaxed ? 'highlight' : ''}"
-        data-inspect-draft="${u.id}"
-        role="button"
-        tabindex="0"
-        aria-label="${escapeHtml(u.name)}. Tap for details.">
+      <div class="draftcard ${u.category} ${isMaxed ? 'picked' : ''} ${(hasSpecial || item.synCount > 0) && !isMaxed ? 'highlight' : ''}">
+        <button type="button" class="draftpickcover" data-uid="${u.id}" aria-label="${escapeHtml(pickLabel)}" ${isMaxed ? 'disabled' : ''}></button>
         <span class="drafttop">
           <span class="draftname">${iconMarkup(u.icon, 'sm')} <span>${escapeHtml(u.name)}</span></span>
           ${lvlBadge}
@@ -133,7 +132,7 @@
         <span class="draftdesc">${escapeHtml(desc)}</span>
         <span class="draftfoot">
           <span class="drafttags">${favTag}${extraTag}</span>
-          <button type="button" class="btn sm ${isMaxed ? 'ghost' : 'primary'} draftpickbtn" data-uid="${u.id}" ${isMaxed ? 'disabled' : ''}>${btnText}</button>
+          <button type="button" class="btn sm icononly tonal draftinfobtn" data-inspect-draft="${u.id}" title="Info" aria-label="Info for ${escapeHtml(u.name)}">${iconMarkup('info', 'sm')}</button>
         </span>
       </div>
     `;

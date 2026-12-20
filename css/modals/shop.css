@@ -138,6 +138,7 @@
 }
 
 .draftcard {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -152,6 +153,12 @@
   transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
 }
 
+.draftpickcover {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
 .draftcard.combo { border-inline-start-color: var(--md-warning); }
 .draftcard.boost { border-inline-start-color: var(--md-tertiary); }
 .draftcard.coins { border-inline-start-color: var(--md-gold); }
@@ -162,12 +169,12 @@
 .draftcard.core { border-inline-start-color: var(--md-secondary); }
 .draftcard.run { border-inline-start-color: var(--md-on-surface-muted); }
 
-.draftcard:hover:not(:disabled) {
+.draftcard:not(.picked):hover {
   background: var(--md-surface-2);
   border-color: var(--md-outline);
 }
 
-.draftcard:active:not(:disabled) {
+.draftcard:not(.picked):has(.draftpickcover:active) {
   transform: translateY(1px);
 }
 
@@ -177,6 +184,7 @@
 
 .draftcard.picked {
   opacity: 0.56;
+  cursor: default;
 }
 
 .drafttop {
@@ -218,7 +226,9 @@
   gap: 5px;
 }
 
-.draftpickbtn {
+.draftinfobtn {
+  position: relative;
+  z-index: 1;
   margin-inline-start: auto;
   flex-shrink: 0;
 }

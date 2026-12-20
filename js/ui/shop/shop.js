@@ -193,17 +193,10 @@
         });
       };
 
-      body.querySelectorAll('[data-inspect-draft]').forEach((card) => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('button')) return;
-          openDraftDetail(card.dataset.inspectDraft);
-        });
-        card.addEventListener('keydown', (e) => {
-          if (e.target !== card) return;
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openDraftDetail(card.dataset.inspectDraft);
-          }
+      body.querySelectorAll('[data-inspect-draft]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDraftDetail(btn.dataset.inspectDraft);
         });
       });
 
