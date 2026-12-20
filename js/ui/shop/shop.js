@@ -32,7 +32,12 @@
     let picksLeft = evalRes.picks;
     if (!run.offersCount) run.offersCount = {};
     const statsForSort = () => (state.settings.sortShopByPickRate !== false ? state.profile.upgradeStats : null);
-    let offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), { levelIndex: run.levelIndex });
+    const shopCtx = () => ({
+      levelIndex: run.levelIndex,
+      favoriteStats: state.profile.upgradeStats,
+      favoriteBoost: state.settings.favoriteBoost || 'small'
+    });
+    let offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), shopCtx());
     const trackShown = (list) => {
       if (!recordUpgradeShown) return;
       const unowned = list
@@ -159,7 +164,7 @@
         if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
           BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopReroll', { run }));
         }
-        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), { levelIndex: run.levelIndex });
+        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), shopCtx());
         trackShown(offers);
         if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
           BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopOpen', { choices: offers.length, picks: evalRes.picks }));

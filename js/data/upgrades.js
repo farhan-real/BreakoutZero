@@ -81,16 +81,32 @@
     return map;
   }
 
+  const FAV_MIN_PICKS = 2;
+  const FAV_MIN_RATE = 0.45;
+
   function getUpgradePickRate(upgradeStats, id) {
     const st = upgradeStats?.[id];
     if (!st || !st.shown) return 0;
     return Math.min(1, (st.picked || 0) / st.shown);
   }
 
+  function getFavoriteBoost(upgradeStats, id, mode = 'small') {
+    if (!mode || mode === 'off') return 1;
+    const st = upgradeStats?.[id];
+    if (!st || (st.picked || 0) < FAV_MIN_PICKS) return 1;
+    const rate = getUpgradePickRate(upgradeStats, id);
+    if (rate < FAV_MIN_RATE) return 1;
+    const t = Math.min(1, (rate - FAV_MIN_RATE) / (1 - FAV_MIN_RATE));
+    if (mode === 'big') return 1 + 0.4 + 1.1 * t;
+    return 1 + 0.15 + 0.35 * t;
+  }
+
   function rollShopUpgrades(perks, excludedIds, count, offersCount = null, upgradeStats = null, shopCtx = null) {
     const excluded = new Set(excludedIds || []);
     const ownedIds = Object.keys(perks).filter((k) => perks[k] > 0);
     const levelIndex = shopCtx?.levelIndex ?? 0;
+    const favMode = shopCtx?.favoriteBoost || 'small';
+    const favStats = shopCtx?.favoriteStats || upgradeStats;
     const hasEndless = Boolean(perks?.endlesszen);
     const pool = [];
 
@@ -114,7 +130,8 @@
       const ownedBonus = ownedLvl > 0 ? 1 : 0;
       const seen = offersCount ? (offersCount[u.id] || 0) : 0;
       const luckyBoost = synCount > 0 && perks?.luckyshop ? 1 + perks.luckyshop * 0.5 : 1;
-      let baseScore = ((3 + ownedBonus) * luckyBoost) / (1 + seen + conflictCount * 1.5);
+      const favBoost = getFavoriteBoost(favStats, u.id, favMode);
+      let baseScore = ((3 + ownedBonus) * luckyBoost * favBoost) / (1 + seen + conflictCount * 1.5);
       if (u.id === 'endlesszen' && ownedIds.length < 3) baseScore *= 0.25;
       if (u.id === 'overtime' && levelIndex >= 6 && !hasEndless) baseScore *= 1.6;
 
@@ -168,5 +185,5 @@
     return chosen;
   }
 
-  Object.assign(BZ, { ALL_UPGRADES, UPGRADE_BY_ID, STARTER_UPGRADES, getSynergies, getConflicts, getUpgradeCap, getUpgradePickRate, meetsUpgradeRequires, createEmptyPerks, rollShopUpgrades });
+  Object.assign(BZ, { ALL_UPGRADES, UPGRADE_BY_ID, STARTER_UPGRADES, FAV_MIN_PICKS, FAV_MIN_RATE, getSynergies, getConflicts, getUpgradeCap, getUpgradePickRate, getFavoriteBoost, meetsUpgradeRequires, createEmptyPerks, rollShopUpgrades });
 })();

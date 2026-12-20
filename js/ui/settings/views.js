@@ -161,6 +161,11 @@
         ${switchHtml('autosave', 'Autosave', 'Save run progress between levels.', s.autosave)}
         ${switchHtml('confirmPrompts', 'Confirm before leaving', 'Ask before discarding a run in the shop or starting a new run.', s.confirmPrompts !== false)}
         ${switchHtml('sortShopByPickRate', 'Sort shop by favorites', 'Show your most-picked upgrades at the top of the draft.', s.sortShopByPickRate !== false)}
+        ${chipGroupHtml('favoriteBoost', 'Favorite boost', [
+          { v: 'off', l: 'Off' },
+          { v: 'small', l: 'Small' },
+          { v: 'big', l: 'Big' }
+        ], s.favoriteBoost || 'small')}
         ${switchHtml('autoPlay', 'Auto-play', 'Let the computer move the paddle.', s.autoPlay)}
       </div>
       <div class="sectionhead">Audio</div>

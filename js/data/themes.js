@@ -135,6 +135,7 @@
     confirmPrompts: true,
     shortNumbers: true,
     sortShopByPickRate: true,
+    favoriteBoost: 'small',
     autoPlay: false
   };
 

@@ -5,6 +5,8 @@
   const {
     BASE_UPGRADE_CHOICES,
     BASE_UPGRADE_PICKS,
+    FAV_MIN_PICKS,
+    FAV_MIN_RATE,
     getUpgradeCap,
     getUpgradeLevelDesc,
     getMilestoneText,
@@ -105,7 +107,7 @@
       ? `<span class="badge ${isMaxed ? '' : 'primary'}">${isMaxed ? `Max ${cap}` : `${cur}→${nextLvl}/${cap}`}</span>`
       : `<span class="badge">0→1/${cap}</span>`;
     const st = state.profile.upgradeStats?.[u.id];
-    const isFav = state.settings.sortShopByPickRate !== false && (item.pickRate || 0) >= 0.45 && (st?.picked || 0) >= 2 && !isMaxed;
+    const isFav = state.settings.sortShopByPickRate !== false && (item.pickRate || 0) >= FAV_MIN_RATE && (st?.picked || 0) >= FAV_MIN_PICKS && !isMaxed;
     const extraTag = hasSpecial
       ? `<span class="badge gold">Lv ${nextLvl} special</span>`
       : cur > 0 && !isMaxed
