@@ -1,24 +1,30 @@
-/* Web Audio sound effects with Shepard-tone combo pitch */
+/* Web Audio engine with presence EQ, peak limiter, stereo panning, and Shepard helpers */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
+
+  const MAX_VOICES = 30;
+  const PRIORITY_RESERVE = 6;
+  const SEMI_RATIO = Math.pow(2, 1 / 12);
 
   class SoundEngine {
     constructor() {
       this.ctx = null;
       this.master = null;
+      this.bus = null;
+      this.lowCut = null;
+      this.presence = null;
+      this.limiter = null;
       this.panPool = null;
       this.noiseBuf = null;
       this.settings = null;
       this.shepardStep = 6;
       this.lastCombo = NaN;
       this.suspendTimer = 0;
-      this.lastCoinMs = 0;
-      this.lastCoinBounceMs = 0;
-      this.lastCoinDropMs = 0;
-      this.lastBrickMs = 0;
-      this.lastBounceMs = 0;
+      this.activeVoices = 0;
+      this.cooldowns = new Map();
       this.coinStreak = 0;
+      this.lastCoinMs = 0;
     }
 
     bindSettings(settings) {
@@ -26,25 +32,57 @@
       this.syncGain();
     }
 
-    unlock() {
+    unlock(onReady) {
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         this.ctx = new AudioCtx();
-        this.master = this.ctx.createGain();
-        this.master.connect(this.ctx.destination);
+        this.buildGraph();
         this.syncGain();
       }
       if (this.suspendTimer) {
         clearTimeout(this.suspendTimer);
         this.suspendTimer = 0;
       }
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+      if (this.ctx.state === 'suspended') {
+        const t0 = performance.now();
+        this.ctx.resume().then(() => {
+          if (onReady && performance.now() - t0 < 140) onReady();
+        }).catch(() => {});
+      } else if (onReady) {
+        onReady();
       }
     }
 
-    suspendSoon(delayMs = 1200) {
+    buildGraph() {
+      const ctx = this.ctx;
+      /* Bus -> highpass (cut sub mud) -> highshelf (clarity) -> limiter -> master */
+      this.bus = ctx.createGain();
+      this.bus.gain.value = 1;
+      this.lowCut = ctx.createBiquadFilter();
+      this.lowCut.type = 'highpass';
+      this.lowCut.frequency.value = 36;
+      this.lowCut.Q.value = 0.7;
+      this.presence = ctx.createBiquadFilter();
+      this.presence.type = 'highshelf';
+      this.presence.frequency.value = 2800;
+      this.presence.gain.value = 2.2;
+      this.limiter = ctx.createDynamicsCompressor();
+      this.limiter.threshold.value = -3;
+      this.limiter.knee.value = 4;
+      this.limiter.ratio.value = 14;
+      this.limiter.attack.value = 0.002;
+      this.limiter.release.value = 0.09;
+      this.master = ctx.createGain();
+      this.master.gain.value = 0;
+      this.bus.connect(this.lowCut);
+      this.lowCut.connect(this.presence);
+      this.presence.connect(this.limiter);
+      this.limiter.connect(this.master);
+      this.master.connect(ctx.destination);
+    }
+
+    suspendSoon(delayMs = 1500) {
       if (!this.ctx || this.ctx.state !== 'running') return;
       if (this.suspendTimer) clearTimeout(this.suspendTimer);
       this.suspendTimer = setTimeout(() => {
@@ -57,24 +95,42 @@
 
     syncGain() {
       if (!this.master || !this.settings) return;
-      const vol = ((this.settings.masterVolume ?? 75) / 100) * ((this.settings.sfxVolume ?? 85) / 100);
-      this.master.gain.setTargetAtTime(Math.max(0, Math.min(1, vol * 0.44)), this.ctx.currentTime, 0.015);
+      const m = Math.max(0, Math.min(100, this.settings.masterVolume ?? 75)) / 100;
+      const s = Math.max(0, Math.min(100, this.settings.sfxVolume ?? 85)) / 100;
+      const raw = m * s;
+      /* Perceptual curve so default 75/85 is loud and clear without hitting 0 too early */
+      const target = raw <= 0 ? 0 : Math.min(1, Math.pow(raw, 0.65) * 0.98);
+      if (this.ctx.state !== 'running') {
+        this.master.gain.setValueAtTime(target, this.ctx.currentTime);
+      } else {
+        this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.012);
+      }
     }
 
-    canPlay() {
+    canPlay(highPriority = false) {
       if (!this.ctx || !this.master || !this.settings) return false;
       if ((this.settings.masterVolume ?? 75) <= 0 || (this.settings.sfxVolume ?? 85) <= 0) return false;
-      return this.ctx.state === 'running';
+      if (this.ctx.state !== 'running') return false;
+      const cap = highPriority ? MAX_VOICES : MAX_VOICES - PRIORITY_RESERVE;
+      return this.activeVoices < cap;
+    }
+
+    allowRate(key, minMs) {
+      const now = performance.now();
+      const prev = this.cooldowns.get(key) || 0;
+      if (now - prev < minMs) return false;
+      this.cooldowns.set(key, now);
+      return true;
     }
 
     panNode(normX = 0.5) {
-      if (typeof this.ctx.createStereoPanner !== 'function') return this.master;
+      if (typeof this.ctx.createStereoPanner !== 'function') return this.bus;
       if (!this.panPool) {
         this.panPool = [];
         for (let i = 0; i < 9; i++) {
           const p = this.ctx.createStereoPanner();
           p.pan.value = -0.8 + i * 0.2;
-          p.connect(this.master);
+          p.connect(this.bus);
           this.panPool.push(p);
         }
       }
@@ -82,196 +138,113 @@
       return this.panPool[idx];
     }
 
-    tone(freq, type, dur, peak, slideTo = null, normX = 0.5) {
-      if (!this.canPlay()) return;
-      const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      if (slideTo) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
+    getNoiseBuffer() {
+      if (!this.noiseBuf) {
+        const len = Math.floor(this.ctx.sampleRate * 1.0);
+        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       }
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(peak, now + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(g);
-      g.connect(this.panNode(normX));
-      osc.start(now);
-      osc.stop(now + dur + 0.012);
+      return this.noiseBuf;
     }
 
-    shepardStepPlay(dir, vol, normX) {
-      if (!this.canPlay()) return;
+    trackVoice(node) {
+      this.activeVoices++;
+      node.onended = () => {
+        if (this.activeVoices > 0) this.activeVoices--;
+      };
+    }
+
+    tone(freq, type, dur, peak, opts = null) {
+      const high = Boolean(opts?.high);
+      if (!this.canPlay(high)) return;
+      const now = this.ctx.currentTime + (opts?.delay || 0);
+      const slideTo = opts?.slideTo ?? null;
+      const normX = opts?.normX ?? 0.5;
+      const attack = opts?.attack ?? 0.002;
+      const endGain = opts?.endGain ?? 0.0008;
+      const filterFreq = opts?.filterFreq ?? null;
+      const filterType = opts?.filterType ?? 'lowpass';
+
+      const osc = this.ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.setValueAtTime(Math.max(25, freq), now);
+      if (slideTo !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(25, slideTo), now + dur);
+      }
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + attack);
+      g.gain.exponentialRampToValueAtTime(endGain, now + Math.max(attack + 0.005, dur));
+
+      let tail = osc;
+      if (filterFreq !== null) {
+        const f = this.ctx.createBiquadFilter();
+        f.type = filterType;
+        f.frequency.setValueAtTime(filterFreq, now);
+        if (opts?.filterEnd !== undefined) f.frequency.exponentialRampToValueAtTime(Math.max(40, opts.filterEnd), now + dur);
+        if (opts?.q !== undefined) f.Q.value = opts.q;
+        tail.connect(f);
+        tail = f;
+      }
+      tail.connect(g);
+      g.connect(this.panNode(normX));
+      this.trackVoice(osc);
+      osc.start(now);
+      osc.stop(now + dur + 0.015);
+    }
+
+    noise(dur, peak, opts = null) {
+      const high = Boolean(opts?.high);
+      if (!this.canPlay(high)) return;
+      const now = this.ctx.currentTime + (opts?.delay || 0);
+      const normX = opts?.normX ?? 0.5;
+      const attack = opts?.attack ?? 0.0015;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.getNoiseBuffer();
+      const offset = Math.random() * Math.max(0, 1.0 - dur - 0.04);
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + attack);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(attack + 0.005, dur));
+
+      let tail = src;
+      if (opts?.filterType) {
+        const f = this.ctx.createBiquadFilter();
+        f.type = opts.filterType;
+        f.frequency.setValueAtTime(opts.filterStart || 1200, now);
+        if (opts.filterEnd !== undefined) f.frequency.exponentialRampToValueAtTime(Math.max(40, opts.filterEnd), now + dur);
+        if (opts.q !== undefined) f.Q.value = opts.q;
+        tail.connect(f);
+        tail = f;
+      }
+      tail.connect(g);
+      g.connect(this.panNode(normX));
+      this.trackVoice(src);
+      src.start(now, offset, dur + 0.02);
+      src.stop(now + dur + 0.02);
+    }
+
+    shepardStepPlay(dir, vol, normX = 0.5, delay = 0, high = false) {
+      if (!this.canPlay(high)) return;
       this.shepardStep = (this.shepardStep + dir + 12) % 12;
+      /* Smooth raised-cosine window centered at semitone 6 across 3 octaves */
       const octaves = [-12, 0, 12];
+      const dur = 0.125;
       for (let i = 0; i < octaves.length; i++) {
         const semi = octaves[i] + this.shepardStep;
-        const freq = 392 * Math.pow(1.059463, semi);
-        const dist = Math.abs(semi - 5.5);
-        const amp = Math.max(0, vol * (1 - dist / 16.5));
-        if (amp > 0.01) {
-          this.tone(freq, 'sine', 0.11, amp, freq * 1.01, normX);
-        }
+        const norm = (semi + 12) / 36;
+        if (norm <= 0 || norm >= 1) continue;
+        const win = 0.5 * (1 - Math.cos(Math.PI * 2 * norm));
+        const amp = vol * win;
+        if (amp < 0.025) continue;
+        const freq = 392 * Math.pow(SEMI_RATIO, semi);
+        this.tone(freq, 'triangle', dur, amp, { normX, delay, attack: 0.002, filterFreq: 3200, filterType: 'lowpass', high });
       }
-    }
-
-    brickBreak(combo = 1, normX = 0.5) {
-      const t = performance.now();
-      if (t - this.lastBrickMs < 20) return;
-      this.lastBrickMs = t;
-      if (this.settings?.comboPitch) {
-        let dir = 0;
-        if (!Number.isNaN(this.lastCombo)) {
-          if (combo > this.lastCombo) dir = 1;
-          else if (combo < this.lastCombo) dir = -1;
-        } else {
-          dir = 1;
-        }
-        this.lastCombo = combo;
-        this.shepardStepPlay(dir, 0.24, normX);
-      } else {
-        const f = 440 + Math.min(260, combo * 4);
-        this.tone(f, 'triangle', 0.085, 0.28, f * 1.12, normX);
-      }
-    }
-
-    brickChip(normX = 0.5) {
-      const t = performance.now();
-      if (t - this.lastBrickMs < 22) return;
-      this.lastBrickMs = t;
-      this.tone(240, 'triangle', 0.055, 0.18, 170, normX);
-    }
-
-    colorChange(normX = 0.5) {
-      this.tone(400, 'sine', 0.14, 0.16, 400, normX);
-      this.tone(800, 'square', 0.06, 0.07, 800, normX);
-    }
-
-    coinCatch(combo = 1, normX = 0.5) {
-      const t = performance.now();
-      if (t - this.lastCoinMs < 18) return;
-      if (t - this.lastCoinMs < 160) this.coinStreak = Math.min(18, this.coinStreak + 1);
-      else this.coinStreak = 0;
-      this.lastCoinMs = t;
-      const pitch = 820 + Math.min(520, this.coinStreak * 28 + Math.min(combo, 40) * 4);
-      this.tone(pitch, 'sine', 0.068, 0.18, pitch * 1.45, normX);
-    }
-
-    coinBounce(normX = 0.5) {
-      const t = performance.now();
-      if (t - this.lastCoinBounceMs < 36) return;
-      this.lastCoinBounceMs = t;
-      const f = 1480 + Math.random() * 240;
-      this.tone(f, 'sine', 0.028, 0.055, f * 0.85, normX);
-    }
-
-    coinDrop(normX = 0.5) {
-      const t = performance.now();
-      if (t - this.lastCoinDropMs < 48) return;
-      this.lastCoinDropMs = t;
-      this.tone(260, 'sine', 0.065, 0.08, 115, normX);
-    }
-
-    paddleHit(normX = 0.5) {
-      const t = performance.now();
-      if (t - this.lastBounceMs < 24) return;
-      this.lastBounceMs = t;
-      this.tone(255, 'triangle', 0.07, 0.28, 360, normX);
-    }
-
-    wallHit(normX = 0.5) {
-      const t = performance.now();
-      if (t - this.lastBounceMs < 28) return;
-      this.lastBounceMs = t;
-      this.tone(190, 'sine', 0.042, 0.14, 145, normX);
-    }
-
-    explosion(normX = 0.5) {
-      if (!this.canPlay()) return;
-      this.tone(118, 'sawtooth', 0.24, 0.34, 34, normX);
-      this.tone(72, 'sine', 0.28, 0.42, 26, normX);
-      if (!this.noiseBuf) {
-        const len = Math.floor(this.ctx.sampleRate * 0.28);
-        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-        const data = this.noiseBuf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-      }
-      const now = this.ctx.currentTime;
-      const src = this.ctx.createBufferSource();
-      src.buffer = this.noiseBuf;
-      const filt = this.ctx.createBiquadFilter();
-      filt.type = 'lowpass';
-      filt.frequency.setValueAtTime(680, now);
-      filt.frequency.exponentialRampToValueAtTime(90, now + 0.24);
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.24, now);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-      src.connect(filt);
-      filt.connect(g);
-      g.connect(this.panNode(normX));
-      src.start(now);
-      src.stop(now + 0.26);
-    }
-
-    lightning(normX = 0.5) {
-      this.tone(920, 'sawtooth', 0.08, 0.16, 420, normX);
-    }
-
-    laser(normX = 0.5) {
-      this.tone(1040, 'triangle', 0.048, 0.13, 560, normX);
-    }
-
-    comboReset(lost = 3, normX = 0.5) {
-      const steps = Math.max(1, Math.min(6, lost));
-      for (let i = 0; i < steps; i++) {
-        setTimeout(() => {
-          if (this.settings?.comboPitch) this.shepardStepPlay(-1, 0.2, normX);
-          else this.tone(260 - i * 24, 'sawtooth', 0.08, 0.16, 120, normX);
-        }, i * 65);
-      }
-    }
-
-    lifeSave(normX = 0.5) {
-      this.tone(330, 'triangle', 0.12, 0.28, 660, normX);
-      setTimeout(() => this.tone(523, 'sine', 0.18, 0.28, 784, normX), 70);
-    }
-
-    lifeLost(normX = 0.5) {
-      if (!this.canPlay()) return;
-      this.tone(3000, 'square', 0.14, 0.05, 1800, normX);
-      this.tone(4500, 'square', 0.12, 0.035, 2200, normX);
-      if (!this.noiseBuf) {
-        const len = Math.floor(this.ctx.sampleRate * 0.28);
-        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-        const data = this.noiseBuf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-      }
-      const now = this.ctx.currentTime;
-      const src = this.ctx.createBufferSource();
-      src.buffer = this.noiseBuf;
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.14, now);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-      src.connect(g);
-      g.connect(this.panNode(normX));
-      src.start(now);
-      src.stop(now + 0.19);
-    }
-
-    levelClear(goldCount = 0) {
-      const notes = goldCount >= 2 ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25];
-      notes.forEach((f, i) => {
-        setTimeout(() => this.tone(f, 'triangle', 0.2, 0.24, null, 0.5), i * 62);
-      });
-    }
-
-    uiClick() {
-      if (!this.settings?.uiSounds) return;
-      this.unlock();
-      this.tone(520, 'sine', 0.03, 0.11, 620, 0.5);
     }
   }
 
-  Object.assign(BZ, { SoundEngine });
+  Object.assign(BZ, { SoundEngine, SEMI_RATIO });
 })();
