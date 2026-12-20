@@ -140,7 +140,7 @@ Beyond standard 10-stage runs, the game offers several ways to experiment:
 Progress tracking stays entirely in your browser:
 
 - 12 lifetime milestones (from First Launch and Stage Master up to High Roller, Unstoppable, Gold Collector, Demolitionist, and Build Crafter) unlock with small popup notices and chimes as soon as you hit them, even mid-run.
-- Your run history stores up to 100 past runs sorted by score, recency, or best combo. Tapping any run expands its full stats and exact upgrade list, with a button to open that build straight in Creative Mode.
+- Your run history stores up to 1000 past runs sorted by score, recency, or best combo. Tapping any run expands its full stats and exact upgrade list, with a button to open that build straight in Creative Mode.
 - End-of-run screens show stage-by-stage score and peak combo charts, a full stage table, and comparison bar charts putting your latest run up against your history.
 - The Data tab exports and imports a single JSON backup containing your settings, stats, milestones, history, custom levels, Creative Mode setup, and UI preferences.
 

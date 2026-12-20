@@ -24,13 +24,16 @@
     let sortKey = loadUiPrefs().historySort || 'score';
     let sortDir = -1;
     let expandedDate = null;
+    let visibleLimit = 50;
 
     function render(preserveScroll = false) {
       const prof = state.profile;
       const shortNum = state.settings.shortNumbers;
       const rows = [...prof.history].sort((a, b) => sortDir * ((a[sortKey] || 0) - (b[sortKey] || 0)));
+      const shownRows = rows.slice(0, visibleLimit);
+      const remaining = rows.length - shownRows.length;
 
-      const listHtml = rows.map((r) => {
+      const listHtml = shownRows.map((r) => {
         const catchPct = r.coinsSpawned > 0 ? Math.round((r.coinsCaught / r.coinsSpawned) * 100) : null;
         const extra = [
           formatDateShort(r.date),
@@ -118,6 +121,7 @@
             <button type="button" class="chip ${sortKey === 'maxCombo' ? 'active' : ''}" data-sort="maxCombo">Best Combo${arrow('maxCombo')}</button>
           </div>
           <div class="menulist">${listHtml}</div>
+          ${remaining > 0 ? `<button type="button" class="btn tonal sm" id="histmore">Show ${Math.min(100, remaining)} more (${remaining} left)</button>` : ''}
         ` : '<div class="emptystate">Finish a run to see your history here.</div>'}
 
         <div class="sectionhead">Milestones (${msSum.goalsDone} / ${msSum.goalsTotal})</div>
@@ -150,9 +154,15 @@
           const k = btn.dataset.sort;
           if (k === sortKey) sortDir *= -1;
           else { sortKey = k; sortDir = -1; }
+          visibleLimit = 50;
           saveUiPrefs({ historySort: sortKey });
           render(true);
         });
+      });
+
+      body.querySelector('#histmore')?.addEventListener('click', () => {
+        visibleLimit += 100;
+        render(true);
       });
 
       body.querySelectorAll('[data-expand]').forEach((row) => {

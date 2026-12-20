@@ -263,7 +263,7 @@
         totalWallBounces: (p.totalWallBounces || 0) + entry.wallBounces,
         totalBallsLost: (p.totalBallsLost || 0) + entry.ballsLost,
         starterRecords,
-        history: [entry, ...p.history].slice(0, 100)
+        history: [entry, ...p.history].slice(0, 1000)
       };
 
       if (!run.track?.wasBotUsed) {
