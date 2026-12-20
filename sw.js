@@ -1,6 +1,6 @@
 /* Service worker for offline caching (network-first on localhost) */
 
-const CACHE_NAME = 'breakout-zero-v64';
+const CACHE_NAME = 'breakout-zero-v65';
 const CACHE_PREFIX = 'breakout-zero-';
 const MANIFEST_KEY = './__bz_manifest__';
 const FALLBACK_SHELL = ['./', './index.html', './manifest.webmanifest', './asset-manifest.json'];
