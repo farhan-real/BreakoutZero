@@ -1,11 +1,11 @@
-/* Coalesced coin collector sound engine with smooth momentum decay */
+/* Coalesced modern crystal-bell coin collector audio */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { SoundEngine, SEMI_RATIO, D_ROOT, COIN_LADDER } = BZ;
+  const { SoundEngine, SEMI_RATIO, C4_HZ, COIN_STEPS } = BZ;
 
-  const COIN_BASE_HZ = D_ROOT * 2; /* D5 = 587.33 Hz */
-  const COIN_DECAY_MS = 460;
+  const COIN_BASE_HZ = C4_HZ * 2; /* C5 = 523.25 Hz */
+  const COIN_DECAY_MS = 520;
 
   Object.assign(SoundEngine.prototype, {
     beginCoinBatch() {
@@ -35,52 +35,44 @@
       const now = performance.now();
       const dt = this.coinLastMs ? Math.max(0, now - this.coinLastMs) : 9999;
 
-      /* Adaptive minimum gap speeds up slightly during dense coin showers */
-      const minGap = this.coinCharge > 0.6 ? 38 : 50;
+      /* Adaptive pacing: fast coin showers merge smoothly instead of stuttering */
+      const minGap = this.coinCharge > 0.55 ? 40 : 54;
       if (this.coinLastMs && dt < minGap) {
         this.coinCharge = Math.min(1, this.coinCharge + 0.08 * Math.min(count, 4));
         this.coinStreak = Math.min(999, this.coinStreak + count);
         return;
       }
 
-      /* Smooth exponential momentum decay instead of hard streak resets */
+      /* Smooth exponential decay lets pitch glide back down after a pause */
       const decay = Math.exp(-dt / COIN_DECAY_MS);
-      this.coinCharge = Math.min(1, this.coinCharge * decay + 0.14 + Math.min(0.22, (count - 1) * 0.06));
-      if (decay < 0.35) {
+      this.coinCharge = Math.min(1, this.coinCharge * decay + 0.14 + Math.min(0.2, (count - 1) * 0.06));
+      if (decay < 0.32) {
         this.coinStep = Math.max(0, this.coinStep - 3);
         this.coinStreak = count;
       } else {
-        this.coinStep = Math.min(COIN_LADDER.length - 1, this.coinStep + 1);
+        this.coinStep = Math.min(COIN_STEPS.length - 1, this.coinStep + 1);
         this.coinStreak += count;
       }
       this.coinLastMs = now;
 
-      const jitter = 1 + (Math.random() - 0.5) * 0.014;
-      const idx = Math.min(COIN_LADDER.length - 1, Math.max(0, Math.round(this.coinStep * 0.7 + this.coinCharge * 3)));
-      const base = COIN_BASE_HZ * Math.pow(SEMI_RATIO, COIN_LADDER[idx]) * jitter;
+      const jitter = 1 + (Math.random() - 0.5) * 0.008;
+      const idx = Math.min(COIN_STEPS.length - 1, Math.max(0, Math.round(this.coinStep * 0.68 + this.coinCharge * 2.6)));
+      const base = COIN_BASE_HZ * Math.pow(SEMI_RATIO, COIN_STEPS[idx]) * jitter;
       const big = totalValue >= 10 || count >= 3;
-      const vol = (big ? 0.44 : 0.38) * (1 - this.coinCharge * 0.18);
+      const vol = (big ? 0.44 : 0.38) * (1 - this.coinCharge * 0.16);
 
-      /* Single unified glass-alloy pluck (no delayed second note) */
-      this.tone(base * 1.028, 'triangle', big ? 0.14 : 0.105, vol, {
-        slideTo: base,
-        slideDur: 0.014,
-        normX,
-        attack: 0.0012,
-        filterFreq: 3800,
-        high: true
-      });
-      /* Fast inharmonic metallic attack kiss for tactile coin character */
-      this.tone(base * 2.76, 'sine', 0.026, vol * 0.32, { normX, attack: 0.001 });
+      /* Pure additive crystal-bell droplet (fast upper partial decay, no buzz) */
+      this.sine(base, big ? 0.175 : 0.145, vol, { normX, attack: 0.002, high: true });
+      this.sine(base * 2, 0.065, vol * 0.25, { normX, attack: 0.0015 });
+      this.sine(base * 3, 0.022, vol * 0.09, { normX, attack: 0.001 });
+
+      /* Warm low cushion for big coins or multi-coin same-frame bursts */
       if (big) {
-        this.tone(base * 0.5, 'sine', 0.13, vol * 0.28, { normX, attack: 0.002 });
+        this.sine(base * 0.5, 0.15, vol * 0.24, { normX, attack: 0.003 });
       }
-      /* Quiet resonant fifth swell every 8th pickup in an active streak */
-      if (this.coinCharge > 0.58 && this.coinStreak >= 8 && this.coinStreak % 8 < count) {
-        this.tone(base * 1.498, 'sine', 0.22, vol * 0.26, { normX, attack: 0.008, high: true });
-      }
-      if (combo >= 12 || count >= 2) {
-        this.tone(base * 2, 'sine', 0.09, vol * 0.14, { normX, attack: 0.002 });
+      /* Soft fifth harmonic bloom every 6th pickup in an active streak */
+      if (this.coinCharge > 0.5 && this.coinStreak >= 6 && this.coinStreak % 6 < count) {
+        this.sine(base * 1.498, 0.2, vol * 0.18, { normX, attack: 0.008, high: true });
       }
     }
   });
