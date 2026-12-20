@@ -81,7 +81,7 @@
     return map;
   }
 
-  const FAV_MIN_PICKS = 2;
+  const FAV_MIN_PICKS = 6;
   const FAV_MIN_RATE = 0.45;
 
   function getUpgradePickRate(upgradeStats, id) {

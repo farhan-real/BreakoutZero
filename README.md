@@ -30,7 +30,7 @@ The shop uses weighted odds to shape each draft without replacement:
 - Already holding an upgrade adds +1 total to its weight (not per level), so owned upgrades get a slight bump without crowding out new picks.
 - Synergies do not raise odds on their own; unowned synergy cards still show a Synergy tag, and Lucky shop boosts them by +50% per level.
 - Prerequisites only unlock upgrades into the pool and do not add extra weight.
-- Favorite boost (in Settings > Controls & Audio: Off, Small, or Big; default Small) boosts upgrades you have picked at least twice at a 45% pick rate or higher. Small scales from 1.15x at 45% up to 1.5x at 100%; Big scales from 1.4x at 45% up to 2.5x at 100%.
+- Favorite boost (in Settings > Controls & Audio: Off, Small, or Big; default Small) boosts upgrades you have picked at least 6 times at a 45% pick rate or higher. Small scales from 1.15x at 45% up to 1.5x at 100%; Big scales from 1.4x at 45% up to 2.5x at 100%.
 - Each time an upgrade was already offered in the current run adds +1 to the divisor so drafts stay varied, and each owned conflict adds +1.5 to the divisor for unowned choices.
 - Endless zen drops to 0.25x weight until you own at least 3 upgrades. Overtime gets a 1.6x boost from Stage 7 onward when Endless zen is not active.
 - The first 30% of draft slots (at least 1 slot) multiply Boosters and Combo upgrades by 1.4x, while the remaining slots multiply them by 0.7x so other categories show up too.
@@ -39,7 +39,7 @@ Shop layout and controls:
 
 - Click or tap anywhere on a draft card to pick or upgrade it immediately. Each card also has an Info button that opens its detail view (with a pick button inside too).
 - Cards that unlock a special level-up effect carry a `Lv X special` badge. Other tags mark Level up, High risk, Combo, Synergy, and Favorite.
-- With Sort shop by favorites turned on, drawn cards sort by your lifetime pick rate (`picked / shown`, counting first-time unowned offers once per run). Upgrades picked at least twice at a 45% rate or higher get a Favorite badge.
+- With Sort shop by favorites turned on, drawn cards sort by your lifetime pick rate (`picked / shown`, counting first-time unowned offers once per run). Upgrades picked at least 6 times at a 45% rate or higher get a Favorite badge.
 - You get 1 reroll at the start of a run, and Extra rerolls or Bonus reroll can add more.
 - Closing the shop (or pressing Esc) acts as Discard run and asks for confirmation when Confirm before leaving is enabled.
 - Tapping any card in Equipped Upgrades opens that upgrade's detail view inside the shop.
