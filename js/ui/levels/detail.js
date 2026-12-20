@@ -25,7 +25,7 @@
   }
 
   function openLevelDetail(ctx, levelId, orderedList = null, onReturn = null) {
-    const { dialogs, state, sound, toast, actions } = ctx;
+    const { dialogs, state, toast, actions } = ctx;
     const allLevels = getAllLevels(state.customLevels);
     const list = orderedList?.length ? orderedList : allLevels;
     const idx = list.findIndex((l) => l.id === levelId);
@@ -115,24 +115,19 @@
 
     body.querySelector('#ldetprev')?.addEventListener('click', () => {
       if (!prevLvl) return;
-      sound.uiClick();
       openLevelDetail(ctx, prevLvl.id, list, onReturn);
     });
     body.querySelector('#ldetnext')?.addEventListener('click', () => {
       if (!nextLvl) return;
-      sound.uiClick();
       openLevelDetail(ctx, nextLvl.id, list, onReturn);
     });
     body.querySelector('#ldetplay')?.addEventListener('click', () => {
-      sound.uiClick();
       actions.previewLevel(lvl, 'preview');
     });
     body.querySelector('#ldetedit')?.addEventListener('click', () => {
-      sound.uiClick();
       actions.openEditor(lvl);
     });
     body.querySelector('#ldettoggle')?.addEventListener('click', () => {
-      sound.uiClick();
       const next = new Set(state.profile.excludedLevels);
       if (next.has(lvl.id)) {
         next.delete(lvl.id);
@@ -147,7 +142,6 @@
       openLevelDetail(ctx, lvl.id, list, onReturn);
     });
     foot.querySelector('#ldetback')?.addEventListener('click', () => {
-      sound.uiClick();
       if (onReturn) onReturn();
     });
   }

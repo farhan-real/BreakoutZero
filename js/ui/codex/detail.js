@@ -64,7 +64,7 @@
       pickLabel = '',
       onPick = null
     } = opts;
-    const { dialogs, state, sound, toast } = ctx;
+    const { dialogs, state, toast } = ctx;
     const u = UPGRADE_BY_ID[upgradeId];
     if (!u) return;
 
@@ -188,25 +188,21 @@
     const navOpts = { ...opts, currentLevel: livePerks ? (livePerks[prevItem?.id] || 0) : null };
     body.querySelector('#detprev')?.addEventListener('click', () => {
       if (!prevItem) return;
-      sound.uiClick();
       openUpgradeDetail(ctx, prevItem.id, list, onReturn, { ...navOpts, currentLevel: livePerks ? (livePerks[prevItem.id] || 0) : null });
     });
     body.querySelector('#detnext')?.addEventListener('click', () => {
       if (!nextItem) return;
-      sound.uiClick();
       openUpgradeDetail(ctx, nextItem.id, list, onReturn, { ...opts, currentLevel: livePerks ? (livePerks[nextItem.id] || 0) : null });
     });
 
     body.querySelectorAll('[data-jump]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        sound.uiClick();
         const tid = btn.dataset.jump;
         openUpgradeDetail(ctx, tid, list, onReturn, { ...opts, currentLevel: livePerks ? (livePerks[tid] || 0) : null });
       });
     });
 
     body.querySelector('#detstarter')?.addEventListener('click', () => {
-      sound.uiClick();
       const nextId = state.profile.starterPerk === u.id ? 'random' : u.id;
       updateProfile(state, { starterPerk: nextId });
       toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${u.name}`, 'success', 'star');
@@ -214,7 +210,6 @@
     });
 
     body.querySelector('#dettoggle')?.addEventListener('click', () => {
-      sound.uiClick();
       const next = new Set(state.profile.excludedUpgrades);
       if (next.has(u.id)) {
         next.delete(u.id);
@@ -235,7 +230,6 @@
     });
 
     foot.querySelector('#detback')?.addEventListener('click', () => {
-      sound.uiClick();
       stopActivePreview();
       if (onReturn) onReturn();
     });

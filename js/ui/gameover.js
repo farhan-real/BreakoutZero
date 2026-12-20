@@ -15,7 +15,7 @@
   } = BZ;
 
   function openGameOverDialog(ctx, run, won, isNewBest, newlyUnlocked = [], restoreScroll = false) {
-    const { dialogs, state, sound, actions } = ctx;
+    const { dialogs, state, actions } = ctx;
     const shortNum = state.settings.shortNumbers;
     const prof = state.profile;
 
@@ -137,21 +137,18 @@
     });
 
     body.querySelector('#goperfapply')?.addEventListener('click', () => {
-      sound.uiClick();
       BZ.updateSettings?.(state, { cleanVisuals: true, particleDensity: 50 });
       ctx.perf?.resetSuggestion?.();
       ctx.toast?.('Performance settings applied', 'success', 'check');
       body.querySelector('#goperfbanner')?.remove();
     });
     body.querySelector('#goperfdismiss')?.addEventListener('click', () => {
-      sound.uiClick();
       ctx.perf?.dismiss?.();
       body.querySelector('#goperfbanner')?.remove();
     });
     body.querySelectorAll('[data-inspect-uid]').forEach((card) => {
       card.addEventListener('click', () => {
         if (!openUpgradeDetail) return;
-        sound.uiClick();
         const id = card.dataset.inspectUid;
         const list = ownedList.map(([uid]) => UPGRADE_BY_ID[uid]).filter(Boolean);
         openUpgradeDetail(ctx, id, list, () => openGameOverDialog(ctx, run, won, isNewBest, newlyUnlocked, true), {
@@ -164,9 +161,9 @@
       });
     });
 
-    body.querySelector('#gomilestones')?.addEventListener('click', () => { sound.uiClick(); actions.openMilestones(); });
-    body.querySelector('#gomenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
-    body.querySelector('#goretry')?.addEventListener('click', () => { sound.uiClick(); actions.startNewRun(); });
+    body.querySelector('#gomilestones')?.addEventListener('click', () => { actions.openMilestones(); });
+    body.querySelector('#gomenu')?.addEventListener('click', () => { actions.openMenu(); });
+    body.querySelector('#goretry')?.addEventListener('click', () => { actions.startNewRun(); });
   }
 
   Object.assign(BZ, { openGameOverDialog });

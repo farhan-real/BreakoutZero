@@ -131,7 +131,6 @@
     masterVolume: 75,
     sfxVolume: 85,
     comboPitch: true,
-    uiSounds: true,
     autosave: true,
     confirmPrompts: true,
     shortNumbers: true,

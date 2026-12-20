@@ -1,4 +1,4 @@
-/* Modern additive gameplay sound recipes (brick break, paddle, wall, menu click) */
+/* Modern additive gameplay sound recipes (brick break, paddle, wall) */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
@@ -60,16 +60,6 @@
       const jitter = 1 + (Math.random() - 0.5) * 0.06;
       this.sine(380 * jitter, 0.088, 0.4, { slideTo: 295 * jitter, slideDur: 0.022, normX, attack: 0.0015, hold: 0.01, high: true });
       this.sine(760 * jitter, 0.045, 0.18, { normX, attack: 0.001, hold: 0.004 });
-    },
-
-    /* Soft click for menu buttons */
-    uiClick() {
-      if (!this.settings?.uiSounds) return;
-      if ((this.settings.masterVolume ?? 75) <= 0 || (this.settings.sfxVolume ?? 85) <= 0) return;
-      if (!this.allowRate('ui', 68)) return;
-      this.unlock(() => {
-        this.sine(680, 0.046, 0.32, { slideTo: 520, slideDur: 0.014, attack: 0.0015, hold: 0.005, high: true });
-      });
     },
 
     /* Reset combo pitch tracker on combo reset without playing a sound */

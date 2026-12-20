@@ -15,7 +15,7 @@
   } = BZ;
 
   function openBuildInspector(ctx, restoreScroll = false) {
-    const { dialogs, state, actions, sound } = ctx;
+    const { dialogs, state, actions } = ctx;
     const run = state.run;
     if (!run) return;
     const shortNum = state.settings.shortNumbers;
@@ -96,7 +96,6 @@
     body.querySelectorAll('[data-inspect-uid]').forEach((card) => {
       card.addEventListener('click', () => {
         if (!openUpgradeDetail) return;
-        sound.uiClick();
         const id = card.dataset.inspectUid;
         const list = owned.map(([uid]) => UPGRADE_BY_ID[uid]).filter(Boolean);
         openUpgradeDetail(ctx, id, list, () => openBuildInspector(ctx, true), {
@@ -109,10 +108,10 @@
       });
     });
 
-    body.querySelector('#inspback')?.addEventListener('click', () => { sound.uiClick(); dialogs.close(); });
-    body.querySelector('#inspbot')?.addEventListener('click', () => { sound.uiClick(); actions.toggleBot(); openBuildInspector(ctx); });
-    body.querySelector('#inspfull')?.addEventListener('click', () => { sound.uiClick(); actions.toggleFullscreen(); });
-    body.querySelector('#inspmenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
+    body.querySelector('#inspback')?.addEventListener('click', () => { dialogs.close(); });
+    body.querySelector('#inspbot')?.addEventListener('click', () => { actions.toggleBot(); openBuildInspector(ctx); });
+    body.querySelector('#inspfull')?.addEventListener('click', () => { actions.toggleFullscreen(); });
+    body.querySelector('#inspmenu')?.addEventListener('click', () => { actions.openMenu(); });
   }
 
   Object.assign(BZ, { openBuildInspector });

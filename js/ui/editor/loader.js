@@ -5,7 +5,7 @@
   const { getAllLevels, LEVEL_CATEGORIES, renderLevelThumb, iconMarkup, escapeHtml } = BZ;
 
   function openEditorLoadPicker(ctx, onPick, onCancel) {
-    const { dialogs, state, sound } = ctx;
+    const { dialogs, state } = ctx;
     let activeCat = 'all';
     let query = '';
 
@@ -73,18 +73,17 @@
       });
 
       body.querySelectorAll('[data-cat]').forEach((b) => {
-        b.addEventListener('click', () => { sound.uiClick(); activeCat = b.dataset.cat; render(); });
+        b.addEventListener('click', () => { activeCat = b.dataset.cat; render(); });
       });
 
       body.querySelectorAll('[data-pick]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const lvl = byId.get(b.dataset.pick);
           if (lvl) onPick(lvl);
         });
       });
 
-      foot.querySelector('#edloadback')?.addEventListener('click', () => { sound.uiClick(); onCancel(); });
+      foot.querySelector('#edloadback')?.addEventListener('click', () => { onCancel(); });
     }
 
     render();

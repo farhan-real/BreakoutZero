@@ -64,7 +64,7 @@
   }
 
   function openLevelEditor(ctx, seedLevel = null) {
-    const { dialogs, state, sound, toast, actions } = ctx;
+    const { dialogs, state, toast, actions } = ctx;
     if (seedLevel || !draftState) draftState = createDraftFrom(seedLevel);
     const ed = draftState;
 
@@ -138,7 +138,6 @@
       const refreshLive = () => {
         syncGridCells(gridEl, ed.matrix);
         renderEditorPalette(palEl, palCountEl, ed.matrix, ed.selectedCode, (code) => {
-          sound.uiClick();
           ed.selectedCode = code;
           refreshLive();
         }, palTopEl, palBotEl, palSelEl);
@@ -162,12 +161,11 @@
       });
 
       renderEditorPalette(palEl, palCountEl, ed.matrix, ed.selectedCode, (code) => {
-        sound.uiClick();
         ed.selectedCode = code;
         refreshLive();
       }, palTopEl, palBotEl, palSelEl);
 
-      const on = (id, fn) => body.querySelector(`#${id}`)?.addEventListener('click', () => { sound.uiClick(); fn(); });
+      const on = (id, fn) => body.querySelector(`#${id}`)?.addEventListener('click', () => { fn(); });
       on('edbrush', () => { ed.tool = 'brush'; render(); });
       on('edfill', () => { ed.tool = 'fill'; render(); });
       on('edmirx', () => { ed.mirrorX = !ed.mirrorX; render(); });
@@ -252,7 +250,6 @@
 
       body.querySelectorAll('[data-load]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const found = state.customLevels.find((x) => x.id === b.dataset.load);
           if (found) { draftState = createDraftFrom(found); openLevelEditor(ctx); }
         });
@@ -260,7 +257,6 @@
 
       body.querySelectorAll('[data-export]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const found = state.customLevels.find((x) => x.id === b.dataset.export);
           if (found) exportLevelFile(found);
         });
@@ -268,18 +264,16 @@
 
       body.querySelectorAll('[data-del]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           updateCustomLevels(state, state.customLevels.filter((x) => x.id !== b.dataset.del));
           toast('Custom level removed', 'info', 'trash');
           render();
         });
       });
 
-      head?.querySelector('#edmenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
-      foot.querySelector('#edexport')?.addEventListener('click', () => { sound.uiClick(); exportLevelFile(buildCurrent(), jsonEl.value); });
-      foot.querySelector('#edsave')?.addEventListener('click', () => { sound.uiClick(); if (saveToLibrary()) render(); });
+      head?.querySelector('#edmenu')?.addEventListener('click', () => { actions.openMenu(); });
+      foot.querySelector('#edexport')?.addEventListener('click', () => { exportLevelFile(buildCurrent(), jsonEl.value); });
+      foot.querySelector('#edsave')?.addEventListener('click', () => { if (saveToLibrary()) render(); });
       foot.querySelector('#edplay')?.addEventListener('click', () => {
-        sound.uiClick();
         const lvl = buildCurrent();
         if (lvl.stats.bricks === 0) { toast('Add bricks before playtesting', 'error', 'ban'); return; }
         actions.previewLevel(lvl, 'editor');

@@ -42,7 +42,7 @@
   }
 
   function openMilestonesDialog(ctx) {
-    const { dialogs, state, sound, actions } = ctx;
+    const { dialogs, state, actions } = ctx;
     let activeCat = 'all';
     let activeTier = 'all';
     let activeStatus = 'all';
@@ -220,26 +220,24 @@
 
       body.querySelectorAll('[data-tier]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          sound.uiClick();
           activeTier = activeTier === btn.dataset.tier ? 'all' : btn.dataset.tier;
           render(true);
         });
       });
 
       body.querySelectorAll('[data-cat]').forEach((btn) => {
-        btn.addEventListener('click', () => { sound.uiClick(); activeCat = btn.dataset.cat; render(false); });
+        btn.addEventListener('click', () => { activeCat = btn.dataset.cat; render(false); });
       });
 
       body.querySelectorAll('[data-status]').forEach((btn) => {
-        btn.addEventListener('click', () => { sound.uiClick(); activeStatus = btn.dataset.status; render(false); });
+        btn.addEventListener('click', () => { activeStatus = btn.dataset.status; render(false); });
       });
 
       body.querySelectorAll('[data-sort]').forEach((btn) => {
-        btn.addEventListener('click', () => { sound.uiClick(); sortKey = btn.dataset.sort; render(false); });
+        btn.addEventListener('click', () => { sortKey = btn.dataset.sort; render(false); });
       });
 
       const toggleCard = (id, refocus = false) => {
-        sound.uiClick();
         if (expandedIds.has(id)) expandedIds.delete(id);
         else expandedIds.add(id);
         render(true);
@@ -255,8 +253,8 @@
         });
       });
 
-      foot.querySelector('#msback')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
-      foot.querySelector('#mshist')?.addEventListener('click', () => { sound.uiClick(); actions.openHistory(); });
+      foot.querySelector('#msback')?.addEventListener('click', () => { actions.openMenu(); });
+      foot.querySelector('#mshist')?.addEventListener('click', () => { actions.openHistory(); });
     }
 
     render(false);

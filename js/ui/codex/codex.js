@@ -15,7 +15,7 @@
   } = BZ;
 
   function openUpgradeCodex(ctx) {
-    const { dialogs, state, sound, toast, actions } = ctx;
+    const { dialogs, state, toast, actions } = ctx;
     let activeCat = 'all';
     let sortKey = 'default';
     let query = '';
@@ -135,31 +135,28 @@
       });
 
       body.querySelectorAll('[data-cat]').forEach((b) => {
-        b.addEventListener('click', () => { sound.uiClick(); activeCat = b.dataset.cat; render(); });
+        b.addEventListener('click', () => { activeCat = b.dataset.cat; render(); });
       });
 
       body.querySelector('#codexenableall')?.addEventListener('click', () => {
-        sound.uiClick();
         updateProfile(state, { excludedUpgrades: [] });
         toast('All upgrades included', 'success', 'check');
         render();
       });
 
       body.querySelectorAll('[data-sort]').forEach((b) => {
-        b.addEventListener('click', () => { sound.uiClick(); sortKey = b.dataset.sort; render(); });
+        b.addEventListener('click', () => { sortKey = b.dataset.sort; render(); });
       });
 
       body.querySelectorAll('[data-inspect]').forEach((row) => {
         row.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
-          sound.uiClick();
           openUpgradeDetail?.(ctx, row.dataset.inspect, filtered, () => render(true));
         });
       });
 
       body.querySelectorAll('[data-starter]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const id = b.dataset.starter;
           const nextId = state.profile.starterPerk === id ? 'random' : id;
           updateProfile(state, { starterPerk: nextId });
@@ -170,7 +167,6 @@
 
       body.querySelectorAll('[data-toggle]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const id = b.dataset.toggle;
           const next = new Set(state.profile.excludedUpgrades);
           if (next.has(id)) {
@@ -187,8 +183,8 @@
         });
       });
 
-      foot.querySelector('#codexback')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
-      foot.querySelector('#codexplay')?.addEventListener('click', () => { sound.uiClick(); actions.startNewRun(); });
+      foot.querySelector('#codexback')?.addEventListener('click', () => { actions.openMenu(); });
+      foot.querySelector('#codexplay')?.addEventListener('click', () => { actions.startNewRun(); });
     }
 
     render();

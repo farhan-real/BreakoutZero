@@ -17,7 +17,7 @@
   } = BZ;
 
   function openLevelLibrary(ctx) {
-    const { dialogs, state, sound, toast, actions } = ctx;
+    const { dialogs, state, toast, actions } = ctx;
     let activeCat = 'all';
     let sortKey = loadUiPrefs?.().levelSort || 'category';
     let query = '';
@@ -124,24 +124,21 @@
       });
 
       body.querySelectorAll('[data-cat]').forEach((b) => {
-        b.addEventListener('click', () => { sound.uiClick(); activeCat = b.dataset.cat; render(); });
+        b.addEventListener('click', () => { activeCat = b.dataset.cat; render(); });
       });
 
       body.querySelector('#lvlenableall')?.addEventListener('click', () => {
-        sound.uiClick();
         updateProfile(state, { excludedLevels: [] });
         toast('All levels included', 'success', 'check');
         render();
       });
 
       body.querySelector('#lvlcreate')?.addEventListener('click', () => {
-        sound.uiClick();
         actions.openEditor();
       });
 
       body.querySelectorAll('[data-sort]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           sortKey = b.dataset.sort;
           saveUiPrefs?.({ levelSort: sortKey });
           render();
@@ -151,14 +148,12 @@
       body.querySelectorAll('[data-inspect]').forEach((row) => {
         row.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
-          sound.uiClick();
           openLevelDetail?.(ctx, row.dataset.inspect, filtered, () => render(true));
         });
       });
 
       body.querySelectorAll('[data-play]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const lvl = mapById.get(b.dataset.play);
           if (lvl) actions.previewLevel(lvl, 'preview');
         });
@@ -166,7 +161,6 @@
 
       body.querySelectorAll('[data-toggle]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const id = b.dataset.toggle;
           const next = new Set(state.profile.excludedLevels);
           if (next.has(id)) {
@@ -183,7 +177,7 @@
         });
       });
 
-      foot.querySelector('#lvlback')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
+      foot.querySelector('#lvlback')?.addEventListener('click', () => { actions.openMenu(); });
     }
 
     render();

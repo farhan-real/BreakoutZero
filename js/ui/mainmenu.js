@@ -15,7 +15,7 @@
   } = BZ;
 
   function openMainMenu(ctx) {
-    const { dialogs, state, actions, sound } = ctx;
+    const { dialogs, state, actions } = ctx;
     const prof = state.profile;
     const shortNum = state.settings.shortNumbers;
     const starterId = prof.starterPerk || 'random';
@@ -198,7 +198,7 @@
 
     const bind = (id, fn) => {
       const el = body.querySelector(`#${id}`);
-      if (el) el.addEventListener('click', () => { sound.uiClick(); fn(); });
+      if (el) el.addEventListener('click', () => { fn(); });
     };
 
     bind('mnuresume', () => dialogs.close());

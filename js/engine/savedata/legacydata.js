@@ -4,7 +4,7 @@
   const BZ = (window.BZ = window.BZ || {});
 
   /* Bump this version and append a step to LEGACY_MIGRATIONS when changing saved formats or names. */
-  const LEGACY_SCHEMA_VERSION = 2;
+  const LEGACY_SCHEMA_VERSION = 3;
 
   /* Each entry accepts multiple old aliases in `old: [...]` and optional `oldNames` / `name`. */
   const LEGACY_MIGRATIONS = [
@@ -157,6 +157,16 @@
         /* Keep custom v1 -> v2 save conversions here if needed later. */
         void bundle;
         void helpers;
+      }
+    },
+    {
+      version: 3,
+      note: 'Remove the uiSounds setting after deleting menu click audio.',
+      renames: {},
+      migrate(bundle) {
+        if (bundle.settings && typeof bundle.settings === 'object') {
+          delete bundle.settings.uiSounds;
+        }
       }
     }
   ];

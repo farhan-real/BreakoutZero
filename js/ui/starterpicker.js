@@ -21,12 +21,11 @@
   }
 
   function openStarterPicker(ctx) {
-    const { dialogs, state, sound, toast, actions } = ctx;
+    const { dialogs, state, toast, actions } = ctx;
     let activeCat = 'all';
     let query = '';
 
     function selectStarter(id) {
-      sound.uiClick();
       saveStarterPerk(id);
       updateProfile(state, { starterPerk: id });
       toast(`Starting upgrade saved: ${getStarterDisplayName(id)}`, 'success', 'star');
@@ -138,7 +137,6 @@
 
       body.querySelectorAll('[data-cat]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           activeCat = b.dataset.cat;
           render(false);
         });
@@ -149,12 +147,10 @@
       });
 
       foot.querySelector('#spback')?.addEventListener('click', () => {
-        sound.uiClick();
         actions.openMenu();
       });
 
       foot.querySelector('#spplay')?.addEventListener('click', () => {
-        sound.uiClick();
         actions.startNewRun();
       });
     }

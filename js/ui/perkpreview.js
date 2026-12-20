@@ -74,7 +74,7 @@
       brickBreak() {}, brickChip() {}, colorChange() {}, coinCatch() {},
       coinBounce() {}, coinDrop() {}, paddleHit() {}, wallHit() {},
       explosion() {}, lightning() {}, laser() {}, comboReset() {},
-      lifeSave() {}, lifeLost() {}, levelClear() {}, uiClick() {}
+      lifeSave() {}, lifeLost() {}, levelClear() {}
     };
 
     const cw = canvas.width;

@@ -151,19 +151,16 @@
       };
 
       if (manual && this.state.settings.pauseDelay !== false) {
-        this.sound.uiClick?.();
         const delayMs = 10 + Math.floor(Math.random() * 491);
         r.pauseTimeoutId = setTimeout(finish, delayMs);
         return;
       }
-      if (manual) this.sound.uiClick?.();
       finish();
     }
 
     resumeRun() {
       this.cancelPauseTimer();
       this.quickPaused = false;
-      this.sound.uiClick?.();
       this.perf.acquireWakeLock();
       this.loop?.wake();
     }
@@ -312,11 +309,9 @@
         if (!run.launched) {
           if (kind === 'touch' && this.state.settings.delayedStart && run.levelTimeMs === 0 && run.countdownSec <= 0) {
             run.countdownSec = 3;
-            this.sound.uiClick?.();
             return;
           }
           if (run.countdownSec <= 0) {
-            this.sound.uiClick?.();
             launchBalls(run);
           }
         } else if (kind === 'mouse' && run.launched) {
@@ -352,7 +347,6 @@
             this.pauseRun(true);
             return;
           }
-          this.sound.uiClick?.();
           launchBalls(run);
         } else {
           this.pauseRun(true);
@@ -397,17 +391,14 @@
       };
 
       this.dom.btnMenu.addEventListener('click', () => {
-        this.sound.uiClick();
         this.markHintUsed('menuOpened', this.dom.btnMenu);
         this.actions().openMenu();
       });
       this.dom.btnScore.addEventListener('click', () => {
-        this.sound.uiClick();
         this.markHintUsed('scoreOpened', this.dom.btnScore);
         this.actions().openBuild();
       });
       this.dom.btnExitPreview.addEventListener('click', () => {
-        this.sound.uiClick();
         if (this.state.run?.mode === 'editor') this.actions().openEditor();
         else if (this.state.run?.mode === 'stress' || this.state.run?.mode === 'autoplay') {
           startNewRunFlow(this, true);

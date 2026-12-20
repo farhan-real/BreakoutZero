@@ -50,7 +50,6 @@
       if (!u) return;
       const cap = getUpgradeCap(u, run.perks);
       if ((run.perks[id] || 0) >= cap) return;
-      sound.uiClick();
       const wasOwned = (run.perks[id] || 0) > 0;
       run.perks[id] = (run.perks[id] || 0) + 1;
       run.stats.upgradesPicked++;
@@ -143,7 +142,6 @@
       }
 
       body.querySelector('#shopperfapply')?.addEventListener('click', () => {
-        sound.uiClick();
         BZ.updateSettings?.(state, { cleanVisuals: true, particleDensity: 50 });
         ctx.perf?.resetSuggestion?.();
         ctx.toast?.('Performance settings applied', 'success', 'check');
@@ -151,14 +149,12 @@
       });
 
       body.querySelector('#shopperfdismiss')?.addEventListener('click', () => {
-        sound.uiClick();
         ctx.perf?.dismiss?.();
         render(true);
       });
 
       body.querySelector('#shopreroll')?.addEventListener('click', () => {
         if (run.rerolls <= 0) return;
-        sound.uiClick();
         run.rerolls--;
         if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
           BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopReroll', { run }));
@@ -172,7 +168,6 @@
       });
 
       body.querySelector('#shopskip')?.addEventListener('click', () => {
-        sound.uiClick();
         if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
           BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopSkip'));
         }
@@ -183,7 +178,6 @@
       const openDraftDetail = (id) => {
         const u = UPGRADE_BY_ID[id];
         if (!u || !openUpgradeDetail) return;
-        sound.uiClick();
         const cur = run.perks[id] || 0;
         const cap = getUpgradeCap(u, run.perks);
         const list = offers.map((o) => o.upgrade);
@@ -216,7 +210,6 @@
       body.querySelectorAll('[data-inspect-uid]').forEach((card) => {
         card.addEventListener('click', () => {
           if (!openUpgradeDetail) return;
-          sound.uiClick();
           const id = card.dataset.inspectUid;
           const list = ownedList.map((o) => o.u).filter(Boolean);
           openUpgradeDetail(ctx, id, list, () => render(false, true), {

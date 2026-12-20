@@ -168,7 +168,6 @@
         ${sliderHtml('masterVolume', 'Master volume', s.masterVolume, 0, 100, 5, '%')}
         ${sliderHtml('sfxVolume', 'Sound effects', s.sfxVolume, 0, 100, 5, '%')}
         ${switchHtml('comboPitch', 'Combo pitch climb', 'Raise hit note pitch as your combo grows.', s.comboPitch, Number(s.masterVolume ?? 75) === 0 || Number(s.sfxVolume ?? 85) === 0)}
-        ${switchHtml('uiSounds', 'Menu clicks', 'Play a quiet click on menu buttons.', s.uiSounds, Number(s.masterVolume ?? 75) === 0 || Number(s.sfxVolume ?? 85) === 0)}
       </div>
     `;
   }

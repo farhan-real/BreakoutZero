@@ -13,7 +13,7 @@
   } = BZ;
 
   function openSandboxDialog(ctx) {
-    const { dialogs, state, sound, actions } = ctx;
+    const { dialogs, state, actions } = ctx;
     const levels = getAllLevels(state.customLevels);
     const saved = loadSandboxState();
     let selectedLevelId = levels.some((l) => l.id === saved.levelId) ? saved.levelId : (levels[0]?.id || '');
@@ -100,7 +100,6 @@
       });
 
       body.querySelector('#sbreset')?.addEventListener('click', () => {
-        sound.uiClick();
         Object.keys(build).forEach((k) => { build[k] = 0; });
         persist();
         render(true);
@@ -108,7 +107,6 @@
 
       body.querySelectorAll('[data-inc]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const id = b.dataset.inc;
           build[id] = Math.min(8, (build[id] || 0) + 1);
           persist();
@@ -118,7 +116,6 @@
 
       body.querySelectorAll('[data-dec]').forEach((b) => {
         b.addEventListener('click', () => {
-          sound.uiClick();
           const id = b.dataset.dec;
           build[id] = Math.max(0, (build[id] || 0) - 1);
           persist();
@@ -126,9 +123,8 @@
         });
       });
 
-      foot.querySelector('#sbmenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
+      foot.querySelector('#sbmenu')?.addEventListener('click', () => { actions.openMenu(); });
       foot.querySelector('#sbplay')?.addEventListener('click', () => {
-        sound.uiClick();
         persist();
         const lvl = levels.find((l) => l.id === selectedLevelId) || levels[0];
         actions.startSandbox(lvl, { ...build });

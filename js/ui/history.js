@@ -20,7 +20,7 @@
   } = BZ;
 
   function openHistoryDialog(ctx) {
-    const { dialogs, state, sound, actions, toast } = ctx;
+    const { dialogs, state, actions, toast } = ctx;
     let sortKey = loadUiPrefs().historySort || 'score';
     let sortDir = -1;
     let expandedDate = null;
@@ -147,7 +147,6 @@
 
       body.querySelectorAll('[data-sort]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          sound.uiClick();
           const k = btn.dataset.sort;
           if (k === sortKey) sortDir *= -1;
           else { sortKey = k; sortDir = -1; }
@@ -158,7 +157,6 @@
 
       body.querySelectorAll('[data-expand]').forEach((row) => {
         row.addEventListener('click', () => {
-          sound.uiClick();
           const d = Number(row.dataset.expand);
           expandedDate = expandedDate === d ? null : d;
           render(true);
@@ -168,7 +166,6 @@
       body.querySelectorAll('[data-loadbuild]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          sound.uiClick();
           const d = Number(btn.dataset.loadbuild);
           const found = prof.history.find((r) => r.date === d);
           if (!found?.perks) return;
@@ -179,8 +176,8 @@
         });
       });
 
-      body.querySelector('#histmilestones')?.addEventListener('click', () => { sound.uiClick(); actions.openMilestones(); });
-      foot.querySelector('#histback')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
+      body.querySelector('#histmilestones')?.addEventListener('click', () => { actions.openMilestones(); });
+      foot.querySelector('#histback')?.addEventListener('click', () => { actions.openMenu(); });
     }
 
     render(false);

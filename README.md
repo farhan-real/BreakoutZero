@@ -164,7 +164,7 @@ Mobile and tablet play get several dedicated tweaks:
 - Optional Random Pause Delay waits 10 to 500 ms before manual pauses if you want to prevent instant rapid pausing.
 - Desktop also supports optional Pointer Lock with a mouse sensitivity slider, paddle smoothing, arrow-key navigation between dialog buttons, and guards so typing in search boxes never triggers game shortcuts.
 
-For appearance, there are 10 flat themes (AMOLED Blue, Slate Blue, Warm Terracotta, Forest Green, Muted Plum, Warm Ochre, Brick Red, Ocean Teal, Light Paper, and Monochrome) plus sliders for accent hue and strength, background choice (AMOLED Black, Dark, or Light), corner radius (Sharp to Extra Round), brick style (Solid, Rounded, or Outlined), UI motion (Reduced, Standard, or Springy), high-contrast borders, and brick-colored coins. Settings switches disable linked options automatically (for example, muting audio grays out Menu Clicks and Combo Pitch Climb, and setting particles to 0% grays out Missed Shot Trails).
+For appearance, there are 10 flat themes (AMOLED Blue, Slate Blue, Warm Terracotta, Forest Green, Muted Plum, Warm Ochre, Brick Red, Ocean Teal, Light Paper, and Monochrome) plus sliders for accent hue and strength, background choice (AMOLED Black, Dark, or Light), corner radius (Sharp to Extra Round), brick style (Solid, Rounded, or Outlined), UI motion (Reduced, Standard, or Springy), high-contrast borders, and brick-colored coins. Settings switches disable linked options automatically (for example, muting audio grays out Combo Pitch Climb, and setting particles to 0% grays out Missed Shot Trails).
 
 ## Performance and Offline Play
 
