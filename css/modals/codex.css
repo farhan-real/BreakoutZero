@@ -77,6 +77,17 @@
   color: var(--md-on-surface-var);
 }
 
+.levelformula {
+  margin: 0 0 6px;
+  padding: 7px 10px;
+  border-radius: var(--shape-xs);
+  border: 1px solid var(--md-outline-subtle);
+  background: var(--md-surface-2);
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--md-on-surface-var);
+}
+
 .levellist {
   display: flex;
   flex-direction: column;

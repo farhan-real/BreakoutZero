@@ -48,8 +48,10 @@
         </div>
       `;
     }).join('');
+    const formulaHtml = info.formula ? `<p class="levelformula">${escapeHtml(info.formula)}</p>` : '';
     return `
       <div class="sectionhead">Per-Level Effects</div>
+      ${formulaHtml}
       <div class="levellist">${rows}</div>
     `;
   }

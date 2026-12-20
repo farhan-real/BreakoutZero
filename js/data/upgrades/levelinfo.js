@@ -112,6 +112,15 @@
     },
     chainshock: {
       2: 'Lv 2+: Triggers every 3rd direct break.'
+    },
+    steeltogold: {
+      2: 'Lv 2+: Coins also gain +1 value when turning a steel brick.'
+    },
+    gentlelaunch: {
+      2: 'Lv 2+: Slow start lasts 7s instead of 4s.'
+    },
+    aftershock: {
+      3: 'Lv 3: Second burst deals 2 damage.'
     }
   };
 

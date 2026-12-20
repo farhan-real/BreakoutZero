@@ -21,7 +21,7 @@
     overclock: {
       desc: 'Raises the normal max level of every upgrade by +1 per level, including Overclock itself. Some upgrades still stop at a hard limit (like 1-level upgrades: All or nothing, Color match, and Endless zen).',
       perLevel: (n) => `Adds +${n} to the max level of all upgrades (unless stopped by a hard cap).`,
-      notes: ['Opens up extra effects on No left wall, No right wall, Low ceiling, Rising tint, Sticky coins, Coin warp, Wrap sides, Wrap up, Foresight (Lv 2 and Lv 3), Vacuum blast, and Collider.']
+      notes: ['Opens up extra effects on No left wall, No right wall, Low ceiling, Rising tint, Sticky coins, Coin warp, Wrap sides, Wrap up, Foresight (Lv 2 and Lv 3), Blast radius, Vacuum blast, and Collider.']
     },
     foresight: {
       desc: 'Shows extra info while you play and in the shop. At Lv 1, you see the next 5 stages in the shop and build screen, HP numbers on bricks, and a longer aim line before launching. At Lv 2, bricks draw as outlines so coins and balls behind them are easy to see. At Lv 3, lines show where every moving ball is heading.',
