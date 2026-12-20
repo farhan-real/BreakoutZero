@@ -137,9 +137,9 @@
 
       <div class="sectionhead">Shop Stats</div>
       <div class="statstrip">
-        <span class="statpill">Picked <strong>${pickedCount}</strong><span class="statnote">First-time picks</span></span>
-        <span class="statpill">Offered <strong>${shownCount}</strong><span class="statnote">Unowned offers</span></span>
-        <span class="statpill">Pick Rate <strong>${pickPct}</strong><span class="statnote">Picked / offered</span></span>
+        <span class="statpill">Picked <strong>${pickedCount}</strong></span>
+        <span class="statpill">Offered <strong>${shownCount}</strong></span>
+        <span class="statpill">Pick Rate <strong>${pickPct}</strong></span>
       </div>
       <p class="statsnote">Counts an upgrade once per run when you first take it. Level-ups after you already own it are skipped.</p>
 

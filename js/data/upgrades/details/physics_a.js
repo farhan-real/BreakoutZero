@@ -6,72 +6,72 @@
 
   Object.assign(D, {
     updraftguide: {
-      desc: 'While a ball is flying upward, it gently curves horizontally toward your paddle. Lets you guide rising shots into specific columns by sliding your paddle underneath.',
-      perLevel: (n) => `Upward pull strength is ${(1.2 + n * 0.65).toFixed(2)} toward your paddle X position.`,
-      notes: ['Ball speed stays normalized so curve only changes direction.']
+      desc: 'When a ball is moving up, it gently bends sideways toward your paddle. Slide your paddle under a rising ball to guide it toward the column you want.',
+      perLevel: (n) => `Upward pull strength is ${(1.2 + n * 0.65).toFixed(2)} toward your paddle.`,
+      notes: ['Ball speed stays the same. Only the path bends.']
     },
     returnpull: {
-      desc: 'While a ball is falling downward, it gently curves horizontally toward your paddle. Makes catches much more forgiving even during fast multi-ball chaos.',
-      perLevel: (n) => `Downward pull strength is ${(1.25 + n * 0.7).toFixed(2)} toward your paddle X position.`,
-      notes: ['Ball speed stays normalized so curve only changes direction.']
+      desc: 'When a ball is falling down, it gently bends sideways toward your paddle. Makes catching balls easier, especially with Multi ball.',
+      perLevel: (n) => `Downward pull strength is ${(1.25 + n * 0.7).toFixed(2)} toward your paddle.`,
+      notes: ['Ball speed stays the same. Only the path bends.']
     },
     steering: {
-      desc: 'Sliding your paddle left or right pushes all flying balls sideways in that same direction, letting you curve shots mid-air. At Lv 2 and above, live direction lines draw on every moving ball.',
-      perLevel: (n) => `Mid-air steering force is ${(n * 0.28).toFixed(2)}x paddle velocity${n >= 2 ? ' (draws ball direction lines)' : ''}.`,
-      notes: ['Works on every ball in play at the same time.']
+      desc: 'Moving your paddle left or right pushes all moving balls in that same direction mid-air. At Lv 2 and above, lines show which way each moving ball is heading.',
+      perLevel: (n) => `Mid-air steering force is ${(n * 0.28).toFixed(2)}x paddle speed${n >= 2 ? ' (shows ball direction lines)' : ''}.`,
+      notes: ['Affects every ball on screen at once.']
     },
     concavepaddle: {
-      desc: 'Curves your paddle top surface inward like a dish and flips bounce angles. Hitting the right edge bounces the ball left, hitting the left edge bounces it right, and the center launches straight up. Bounce angles are also tighter for focused vertical aim.',
-      perLevel: (n) => `Reverses bounce direction and narrows angle factor to 1/${1 + n}.`,
-      notes: ['Starts each stage launched straight up instead of angled.']
+      desc: 'Curves the top of your paddle inward and flips the bounce angles. Hitting the right side sends the ball left, hitting the left side sends it right, and the middle sends it straight up. Also makes bounce angles narrower.',
+      perLevel: (n) => `Flips bounce direction and narrows angle to 1/${1 + n}.`,
+      notes: ['Launches the ball straight up at the start of each stage.']
     },
     airbrake: {
-      desc: 'Slows down falling balls once they drop below 72% of playfield height. Gives you extra reaction time right before balls reach your paddle.',
-      perLevel: (n) => `Downward damping rate is ${(n * 0.35).toFixed(2)} below 72% screen height.`,
-      notes: ['Only affects downward vertical speed (never slows rising balls).']
+      desc: 'Slows falling balls down once they drop below 72% of the playfield height. Gives you more time to react before balls reach your paddle.',
+      perLevel: (n) => `Downward slow rate is ${(n * 0.35).toFixed(2)} below 72% screen height.`,
+      notes: ['Only slows falling balls, never rising balls.']
     },
     ballflock: {
-      desc: 'Whenever two balls drift more than 65% of playfield width apart, they gently pull back toward each other. Keeps Multi ball groups clustered together so one paddle can cover them.',
-      perLevel: (n) => `Pulls balls together when farther than 65% width apart (strength ${(n * 0.1).toFixed(2)}).`,
-      notes: ['Requires Multi ball.']
+      desc: 'When two balls get more than 65% of playfield width apart, they gently pull back toward each other. Keeps Multi ball groups closer together.',
+      perLevel: (n) => `Pulls balls together when more than 65% width apart (strength ${(n * 0.1).toFixed(2)}).`,
+      notes: ['Needs Multi ball to unlock.']
     },
     ballrepel: {
-      desc: 'Whenever two balls come within 28% of playfield width of each other, they gently push apart. Keeps Multi ball shots spread across the entire board.',
+      desc: 'When two balls get closer than 28% of playfield width, they gently push apart. Keeps Multi ball shots spread out across the board.',
       perLevel: (n) => `Pushes balls apart when closer than 28% width (strength ${(n * 0.16).toFixed(2)}).`,
-      notes: ['Requires Multi ball.']
+      notes: ['Needs Multi ball to unlock.']
     },
     bricksattractballs: {
-      desc: 'Curves balls toward the nearest intact brick within a short search radius. Each ball gets 3 homing hits per level after every paddle bounce.',
-      perLevel: (n) => `Homes toward nearby bricks for ${n * 3} brick hits per paddle bounce (pull ${(1.1 + n * 0.5).toFixed(1)}).`,
+      desc: 'Bends balls toward the nearest brick when close by. Each ball gets 3 homing hits per level after each paddle bounce.',
+      perLevel: (n) => `Guides toward nearby bricks for ${n * 3} brick hits per paddle bounce (pull ${(1.1 + n * 0.5).toFixed(1)}).`,
       notes: ['Charges refill on every paddle hit.']
     },
     collider: {
-      desc: 'When two balls collide in mid-air, they swap velocities and trigger a 1-damage shockwave blast around the impact point. Higher levels (via Overclock) widen the shockwave radius.',
+      desc: 'When two balls bump into each other in mid-air, they swap paths and send out a 1-damage blast around the hit spot. Higher levels (with Overclock) make the blast wider.',
       perLevel: (n) => {
         const rad = Math.round((0.14 + (n - 1) * 0.08) * 100);
-        return `Ball collisions swap paths and blast bricks within ${rad}% playfield width for 1 damage.`;
+        return `Ball bumps swap paths and hit bricks within ${rad}% playfield width for 1 damage.`;
       },
-      notes: ['Requires Multi ball.']
+      notes: ['Needs Multi ball to unlock.']
     },
     wrapsides: {
-      desc: 'Turns the left and right playfield walls into linked portals. Balls leaving one side instantly exit the opposite wall moving the same direction. At Lv 2 (via Overclock), coins wrap across side walls too.',
-      perLevel: (n) => n >= 2 ? 'Balls and coins warp between the left and right walls.' : 'Balls warp between the left and right walls (coins still bounce).',
-      notes: ['Counts as a wall bounce for Wall reload, Bank shot, Echo shot, and Disco ball.', 'Prevents No left wall and No right wall from resetting combo.']
+      desc: 'Links the left and right walls together. A ball going out one side comes right back out the other side going the same way. At Lv 2 (with Overclock), coins wrap through the side walls too.',
+      perLevel: (n) => n >= 2 ? 'Balls and coins wrap between the left and right walls.' : 'Balls wrap between the left and right walls (coins still bounce).',
+      notes: ['Counts as a wall bounce for Wall reload, Bank shot, Echo shot, and Disco ball.', 'Stops No left wall and No right wall from resetting combo.']
     },
     wrapup: {
-      desc: 'Turns the top wall into a portal that warps the ball directly above your paddle moving upward. Keeps No touch active because it skips the paddle hit. At Lv 2 (via Overclock), coins wrap from the top edge too.',
+      desc: 'Turns the top wall into a warp back to just above your paddle, heading upward. This skips the paddle hit, so No touch stays active. At Lv 2 (with Overclock), coins warp from the top edge too.',
       perLevel: (n) => n >= 2 ? 'Balls and coins warp from the top wall to above your paddle.' : 'Balls warp from the top wall to above your paddle (coins still bounce).',
-      notes: ['Counts as a wall bounce for Wall reload, Bank shot, Echo shot, and Disco ball.', 'Prevents Low ceiling from resetting combo.']
+      notes: ['Counts as a wall bounce for Wall reload, Bank shot, Echo shot, and Disco ball.', 'Stops Low ceiling from resetting combo.']
     },
     wind: {
-      desc: 'Creates sideways wind controlled by your paddle position. Parking on the left half blows balls and coins left; parking on the right half blows them right; the exact center has zero wind.',
-      perLevel: (n) => `Sideways wind strength is ${(n * 0.65).toFixed(2)} on balls and ${(n * 1.25).toFixed(2)} on coins.`,
-      notes: ['Strength grows the farther your paddle sits from center.']
+      desc: 'Adds sideways wind based on where your paddle sits. Left of center blows balls and coins left. Right of center blows them right. Dead center has no wind.',
+      perLevel: (n) => `Wind strength is ${(n * 0.65).toFixed(2)} on balls and ${(n * 1.25).toFixed(2)} on coins.`,
+      notes: ['Gets stronger the farther your paddle is from the middle.']
     },
     roundbricks: {
-      desc: 'Switches ball and coin collision against bricks from flat rectangles to circular bumpers. Produces wild angled rebounds off brick edges and corners.',
-      perLevel: () => 'Bricks use circular bumper bounce normals.',
-      notes: ['Hard cap is Lv 1 even with Overclock.']
+      desc: 'Makes balls and coins bounce off bricks as if every brick were round, creating sharper angled bounces off edges and corners.',
+      perLevel: () => 'Bricks bounce balls and coins like circles.',
+      notes: ['Hard cap is Lv 1, even with Overclock.']
     }
   });
 })();

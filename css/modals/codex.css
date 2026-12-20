@@ -143,14 +143,6 @@
   color: var(--md-on-surface-var);
 }
 
-.statnote {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  color: var(--md-on-surface-muted);
-}
-
 .statsnote {
   margin: -4px 0 0;
   font-size: 0.76rem;
