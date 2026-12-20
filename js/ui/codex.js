@@ -23,7 +23,6 @@
 
     function render(preserveScroll = false) {
       const excluded = new Set(state.profile.excludedUpgrades);
-      const enabledCount = ALL_UPGRADES.length - excluded.size;
       const starterId = state.profile.starterPerk || 'random';
       const uStats = state.profile.upgradeStats || {};
 
@@ -109,9 +108,19 @@
         <button type="button" class="btn primary" id="codexplay">${iconMarkup('play', 'sm')} New Game</button>
       `;
 
+      const catPool = activeCat === 'all'
+        ? ALL_UPGRADES
+        : ALL_UPGRADES.filter((u) => u.category === activeCat);
+      const catEnabled = catPool.filter((u) => !excluded.has(u.id)).length;
+      const catLabel = UPGRADE_CATEGORIES.find((c) => c.id === activeCat)?.label || activeCat;
+      const searchNote = query.trim() ? ` · ${filtered.length} match${filtered.length === 1 ? '' : 'es'}` : '';
+      const subtitle = activeCat === 'all'
+        ? `${catEnabled} of ${catPool.length} included${searchNote}`
+        : `${catLabel}: ${catEnabled} of ${catPool.length} included${searchNote}`;
+
       const { body, foot } = dialogs.open({
         title: 'Upgrades',
-        subtitle: `${enabledCount} of ${ALL_UPGRADES.length} included`,
+        subtitle,
         icon: 'upgrades',
         size: 'normal',
         allowClose: true,

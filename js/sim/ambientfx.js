@@ -16,30 +16,30 @@
     const emberChance = comboGain > 0 ? Math.min(0.85, comboGain * dt * 1.4 * density) : 0;
 
     if (emberChance > 0) {
-      if ((p.skylava || 0) === 1 && Math.random() < emberChance) {
+      if ((p.lowceiling || 0) === 1 && Math.random() < emberChance) {
         pushParticle(run.pools, bounds.left + Math.random() * spanX, 0.008, (Math.random() - 0.5) * 0.16, 0.18, 0.0055, 0.18 + Math.random() * 0.12, '#ff3b3b', true);
       }
-      if ((p.leftlava || 0) === 1 && Math.random() < emberChance) {
+      if ((p.noleftwall || 0) === 1 && Math.random() < emberChance) {
         pushParticle(run.pools, bounds.left + 0.008, Math.random() * ARENA_H, 0.18, (Math.random() - 0.5) * 0.16, 0.0055, 0.18 + Math.random() * 0.12, '#ff3b3b', true);
       }
-      if ((p.rightlava || 0) === 1 && Math.random() < emberChance) {
+      if ((p.norightwall || 0) === 1 && Math.random() < emberChance) {
         pushParticle(run.pools, bounds.right - 0.008, Math.random() * ARENA_H, -0.18, (Math.random() - 0.5) * 0.16, 0.0055, 0.18 + Math.random() * 0.12, '#ff3b3b', true);
       }
-      if (p.compound && Math.random() < emberChance) {
+      if (p.zerowaste && Math.random() < emberChance) {
         const ex = bounds.left + Math.random() * spanX;
         if (Math.abs(ex - run.paddle.x) > run.paddle.w * 0.5) {
           pushParticle(run.pools, ex, ARENA_H - 0.008, (Math.random() - 0.5) * 0.14, -0.16, 0.0055, 0.2, '#ff3b3b', true);
         }
       }
-      if (p.hitstreak && Math.random() < emberChance * 0.9) {
+      if (p.notouch && Math.random() < emberChance * 0.9) {
         const ox = (Math.random() - 0.5) * run.paddle.w;
         pushParticle(run.pools, run.paddle.x + ox, run.paddle.y - run.paddle.h * 0.5, ox * 0.6, -0.16, 0.005, 0.16, '#ff3b3b', true);
       }
       /* Exposed forbidden brick-side sparks for directional combo perks */
-      if ((p.lefthanded || p.righthanded) && Math.random() < emberChance * 0.6 && run.bricks.length > 0) {
+      if ((p.leftflank || p.rightflank) && Math.random() < emberChance * 0.6 && run.bricks.length > 0) {
         const br = run.bricks[Math.floor(Math.random() * run.bricks.length)];
         if (br.alive && !br.isBomb) {
-          const dir = p.lefthanded ? 1 : -1;
+          const dir = p.leftflank ? 1 : -1;
           const nx = br.gx + dir;
           const occupied = nx >= 0 && nx < run.gridSize && run.grid[br.gy * run.gridSize + nx]?.alive;
           if (!occupied) {
@@ -53,11 +53,11 @@
 
     /* Portal edge motes */
     const portalChance = Math.min(0.6, dt * 6 * density);
-    if (p.wrapwalls && (p.leftlava || 0) < 2 && Math.random() < portalChance) {
+    if (p.wrapsides && (p.noleftwall || 0) < 2 && Math.random() < portalChance) {
       pushParticle(run.pools, bounds.left + 0.006, Math.random() * ARENA_H, 0.15, (Math.random() - 0.5) * 0.08, 0.005, 0.22, '#6262ea', true);
       pushParticle(run.pools, bounds.right - 0.006, Math.random() * ARENA_H, -0.15, (Math.random() - 0.5) * 0.08, 0.005, 0.22, '#6262ea', true);
     }
-    if (p.wraptop && (p.skylava || 0) < 2 && Math.random() < portalChance * 0.7) {
+    if (p.wrapup && (p.lowceiling || 0) < 2 && Math.random() < portalChance * 0.7) {
       pushParticle(run.pools, bounds.left + Math.random() * spanX, 0.006, (Math.random() - 0.5) * 0.08, 0.14, 0.005, 0.2, '#38d9ff', true);
     }
 

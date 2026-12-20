@@ -261,8 +261,8 @@
     const { left, right } = getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
     return resolveCoinWalls(
       run, c, bounceDamp, left, right,
-      p.wrapwalls >= 2, p.wraptop >= 2,
-      (p.leftlava || 0) < 2, (p.rightlava || 0) < 2, (p.skylava || 0) < 2
+      p.wrapsides >= 2, p.wrapup >= 2,
+      (p.noleftwall || 0) < 2, (p.norightwall || 0) < 2, (p.lowceiling || 0) < 2
     );
   }
 

@@ -5,7 +5,7 @@
 
   const ALCHEMY_UPGRADES = [
     {
-      id: 'spacecoins',
+      id: 'zerogravity',
       name: 'Zero gravity',
       category: 'coins',
       risk: 'risky',
@@ -35,7 +35,7 @@
       detail: 'Coins take their brick color and stick to same-color bricks. Lv 2 (via Overclock): sticks to any color.'
     },
     {
-      id: 'ballcoins',
+      id: 'ballsattractcoins',
       name: 'Balls attract coins',
       category: 'coins',
       risk: 'risky',
@@ -45,7 +45,7 @@
       detail: 'Falling coins curve toward the closest ball in play.'
     },
     {
-      id: 'brickcoins',
+      id: 'bricksattractcoins',
       name: 'Bricks attract coins',
       category: 'coins',
       risk: 'risky',
@@ -55,17 +55,17 @@
       detail: 'Intact bricks hold coins up longer. Useful with Coin allergy.'
     },
     {
-      id: 'goldengoose',
+      id: 'coinwarp',
       name: 'Coin warp',
       category: 'coins',
       risk: 'risky',
       icon: 'sparkles',
       max: 1,
-      summary: 'Coins warp to the nearest ball off bricks.',
-      detail: 'When a coin bounces off a brick, it warps to the nearest ball. Lv 2 (via Overclock): warps off walls too.'
+      summary: 'Coins bouncing off a brick warp to the nearest ball.',
+      detail: 'When a coin bounces off a brick, it warps to the nearest ball. Lv 2 (via Overclock): warps when bouncing off walls too.'
     },
     {
-      id: 'trickledown',
+      id: 'coinrain',
       name: 'Coin rain',
       category: 'coins',
       risk: 'risky',
@@ -81,11 +81,11 @@
       risk: 'benefit',
       icon: 'wind',
       max: 3,
-      summary: 'Coins outside your paddle slow down or float up.',
-      detail: 'Outside your paddle: Lv 1 falls 65% slower. Lv 2 floats up slowly. Lv 3 rises fast.'
+      summary: 'Coins not above your paddle slow down or float up.',
+      detail: 'Coins outside your paddle width fall 65% slower at Lv 1, float up slowly at Lv 2, and rise fast at Lv 3.'
     },
     {
-      id: 'metamorphosis',
+      id: 'paintcoins',
       name: 'Paint coins',
       category: 'bricks',
       risk: 'benefit',
@@ -95,7 +95,7 @@
       detail: 'Coins take their brick color and paint 1 normal brick per stack that they hit.'
     },
     {
-      id: 'fumes',
+      id: 'risingtint',
       name: 'Rising tint',
       category: 'bricks',
       risk: 'benefit',
@@ -105,7 +105,7 @@
       detail: 'Paints every normal brick in the same column above the break. Lv 2 (via Overclock): paints the same row too.'
     },
     {
-      id: 'softbrush',
+      id: 'colorcoat',
       name: 'Color coat',
       category: 'bricks',
       risk: 'benefit',
@@ -122,17 +122,17 @@
       icon: 'star',
       max: 7,
       summary: 'Some coins cycle through rainbow colors.',
-      detail: '50% at Lv 1, 67% at Lv 2, 75% at Lv 3. Pairs with Paint coins.'
+      detail: '50% of coins cycle rainbow colors at Lv 1, 67% at Lv 2, 75% at Lv 3. Pairs with Paint coins.'
     },
     {
       id: 'discoball',
-      name: 'Prism ball',
+      name: 'Disco ball',
       category: 'bricks',
       risk: 'benefit',
       icon: 'sparkles',
       max: 1,
-      summary: 'Wall bounces cycle the ball color.',
-      detail: 'Changes the ball to the next rainbow color on every wall bounce.'
+      summary: 'Wall bounces cycle the ball to the next rainbow color.',
+      detail: 'Changes the ball to the next rainbow color each time it hits a wall.'
     },
     {
       id: 'respawn',
@@ -145,17 +145,17 @@
       detail: 'Chance: 25% / 50% / 62.5% / 70% by stack. Delay: 3s / stack.'
     },
     {
-      id: 'midas',
-      name: 'Coin split',
+      id: 'luckypayout',
+      name: 'Lucky payout',
       category: 'coins',
       risk: 'benefit',
       icon: 'coin',
       max: 2,
       summary: '10% chance per stack for caught coins to pay +15%.',
-      detail: 'Caught coins have a 10% chance per stack (max 40%) to add +15% value. Does not split coins.'
+      detail: 'Caught coins have a 10% chance per stack (max 40%) to add +15% value.'
     },
     {
-      id: 'chill',
+      id: 'endlesszen',
       name: 'Endless zen',
       category: 'run',
       risk: 'benefit',

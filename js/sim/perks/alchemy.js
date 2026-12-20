@@ -11,12 +11,12 @@
     run.brokenBricks.push(brick);
     run.totalDirectBreaks = (run.totalDirectBreaks || 0) + 1;
 
-    if (p.goldstart && !run.firstBreakDone) {
+    if (p.warmcoin && !run.firstBreakDone) {
       run.firstBreakDone = true;
-      BZ.spawnCoinsForBrick?.(run, brick, 3 * p.goldstart, settings, ball);
+      BZ.spawnCoinsForBrick?.(run, brick, 3 * p.warmcoin, settings, ball);
     }
 
-    if (p.painter && Math.random() < Math.min(0.9, 0.3 * p.painter)) {
+    if (p.splashcoat && Math.random() < Math.min(0.9, 0.3 * p.splashcoat)) {
       const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
       for (let i = 0; i < dirs.length; i++) {
         const nx = brick.gx + dirs[i][0];
@@ -30,7 +30,7 @@
       }
     }
 
-    if (p.transmute) {
+    if (p.steelbloom) {
       const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
       for (let i = 0; i < dirs.length; i++) {
         const nx = brick.gx + dirs[i][0];
@@ -47,7 +47,7 @@
       }
     }
 
-    if (p.rainbowburst && run.totalDirectBreaks % 10 === 0) {
+    if (p.prismburst && run.totalDirectBreaks % 10 === 0) {
       const alive = run.bricks.filter((b) => b.alive && !b.isBomb && !b.isSteel);
       for (let i = 0; i < Math.min(3, alive.length); i++) {
         const pick = alive[Math.floor(Math.random() * alive.length)];
@@ -59,9 +59,9 @@
 
   function getPlusCoinValue(run, baseVal) {
     const p = run.perks;
-    if (!p.doublemint) return { val: baseVal, isTwin: false };
+    if (!p.twincoin) return { val: baseVal, isTwin: false };
     run.coinSpawnSeq = (run.coinSpawnSeq || 0) + 1;
-    const every = Math.max(2, 6 - p.doublemint);
+    const every = Math.max(2, 6 - p.twincoin);
     if (run.coinSpawnSeq % every === 0) {
       BZ.trackEvent?.(run, 'doublemint');
       return { val: baseVal * 2, isTwin: true };
@@ -71,21 +71,21 @@
 
   function onPlusCoinHitBrick(run, coin, hitBrick) {
     const p = run.perks;
-    if (p.midastouch && hitBrick.isSteel) {
+    if (p.steeltogold && hitBrick.isSteel) {
       hitBrick.isSteel = false;
       hitBrick.hp = 1;
       hitBrick.maxHp = 1;
       hitBrick.color = '#ffd43b';
       BZ.trackEvent?.(run, 'steelTransmute');
-      if (p.midastouch >= 2) coin.value += 1;
+      if (p.steeltogold >= 2) coin.value += 1;
     }
   }
 
   function stepPlusCoinPulse(run, dt) {
     const p = run.perks;
-    if (!p.autolook || run.coins.length === 0) return;
+    if (!p.magnetpulse || run.coins.length === 0) return;
     run.coinPulseTimer = (run.coinPulseTimer || 0) + dt;
-    const every = Math.max(2.0, 4.5 - p.autolook * 0.6);
+    const every = Math.max(2.0, 4.5 - p.magnetpulse * 0.6);
     if (run.coinPulseTimer >= every) {
       run.coinPulseTimer = 0;
       for (let i = 0; i < run.coins.length; i++) {
@@ -97,16 +97,16 @@
 
   function stepPlusCoinBrake(run, coin, dt) {
     const p = run.perks;
-    if (p.slowcoins && coin.y >= ARENA_H * 0.75) {
-      const f = Math.exp(-1.4 * p.slowcoins * dt);
+    if (p.coinbrake && coin.y >= ARENA_H * 0.75) {
+      const f = Math.exp(-1.4 * p.coinbrake * dt);
       coin.vx *= f;
       coin.vy *= f;
     }
-    if (p.coinmagnetball && run.balls.length > 0) {
+    if (p.ballsslowcoins && run.balls.length > 0) {
       for (let i = 0; i < run.balls.length; i++) {
         const b = run.balls[i];
         if (Math.hypot(b.x - coin.x, b.y - coin.y) < 0.16) {
-          coin.vy -= 0.45 * p.coinmagnetball * dt;
+          coin.vy -= 0.45 * p.ballsslowcoins * dt;
           break;
         }
       }

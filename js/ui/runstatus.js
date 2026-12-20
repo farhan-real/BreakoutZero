@@ -42,7 +42,7 @@
       }).join('')}</div>`
       : '<div class="emptystate">No upgrades active yet.</div>';
 
-    const upcomingHtml = run.perks.clairvoyant && run.mode === 'normal'
+    const upcomingHtml = run.perks.foresight && run.mode === 'normal'
       ? '<div class="sectionhead">Upcoming Stages</div><div class="upcomingstrip" id="inspupcoming"></div>'
       : '';
 
@@ -78,7 +78,7 @@
       bodyHtml
     });
 
-    if (run.perks.clairvoyant && run.mode === 'normal' && renderLevelThumb) {
+    if (run.perks.foresight && run.mode === 'normal' && renderLevelThumb) {
       const strip = body.querySelector('#inspupcoming');
       const previewCount = Math.min(5, total === Infinity ? 5 : total - (run.levelIndex + 1));
       for (let i = 1; i <= previewCount; i++) {

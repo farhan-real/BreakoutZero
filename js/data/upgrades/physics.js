@@ -5,7 +5,7 @@
 
   const PHYSICS_UPGRADES = [
     {
-      id: 'telekinesis',
+      id: 'updraftguide',
       name: 'Updraft guide',
       category: 'physics',
       risk: 'benefit',
@@ -15,7 +15,7 @@
       detail: 'While a ball goes up, it gently bends left or right toward your paddle.'
     },
     {
-      id: 'yoyo',
+      id: 'returnpull',
       name: 'Return pull',
       category: 'physics',
       risk: 'benefit',
@@ -35,7 +35,7 @@
       detail: 'Sliding left or right bends flying balls that way. Lv 2+: draws direction lines on each ball.'
     },
     {
-      id: 'concave',
+      id: 'concavepaddle',
       name: 'Concave paddle',
       category: 'physics',
       risk: 'benefit',
@@ -45,7 +45,7 @@
       detail: 'Hitting the right edge bounces left, and angles are narrower. Center launches straight up.'
     },
     {
-      id: 'softlanding',
+      id: 'airbrake',
       name: 'Air brake',
       category: 'physics',
       risk: 'benefit',
@@ -55,7 +55,7 @@
       detail: 'Gives you a little extra time to catch balls before they reach your paddle.'
     },
     {
-      id: 'groupproject',
+      id: 'ballflock',
       name: 'Ball flock',
       category: 'physics',
       risk: 'benefit',
@@ -65,7 +65,7 @@
       detail: 'Requires Multi ball. Pulls widely spaced balls closer together.'
     },
     {
-      id: 'personalspace',
+      id: 'ballrepel',
       name: 'Ball repel',
       category: 'physics',
       risk: 'benefit',
@@ -75,7 +75,7 @@
       detail: 'Requires Multi ball. Keeps balls spread out across the board.'
     },
     {
-      id: 'brickmagnet',
+      id: 'bricksattractballs',
       name: 'Bricks attract balls',
       category: 'physics',
       risk: 'benefit',
@@ -85,7 +85,7 @@
       detail: 'Bends balls toward nearby bricks for 3 hits per stack after each paddle hit.'
     },
     {
-      id: 'shocks',
+      id: 'collider',
       name: 'Collider',
       category: 'physics',
       risk: 'risky',
@@ -95,7 +95,7 @@
       detail: 'Requires Multi ball. Two balls hitting each other swap speeds and deal 1 blast damage nearby. Higher stacks widen the blast.'
     },
     {
-      id: 'wrapwalls',
+      id: 'wrapsides',
       name: 'Wrap sides',
       category: 'physics',
       risk: 'benefit',
@@ -105,7 +105,7 @@
       detail: 'Balls exit the opposite wall. Lv 2 (via Overclock): coins wrap too.'
     },
     {
-      id: 'wraptop',
+      id: 'wrapup',
       name: 'Wrap up',
       category: 'physics',
       risk: 'benefit',
@@ -121,8 +121,8 @@
       risk: 'risky',
       icon: 'wind',
       max: 3,
-      summary: 'Your paddle side pushes wind left or right.',
-      detail: 'Left half blows balls and coins left. Right half blows them right.'
+      summary: 'Paddle on the left half blows wind left; right half blows right.',
+      detail: 'Your paddle position on the left or right half of the board blows balls and coins toward that side.'
     },
     {
       id: 'roundbricks',
@@ -135,7 +135,7 @@
       detail: 'Makes bricks round for angled bounces instead of flat ones.'
     },
     {
-      id: 'superhot',
+      id: 'bullettime',
       name: 'Bullet time',
       category: 'physics',
       risk: 'risky',
@@ -145,7 +145,7 @@
       detail: 'Stop moving to slow balls and coins (22% speed at Lv 1, 11% at Lv 2, 7% at Lv 3).'
     },
     {
-      id: 'orbitball',
+      id: 'paddlehelper',
       name: 'Paddle helper',
       category: 'coins',
       risk: 'benefit',

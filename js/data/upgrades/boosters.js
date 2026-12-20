@@ -5,7 +5,7 @@
 
   const BOOSTER_UPGRADES = [
     {
-      id: 'foundations',
+      id: 'basefloor',
       name: 'Base floor',
       category: 'boost',
       risk: 'benefit',
@@ -15,7 +15,7 @@
       detail: 'Sets your combo floor to x4, x8, x13, x19, x26, x34, or x43 (by stack).'
     },
     {
-      id: 'softreset',
+      id: 'safetynet',
       name: 'Safety net',
       category: 'boost',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Saves part of your combo above the floor whenever it resets (25% / 50% / 62.5% by stack).'
     },
     {
-      id: 'shunt',
+      id: 'carryover',
       name: 'Carryover',
       category: 'boost',
       risk: 'benefit',
@@ -35,7 +35,7 @@
       detail: 'Brings part of your ending combo into the next stage (25% / 50% / 62.5% by stack). Stacks with Head start.'
     },
     {
-      id: 'doubleornothing',
+      id: 'allornothing',
       name: 'All or nothing',
       category: 'boost',
       risk: 'extreme',
@@ -45,7 +45,7 @@
       detail: 'Doubles combo gains. Resetting above the floor uses an Extra life or ends the run right away.'
     },
     {
-      id: 'smallpaddle',
+      id: 'smallerpaddle',
       name: 'Smaller paddle',
       category: 'boost',
       risk: 'risky',
@@ -65,7 +65,7 @@
       detail: 'Adds +1 HP to normal bricks per stack. Combo climbs +50% faster per stack.'
     },
     {
-      id: 'minefield',
+      id: 'liveordnance',
       name: 'Live ordnance',
       category: 'boost',
       risk: 'risky',
@@ -75,27 +75,27 @@
       detail: 'Every intact bomb on screen adds +10% per stack to combo gains.'
     },
     {
-      id: 'vibrant',
+      id: 'contrast',
       name: 'Contrast',
       category: 'combo',
       risk: 'risky',
       icon: 'palette',
       max: 1,
-      summary: '+1 combo per different-color neighbor.',
-      detail: 'Adds +1 combo per different-colored neighbor (3x3). Resets if all neighbors match and 2+ colors remain.'
+      summary: '+1 combo per neighboring brick of a different color.',
+      detail: 'Adds +1 combo per touching brick (including diagonals) with a different color. Resets if all touching bricks match and 2+ colors remain.'
     },
     {
-      id: 'varieddiet',
+      id: 'colorswap',
       name: 'Color swap',
       category: 'combo',
       risk: 'risky',
       icon: 'sparkles',
       max: 3,
-      summary: '+1 combo on a different color, -2 on the same.',
-      detail: 'Different color from the ball: +1 combo per stack. Same color: -2 per stack (while 2+ colors remain).'
+      summary: 'Brick different from ball color: +1 combo. Same color: -2.',
+      detail: 'Breaking a brick with a different color than the ball adds +1 combo per stack. Breaking one matching the ball color subtracts 2 per stack (while 2+ colors remain).'
     },
     {
-      id: 'trampoline',
+      id: 'paddlerhythm',
       name: 'Paddle rhythm',
       category: 'combo',
       risk: 'risky',
@@ -105,7 +105,7 @@
       detail: 'Adds +1 combo per stack when hitting the paddle. Subtracts 1 per stack when hitting a wall.'
     },
     {
-      id: 'fountaintoss',
+      id: 'wishingwell',
       name: 'Wishing well',
       category: 'boost',
       risk: 'benefit',
@@ -115,7 +115,7 @@
       detail: 'While combo is under 30 per stack, each missed coin can randomly add +1 combo.'
     },
     {
-      id: 'sacrifice',
+      id: 'martyr',
       name: 'Martyr',
       category: 'boost',
       risk: 'risky',
@@ -125,7 +125,7 @@
       detail: 'Requires Extra life. Adds +25 combo per stack when an Extra life saves you or a spare ball drops.'
     },
     {
-      id: 'transparency',
+      id: 'phantomball',
       name: 'Phantom ball',
       category: 'boost',
       risk: 'risky',
@@ -135,7 +135,7 @@
       detail: 'Fades the ball near the top (lower at higher stacks). Combo climbs +50% faster per stack.'
     },
     {
-      id: 'happyfamily',
+      id: 'fullhouse',
       name: 'Full house',
       category: 'combo',
       risk: 'challenge',
@@ -145,14 +145,14 @@
       detail: 'Requires Multi ball. Paddle hits add +1 combo per extra ball per stack. Dropping any ball resets combo.'
     },
     {
-      id: 'hardhat',
+      id: 'armoredtops',
       name: 'Armored tops',
       category: 'bricks',
       risk: 'risky',
       icon: 'shield',
       max: 1,
-      summary: 'Bricks take less damage from above (50% / 25%).',
-      detail: 'Top brick hits deal 50% damage at Lv 1 (25% at Lv 2 via Overclock). Keeps balls up top longer.'
+      summary: 'Bricks take less damage when hit on their top face (50% / 25%).',
+      detail: 'Hits on the top face of a brick deal 50% damage at Lv 1 (25% at Lv 2 via Overclock). Keeps balls up top longer.'
     }
   ];
 

@@ -5,18 +5,18 @@
 
   const PHYSICS_PLUS_UPGRADES = [
     {
-      id: 'softtouch',
+      id: 'gentlebounce',
       name: 'Gentle bounce',
       category: 'physics',
       risk: 'risk',
       icon: 'paddle',
       max: 1,
-      summary: 'Bricks outside your paddle column take no ball damage.',
-      detail: 'Balls bounce harmlessly off normal bricks outside your paddle column (bombs still break).'
+      summary: 'Bricks outside your paddle width take no ball damage.',
+      detail: 'Balls bounce harmlessly off normal bricks not directly above your paddle width (bombs still break).'
     },
     {
       id: 'topgravity',
-      name: 'Heavy ceiling',
+      name: 'Top gravity',
       category: 'physics',
       risk: 'risk',
       icon: 'arrowdown',
@@ -26,7 +26,7 @@
     },
     {
       id: 'leftgravity',
-      name: 'Air anchor',
+      name: 'Left gravity',
       category: 'physics',
       risk: 'risk',
       icon: 'wind',
@@ -35,7 +35,7 @@
       detail: 'After hitting the left wall, gravity pulls the ball down until your next paddle hit.'
     },
     {
-      id: 'sidemargin',
+      id: 'sidegutter',
       name: 'Side gutter',
       category: 'physics',
       risk: 'risk',
@@ -45,17 +45,17 @@
       detail: 'Pulls both left and right bounce walls inward by 6% per stack.'
     },
     {
-      id: 'gravitywell',
+      id: 'corepull',
       name: 'Core pull',
       category: 'physics',
       risk: 'benefit',
       icon: 'orbit',
       max: 3,
-      summary: 'Pulls balls gently toward the center.',
-      detail: 'Curves stray balls back toward the middle of the playfield.'
+      summary: 'Pulls balls gently toward the center of the brick area.',
+      detail: 'Curves stray balls back toward the middle of the brick area.'
     },
     {
-      id: 'slingshot',
+      id: 'edgeboost',
       name: 'Edge boost',
       category: 'physics',
       risk: 'benefit',

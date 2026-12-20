@@ -19,8 +19,8 @@
     const idx = glitchHash(seed) % run.balls.length;
     const ball = run.balls[idx];
     let alpha = 1;
-    if (p.transparency) {
-      const fadeStart = 0.95 - p.transparency * 0.16;
+    if (p.phantomball) {
+      const fadeStart = 0.95 - p.phantomball * 0.16;
       if (ball.y < fadeStart) alpha = Math.max(0.06, ball.y / Math.max(0.1, fadeStart));
     }
 
@@ -65,7 +65,7 @@
     const py = y + (pad.y - pad.h * 0.5) * s + bounceOff;
     const pw = pad.w * s;
     const ph = Math.max(12, pad.h * s);
-    const padAlpha = (run.perks.passiveincome > 0 && isPaddleImmaterial && isPaddleImmaterial(run)) ? 0.35 : 1;
+    const padAlpha = (run.perks.stillhands > 0 && isPaddleImmaterial && isPaddleImmaterial(run)) ? 0.35 : 1;
     const kind = glitchHash(seed + 1) % 3; /* 0: cap shear, 1: random body row slice, 2: random edge tear */
     const count = 3 + (glitchHash(seed + 2) & 1);
 

@@ -4,12 +4,12 @@
   const BZ = (window.BZ = window.BZ || {});
 
   function getArenaBoundsX(run) {
-    const m = Math.min(0.14, (run?.perks?.sidemargin || 0) * 0.06);
+    const m = Math.min(0.14, (run?.perks?.sidegutter || 0) * 0.06);
     return { left: m, right: 1 - m };
   }
 
   function getPaddleBounceAngle(offset, perks) {
-    const c = perks?.concave || 0;
+    const c = perks?.concavepaddle || 0;
     const directed = c ? (-offset / (1 + c)) : offset;
     return Math.atan(directed);
   }
@@ -17,7 +17,7 @@
   function getPaddleTopMetrics(pad, perks) {
     const halfW = Math.max(0.02, pad.w * 0.5);
     const bot = pad.y + pad.h * 0.5;
-    const c = perks?.concave || 0;
+    const c = perks?.concavepaddle || 0;
     let centerY;
     let edgeY;
     if (c > 0) {

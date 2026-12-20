@@ -25,7 +25,7 @@
       detail: 'Increases ball size by +25% per stack.'
     },
     {
-      id: 'slowball',
+      id: 'slowerball',
       name: 'Slower ball',
       category: 'core',
       risk: 'benefit',
@@ -65,7 +65,7 @@
       detail: 'Pulls falling and sinking coins toward your paddle. Higher stacks pull farther and harder.'
     },
     {
-      id: 'buoy',
+      id: 'floaters',
       name: 'Floaters',
       category: 'coins',
       risk: 'benefit',
@@ -75,7 +75,7 @@
       detail: 'Coins stay on the bottom line for 0.65s per stack before sinking.'
     },
     {
-      id: 'viscosity',
+      id: 'heavyair',
       name: 'Heavy air',
       category: 'coins',
       risk: 'benefit',
@@ -85,7 +85,7 @@
       detail: 'Adds strong air drag so falling coins drift slowly.'
     },
     {
-      id: 'cleanup',
+      id: 'autofinish',
       name: 'Auto finish',
       category: 'core',
       risk: 'benefit',
@@ -105,7 +105,7 @@
       detail: 'Adds 1 more option to each shop menu. Same number of picks.'
     },
     {
-      id: 'morelevels',
+      id: 'overtime',
       name: 'Overtime',
       category: 'run',
       risk: 'benefit',
@@ -115,7 +115,7 @@
       detail: 'Makes the 10-stage run longer: 11 at Lv 1, 13 at Lv 2, 16 at Lv 3.'
     },
     {
-      id: 'limitless',
+      id: 'overclock',
       name: 'Overclock',
       category: 'run',
       risk: 'benefit',
@@ -125,7 +125,7 @@
       detail: 'Adds +1 to the max level of all upgrades, including itself.'
     },
     {
-      id: 'clairvoyant',
+      id: 'foresight',
       name: 'Foresight',
       category: 'run',
       risk: 'benefit',
@@ -136,16 +136,16 @@
     },
     {
       id: 'forgiving',
-      name: 'Mulligan',
+      name: 'Forgiving',
       category: 'core',
       risk: 'benefit',
       icon: 'check',
       max: 1,
       summary: 'Ignores your first missed shot per stage per stack.',
-      detail: 'Skips combo reset and gold medal loss on missed shots. Safe trails turn cyan.'
+      detail: 'Skips combo reset and gold medal loss on missed shots. Safe ball trails turn cyan.'
     },
     {
-      id: 'rerollstock',
+      id: 'extrarerolls',
       name: 'Extra rerolls',
       category: 'run',
       risk: 'benefit',

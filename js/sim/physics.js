@@ -31,13 +31,13 @@
   /* Target ball speed normalized to arena-widths per second */
   function computeTargetBallSpeed(run) {
     const p = run.perks;
-    const chillScale = 1 + 10 * (p.chill || 0);
+    const chillScale = 1 + 10 * (p.endlesszen || 0);
     const levelRamp = (run.levelIndex * 0.038) / chillScale;
-    const timeRamp = ((run.levelTimeMs / 30000) * 0.115) / (1 + 4 * (p.chill || 0));
-    const slowReduction = (p.slowball || 0) * 0.13;
+    const timeRamp = ((run.levelTimeMs / 30000) * 0.115) / (1 + 4 * (p.endlesszen || 0));
+    const slowReduction = (p.slowerball || 0) * 0.13;
     const demonBoost = (p.speeddemon || 0) * 0.08;
-    const greedBoost = (p.greed || 0) * 0.085;
-    const headCalm = p.headstart && run.levelTimeMs < (p.headstart >= 2 ? 7000 : 4000) ? 0.11 : 0;
+    const greedBoost = (p.highstakes || 0) * 0.085;
+    const headCalm = p.gentlelaunch && run.levelTimeMs < (p.gentlelaunch >= 2 ? 7000 : 4000) ? 0.11 : 0;
     const base = 0.71 + levelRamp + timeRamp + demonBoost + greedBoost - slowReduction - headCalm;
     return Math.max(0.36, Math.min(1.42, base));
   }
@@ -52,14 +52,14 @@
       changed = true;
     }
 
-    if (p.telekinesis && ball.vy < 0) {
-      const pull = (pad.x - ball.x) * (1.2 + p.telekinesis * 0.65);
+    if (p.updraftguide && ball.vy < 0) {
+      const pull = (pad.x - ball.x) * (1.2 + p.updraftguide * 0.65);
       ball.vx += pull * dt;
       changed = true;
     }
 
-    if (p.yoyo && ball.vy > 0) {
-      const pull = (pad.x - ball.x) * (1.25 + p.yoyo * 0.7);
+    if (p.returnpull && ball.vy > 0) {
+      const pull = (pad.x - ball.x) * (1.25 + p.returnpull * 0.7);
       ball.vx += pull * dt;
       changed = true;
     }
@@ -69,12 +69,12 @@
       changed = true;
     }
 
-    if (p.softlanding && ball.vy > 0 && ball.y > ARENA_H * 0.72) {
-      const damp = 1 - (0.35 * p.softlanding) * dt;
+    if (p.airbrake && ball.vy > 0 && ball.y > ARENA_H * 0.72) {
+      const damp = 1 - (0.35 * p.airbrake) * dt;
       ball.vy *= clamp(damp, 0.72, 1);
     }
 
-    if (p.brickmagnet && ball.homingLeft > 0) {
+    if (p.bricksattractballs && ball.homingLeft > 0) {
       let best = null;
       let bestD2 = 0.0784;
       const bx = ball.x;
@@ -92,7 +92,7 @@
         const tx = best.x + best.w * 0.5 - bx;
         const ty = best.y + best.h * 0.5 - by;
         const invLen = 1 / (Math.sqrt(bestD2) || 1);
-        const k = (1.1 + p.brickmagnet * 0.5) * dt;
+        const k = (1.1 + p.bricksattractballs * 0.5) * dt;
         ball.vx += tx * invLen * k;
         ball.vy += ty * invLen * k;
         changed = true;
@@ -130,8 +130,8 @@
     }
 
     let simDt = rawDt;
-    if (p.superhot && run.launched) {
-      const minSpeed = Math.max(0.06, 0.22 / p.superhot);
+    if (p.bullettime && run.launched) {
+      const minSpeed = Math.max(0.06, 0.22 / p.bullettime);
       const moveFactor = clamp(Math.abs(pad.vx) * 2.4, minSpeed, 1);
       simDt = rawDt * moveFactor;
     }
@@ -258,7 +258,7 @@
           addShake(run, settings, 0.01);
           triggerHaptic(settings, 18);
           spawnShockwave(run, ball.x, ball.y, 0.2, '#7de3ad', 0.32);
-          if (p.sacrifice) addCombo(run, 25 * p.sacrifice, ball.x, ARENA_H - 0.1, settings, sound);
+          if (p.martyr) addCombo(run, 25 * p.martyr, ball.x, ARENA_H - 0.1, settings, sound);
           if (BZ.firePhoenixSweep) BZ.firePhoenixSweep(run, settings, sound);
         } else {
           if (outVoid) BZ.trackEvent?.(run, 'voidLoss');
@@ -266,8 +266,8 @@
           run.stats.ballsLost++;
           sound?.lifeLost?.(clamp(ball.x, 0.05, 0.95));
           spawnBurst(run, settings, clamp(ball.x, 0.04, 0.96), clamp(ball.y, 0.04, ARENA_H - 0.02), '#ff8a96', 10, 0.4);
-          if (p.sacrifice && run.balls.length > 0) addCombo(run, 25 * p.sacrifice, pad.x, ARENA_H - 0.1, settings, sound);
-          if (p.happyfamily && run.balls.length > 0) resetCombo(run, pad.x, ARENA_H - 0.1, 'ball lost', settings, sound);
+          if (p.martyr && run.balls.length > 0) addCombo(run, 25 * p.martyr, pad.x, ARENA_H - 0.1, settings, sound);
+          if (p.fullhouse && run.balls.length > 0) resetCombo(run, pad.x, ARENA_H - 0.1, 'ball lost', settings, sound);
           if (onPlusBallLost) onPlusBallLost(run, pad, settings, sound);
         }
       }
@@ -286,7 +286,7 @@
       run.winCountdownSec = 5.0;
     } else {
       run.winCountdownSec = Math.max(0, run.winCountdownSec - simDt);
-      if (!p.buoy && !p.coinmagnet && run.winCountdownSec > 0.9) {
+      if (!p.floaters && !p.coinmagnet && run.winCountdownSec > 0.9) {
         let allLow = true;
         const coins = run.coins;
         for (let ci = 0; ci < coins.length; ci++) {
@@ -312,9 +312,9 @@
 
   function getForcedLaunchAngle(run) {
     const p = run?.perks || {};
-    if (p.concave) return 0;
-    if (p.leftlava || p.righthanded || p.pierceright) return 0.72;
-    if (p.rightlava || p.lefthanded || p.pierceleft) return -0.72;
+    if (p.concavepaddle) return 0;
+    if (p.noleftwall || p.rightflank || p.rightedge) return 0.72;
+    if (p.norightwall || p.leftflank || p.leftedge) return -0.72;
     return null;
   }
 
@@ -329,7 +329,7 @@
     for (let i = 0; i < run.balls.length; i++) {
       const b = run.balls[i];
       const spread = run.balls.length > 1 ? ((i / (run.balls.length - 1)) - 0.5) * 0.35 : 0;
-      const angle = p.concave ? spread * 0.4 : clamp(baseDir + spread, -0.95, 0.95);
+      const angle = p.concavepaddle ? spread * 0.4 : clamp(baseDir + spread, -0.95, 0.95);
       b.vx = Math.sin(angle) * b.speed;
       b.vy = -Math.cos(angle) * b.speed;
       b.bouncedToEmptyLevel = run.aliveCount < run.balls.length;

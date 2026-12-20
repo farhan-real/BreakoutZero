@@ -5,7 +5,7 @@
 
   const CORE_XTRA_UPGRADES = [
     {
-      id: 'safefloor',
+      id: 'safetybounce',
       name: 'Safety bounce',
       category: 'core',
       risk: 'benefit',
@@ -15,7 +15,7 @@
       detail: 'Saves a dropped ball off the bottom edge 1 time per stack each stage, before Extra life.'
     },
     {
-      id: 'autolook',
+      id: 'magnetpulse',
       name: 'Magnet pulse',
       category: 'coins',
       risk: 'benefit',
@@ -35,7 +35,7 @@
       detail: 'Boosts odds (+50% per stack) for upgrades that pair with what you own.'
     },
     {
-      id: 'goldenpaddle',
+      id: 'gildedpaddle',
       name: 'Gilded paddle',
       category: 'coins',
       risk: 'benefit',
@@ -55,7 +55,7 @@
       detail: 'Adds coin catch reach on both sides of the paddle. Ball bounce width stays the same.'
     },
     {
-      id: 'headstart',
+      id: 'gentlelaunch',
       name: 'Gentle launch',
       category: 'core',
       risk: 'benefit',

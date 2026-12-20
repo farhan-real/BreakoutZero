@@ -2,9 +2,17 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { DEFAULT_SETTINGS, createDefaultProgress, normalizeProgress } = BZ;
+  const {
+    DEFAULT_SETTINGS,
+    createDefaultProgress,
+    normalizeProgress,
+    CURRENT_SAVE_VERSION = 1,
+    detectSaveVersion,
+    migrateSaveBundle
+  } = BZ;
 
   const KEYS = {
+    saveVersion: 'bz_save_version_v1',
     settings: 'bz_settings_v1',
     profile: 'bz_profile_v1',
     starterPerk: 'bz_starter_perk_v1',
@@ -13,6 +21,46 @@
     sandbox: 'bz_sandbox_v1',
     uiPrefs: 'bz_uiprefs_v1'
   };
+
+  let saveMigrated = false;
+
+  function ensureSaveMigrated() {
+    if (saveMigrated) return;
+    saveMigrated = true;
+    if (!migrateSaveBundle) return;
+    try {
+      const rawVer = localStorage.getItem(KEYS.saveVersion);
+      const fromVer = detectSaveVersion ? detectSaveVersion(rawVer) : (Number(rawVer) || 1);
+      if (fromVer >= CURRENT_SAVE_VERSION) return;
+
+      const hasAny = [KEYS.settings, KEYS.profile, KEYS.starterPerk, KEYS.customLevels, KEYS.autosave, KEYS.sandbox, KEYS.uiPrefs]
+        .some((k) => localStorage.getItem(k) !== null);
+      if (!hasAny) {
+        localStorage.setItem(KEYS.saveVersion, String(CURRENT_SAVE_VERSION));
+        return;
+      }
+
+      const bundle = {
+        settings: readJson(KEYS.settings, null),
+        profile: readJson(KEYS.profile, null),
+        starterPerk: localStorage.getItem(KEYS.starterPerk),
+        customLevels: readJson(KEYS.customLevels, null),
+        autosave: readJson(KEYS.autosave, null),
+        sandbox: readJson(KEYS.sandbox, null),
+        uiPrefs: readJson(KEYS.uiPrefs, null)
+      };
+      const res = migrateSaveBundle(bundle, fromVer);
+      const out = res.bundle;
+      if (out.settings) writeJson(KEYS.settings, out.settings);
+      if (out.profile) writeJson(KEYS.profile, out.profile);
+      if (out.starterPerk !== null) localStorage.setItem(KEYS.starterPerk, out.starterPerk);
+      if (out.customLevels) writeJson(KEYS.customLevels, out.customLevels);
+      if (out.autosave) writeJson(KEYS.autosave, out.autosave);
+      if (out.sandbox) writeJson(KEYS.sandbox, out.sandbox);
+      if (out.uiPrefs) writeJson(KEYS.uiPrefs, out.uiPrefs);
+      localStorage.setItem(KEYS.saveVersion, String(res.version));
+    } catch (_) {}
+  }
 
   function createDefaultProfile() {
     return {
@@ -65,6 +113,7 @@
   }
 
   function loadSettings() {
+    ensureSaveMigrated();
     return { ...DEFAULT_SETTINGS, ...readJson(KEYS.settings, {}) };
   }
 
@@ -73,6 +122,7 @@
   }
 
   function loadStarterPerk() {
+    ensureSaveMigrated();
     try {
       return localStorage.getItem(KEYS.starterPerk) || '';
     } catch (_) {
@@ -87,6 +137,7 @@
   }
 
   function loadProfile() {
+    ensureSaveMigrated();
     const base = createDefaultProfile();
     const saved = readJson(KEYS.profile, {});
     const storedStarter = loadStarterPerk();
@@ -111,6 +162,7 @@
   }
 
   function loadCustomLevels() {
+    ensureSaveMigrated();
     const list = readJson(KEYS.customLevels, []);
     return Array.isArray(list) ? list : [];
   }
@@ -120,6 +172,7 @@
   }
 
   function loadAutosave() {
+    ensureSaveMigrated();
     return readJson(KEYS.autosave, null);
   }
 
@@ -132,6 +185,7 @@
   }
 
   function loadSandboxState() {
+    ensureSaveMigrated();
     return readJson(KEYS.sandbox, { levelId: '', perks: {} });
   }
 
@@ -140,6 +194,7 @@
   }
 
   function loadUiPrefs() {
+    ensureSaveMigrated();
     return readJson(KEYS.uiPrefs, { historySort: 'score' });
   }
 
@@ -182,33 +237,9 @@
     saveProfile(state.profile);
   }
 
-  function exportFullBackup(settings, profile, customLevels) {
-    return JSON.stringify({
-      format: 'breakout-zero-save-v1',
-      exportedAt: new Date().toISOString(),
-      settings,
-      profile,
-      customLevels,
-      sandbox: loadSandboxState(),
-      uiPrefs: loadUiPrefs()
-    }, null, 2);
-  }
-
-  function importFullBackup(jsonText) {
-    const data = JSON.parse(jsonText);
-    if (!data || data.format !== 'breakout-zero-save-v1') {
-      throw new Error('Invalid Breakout Zero backup format.');
-    }
-    const settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
-    const profile = { ...createDefaultProfile(), ...(data.profile || {}) };
-    profile.progress = normalizeProgress(data.profile?.progress);
-    const customLevels = Array.isArray(data.customLevels) ? data.customLevels : [];
-    saveSettings(settings);
-    saveProfile(profile);
-    saveCustomLevels(customLevels);
-    if (data.sandbox) saveSandboxState(data.sandbox);
-    if (data.uiPrefs) saveUiPrefs(data.uiPrefs);
-    return { settings, profile, customLevels };
+  function markSaveVersionCurrent(version = CURRENT_SAVE_VERSION) {
+    try { localStorage.setItem(KEYS.saveVersion, String(version)); } catch (_) {}
+    saveMigrated = true;
   }
 
   let persistRequested = false;
@@ -225,6 +256,7 @@
   }
 
   function wipeAllData() {
+    saveMigrated = false;
     try {
       Object.values(KEYS).forEach((k) => localStorage.removeItem(k));
     } catch (_) {}
@@ -249,8 +281,7 @@
     recordUpgradeShown,
     recordUpgradePicked,
     recordLevelClearStats,
-    exportFullBackup,
-    importFullBackup,
+    markSaveVersionCurrent,
     requestPersistentStorage,
     wipeAllData
   });

@@ -5,7 +5,7 @@
 
   const BOOST_PLUS_UPGRADES = [
     {
-      id: 'resurrect',
+      id: 'secondwave',
       name: 'Second wave',
       category: 'bricks',
       risk: 'risk',
@@ -15,7 +15,7 @@
       detail: 'When a ball drops, half the broken bricks come back and combo rises by +10 per stack.'
     },
     {
-      id: 'steelbreak',
+      id: 'armorbreaker',
       name: 'Armor breaker',
       category: 'bricks',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Deals +1 damage per stack to steel bricks and multiplies their coin drops by 2x / 4x / 6x.'
     },
     {
-      id: 'chainboost',
+      id: 'chainreaction',
       name: 'Chain reaction',
       category: 'power',
       risk: 'benefit',
@@ -41,11 +41,11 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
-      summary: 'Fast paddle movement adds up to +25% coins.',
-      detail: 'Sliding your paddle fast raises brick coin drops by up to +25% per stack.'
+      summary: 'Faster paddle movement during breaks adds up to +25% coins.',
+      detail: 'Sliding your paddle fast when a brick breaks raises its coin drop by up to +25% per stack.'
     },
     {
-      id: 'bloodlust',
+      id: 'laststand',
       name: 'Last stand',
       category: 'boost',
       risk: 'risk',

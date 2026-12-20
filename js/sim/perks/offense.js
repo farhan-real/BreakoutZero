@@ -6,9 +6,9 @@
 
   function firePlusMortar(run, settings, sound) {
     const p = run.perks;
-    if (!p.mortar || run.aliveCount <= 0) return;
+    if (!p.topmortar || run.aliveCount <= 0) return;
     run.mortarBounces = (run.mortarBounces || 0) + 1;
-    const every = Math.max(2, 6 - p.mortar);
+    const every = Math.max(2, 6 - p.topmortar);
     if (run.mortarBounces < every) return;
     run.mortarBounces = 0;
 
@@ -28,19 +28,19 @@
 
   function onPlusExplosion(run, cx, cy, worldR, settings, sound) {
     const p = run.perks;
-    if (p.chainboost) {
+    if (p.chainreaction) {
       run.chainBlastCount = (run.chainBlastCount || 0) + 1;
-      addCombo(run, 2 * run.chainBlastCount * p.chainboost, cx, cy, settings, sound);
+      addCombo(run, 2 * run.chainBlastCount * p.chainreaction, cx, cy, settings, sound);
     }
     if (p.aftershock) {
       if (!run.aftershocks) run.aftershocks = [];
       run.aftershocks.push({ x: cx, y: cy, r: worldR * 0.72, delay: 0.45, level: p.aftershock });
     }
-    if (p.goldenbomb && run.bricks.length > 0) {
+    if (p.gildedblast && run.bricks.length > 0) {
       const dummy = { x: cx - 0.02, y: cy - 0.02, w: 0.04, h: 0.04, color: '#ffd43b' };
-      BZ.spawnCoinsForBrick?.(run, dummy, 4 * p.goldenbomb, settings, null);
+      BZ.spawnCoinsForBrick?.(run, dummy, 4 * p.gildedblast, settings, null);
     }
-    if (p.novabomb && Math.random() < Math.min(0.65, 0.25 * p.novabomb)) {
+    if (p.clusterbomb && Math.random() < Math.min(0.65, 0.25 * p.clusterbomb)) {
       const candidates = run.bricks.filter((b) => b.alive && !b.isBomb && !b.isSteel && Math.hypot((b.x + b.w * 0.5) - cx, (b.y + b.h * 0.5) - cy) <= worldR * 2.1);
       if (candidates.length > 0) {
         const pick = candidates[Math.floor(Math.random() * candidates.length)];
@@ -83,7 +83,7 @@
 
   function firePhoenixSweep(run, settings, sound) {
     const p = run.perks;
-    if (!p.phoenix) return;
+    if (!p.foundationsacrifice) return;
     let botRow = -1;
     for (let i = 0; i < run.bricks.length; i++) {
       if (run.bricks[i].alive && run.bricks[i].gy > botRow) botRow = run.bricks[i].gy;
@@ -101,9 +101,9 @@
 
   function onPlusDirectBreakOffense(run, brick, isExplosion, settings, sound) {
     const p = run.perks;
-    if (p.crosscut && !isExplosion) {
+    if (p.crossblast && !isExplosion) {
       run.crossCounter = (run.crossCounter || 0) + 1;
-      const every = Math.max(3, 8 - p.crosscut);
+      const every = Math.max(3, 8 - p.crossblast);
       if (run.crossCounter >= every) {
         run.crossCounter = 0;
         const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -116,7 +116,7 @@
         }
       }
     }
-    if (p.rowbeam && !isExplosion) {
+    if (p.rowsweep && !isExplosion) {
       let anyLeft = false;
       for (let x = 0; x < run.gridSize; x++) {
         const nb = run.grid[brick.gy * run.gridSize + x];
@@ -124,7 +124,7 @@
       }
       if (!anyLeft) {
         const dummy = { x: 0.45, y: brick.y, w: 0.1, h: brick.h, color: '#38d9ff' };
-        BZ.spawnCoinsForBrick?.(run, dummy, 4 * p.rowbeam, settings, null);
+        BZ.spawnCoinsForBrick?.(run, dummy, 4 * p.rowsweep, settings, null);
         spawnBeam(run, 0, brick.y + brick.h * 0.5, 1, brick.y + brick.h * 0.5, '#38d9ff');
       }
     }
@@ -132,9 +132,9 @@
 
   function onPlusWallOffense(run, settings, sound) {
     const p = run.perks;
-    if (!p.echoball || run.aliveCount <= 0) return;
+    if (!p.echoshot || run.aliveCount <= 0) return;
     run.echoWalls = (run.echoWalls || 0) + 1;
-    const every = Math.max(2, 5 - p.echoball);
+    const every = Math.max(2, 5 - p.echoshot);
     if (run.echoWalls >= every) {
       run.echoWalls = 0;
       run.pools.lasers.push({ x: run.paddle.x, y: run.paddle.y - 0.02, vy: -1.35, hp: 1 });

@@ -29,13 +29,13 @@
 
     run.stats.goldMedals += evalRes.goldCount;
     run.stats.silverMedals += evalRes.silverCount;
-    run.rerolls += run.perks.rerollstock || 0;
+    run.rerolls += run.perks.extrarerolls || 0;
     sound.levelClear(evalRes.goldCount);
 
     let picksLeft = evalRes.picks;
     if (!run.offersCount) run.offersCount = {};
     const statsForSort = () => (state.settings.sortShopByPickRate !== false ? state.profile.upgradeStats : null);
-    let offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort());
+    let offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), { levelIndex: run.levelIndex });
     const trackShown = (list) => {
       if (!recordUpgradeShown) return;
       const nonMaxed = list
@@ -129,7 +129,7 @@
         `;
       }).join('');
 
-      const upcomingHtml = run.perks.clairvoyant
+      const upcomingHtml = run.perks.foresight
         ? '<div class="sectionhead">Upcoming Stages</div><div class="upcomingstrip" id="shopupcoming"></div>'
         : '';
 
@@ -200,7 +200,7 @@
         bodyHtml
       });
 
-      if (run.perks.clairvoyant) {
+      if (run.perks.foresight) {
         const strip = body.querySelector('#shopupcoming');
         const previewCount = Math.min(5, total === Infinity ? 5 : total - (run.levelIndex + 1));
         for (let i = 1; i <= previewCount; i++) {
@@ -244,7 +244,7 @@
         if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
           BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopReroll', { run }));
         }
-        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort());
+        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), { levelIndex: run.levelIndex });
         trackShown(offers);
     if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
       BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopOpen', { choices: offers.length, picks: evalRes.picks }));
@@ -287,7 +287,7 @@
           }
           picksLeft--;
           const remainingPickable = offers.filter((o) => (run.perks[o.upgrade.id] || 0) < getUpgradeCap(o.upgrade, run.perks)).length;
-          if (picksLeft <= 0 || run.perks.chill || remainingPickable === 0) {
+          if (picksLeft <= 0 || run.perks.endlesszen || remainingPickable === 0) {
             dialogs.close();
             onComplete();
           } else {

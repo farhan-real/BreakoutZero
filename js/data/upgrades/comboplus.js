@@ -5,15 +5,15 @@
 
   const COMBO_PLUS_UPGRADES = [
     {
-      id: 'palette',
+      id: 'colorspectrum',
       name: 'Color spectrum',
       category: 'combo',
       risk: 'risk',
       icon: 'palette',
       max: 1,
       starter: true,
-      summary: '+1 combo per other brick color left. Resets at 1.',
-      detail: 'Adds +1 combo per other color still on screen. Breaking a brick with only 1 color left resets combo.'
+      summary: '+1 combo per other brick color left on the board. Resets at 1.',
+      detail: 'Adds +1 combo per other brick color left on the board. Breaking a brick when only 1 color remains resets combo.'
     },
     {
       id: 'speeddemon',
@@ -26,7 +26,7 @@
       detail: 'Raises target ball speed by +0.08 per stack. Adds +1 combo per stack while moving above starting speed.'
     },
     {
-      id: 'minimalist',
+      id: 'endgame',
       name: 'Endgame',
       category: 'boost',
       risk: 'benefit',
@@ -36,7 +36,7 @@
       detail: 'Below 35% bricks left: +1 combo per stack on each break (+2 below 15%).'
     },
     {
-      id: 'sniper',
+      id: 'oneshot',
       name: 'One shot',
       category: 'combo',
       risk: 'risk',
@@ -46,14 +46,14 @@
       detail: 'Your first break after each paddle hit adds +3 combo per stack. Breaking 3+ before bouncing resets combo.'
     },
     {
-      id: 'cornercombo',
+      id: 'sidebank',
       name: 'Side bank',
       category: 'combo',
       risk: 'risk',
       icon: 'mirrorx',
       max: 2,
-      summary: 'Side wall bounce before breaks adds +2 combo.',
-      detail: 'Adds +2 combo per stack if the ball hit a side wall first. Top-wall-only shots reset combo.'
+      summary: 'Breaks after hitting a side wall add +2 combo.',
+      detail: 'Adds +2 combo per stack if the ball hit a side wall before breaking the brick. Hitting only the top wall with no side wall hit resets combo.'
     }
   ];
 

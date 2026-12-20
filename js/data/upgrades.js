@@ -64,7 +64,7 @@
   }
 
   function getUpgradeCap(upgrade, perks) {
-    const bonus = perks?.limitless || 0;
+    const bonus = perks?.overclock || 0;
     const hard = UPGRADE_HARD_LIMITS[upgrade.id] ?? Infinity;
     return Math.min(upgrade.max + bonus, hard);
   }
@@ -87,10 +87,12 @@
     return (st.picked || 0) / (1 + (st.shown || 0));
   }
 
-  function rollShopUpgrades(perks, excludedIds, count, offersCount = null, upgradeStats = null) {
+  function rollShopUpgrades(perks, excludedIds, count, offersCount = null, upgradeStats = null, shopCtx = null) {
     const excluded = new Set(excludedIds || []);
     const ownedIds = Object.keys(perks).filter((k) => perks[k] > 0);
-    const candidates = [];
+    const levelIndex = shopCtx?.levelIndex ?? 0;
+    const hasEndless = Boolean(perks?.endlesszen);
+    const pool = [];
 
     for (const u of ALL_UPGRADES) {
       if (excluded.has(u.id)) continue;
@@ -113,18 +115,47 @@
       const seen = offersCount ? (offersCount[u.id] || 0) : 0;
       const luckyBoost = synCount > 0 && perks?.luckyshop ? 1 + perks.luckyshop * 0.5 : 1;
       let baseScore = ((1 + synCount + ownedLvl + reqBonus) * luckyBoost) / (1 + seen + conflictCount * 1.5);
-      if (u.id === 'chill' && ownedIds.length < 3) baseScore *= 0.25;
+      if (u.id === 'endlesszen' && ownedIds.length < 3) baseScore *= 0.25;
+      if (u.id === 'overtime' && levelIndex >= 6 && !hasEndless) baseScore *= 1.6;
 
-      candidates.push({
+      pool.push({
         upgrade: u,
         synCount,
         pickRate: getUpgradePickRate(upgradeStats, u.id),
-        score: Math.max(0.05, baseScore) * (0.35 + Math.random())
+        baseScore,
+        score: 0
       });
     }
 
-    candidates.sort((a, b) => b.score - a.score);
-    const chosen = candidates.slice(0, count);
+    const totalToPick = Math.min(count, pool.length);
+    const earlySlotCount = Math.max(1, Math.round(totalToPick * 0.3));
+    const chosen = [];
+
+    for (let slot = 0; slot < totalToPick; slot++) {
+      const catMult = slot < earlySlotCount ? 1.4 : 0.7;
+      let totalWeight = 0;
+      const weights = new Array(pool.length);
+      for (let i = 0; i < pool.length; i++) {
+        const cat = pool[i].upgrade.category;
+        const mult = (cat === 'boost' || cat === 'combo') ? catMult : 1;
+        const w = Math.max(0.05, pool[i].baseScore * mult);
+        weights[i] = w;
+        totalWeight += w;
+      }
+      let r = Math.random() * totalWeight;
+      let pickIdx = pool.length - 1;
+      for (let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if (r <= 0) {
+          pickIdx = i;
+          break;
+        }
+      }
+      const picked = pool.splice(pickIdx, 1)[0];
+      picked.score = weights[pickIdx];
+      chosen.push(picked);
+    }
+
     if (upgradeStats) {
       chosen.sort((a, b) => b.pickRate - a.pickRate || b.score - a.score);
     }

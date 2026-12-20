@@ -5,7 +5,7 @@
 
   const ALCHEMY_PLUS_UPGRADES = [
     {
-      id: 'doublemint',
+      id: 'twincoin',
       name: 'Twin coin',
       category: 'coins',
       risk: 'benefit',
@@ -15,7 +15,7 @@
       detail: 'Doubles the value of every 5th coin at Lv 1 (4th at Lv 2, 3rd at Lv 3, 2nd at Lv 4).'
     },
     {
-      id: 'midastouch',
+      id: 'steeltogold',
       name: 'Steel to gold',
       category: 'bricks',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Turns hit steel bricks into 1-HP yellow bricks. Lv 2: also adds +1 value to that coin.'
     },
     {
-      id: 'painter',
+      id: 'splashcoat',
       name: 'Splash coat',
       category: 'bricks',
       risk: 'benefit',

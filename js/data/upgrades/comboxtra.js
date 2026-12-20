@@ -11,11 +11,11 @@
       risk: 'risk',
       icon: 'mirrorx',
       max: 2,
-      summary: 'Switch left and right hits for +2 combo. 4 same-side resets.',
-      detail: 'Alternating breaks between left and right halves adds +2 combo per stack. 4 straight hits on one half resets combo.'
+      summary: 'Alternate breaks on left and right halves of the board for +2 combo.',
+      detail: 'Alternating brick breaks between the left and right halves of the board adds +2 combo per stack. 4 breaks in a row on one half resets combo.'
     },
     {
-      id: 'centerline',
+      id: 'centerstage',
       name: 'Center stage',
       category: 'combo',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Every brick broken in the middle third of the board adds +2 combo per stack.'
     },
     {
-      id: 'bombhunter',
+      id: 'demolition',
       name: 'Demolition',
       category: 'combo',
       risk: 'benefit',
@@ -35,7 +35,7 @@
       detail: 'Every break next to a live bomb (including corners) adds +2 combo per stack.'
     },
     {
-      id: 'colorchain',
+      id: 'colorstreak',
       name: 'Color streak',
       category: 'combo',
       risk: 'benefit',
@@ -45,7 +45,7 @@
       detail: 'Adds +1, +2, +3... combo (up to 3 per stack) for consecutive matching colors. A new color resets the streak.'
     },
     {
-      id: 'airtime',
+      id: 'hangtime',
       name: 'Hang time',
       category: 'combo',
       risk: 'benefit',
@@ -55,14 +55,14 @@
       detail: 'Adds +3 combo per stack when a ball breaks a brick after 2s+ since its last paddle hit.'
     },
     {
-      id: 'symmetry',
+      id: 'mirrorbonus',
       name: 'Mirror bonus',
       category: 'combo',
       risk: 'benefit',
       icon: 'mirrory',
       max: 3,
-      summary: '+1 combo when the mirror spot is already empty.',
-      detail: 'Adds +1 combo per stack if the opposite left/right brick cell is already broken.'
+      summary: '+1 combo when the mirrored brick across the board is empty.',
+      detail: 'Adds +1 combo per stack if the cell in the same row on the opposite side of the board is already broken.'
     }
   ];
 

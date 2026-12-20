@@ -21,8 +21,8 @@
 
   function getTotalLevels(run) {
     if (run.mode !== 'normal') return 1;
-    if (run.perks.chill) return Infinity;
-    return BASE_LEVELS + calcMoreLevelsBonus(run.perks.morelevels || 0);
+    if (run.perks.endlesszen) return Infinity;
+    return BASE_LEVELS + calcMoreLevelsBonus(run.perks.overtime || 0);
   }
 
   function createRun(options) {
@@ -171,7 +171,7 @@
     run.coinSpawnSeq = 0;
     run.aftershocks = [];
     run.brokenBricks = [];
-    run.safeFloorsLeft = p.safefloor || 0;
+    run.safeFloorsLeft = p.safetybounce || 0;
     run.totalDirectBreaks = 0;
     run.lastZigSide = '';
     run.zigSameCount = 0;
@@ -207,17 +207,17 @@
     run.lives = p.extralife || 0;
 
     const minC = getMinCombo(p);
-    const carry = index > 0 && p.shunt
-      ? Math.round(Math.max(0, (run.combo - minC) * getSoftFactor(p.shunt)))
+    const carry = index > 0 && p.carryover
+      ? Math.round(Math.max(0, (run.combo - minC) * getSoftFactor(p.carryover)))
       : 0;
-    const hot = (p.hotstart || 0) * 30;
+    const hot = (p.headstart || 0) * 30;
     run.combo = minC + carry + hot;
     run.levelMaxCombo = run.combo;
     if (run.combo > run.stats.maxCombo) run.stats.maxCombo = run.combo;
 
     /* Proportional paddle width (3/12 base, +/- 1/12 per perk) */
     const ballR = Math.min(0.044, 0.019 * (1 + (p.biggerball || 0) * 0.25));
-    const slots = Math.min(12, Math.max(1.2, 3 - (p.smallpaddle || 0) + (p.biggerpaddle || 0)));
+    const slots = Math.min(12, Math.max(1.2, 3 - (p.smallerpaddle || 0) + (p.biggerpaddle || 0)));
     run.paddle.w = Math.max(ballR * 2.5, slots / 12);
     run.paddle.h = 0.032;
     run.paddle.y = ARENA_H - 0.032;
@@ -232,7 +232,7 @@
 
     /* Start ball with a color present in the level for color perks */
     let startColor = '#ffffff';
-    if (p.pickyeater || p.piercecolor || p.varieddiet) {
+    if (p.colormatch || p.colorpierce || p.colorswap) {
       for (let i = run.bricks.length - 1; i >= 0; i--) {
         if (!run.bricks[i].isBomb && !run.bricks[i].isSteel) {
           startColor = run.bricks[i].color;
@@ -257,12 +257,12 @@
         bouncedToEmptyLevel: run.aliveCount < ballCount,
         bricksSinceBounce: 0,
         wallBouncesSinceHit: 0,
-        pierceLeft: (p.pierce || 0) * 2 + (p.refill || 0),
-        colorPierceLeft: (p.piercecolor || 0) * 3,
-        oppPierceLeft: (p.opportunity || 0) * 2,
-        homingLeft: (p.brickmagnet || 0) * 3,
-        softBrushLeft: p.softbrush || 0,
-        sapperLeft: p.sapper || 0,
+        pierceLeft: (p.piercing || 0) * 2 + (p.wallreload || 0),
+        colorPierceLeft: (p.colorpierce || 0) * 3,
+        oppPierceLeft: (p.sweetspot || 0) * 2,
+        homingLeft: (p.bricksattractballs || 0) * 3,
+        softBrushLeft: p.colorcoat || 0,
+        sapperLeft: p.bombplanter || 0,
         trail: [],
         trailDist: 0
       });

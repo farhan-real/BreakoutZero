@@ -5,7 +5,7 @@
 
   const COMBO_UPGRADES = [
     {
-      id: 'compound',
+      id: 'zerowaste',
       name: 'Zero waste',
       category: 'combo',
       risk: 'challenge',
@@ -16,7 +16,7 @@
       detail: 'Adds +1 combo per stack on each break. Resets if a coin drops off the bottom while bricks remain.'
     },
     {
-      id: 'hitstreak',
+      id: 'notouch',
       name: 'No touch',
       category: 'combo',
       risk: 'challenge',
@@ -27,7 +27,7 @@
       detail: 'Adds +1 combo on each break. Resets when a ball hits your paddle.'
     },
     {
-      id: 'skylava',
+      id: 'lowceiling',
       name: 'Low ceiling',
       category: 'combo',
       risk: 'challenge',
@@ -38,7 +38,7 @@
       detail: 'Adds +1 combo per stack on each break. Resets on top wall hit. Lv 2 (via Overclock): removes top wall.'
     },
     {
-      id: 'leftlava',
+      id: 'noleftwall',
       name: 'No left wall',
       category: 'combo',
       risk: 'challenge',
@@ -49,7 +49,7 @@
       detail: 'Adds +1 combo per stack on each break. Resets on left wall hit. Lv 2 (via Overclock): removes left wall.'
     },
     {
-      id: 'rightlava',
+      id: 'norightwall',
       name: 'No right wall',
       category: 'combo',
       risk: 'challenge',
@@ -60,18 +60,18 @@
       detail: 'Adds +1 combo per stack on each break. Resets on right wall hit. Lv 2 (via Overclock): removes right wall.'
     },
     {
-      id: 'topdown',
+      id: 'highground',
       name: 'High ground',
       category: 'combo',
       risk: 'challenge',
       icon: 'arrowdown',
       max: 1,
       starter: true,
-      summary: 'Break above the bottom row to gain its brick count.',
-      detail: 'Adds the bottom row brick count to combo. Breaking a bottom-row brick resets combo (ignored if 1 row left or bottom row is full).'
+      summary: 'Break above the lowest remaining brick row to gain its brick count.',
+      detail: 'Adds the count of bricks in the lowest remaining row to combo. Breaking a brick in that lowest row resets combo (ignored if 1 row is left or that row is full width).'
     },
     {
-      id: 'addiction',
+      id: 'rushhour',
       name: 'Rush hour',
       category: 'combo',
       risk: 'challenge',
@@ -82,7 +82,7 @@
       detail: 'Adds +1 combo per stack on each break. Resets after 5s / stack with no break.'
     },
     {
-      id: 'asceticism',
+      id: 'coinallergy',
       name: 'Coin allergy',
       category: 'combo',
       risk: 'challenge',
@@ -93,7 +93,7 @@
       detail: 'Adds +3 combo per stack on each break. Catching coins lowers combo by 1 per stack times coin value.'
     },
     {
-      id: 'hotstart',
+      id: 'headstart',
       name: 'Head start',
       category: 'combo',
       risk: 'challenge',
@@ -104,7 +104,7 @@
       detail: 'Starts every stage with +30 combo per stack. Drops by 1/s per stack.'
     },
     {
-      id: 'babysteps',
+      id: 'paceyourself',
       name: 'Pace yourself',
       category: 'combo',
       risk: 'challenge',
@@ -115,7 +115,7 @@
       detail: 'Adds +2 combo per stack on each break. Resets if a ball breaks over 2 bricks per stack between bounces (bombs count).'
     },
     {
-      id: 'pickyeater',
+      id: 'colormatch',
       name: 'Color match',
       category: 'combo',
       risk: 'challenge',
@@ -126,18 +126,18 @@
       detail: 'Breaking the ball color adds (remaining colors - 1) combo. Wrong color resets combo if matching bricks remain.'
     },
     {
-      id: 'aura',
+      id: 'spotlight',
       name: 'Spotlight',
       category: 'combo',
       risk: 'challenge',
       icon: 'paddle',
       max: 1,
       starter: true,
-      summary: '+1 combo per brick broken above your paddle.',
-      detail: 'Adds +1 combo when a brick breaks in your paddle column. Breaking one outside resets combo.'
+      summary: '+1 combo per brick broken directly above your paddle.',
+      detail: 'Adds +1 combo when a brick breaks directly above your paddle width. Breaking a brick outside that width resets combo.'
     },
     {
-      id: 'threecushion',
+      id: 'bankshot',
       name: 'Bank shot',
       category: 'combo',
       risk: 'challenge',
@@ -148,29 +148,29 @@
       detail: 'Wall hits before a brick add +1 combo each (max +3 per stack). Direct hits with no wall bounce reset combo.'
     },
     {
-      id: 'righthanded',
+      id: 'rightflank',
       name: 'Right flank',
       category: 'combo',
       risk: 'challenge',
       icon: 'pierce',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick. Resets on left-side hits.',
-      detail: 'Adds +1 combo per stack on each break. Hitting a brick on its left side resets combo (bombs ignored).'
+      summary: 'Breaks add +1 combo. Hitting the left side of a brick resets combo.',
+      detail: 'Adds +1 combo per stack on each break. Hitting the left side of a brick resets combo (bombs ignored).'
     },
     {
-      id: 'lefthanded',
+      id: 'leftflank',
       name: 'Left flank',
       category: 'combo',
       risk: 'challenge',
       icon: 'pierce',
       max: 3,
       starter: true,
-      summary: '+1 combo per brick. Resets on right-side hits.',
-      detail: 'Adds +1 combo per stack on each break. Hitting a brick on its right side resets combo (bombs ignored).'
+      summary: 'Breaks add +1 combo. Hitting the right side of a brick resets combo.',
+      detail: 'Adds +1 combo per stack on each break. Hitting the right side of a brick resets combo (bombs ignored).'
     },
     {
-      id: 'zen',
+      id: 'pacifist',
       name: 'Pacifist',
       category: 'combo',
       risk: 'challenge',
@@ -181,7 +181,7 @@
       detail: 'Adds +1 combo per stack every 3s while bricks remain. Any bomb blast resets combo.'
     },
     {
-      id: 'passiveincome',
+      id: 'stillhands',
       name: 'Still hands',
       category: 'combo',
       risk: 'challenge',

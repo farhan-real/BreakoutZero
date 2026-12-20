@@ -5,7 +5,7 @@
 
   const CORE_PLUS_UPGRADES = [
     {
-      id: 'twinreroll',
+      id: 'bonusreroll',
       name: 'Bonus reroll',
       category: 'run',
       risk: 'benefit',
@@ -15,7 +15,7 @@
       detail: 'Gives +1 reroll per stack when you finish a stage with at least one Gold medal.'
     },
     {
-      id: 'stickycatch',
+      id: 'catchandaim',
       name: 'Catch and aim',
       category: 'core',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Holds the ball for 0.25s (0.45s at Lv 2) so you can aim before it launches.'
     },
     {
-      id: 'goldstart',
+      id: 'warmcoin',
       name: 'Warm coin',
       category: 'coins',
       risk: 'benefit',
@@ -36,7 +36,7 @@
       detail: 'Your first break in each stage spawns +3 bonus coins per stack.'
     },
     {
-      id: 'slowcoins',
+      id: 'coinbrake',
       name: 'Coin brake',
       category: 'coins',
       risk: 'benefit',

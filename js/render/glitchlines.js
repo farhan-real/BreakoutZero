@@ -63,8 +63,8 @@
     if (pools.missTrails && pools.missTrails.length > 0) targets.push('trail');
     if (pools.beams && pools.beams.length > 0) targets.push('beam');
     if (pools.lasers && pools.lasers.length > 0) targets.push('laser');
-    if (settings.paddleRails && (p.aura || p.opportunity || p.helium)) targets.push('rail');
-    if (!run.launched && p.clairvoyant >= 1 && run.balls.length > 0) targets.push('aim');
+    if (settings.paddleRails && (p.spotlight || p.sweetspot || p.helium)) targets.push('rail');
+    if (!run.launched && p.foresight >= 1 && run.balls.length > 0) targets.push('aim');
     if (targets.length === 0) return false;
 
     const kind = targets[glitchHash(seed) % targets.length];

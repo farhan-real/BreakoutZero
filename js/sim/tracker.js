@@ -143,7 +143,7 @@
     if (s.lastBreakWasBank) r.bankClears++;
     if (s.lastBreakWasSteel) r.steelFinals++;
     if (s.lastBreakWasIndirect) r.indirectFinals++;
-    if (s.colorsAtStart >= 5 && (run.perks.pickyeater || run.perks.varieddiet)) r.colorPickyClears++;
+    if (s.colorsAtStart >= 5 && (run.perks.colormatch || run.perks.colorswap)) r.colorPickyClears++;
     if (run.paddle.w < 2 / 12) r.tinyPaddleClears++;
   }
 

@@ -6,7 +6,7 @@
   const PHYSICS_XTRA_UPGRADES = [
     {
       id: 'rightgravity',
-      name: 'Right anchor',
+      name: 'Right gravity',
       category: 'physics',
       risk: 'risk',
       icon: 'wind',
@@ -15,7 +15,7 @@
       detail: 'After hitting the right wall, gravity pulls the ball down until your next paddle hit.'
     },
     {
-      id: 'rubberwalls',
+      id: 'turbowalls',
       name: 'Turbo walls',
       category: 'physics',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Raises ball speed by +12% per stack after hitting a side or top wall (up to the speed cap).'
     },
     {
-      id: 'bumperpaddle',
+      id: 'paddlekick',
       name: 'Paddle kick',
       category: 'physics',
       risk: 'benefit',
@@ -35,7 +35,7 @@
       detail: 'Sliding your paddle during a hit pushes the ball harder left or right.'
     },
     {
-      id: 'floatzone',
+      id: 'upperdrift',
       name: 'Upper drift',
       category: 'physics',
       risk: 'benefit',
@@ -45,7 +45,7 @@
       detail: 'Reduces upward ball speed near the ceiling so balls stay longer in upper rows.'
     },
     {
-      id: 'repelcorners',
+      id: 'cornerkick',
       name: 'Corner kick',
       category: 'physics',
       risk: 'benefit',
@@ -55,7 +55,7 @@
       detail: 'Top wall hits near either side push the ball downward harder.'
     },
     {
-      id: 'splitangle',
+      id: 'widespread',
       name: 'Wide spread',
       category: 'physics',
       risk: 'benefit',

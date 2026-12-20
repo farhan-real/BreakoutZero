@@ -235,7 +235,7 @@
     {
       id: 'phoenix_sweep',
       name: 'Phoenix Sweep',
-      desc: 'Clear a row with Phoenix after a ball save 3 times.',
+      desc: 'Clear a row with Foundation Sacrifice after a ball save 3 times.',
       cat: 'combat',
       icon: 'flame',
       value: (p) => t(p).phoenixSweeps || 0,

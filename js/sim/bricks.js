@@ -24,30 +24,30 @@
 
   function triggerExplosion(run, cx, cy, gx, gy, ball, settings, sound) {
     const p = run.perks;
-    const radiusCells = 1 + (p.kaboom || 0) + Math.max(0, (p.implosion || 0) - 1);
+    const radiusCells = 1 + (p.blastradius || 0) + Math.max(0, (p.vacuumblast || 0) - 1);
     const worldR = (radiusCells + 0.5) * run.cellW;
 
     sound?.explosion(cx);
-    addShake(run, settings, p.kaboom ? 0.012 : 0.008);
+    addShake(run, settings, p.blastradius ? 0.012 : 0.008);
     triggerHaptic(settings, 18);
 
     if (spawnExplosionFx) {
-      spawnExplosionFx(run, settings, cx, cy, worldR, Boolean(p.implosion), Boolean(p.kaboom));
-    } else if (p.implosion) {
-      spawnImplosionBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 18 : 12);
+      spawnExplosionFx(run, settings, cx, cy, worldR, Boolean(p.vacuumblast), Boolean(p.blastradius));
+    } else if (p.vacuumblast) {
+      spawnImplosionBurst(run, settings, cx, cy, '#ffffff', p.blastradius ? 18 : 12);
     } else {
-      spawnBurst(run, settings, cx, cy, '#ffffff', p.kaboom ? 18 : 12, 0.72);
+      spawnBurst(run, settings, cx, cy, '#ffffff', p.blastradius ? 18 : 12, 0.72);
     }
-    if (p.zen) {
+    if (p.pacifist) {
       run.zenTimer = 0;
       resetCombo(run, cx, cy, 'explosion', settings, sound);
     }
     if (onPlusExplosion) onPlusExplosion(run, cx, cy, worldR, settings, sound);
 
-    const forceSign = p.implosion ? -1 : 1;
+    const forceSign = p.vacuumblast ? -1 : 1;
     const blastId = run.activeBlastId || BZ.startBlastGroup?.(run) || 0;
     BZ.trackEvent?.(run, 'bombDetonate');
-    const blastForce = (p.kaboom ? 1.35 : 0.95) * forceSign;
+    const blastForce = (p.blastradius ? 1.35 : 0.95) * forceSign;
     const coinBlastR = worldR * 2.4;
     const coinBlastR2 = coinBlastR * coinBlastR;
     const coins = run.coins;
@@ -73,7 +73,7 @@
         if (nx < 0 || ny < 0 || nx >= run.gridSize || ny >= run.gridSize) continue;
         const nb = run.grid[ny * run.gridSize + nx];
         if (!nb || !nb.alive) continue;
-        if (p.instantblast) {
+        if (p.chainflash) {
           const prevBlast = run.activeBlastId;
           run.activeBlastId = blastId;
           damageBrick(run, nb, 1, ball, 'blast', true, settings, sound);
@@ -110,14 +110,14 @@
       return false;
     }
 
-    const firstBlood = p.firstblood && (run.totalDirectBreaks || 0) < 3 && !isExplosion;
-    const effDmg = (brick.isSteel && p.steelbreak ? dmg + p.steelbreak : dmg) + (firstBlood ? p.firstblood : 0);
+    const firstBlood = p.openingstrike && (run.totalDirectBreaks || 0) < 3 && !isExplosion;
+    const effDmg = (brick.isSteel && p.armorbreaker ? dmg + p.armorbreaker : dmg) + (firstBlood ? p.openingstrike : 0);
     const overkillAmt = Math.max(0, effDmg - brick.hp);
     brick.hp -= effDmg;
 
     if (brick.hp > 0) {
       brick.hitFlash = 1;
-      if (ball && p.frostbite && !ball.frostUsedVolley && !isExplosion) {
+      if (ball && p.brittlehits && !ball.frostUsedVolley && !isExplosion) {
         ball.frostUsedVolley = true;
         for (let dy = -1; dy <= 1; dy++) {
           for (let dx = -1; dx <= 1; dx++) {
@@ -153,7 +153,7 @@
 
     /* Coins spawn using current combo before combo increments */
     const mult = getCoinMultiplier(run);
-    const steelMult = brick.isSteel && p.steelbreak ? 2 * p.steelbreak : 1;
+    const steelMult = brick.isSteel && p.armorbreaker ? 2 * p.armorbreaker : 1;
     const coinCount = wasBomb ? 0 : Math.max(1, Math.round(run.combo * mult * steelMult));
 
     if (!wasBomb) {
@@ -161,8 +161,8 @@
     }
 
     /* Ottawa treaty disarms 1 adjacent bomb per stack into a normal brick */
-    if (p.ottawa && !wasBomb && (!ball || ball.sapperLeft === (p.sapper || 0))) {
-      let disarms = p.ottawa;
+    if (p.bombsquad && !wasBomb && (!ball || ball.sapperLeft === (p.bombplanter || 0))) {
+      let disarms = p.bombsquad;
       for (let dy = -1; dy <= 1 && disarms > 0; dy++) {
         for (let dx = -1; dx <= 1 && disarms > 0; dx++) {
           if (dx === 0 && dy === 0) continue;
@@ -186,7 +186,7 @@
     }
 
     /* Sapper replaces first N broken bricks per volley with live bombs */
-    if (ball && p.sapper && (ball.sapperLeft || 0) > 0 && !wasBomb && !isExplosion) {
+    if (ball && p.bombplanter && (ball.sapperLeft || 0) > 0 && !wasBomb && !isExplosion) {
       ball.sapperLeft--;
       brick.alive = true;
       brick.isBomb = true;
@@ -198,7 +198,7 @@
     }
 
     /* Fumes paints bricks above (and in row at Lv 2+) */
-    if (p.fumes && !wasBomb && !brick.isSteel) {
+    if (p.risingtint && !wasBomb && !brick.isSteel) {
       let paintedAny = false;
       for (let y = 0; y < brick.gy; y++) {
         const nb = run.grid[y * run.gridSize + brick.gx];
@@ -207,7 +207,7 @@
           paintedAny = true;
         }
       }
-      if (p.fumes >= 2) {
+      if (p.risingtint >= 2) {
         for (let x = 0; x < run.gridSize; x++) {
           const nb = run.grid[brick.gy * run.gridSize + x];
           if (nb && nb.alive && !nb.isBomb && !nb.isSteel && nb.color !== brick.color) {
@@ -224,7 +224,7 @@
 
     /* Color sync across all balls when color perks are active */
     if (ball && !wasBomb && !brick.isSteel && !p.discoball) {
-      if (p.pickyeater || p.piercecolor || p.varieddiet) {
+      if (p.colormatch || p.colorpierce || p.colorswap) {
         if (ball.color !== brick.color) {
           sound?.colorChange(ball.x);
           for (let i = 0; i < run.balls.length; i++) {
@@ -241,8 +241,8 @@
     if (onPlusBrickBreak) onPlusBrickBreak(run, brick, origColor, wasBomb, ball, settings);
     if (BZ.onPlusDirectBreakOffense && !wasBomb) BZ.onPlusDirectBreakOffense(run, brick, isExplosion, settings, sound);
     if (!wasBomb && p.overkill && overkillAmt > 0 && BZ.addCombo) BZ.addCombo(run, overkillAmt * p.overkill, cx, cy, settings, sound);
-    if (!wasBomb && firstBlood && BZ.addCombo) BZ.addCombo(run, 3 * p.firstblood, cx, cy, settings, sound);
-    if (!wasBomb && brick.isSteel && p.bounty && BZ.addCombo) BZ.addCombo(run, 5 * p.bounty, cx, cy, settings, sound);
+    if (!wasBomb && firstBlood && BZ.addCombo) BZ.addCombo(run, 3 * p.openingstrike, cx, cy, settings, sound);
+    if (!wasBomb && brick.isSteel && p.steelbounty && BZ.addCombo) BZ.addCombo(run, 5 * p.steelbounty, cx, cy, settings, sound);
 
     if (wasBomb) {
       triggerExplosion(run, cx, cy, brick.gx, brick.gy, ball, settings, sound);
@@ -256,8 +256,8 @@
     }
 
     /* Chain Shock: every 4th direct break (3rd at Lv 2+) zaps 1 neighbor */
-    const shockEvery = p.lightning >= 2 ? 3 : 4;
-    if (p.lightning && !isExplosion && run.lightningCounter >= shockEvery) {
+    const shockEvery = p.chainshock >= 2 ? 3 : 4;
+    if (p.chainshock && !isExplosion && run.lightningCounter >= shockEvery) {
       run.lightningCounter = 0;
       const n = run.gridSize;
       let done = false;
@@ -321,7 +321,7 @@
       run.respawnQueue.push({ brick, timer: 3.0 / p.respawn });
     }
 
-    if (p.cleanup && run.aliveCount > 0 && run.aliveCount <= p.cleanup) {
+    if (p.autofinish && run.aliveCount > 0 && run.aliveCount <= p.autofinish) {
       for (let i = 0; i < run.bricks.length; i++) {
         const nb = run.bricks[i];
         if (nb.alive && !nb.isBomb) {

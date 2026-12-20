@@ -14,7 +14,7 @@
     ctx.fillRect(0, 0, cw, ch);
 
     /* Paddle column rails when Aura, Opportunity window, Gentle bounce, or Helium is active */
-    if (run && settings.paddleRails && (run.perks.aura || run.perks.opportunity || run.perks.softtouch || run.perks.helium)) {
+    if (run && settings.paddleRails && (run.perks.spotlight || run.perks.sweetspot || run.perks.gentlebounce || run.perks.helium)) {
       const px = Math.round(x + (run.paddle.x - run.paddle.w * 0.5) * w);
       const pw = Math.round(run.paddle.w * w);
       ctx.fillStyle = pal.isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.035)';
@@ -31,12 +31,12 @@
 
     const comboActive = Boolean(run && run.combo > getMinCombo(run.perks));
     const dashOff = run ? -((run.levelTimeMs * 0.025) % 12) : 0;
-    const leftDanger = comboActive && Boolean(run.perks.leftlava || run.perks.trampoline);
-    const rightDanger = comboActive && Boolean(run.perks.rightlava || run.perks.trampoline);
-    const topDanger = comboActive && Boolean(run.perks.skylava || run.perks.trampoline);
-    const floorRisk = comboActive && Boolean(run.perks.compound);
-    const wrapSides = Boolean(run && run.perks.wrapwalls);
-    const wrapTop = Boolean(run && run.perks.wraptop);
+    const leftDanger = comboActive && Boolean(run.perks.noleftwall || run.perks.paddlerhythm);
+    const rightDanger = comboActive && Boolean(run.perks.norightwall || run.perks.paddlerhythm);
+    const topDanger = comboActive && Boolean(run.perks.lowceiling || run.perks.paddlerhythm);
+    const floorRisk = comboActive && Boolean(run.perks.zerowaste);
+    const wrapSides = Boolean(run && run.perks.wrapsides);
+    const wrapTop = Boolean(run && run.perks.wrapup);
 
     const railEndY = Math.max(y + h, ch);
     const bounds = run && getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
@@ -48,9 +48,9 @@
       ctx.fillRect(rightRailX, y, (1 - bounds.right) * w, railEndY - y);
     }
 
-    const drawLeft = !run || (run.perks.leftlava || 0) < 2;
-    const drawRight = !run || (run.perks.rightlava || 0) < 2;
-    const drawTop = !run || (run.perks.skylava || 0) < 2;
+    const drawLeft = !run || (run.perks.noleftwall || 0) < 2;
+    const drawRight = !run || (run.perks.norightwall || 0) < 2;
+    const drawTop = !run || (run.perks.lowceiling || 0) < 2;
 
     const leftDash = leftDanger || wrapSides;
     const rightDash = rightDanger || wrapSides;

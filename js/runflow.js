@@ -278,7 +278,7 @@
   }
 
   function buildAutoplayDemoPerks() {
-    const pool = ALL_UPGRADES.filter((u) => u.id !== 'superhot');
+    const pool = ALL_UPGRADES.filter((u) => u.id !== 'bullettime');
     const shuffled = [...pool];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -291,10 +291,10 @@
       const reqs = UPGRADE_REQUIRES?.[u.id];
       if (reqs?.length && !reqs.some((r) => perks[r] > 0)) {
         const reqId = reqs[Math.floor(Math.random() * reqs.length)];
-        if (reqId && reqId !== 'superhot') perks[reqId] = 1;
+        if (reqId && reqId !== 'bullettime') perks[reqId] = 1;
       }
     }
-    perks.superhot = 0;
+    perks.bullettime = 0;
     return perks;
   }
 
@@ -346,8 +346,8 @@
       queueUnlockToasts?.(app.uiCtx, liveUnlocks);
       saveProfile?.(app.state.profile);
     }
-    if (run.perks.twinreroll && snap.gold > 0) {
-      run.rerolls += run.perks.twinreroll;
+    if (run.perks.bonusreroll && snap.gold > 0) {
+      run.rerolls += run.perks.bonusreroll;
     }
 
     const total = getTotalLevels(run);
@@ -365,7 +365,7 @@
       app.state.paused = false;
     };
 
-    if (run.perks.chill) {
+    if (run.perks.endlesszen) {
       app.sound.levelClear(1);
       advance();
     } else {

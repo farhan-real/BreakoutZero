@@ -12,7 +12,7 @@
     escapeHtml
   } = BZ;
 
-  const RECOMMENDED_STARTER_ID = 'pierce';
+  const RECOMMENDED_STARTER_ID = 'piercing';
 
   function getStarterDisplayName(starterId) {
     if (starterId === 'random_any') return 'Random any upgrade';

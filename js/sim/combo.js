@@ -5,7 +5,7 @@
   const { clamp, formatScore, spawnPopup, spawnShockwave, addShake, triggerHaptic } = BZ;
 
   function getMinCombo(perks) {
-    const lvl = perks?.foundations || 0;
+    const lvl = perks?.basefloor || 0;
     let base = 1;
     for (let i = 0; i < lvl; i++) base += 3 + i;
     return base;
@@ -20,22 +20,22 @@
     const perks = run?.perks || run || {};
     let mult = 1
       + (perks.sturdybricks || 0) * 0.5
-      + (perks.smallpaddle || 0) * 0.5
-      + (perks.transparency || 0) * 0.5;
+      + (perks.smallerpaddle || 0) * 0.5
+      + (perks.phantomball || 0) * 0.5;
 
-    if (perks.minefield && Array.isArray(run?.bricks)) {
+    if (perks.liveordnance && Array.isArray(run?.bricks)) {
       let bombs = 0;
       for (let i = 0; i < run.bricks.length; i++) {
         if (run.bricks[i].alive && run.bricks[i].isBomb) bombs++;
       }
-      mult += bombs * 0.1 * perks.minefield;
+      mult += bombs * 0.1 * perks.liveordnance;
     }
 
-    if (perks.bloodlust && run?.balls?.length === 1 && (run.lives || 0) <= 0) {
-      mult *= 1 + 0.5 * perks.bloodlust;
+    if (perks.laststand && run?.balls?.length === 1 && (run.lives || 0) <= 0) {
+      mult *= 1 + 0.5 * perks.laststand;
     }
 
-    return mult * (1 + (perks.doubleornothing || 0));
+    return mult * (1 + (perks.allornothing || 0));
   }
 
   function addCombo(run, rawDelta, x, y, settings, sound) {
@@ -83,7 +83,7 @@
     /* Never punish combo reset once all bricks are cleared */
     if (run.aliveCount <= 0 || prev <= minC) return 0;
 
-    if (perks.doubleornothing && run.mode === 'normal') {
+    if (perks.allornothing && run.mode === 'normal') {
       if (run.lives > 0) {
         run.lives--;
         BZ.trackEvent?.(run, 'allOrNothingSave');
@@ -91,7 +91,7 @@
         addShake(run, settings, 0.01);
         triggerHaptic(settings, 18);
         spawnShockwave(run, x ?? 0.5, y ?? 0.5, 0.2, '#7de3ad', 0.3);
-        if (perks.sacrifice) addCombo(run, 25 * perks.sacrifice, x ?? 0.5, y ?? 0.5, settings, sound);
+        if (perks.martyr) addCombo(run, 25 * perks.martyr, x ?? 0.5, y ?? 0.5, settings, sound);
       } else {
         const lost = prev - minC;
         run.gameOverReason = `Combo reset (${reason}) triggered All or nothing.`;
@@ -101,7 +101,7 @@
       }
     }
 
-    const keepRatio = getSoftFactor(perks.softreset || 0);
+    const keepRatio = getSoftFactor(perks.safetynet || 0);
     const nextCombo = Math.max(minC, minC + Math.floor((prev - minC) * keepRatio));
     const lost = Math.max(0, prev - nextCombo);
     run.combo = nextCombo;
@@ -124,15 +124,15 @@
       const speedFrac = clamp(Math.abs(run.paddle?.vx || 0) / 2.5, 0, 1);
       mult += speedFrac * 0.25 * p.overdrive;
     }
-    if (p?.comborush && (run.combo || 1) >= 20) mult += 0.15 * p.comborush;
-    if (p?.greed) mult += 0.5 * p.greed;
+    if (p?.momentum && (run.combo || 1) >= 20) mult += 0.15 * p.momentum;
+    if (p?.highstakes) mult += 0.5 * p.highstakes;
     return mult;
   }
 
   function isPaddleImmaterial(run) {
     const p = run.perks;
-    if (!p.passiveincome) return false;
-    const windowMs = 100 * p.passiveincome - 50;
+    if (!p.stillhands) return false;
+    const windowMs = 100 * p.stillhands - 50;
     return run.lastPaddleMoveMs >= 0 && (run.levelTimeMs - run.lastPaddleMoveMs) < windowMs;
   }
 

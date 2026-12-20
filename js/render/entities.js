@@ -21,7 +21,7 @@
     const cw = ctx.canvas.width;
     const ch = ctx.canvas.height;
     const p = run.perks;
-    const brickStyle = p.clairvoyant >= 2 ? 'outlined' : (settings.brickStyle || 'solid');
+    const brickStyle = p.foresight >= 2 ? 'outlined' : (settings.brickStyle || 'solid');
     const roundMode = Boolean(p.roundbricks);
     const brickPx = Math.round(run.cellW * s);
 
@@ -29,10 +29,10 @@
 
     const comboActive = run.combo > getMinCombo(p);
     const ballColor = run.balls[0]?.color || '#ffffff';
-    const pickyDanger = comboActive && Boolean(p.pickyeater) && hasAliveColor(run, ballColor);
-    const zenDanger = comboActive && Boolean(p.zen);
-    const auraDanger = comboActive && Boolean(p.aura);
-    const vibrantDanger = comboActive && Boolean(p.vibrant);
+    const pickyDanger = comboActive && Boolean(p.colormatch) && hasAliveColor(run, ballColor);
+    const zenDanger = comboActive && Boolean(p.pacifist);
+    const auraDanger = comboActive && Boolean(p.spotlight);
+    const vibrantDanger = comboActive && Boolean(p.contrast);
     const dashOffset = -((run.levelTimeMs * 0.03) % 12);
 
     /* 1. Cached static brick layer blit + flash & danger overlays */
@@ -102,8 +102,8 @@
     if (coins.length > 0) {
       const coinPx = Math.max(12, Math.round(s * 0.026));
       const halfCoin = coinPx * 0.5;
-      const ascDanger = comboActive && Boolean(p.asceticism);
-      const hasMeta = p.metamorphosis > 0;
+      const ascDanger = comboActive && Boolean(p.coinallergy);
+      const hasMeta = p.paintcoins > 0;
       const cullMinX = -coinPx - shakeX;
       const cullMaxX = cw + coinPx - shakeX;
       const cullMinY = -coinPx - shakeY;
@@ -198,7 +198,7 @@
     const botPx = y + pm.bot * s + bounceOff;
     const centerH = Math.max(12, botPx - centerTopPx);
     const br = Math.max(1, Math.min(3, (botPx - edgeTopPx) * 0.25));
-    const passiveDim = p.passiveincome > 0 && isPaddleImmaterial(run);
+    const passiveDim = p.stillhands > 0 && isPaddleImmaterial(run);
 
     if (passiveDim) ctx.globalAlpha = 0.35;
     ctx.fillStyle = (pad.catchFlash || 0) > 0.35 ? '#ffd43b' : pal.paddle;
@@ -212,7 +212,7 @@
     ctx.closePath();
     ctx.fill();
 
-    if (comboActive && p.hitstreak) {
+    if (comboActive && p.notouch) {
       ctx.strokeStyle = '#ef3340';
       ctx.lineWidth = 2.5;
       ctx.setLineDash([6, 5]);
@@ -248,13 +248,13 @@
     ctx.globalAlpha = 1;
 
     /* 5. Paddle helper orbiters */
-    if (p.orbitball && run.launched) {
+    if (p.paddlehelper && run.launched) {
       const orbitRx = pad.w * 0.54 + 0.02;
       const orbR = Math.max(4, s * 0.01);
       ctx.fillStyle = pal.paddle;
       ctx.beginPath();
-      for (let d = 0; d < p.orbitball; d++) {
-        const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
+      for (let d = 0; d < p.paddlehelper; d++) {
+        const a = run.orbitAngle + (Math.PI * 2 * d) / p.paddlehelper;
         const ox = x + (pad.x + Math.cos(a) * orbitRx) * s;
         const oy = y + (pad.y - 0.02 + Math.sin(a) * 0.044) * s;
         ctx.moveTo(ox + orbR, oy);

@@ -23,7 +23,7 @@
 
   /* Returns lowest row index, or -1 if only 1 row or lowest row is full width */
   function getDangerLowRow(run) {
-    if (!run.perks.topdown) return -1;
+    if (!run.perks.highground) return -1;
     let topRow = -1;
     let botRow = -1;
     let botCount = 0;
@@ -83,8 +83,8 @@
     const distinctColors = countDistinctColors(run);
     const dangerRow = getDangerLowRow(run);
     const dangerRowCount = dangerRow >= 0 ? countRowBricks(run, dangerRow) : 0;
-    const hadBallColor = Boolean(ball && run.perks.pickyeater && hasAliveColor(run, ball.color));
-    const vibrantDelta = run.perks.vibrant && !brick.isBomb && !brick.isSteel
+    const hadBallColor = Boolean(ball && run.perks.colormatch && hasAliveColor(run, ball.color));
+    const vibrantDelta = run.perks.contrast && !brick.isBomb && !brick.isSteel
       ? evalVibrantNeighbors(run, brick, distinctColors)
       : 0;
     return { distinctColors, dangerRow, dangerRowCount, hadBallColor, vibrantDelta };
@@ -96,90 +96,90 @@
     const cy = brick.y + brick.h * 0.5;
     let shouldReset = false;
     let resetReason = '';
-    let gain = (p.compound || 0)
-      + (p.hitstreak || 0)
-      + (p.skylava || 0)
-      + (p.leftlava || 0)
-      + (p.rightlava || 0)
-      + (p.addiction || 0)
-      + (p.asceticism || 0) * 3
-      + (p.passiveincome || 0)
-      + (p.aura || 0)
-      + (p.righthanded || 0)
-      + (p.lefthanded || 0);
+    let gain = (p.zerowaste || 0)
+      + (p.notouch || 0)
+      + (p.lowceiling || 0)
+      + (p.noleftwall || 0)
+      + (p.norightwall || 0)
+      + (p.rushhour || 0)
+      + (p.coinallergy || 0) * 3
+      + (p.stillhands || 0)
+      + (p.spotlight || 0)
+      + (p.rightflank || 0)
+      + (p.leftflank || 0);
 
-    if (p.addiction) {
-      run.addictionTimer = 5.0 / p.addiction;
+    if (p.rushhour) {
+      run.addictionTimer = 5.0 / p.rushhour;
     }
 
-    if (p.varieddiet && ball && !brick.isBomb && !brick.isSteel) {
-      if (brick.color !== ball.color) gain += p.varieddiet;
-      else if (pre.distinctColors > 1) gain -= 2 * p.varieddiet;
+    if (p.colorswap && ball && !brick.isBomb && !brick.isSteel) {
+      if (brick.color !== ball.color) gain += p.colorswap;
+      else if (pre.distinctColors > 1) gain -= 2 * p.colorswap;
     }
 
-    if (p.vibrant && !brick.isBomb && !brick.isSteel) {
+    if (p.contrast && !brick.isBomb && !brick.isSteel) {
       if (pre.vibrantDelta < 0) {
         shouldReset = true;
         resetReason = 'same-color cluster';
       } else {
-        gain += pre.vibrantDelta * p.vibrant;
+        gain += pre.vibrantDelta * p.contrast;
       }
     }
 
-    if (p.babysteps && ball) {
+    if (p.paceyourself && ball) {
       ball.bricksSinceBounce++;
-      if (ball.bricksSinceBounce > 2 * p.babysteps) {
+      if (ball.bricksSinceBounce > 2 * p.paceyourself) {
         shouldReset = true;
         resetReason = 'too many bricks';
       } else {
-        gain += 2 * p.babysteps;
+        gain += 2 * p.paceyourself;
       }
     }
 
-    if (p.righthanded && !isExplosion && hitSide === 'left') {
+    if (p.rightflank && !isExplosion && hitSide === 'left') {
       shouldReset = true;
       resetReason = 'left face hit';
     }
-    if (p.lefthanded && !isExplosion && hitSide === 'right') {
+    if (p.leftflank && !isExplosion && hitSide === 'right') {
       shouldReset = true;
       resetReason = 'right face hit';
     }
 
-    if (p.pickyeater && ball && !brick.isBomb && !brick.isSteel) {
+    if (p.colormatch && ball && !brick.isBomb && !brick.isSteel) {
       if (!isExplosion && ball.color !== brick.color) {
         if (pre.hadBallColor) {
           shouldReset = true;
           resetReason = 'wrong color';
         }
       } else {
-        gain += Math.max(0, (pre.distinctColors - 1) * p.pickyeater);
+        gain += Math.max(0, (pre.distinctColors - 1) * p.colormatch);
       }
     }
 
-    if (p.threecushion && ball && !isExplosion) {
+    if (p.bankshot && ball && !isExplosion) {
       if (ball.wallBouncesSinceHit > 0) {
-        gain += Math.min(3 * p.threecushion, ball.wallBouncesSinceHit);
+        gain += Math.min(3 * p.bankshot, ball.wallBouncesSinceHit);
       } else {
         shouldReset = true;
         resetReason = 'direct shot';
       }
     }
 
-    if (p.topdown && pre.dangerRow >= 0) {
+    if (p.highground && pre.dangerRow >= 0) {
       if (brick.gy === pre.dangerRow) {
         shouldReset = true;
         resetReason = 'lowest row';
       } else {
-        gain += pre.dangerRowCount * p.topdown;
+        gain += pre.dangerRowCount * p.highground;
       }
     }
 
-    if (p.aura && !isBrickAbovePaddle(run, brick)) {
+    if (p.spotlight && !isBrickAbovePaddle(run, brick)) {
       shouldReset = true;
       resetReason = 'outside paddle column';
     }
 
-    if (p.palette && !brick.isBomb && !brick.isSteel) {
+    if (p.colorspectrum && !brick.isBomb && !brick.isSteel) {
       if (pre.distinctColors <= 1) {
         shouldReset = true;
         resetReason = 'only one color';
@@ -192,24 +192,24 @@
       gain += p.speeddemon;
     }
 
-    if (p.minimalist) {
+    if (p.endgame) {
       const frac = run.aliveCount / Math.max(1, run.initialAliveCount || 1);
-      if (frac < 0.15) gain += 2 * p.minimalist;
-      else if (frac < 0.35) gain += p.minimalist;
+      if (frac < 0.15) gain += 2 * p.endgame;
+      else if (frac < 0.35) gain += p.endgame;
     }
 
-    if (p.sniper && ball && !isExplosion) {
+    if (p.oneshot && ball && !isExplosion) {
       ball.volleyBreaks = (ball.volleyBreaks || 0) + 1;
-      if (ball.volleyBreaks === 1) gain += 3 * p.sniper;
+      if (ball.volleyBreaks === 1) gain += 3 * p.oneshot;
       else if (ball.volleyBreaks >= 3) {
         shouldReset = true;
         resetReason = 'too many breaks';
       }
     }
 
-    if (p.cornercombo && ball && !isExplosion) {
+    if (p.sidebank && ball && !isExplosion) {
       if ((ball.sideWallHits || 0) > 0) {
-        gain += 2 * p.cornercombo;
+        gain += 2 * p.sidebank;
       } else if (ball.topOnlyHit) {
         shouldReset = true;
         resetReason = 'direct top shot';

@@ -7,25 +7,25 @@
     const { x, y, s } = rect;
     const p = run.perks;
     const pad = run.paddle;
-    const showDirVec = run.launched && (p.steering >= 2 || p.clairvoyant >= 3);
+    const showDirVec = run.launched && (p.steering >= 2 || p.foresight >= 3);
     const forcedAngle = !run.launched && BZ.getForcedLaunchAngle ? BZ.getForcedLaunchAngle(run) : null;
-    const showLaunchLine = !run.launched && (p.clairvoyant >= 1 || forcedAngle !== null);
+    const showLaunchLine = !run.launched && (p.foresight >= 1 || forcedAngle !== null);
     const padScreenX = x + pad.x * s;
     const padScreenY = y + pad.y * s;
     const coinCount = run.coins.length;
     const contrastAlpha = coinCount > 0 ? Math.min(0.76, coinCount / 22) : 0;
     const contrastPad = s * 0.045;
-    const drawTether = run.launched && (p.telekinesis || p.yoyo);
-    const fadeStart = p.transparency ? (0.95 - p.transparency * 0.16) : 0;
+    const drawTether = run.launched && (p.updraftguide || p.returnpull);
+    const fadeStart = p.phantomball ? (0.95 - p.phantomball * 0.16) : 0;
     const balls = run.balls;
 
     for (let i = 0; i < balls.length; i++) {
       const ball = balls[i];
       let alpha = 1;
-      if (p.transparency && ball.y < fadeStart) {
+      if (p.phantomball && ball.y < fadeStart) {
         alpha = Math.max(0.06, ball.y / Math.max(0.1, fadeStart));
       }
-      if (p.softtouch && Math.abs(ball.x - pad.x) > ball.r + pad.w * 0.5) {
+      if (p.gentlebounce && Math.abs(ball.x - pad.x) > ball.r + pad.w * 0.5) {
         alpha = Math.min(alpha, 0.45);
       }
 
@@ -43,7 +43,7 @@
         ctx.fill();
       }
 
-      if (drawTether && ((p.telekinesis && ball.vy < 0) || (p.yoyo && ball.vy > 0))) {
+      if (drawTether && ((p.updraftguide && ball.vy < 0) || (p.returnpull && ball.vy > 0))) {
         ctx.globalAlpha = alpha * 0.4;
         ctx.strokeStyle = pal.paddle;
         ctx.lineWidth = 1.5;
@@ -58,8 +58,8 @@
       if (showLaunchLine) {
         const spread = balls.length > 1 ? ((i / (balls.length - 1)) - 0.5) * 0.35 : 0;
         const baseA = forcedAngle !== null ? forcedAngle : 0;
-        const ang = p.concave ? spread * 0.4 : Math.max(-0.95, Math.min(0.95, baseA + spread));
-        const len = s * (p.clairvoyant >= 1 ? 0.36 : 0.16);
+        const ang = p.concavepaddle ? spread * 0.4 : Math.max(-0.95, Math.min(0.95, baseA + spread));
+        const len = s * (p.foresight >= 1 ? 0.36 : 0.16);
         ctx.setLineDash([6, 6]);
         ctx.strokeStyle = fillCol;
         ctx.globalAlpha = alpha * 0.65;

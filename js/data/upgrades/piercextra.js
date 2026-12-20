@@ -5,17 +5,17 @@
 
   const PIERCE_XTRA_UPGRADES = [
     {
-      id: 'piercebottom',
+      id: 'bottomdrill',
       name: 'Bottom drill',
       category: 'pierce',
       risk: 'benefit',
       icon: 'arrowup',
       max: 3,
-      summary: 'Bottom brick hits deal +1 damage and pass through.',
-      detail: 'Hitting the bottom of a brick deals +1 damage per stack and goes straight through without bouncing. No limit.'
+      summary: 'Hitting the bottom side of a brick deals +1 damage and passes through.',
+      detail: 'Hitting the bottom side of a brick deals +1 damage per stack and goes straight through without bouncing. No limit.'
     },
     {
-      id: 'crosscut',
+      id: 'crossblast',
       name: 'Cross blast',
       category: 'power',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Every 7th direct break (6 at Lv 2, 5 at Lv 3) deals 1 damage to the 4 bricks beside it.'
     },
     {
-      id: 'echoball',
+      id: 'echoshot',
       name: 'Echo shot',
       category: 'power',
       risk: 'benefit',
@@ -35,7 +35,7 @@
       detail: 'Every 4 wall bounces (3 at Lv 2, 2 at Lv 3) shoots 1 bolt straight up from your paddle.'
     },
     {
-      id: 'rowbeam',
+      id: 'rowsweep',
       name: 'Row sweep',
       category: 'coins',
       risk: 'benefit',
@@ -45,7 +45,7 @@
       detail: 'Direct breaks that clear the final normal brick in a row spawn +4 coins per stack.'
     },
     {
-      id: 'frostbite',
+      id: 'brittlehits',
       name: 'Brittle hits',
       category: 'bricks',
       risk: 'benefit',
@@ -55,7 +55,7 @@
       detail: 'Once per paddle hit, hitting a multi-HP brick without breaking it takes 1 HP off touching multi-HP bricks (down to 1 HP).'
     },
     {
-      id: 'novabomb',
+      id: 'clusterbomb',
       name: 'Cluster bomb',
       category: 'power',
       risk: 'risk',

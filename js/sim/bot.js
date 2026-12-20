@@ -21,7 +21,7 @@
   function computeBotTargetX(run) {
     if (!run || !run.launched) return 0.5;
     const p = run.perks || {};
-    const dodgeCoins = Boolean(p.asceticism || p.fountaintoss || p.buoy);
+    const dodgeCoins = Boolean(p.coinallergy || p.wishingwell || p.floaters);
 
     let dangerBall = null;
     let minEta = Infinity;
@@ -37,19 +37,19 @@
     }
 
     /* Intercept descending ball and choose bounce angle aware of active perks */
-    if (dangerBall && (minEta < 0.56 || p.superhot || p.aura)) {
+    if (dangerBall && (minEta < 0.56 || p.bullettime || p.spotlight)) {
       let predX = dangerBall.x + dangerBall.vx * minEta;
       while (predX < 0 || predX > 1) {
         if (predX < 0) predX = -predX;
         if (predX > 1) predX = 2 - predX;
       }
-      const sign = p.concave ? -1 : 1;
+      const sign = p.concavepaddle ? -1 : 1;
       let offset = 0;
-      if (p.leftlava || p.righthanded || p.pierceright) {
+      if (p.noleftwall || p.rightflank || p.rightedge) {
         offset = -0.78;
-      } else if (p.rightlava || p.lefthanded || p.pierceleft) {
+      } else if (p.norightwall || p.leftflank || p.leftedge) {
         offset = 0.78;
-      } else if (p.threecushion) {
+      } else if (p.bankshot) {
         offset = ((Math.floor(run.stats.paddleBounces || 0) % 2) === 0 ? 0.8 : -0.8);
       } else {
         const target = pickTargetBrick(run);
@@ -61,7 +61,7 @@
         }
       }
       let aimX = predX - offset * sign * run.paddle.w * 0.45;
-      if (p.superhot) {
+      if (p.bullettime) {
         aimX += Math.sin((run.levelTimeMs || 0) * 0.012) * 0.05;
       }
       return Math.max(0.06, Math.min(0.94, aimX));
@@ -85,7 +85,7 @@
     }
 
     const idleX = dangerBall ? dangerBall.x : (run.balls[0]?.x ?? 0.5);
-    return p.superhot ? Math.max(0.1, Math.min(0.9, idleX + Math.sin(performance.now() * 0.008) * 0.08)) : idleX;
+    return p.bullettime ? Math.max(0.1, Math.min(0.9, idleX + Math.sin(performance.now() * 0.008) * 0.08)) : idleX;
   }
 
   Object.assign(BZ, { computeBotTargetX });

@@ -18,22 +18,22 @@
   } = BZ;
 
   const PREVIEW_COMPANIONS = {
-    shocks: { multiball: 3, shocks: 1 },
-    slowball: { slowball: 3 },
-    viscosity: { viscosity: 3 },
-    coinmagnet: { coinmagnet: 2, foundations: 2 },
-    kaboom: { kaboom: 1, sapper: 1, pierce: 2 },
-    implosion: { implosion: 1, sapper: 1, pierce: 2 },
-    softreset: { softreset: 2, hitstreak: 1, hotstart: 3 },
-    sacrifice: { sacrifice: 1, extralife: 4, foundations: 3 },
-    phoenix: { phoenix: 1, extralife: 3 },
-    buoy: { buoy: 2, foundations: 2 },
-    metamorphosis: { metamorphosis: 1, pierce: 2 },
-    groupproject: { groupproject: 1, multiball: 3, pierce: 1 },
-    personalspace: { personalspace: 1, multiball: 3, pierce: 1 },
-    ghostcoins: { ghostcoins: 1, pierce: 3, foundations: 2 },
-    rainbow: { rainbow: 1, pierce: 1, foundations: 2 },
-    refill: { refill: 1, pierce: 2 }
+    collider: { multiball: 3, collider: 1 },
+    slowerball: { slowerball: 3 },
+    heavyair: { heavyair: 3 },
+    coinmagnet: { coinmagnet: 2, basefloor: 2 },
+    blastradius: { blastradius: 1, bombplanter: 1, piercing: 2 },
+    vacuumblast: { vacuumblast: 1, bombplanter: 1, piercing: 2 },
+    safetynet: { safetynet: 2, notouch: 1, headstart: 3 },
+    martyr: { martyr: 1, extralife: 4, basefloor: 3 },
+    foundationsacrifice: { foundationsacrifice: 1, extralife: 3 },
+    floaters: { floaters: 2, basefloor: 2 },
+    paintcoins: { paintcoins: 1, piercing: 2 },
+    ballflock: { ballflock: 1, multiball: 3, piercing: 1 },
+    ballrepel: { ballrepel: 1, multiball: 3, piercing: 1 },
+    ghostcoins: { ghostcoins: 1, piercing: 3, basefloor: 2 },
+    rainbow: { rainbow: 1, piercing: 1, basefloor: 2 },
+    wallreload: { wallreload: 1, piercing: 2 }
   };
 
   function buildPreviewPerks(upgradeId) {

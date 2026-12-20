@@ -46,7 +46,7 @@ The upgrade pool splits into nine groups, with 91 synergy pairs, 21 conflict pai
 | Boosters | 16 | Combo floors, carryover, growth multipliers, loss payoffs, and risk tradeoffs |
 | Bombs & Bolts | 15 | Bombs, explosions, aftershocks, lasers, lightning, shockwaves, mortars, and cross blasts |
 | Bricks & Color | 14 | Color painting, rainbow cycling, steel changes, brick HP, armor, and respawns |
-| Paddle & Safety | 13 | Paddle size, multiball, split shot, extra lives, floor bounces, mulligans, and auto-finish |
+| Paddle & Safety | 13 | Paddle size, multiball, split shot, extra lives, floor bounces, forgiving saves, and auto-finish |
 | Pierce | 8 | Piercing charges, directional brick-face drills, and wall refills |
 | Run & Shop | 8 | Shop choices, rerolls, synergy odds, level count, cap raises, foresight, and endless zen |
 

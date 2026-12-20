@@ -6,7 +6,7 @@
 
   function onPlusBallLost(run, pad, settings, sound) {
     const p = run.perks;
-    if (!p.resurrect || !run.brokenBricks || run.brokenBricks.length === 0) return;
+    if (!p.secondwave || !run.brokenBricks || run.brokenBricks.length === 0) return;
     const count = Math.max(1, Math.ceil(run.brokenBricks.length * 0.5));
     let revived = 0;
     for (let i = run.brokenBricks.length - 1; i >= 0 && revived < count; i--) {
@@ -20,7 +20,7 @@
         revived++;
       }
     }
-    if (revived > 0) addCombo(run, 10 * p.resurrect, pad.x, ARENA_H - 0.14, settings, sound);
+    if (revived > 0) addCombo(run, 10 * p.secondwave, pad.x, ARENA_H - 0.14, settings, sound);
   }
 
   function evalPlusBrickCombo(run, brick, ball, isExplosion, settings, sound) {
@@ -44,12 +44,12 @@
       run.lastZigSide = side;
     }
 
-    if (p.centerline) {
+    if (p.centerstage) {
       const frac = (brick.gx + 0.5) / run.gridSize;
-      if (frac >= 0.33 && frac <= 0.67) bonus += 2 * p.centerline;
+      if (frac >= 0.33 && frac <= 0.67) bonus += 2 * p.centerstage;
     }
 
-    if (p.bombhunter) {
+    if (p.demolition) {
       let nearBomb = false;
       for (let dy = -1; dy <= 1 && !nearBomb; dy++) {
         for (let dx = -1; dx <= 1 && !nearBomb; dx++) {
@@ -61,12 +61,12 @@
           if (nb && nb.alive && nb.isBomb) nearBomb = true;
         }
       }
-      if (nearBomb) bonus += 2 * p.bombhunter;
+      if (nearBomb) bonus += 2 * p.demolition;
     }
 
-    if (p.colorchain && !brick.isSteel) {
+    if (p.colorstreak && !brick.isSteel) {
       if (run.lastChainColor === brick.color) {
-        run.colorChainLen = Math.min(3 * p.colorchain, (run.colorChainLen || 0) + 1);
+        run.colorChainLen = Math.min(3 * p.colorstreak, (run.colorChainLen || 0) + 1);
         bonus += run.colorChainLen;
       } else {
         run.lastChainColor = brick.color;
@@ -74,15 +74,15 @@
       }
     }
 
-    if (p.airtime && ball && (ball.airtimeSec || 0) >= 2) {
-      bonus += 3 * p.airtime;
+    if (p.hangtime && ball && (ball.airtimeSec || 0) >= 2) {
+      bonus += 3 * p.hangtime;
     }
 
-    if (p.symmetry) {
+    if (p.mirrorbonus) {
       const mx = run.gridSize - 1 - brick.gx;
       if (mx !== brick.gx) {
         const mb = run.grid[brick.gy * run.gridSize + mx];
-        if (!mb || !mb.alive) bonus += p.symmetry;
+        if (!mb || !mb.alive) bonus += p.mirrorbonus;
       }
     }
 

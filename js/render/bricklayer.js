@@ -67,8 +67,8 @@
 
     syncAndDraw(ctx, x, y, run, atlas, brickPx, brickStyle, pal, roundMode, p) {
       const layerPx = brickPx * run.gridSize;
-      const showHpAll = p.clairvoyant >= 1;
-      const hpTextStyle = p.clairvoyant >= 2 ? 2 : 0;
+      const showHpAll = p.foresight >= 1;
+      const hpTextStyle = p.foresight >= 2 ? 2 : 0;
       const metaKey = `${run.gridSize}:${brickPx}:${brickStyle}:${pal.isLight}:${roundMode}:${showHpAll}:${hpTextStyle}:${atlas.version}`;
 
       this.ensureCanvas(layerPx, layerPx);
@@ -119,9 +119,9 @@
         }
 
         /* Cache board-derived danger stats only when bricks actually change */
-        this.dangerRow = p.topdown ? getDangerLowRow(run) : -1;
-        this.distinctColors = p.vibrant ? countDistinctColors(run) : 0;
-        if (p.vibrant) {
+        this.dangerRow = p.highground ? getDangerLowRow(run) : -1;
+        this.distinctColors = p.contrast ? countDistinctColors(run) : 0;
+        if (p.contrast) {
           for (let i = 0; i < len; i++) {
             const b = bricks[i];
             this.vibrantBad[i] = b.alive && !b.isBomb && !b.isSteel && evalVibrantNeighbors(run, b, this.distinctColors) < 0;

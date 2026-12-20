@@ -46,8 +46,8 @@
     const perCoin = Math.floor(finalTotal / desired);
     let remainder = finalTotal - perCoin * desired;
 
-    const useBrickColor = Boolean(p.metamorphosis || p.stickycoins || settings.colorfulCoins);
-    const spaceFactor = 5 / (5 + (p.spacecoins || 0));
+    const useBrickColor = Boolean(p.paintcoins || p.stickycoins || settings.colorfulCoins);
+    const spaceFactor = 5 / (5 + (p.zerogravity || 0));
     const maxOffX = Math.max(0, brick.w * 0.5 - COIN_RADIUS - 0.002) * 0.85;
     const maxOffY = Math.max(0, brick.h * 0.5 - COIN_RADIUS - 0.002) * 0.85;
     const bounds = getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
@@ -62,7 +62,7 @@
 
       let vx;
       let vy;
-      if (p.trickledown) {
+      if (p.coinrain) {
         vx = (Math.random() - 0.5) * 0.24;
         vy = 0.08 + Math.random() * 0.14;
       } else if (ball) {
@@ -80,7 +80,7 @@
       else if (spawnX > maxSpawnX) spawnX = maxSpawnX;
 
       let spawnY = cy + (Math.random() * 2 - 1) * maxOffY;
-      if (p.trickledown) {
+      if (p.coinrain) {
         const topCell = run.grid[(spawnX * run.gridSize) | 0];
         spawnY = topCell && topCell.alive ? -COIN_RADIUS - 0.001 : COIN_RADIUS + 0.002;
       }
@@ -103,7 +103,7 @@
         weight,
         value: val,
         color,
-        stainLeft: p.metamorphosis || 0,
+        stainLeft: p.paintcoins || 0,
         floatTime: 0,
         enteredBottom: false,
         stuckBrickId: -1,
@@ -115,12 +115,12 @@
   function collectCoin(run, coin, settings, sound) {
     const p = run.perks;
     let gain = coin.value;
-    if (p.goldenpaddle && gain >= 10) gain += p.goldenpaddle;
-    if (p.alchemycolor && run.balls.length > 0 && coin.color === run.balls[0].color) {
-      gain = Math.round(gain * (1 + 0.25 * p.alchemycolor));
+    if (p.gildedpaddle && gain >= 10) gain += p.gildedpaddle;
+    if (p.hueshift && run.balls.length > 0 && coin.color === run.balls[0].color) {
+      gain = Math.round(gain * (1 + 0.25 * p.hueshift));
     }
 
-    if (p.midas && Math.random() < Math.min(0.4, 0.1 * p.midas)) {
+    if (p.luckypayout && Math.random() < Math.min(0.4, 0.1 * p.luckypayout)) {
       const bonus = Math.max(1, Math.round(gain * 0.15));
       gain += bonus;
       run.levelSpawnedCoins += bonus;
@@ -139,7 +139,7 @@
     spawnCoinCatchFx(run, settings, coin.x, coin.y, coin.color);
     sound?.coinCatch(run.combo, coin.x);
 
-    if (p.asceticism) addCombo(run, -p.asceticism * coin.value, coin.x, coin.y, settings, sound);
+    if (p.coinallergy) addCombo(run, -p.coinallergy * coin.value, coin.x, coin.y, settings, sound);
   }
 
   function stepCoins(run, dt, settings, sound) {
@@ -151,11 +151,11 @@
     const grid = run.grid;
     const n = run.gridSize;
     const cell = run.cellW;
-    const passiveBlocked = p.passiveincome > 0 && isPaddleImmaterial(run);
-    const spaceCoins = p.spacecoins || 0;
+    const passiveBlocked = p.stillhands > 0 && isPaddleImmaterial(run);
+    const spaceCoins = p.zerogravity || 0;
     const baseGrav = spaceCoins ? 0 : 1.18;
     const bounceDamp = spaceCoins ? 0.96 : 0.56;
-    const airDrag = spaceCoins ? 1 : Math.exp(-(0.14 + (p.viscosity || 0) * 1.9) * dt);
+    const airDrag = spaceCoins ? 1 : Math.exp(-(0.14 + (p.heavyair || 0) * 1.9) * dt);
     const bottomDrag = airDrag * Math.exp(-(4.2 * dt) / (1 + spaceCoins));
     const windDt = p.wind ? (pad.x - 0.5) * 1.25 * p.wind * dt : 0;
     const bottomLimit = run.bottomLimitY || (ARENA_H + 0.28);
@@ -164,19 +164,19 @@
     const bounds = getArenaBoundsX ? getArenaBoundsX(run) : { left: 0, right: 1 };
     const leftBound = bounds.left;
     const rightBound = bounds.right;
-    const wrapWalls = (p.wrapwalls || 0) >= 2;
-    const wrapTop = (p.wraptop || 0) >= 2;
-    const leftOpen = (p.leftlava || 0) < 2;
-    const rightOpen = (p.rightlava || 0) < 2;
-    const topOpen = (p.skylava || 0) < 2;
+    const wrapWalls = (p.wrapsides || 0) >= 2;
+    const wrapTop = (p.wrapup || 0) >= 2;
+    const leftOpen = (p.noleftwall || 0) < 2;
+    const rightOpen = (p.norightwall || 0) < 2;
+    const topOpen = (p.lowceiling || 0) < 2;
     const wallClamp = !wrapWalls && leftOpen && rightOpen;
-    const allowTopExit = Boolean(p.trickledown) || !topOpen || wrapTop;
+    const allowTopExit = Boolean(p.coinrain) || !topOpen || wrapTop;
 
     const roundMode = Boolean(p.roundbricks);
     const ghostRate = p.ghostcoins ? 2.4 / p.ghostcoins : 0;
     const stickyLvl = p.stickycoins || 0;
-    const hasCoinHitBrick = Boolean(p.midastouch);
-    const hasCoinBrake = Boolean(stepPlusCoinBrake && (p.slowcoins || p.coinmagnetball));
+    const hasCoinHitBrick = Boolean(p.steeltogold);
+    const hasCoinBrake = Boolean(stepPlusCoinBrake && (p.coinbrake || p.ballsslowcoins));
 
     const helium = p.helium || 0;
     const heliumLift = helium === 1 ? 0.65 : helium === 2 ? 1.24 : helium > 2 ? 1.55 + (helium - 3) * 0.3 : 0;
@@ -184,15 +184,15 @@
     const magnetRange = 0.28 + magnet * 0.14;
     const magnetRange2 = magnetRange * magnetRange;
     const magnetStrength = 2.3 + magnet * 1.3;
-    const ballCoins = p.ballcoins || 0;
+    const ballCoins = p.ballsattractcoins || 0;
     const hasBalls = run.balls.length > 0;
-    const brickCoins = p.brickcoins || 0;
-    const buoy = p.buoy || 0;
+    const brickCoins = p.bricksattractcoins || 0;
+    const buoy = p.floaters || 0;
     const buoyMaxTime = buoy * 0.65;
-    const goldenGoose = p.goldengoose || 0;
-    const compound = Boolean(p.compound);
-    const spores = p.spores || 0;
-    const fountain = p.fountaintoss || 0;
+    const goldenGoose = p.coinwarp || 0;
+    const compound = Boolean(p.zerowaste);
+    const spores = p.latebonus || 0;
+    const fountain = p.wishingwell || 0;
 
     const padX = pad.x;
     const padY = pad.y;

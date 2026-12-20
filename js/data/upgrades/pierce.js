@@ -5,7 +5,7 @@
 
   const PIERCE_UPGRADES = [
     {
-      id: 'pierce',
+      id: 'piercing',
       name: 'Piercing',
       category: 'pierce',
       risk: 'benefit',
@@ -15,7 +15,7 @@
       detail: 'Ball goes through 2 bricks per stack without bouncing. Recharges on each paddle hit.'
     },
     {
-      id: 'piercecolor',
+      id: 'colorpierce',
       name: 'Color pierce',
       category: 'pierce',
       risk: 'benefit',
@@ -25,7 +25,7 @@
       detail: 'Ball goes through 3 bricks matching its color per stack without bouncing. Recharges on each paddle hit.'
     },
     {
-      id: 'opportunity',
+      id: 'sweetspot',
       name: 'Sweet spot',
       category: 'pierce',
       risk: 'benefit',
@@ -35,17 +35,17 @@
       detail: 'Bricks directly above your paddle take +1 damage per stack. Ball can pass through 2 killed bricks per stack each volley.'
     },
     {
-      id: 'piercetop',
-      name: 'Pierce top',
+      id: 'topslam',
+      name: 'Top slam',
       category: 'pierce',
       risk: 'benefit',
       icon: 'arrowdown',
       max: 3,
-      summary: 'Top brick hits deal +1 damage and speed up the ball.',
+      summary: 'Hitting the top side of a brick deals +1 damage and speeds up the ball.',
       detail: 'Hitting the top side of a brick deals +1 damage per stack and speeds the ball up slightly. Does not pass through.'
     },
     {
-      id: 'refill',
+      id: 'wallreload',
       name: 'Wall reload',
       category: 'pierce',
       risk: 'benefit',
@@ -55,7 +55,7 @@
       detail: 'Requires any pierce upgrade. Hitting or wrapping a wall refills pass-through hits and adds +1 bonus hit.'
     },
     {
-      id: 'sapper',
+      id: 'bombplanter',
       name: 'Bomb planter',
       category: 'power',
       risk: 'risky',
@@ -65,7 +65,7 @@
       detail: 'Breaks the brick normally, then leaves a bomb in its spot (1 per stack after each paddle hit).'
     },
     {
-      id: 'ottawa',
+      id: 'bombsquad',
       name: 'Bomb squad',
       category: 'power',
       risk: 'benefit',
@@ -75,7 +75,7 @@
       detail: 'Turns 1 touching bomb (per stack) into a normal brick when you break a brick beside it. Helps Pacifist.'
     },
     {
-      id: 'kaboom',
+      id: 'blastradius',
       name: 'Blast radius',
       category: 'power',
       risk: 'benefit',
@@ -85,7 +85,7 @@
       detail: 'Makes bomb blasts bigger (5x5 at Lv 1, 7x7 at Lv 2 via Overclock) and pushes coins harder.'
     },
     {
-      id: 'implosion',
+      id: 'vacuumblast',
       name: 'Vacuum blast',
       category: 'power',
       risk: 'benefit',
@@ -95,7 +95,7 @@
       detail: 'Reverses bomb blast force so coins get pulled in. Extra stacks via Overclock also widen blasts.'
     },
     {
-      id: 'instantblast',
+      id: 'chainflash',
       name: 'Chain flash',
       category: 'power',
       risk: 'benefit',
@@ -105,7 +105,7 @@
       detail: 'Removes the short chain delay so bombs and bricks in a blast break on the same frame.'
     },
     {
-      id: 'lightning',
+      id: 'chainshock',
       name: 'Chain shock',
       category: 'power',
       risk: 'benefit',
@@ -115,7 +115,7 @@
       detail: 'Every 4th direct brick break (3rd at Lv 2) zaps 1 touching brick for 1 damage.'
     },
     {
-      id: 'laserpaddle',
+      id: 'sidelasers',
       name: 'Side lasers',
       category: 'power',
       risk: 'benefit',

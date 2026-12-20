@@ -252,7 +252,7 @@
           this.state.run = createRun({
             mode: 'stress',
             singleLevel: pick,
-            presetPerks: { foundations: 6, multiball: 3, pierce: 4, sapper: 2, kaboom: 2, rainbow: 3, spacecoins: 1, respawn: 2, brickmagnet: 1 },
+            presetPerks: { basefloor: 6, multiball: 3, piercing: 4, bombplanter: 2, blastradius: 2, rainbow: 3, zerogravity: 1, respawn: 2, bricksattractballs: 1 },
             delayedStart: false
           });
           this.dialogs.close();

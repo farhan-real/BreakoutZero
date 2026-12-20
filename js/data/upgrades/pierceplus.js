@@ -5,23 +5,23 @@
 
   const PIERCE_PLUS_UPGRADES = [
     {
-      id: 'pierceleft',
+      id: 'leftedge',
       name: 'Left edge',
       category: 'pierce',
       risk: 'benefit',
       icon: 'arrowright',
       max: 3,
-      summary: 'Left-side brick hits deal +1 damage and pass through.',
+      summary: 'Hitting the left side of a brick deals +1 damage and passes through.',
       detail: 'Hitting the left side of a brick deals +1 damage per stack and goes straight through without bouncing.'
     },
     {
-      id: 'pierceright',
+      id: 'rightedge',
       name: 'Right edge',
       category: 'pierce',
       risk: 'benefit',
       icon: 'arrowleft',
       max: 3,
-      summary: 'Right-side brick hits deal +1 damage and pass through.',
+      summary: 'Hitting the right side of a brick deals +1 damage and passes through.',
       detail: 'Hitting the right side of a brick deals +1 damage per stack and goes straight through without bouncing.'
     },
     {
@@ -31,11 +31,11 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 3,
-      summary: 'Bombs burst again 0.45s later in a smaller ring.',
-      detail: 'Each bomb triggers a second blast 0.45s later (1 damage, 2 at Lv 3) and pushes nearby coins.'
+      summary: 'Bombs burst again 0.45s later in a 72% radius ring.',
+      detail: 'Each bomb triggers a second blast 0.45s later covering 72% of the original blast radius (1 damage, 2 at Lv 3) and pushes nearby coins.'
     },
     {
-      id: 'splitter',
+      id: 'splitshot',
       name: 'Split shot',
       category: 'core',
       risk: 'benefit',
@@ -46,7 +46,7 @@
       detail: 'Makes a copy of the ball on your first paddle hit each stage (first 2 hits at Lv 2).'
     },
     {
-      id: 'mortar',
+      id: 'topmortar',
       name: 'Top mortar',
       category: 'power',
       risk: 'benefit',

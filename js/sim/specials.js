@@ -49,42 +49,42 @@
       }
     }
 
-    /* Hot Start per-second decay (-p.hotstart / s) */
-    if (p.hotstart && run.launched && run.aliveCount > 0) {
+    /* Hot Start per-second decay (-p.headstart / s) */
+    if (p.headstart && run.launched && run.aliveCount > 0) {
       run.hotDecayAccum += dt;
       while (run.hotDecayAccum >= 1.0) {
         run.hotDecayAccum -= 1.0;
-        addCombo(run, -p.hotstart, undefined, undefined, settings, sound);
+        addCombo(run, -p.headstart, undefined, undefined, settings, sound);
       }
     }
 
     /* Zen calm ticker */
-    if (p.zen && run.launched && run.aliveCount > 0) {
+    if (p.pacifist && run.launched && run.aliveCount > 0) {
       run.zenTimer += dt;
       if (run.zenTimer >= 3.0) {
         run.zenTimer -= 3.0;
-        addCombo(run, p.zen, run.paddle.x, run.paddle.y - 0.05, settings, sound);
+        addCombo(run, p.pacifist, run.paddle.x, run.paddle.y - 0.05, settings, sound);
       }
     }
 
     /* Addiction countdown (stops as soon as all bricks are cleared) */
-    if (p.addiction && run.launched && run.aliveCount > 0 && run.addictionTimer > 0) {
+    if (p.rushhour && run.launched && run.aliveCount > 0 && run.addictionTimer > 0) {
       run.addictionTimer -= dt;
       if (run.addictionTimer <= 0) {
-        resetCombo(run, run.paddle.x, run.paddle.y - 0.06, 'addiction timeout', settings, sound);
+        resetCombo(run, run.paddle.x, run.paddle.y - 0.06, 'rush hour timeout', settings, sound);
       }
     }
 
     /* Side Lasers: 2.4s cooldown at Lv 1 (1 bolt), 2.0s at Lv 2+ (2 bolts) */
-    if (p.laserpaddle && run.launched && run.aliveCount > 0) {
+    if (p.sidelasers && run.launched && run.aliveCount > 0) {
       if (run.laserCooldownSec > 0) run.laserCooldownSec = Math.max(0, run.laserCooldownSec - dt);
-      const cooldown = p.laserpaddle >= 2 ? 2.0 : 2.4;
+      const cooldown = p.sidelasers >= 2 ? 2.0 : 2.4;
       run.laserCharge += Math.abs(run.paddle.vx) * dt;
       if (run.laserCooldownSec <= 0 && run.laserCharge >= 1.2) {
         run.laserCharge = 0;
         run.laserCooldownSec = cooldown;
         const half = run.paddle.w * 0.44;
-        if (p.laserpaddle >= 2) {
+        if (p.sidelasers >= 2) {
           run.pools.lasers.push({ x: run.paddle.x - half, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
           run.pools.lasers.push({ x: run.paddle.x + half, y: run.paddle.y - 0.018, vy: -1.15, hp: 1 });
           BZ.trackEvent?.(run, 'laserShot', 2);
@@ -116,13 +116,13 @@
     }
 
     /* Paddle Helper: catches nearby coins only (ignores bricks and bombs) */
-    if (p.orbitball && run.launched) {
-      run.orbitAngle += dt * (2.2 + p.orbitball * 0.3);
+    if (p.paddlehelper && run.launched) {
+      run.orbitAngle += dt * (2.2 + p.paddlehelper * 0.3);
       const orbitRx = run.paddle.w * 0.54 + 0.02;
       const orbitRy = 0.044;
       const catchRad = 0.028;
-      for (let d = 0; d < p.orbitball; d++) {
-        const a = run.orbitAngle + (Math.PI * 2 * d) / p.orbitball;
+      for (let d = 0; d < p.paddlehelper; d++) {
+        const a = run.orbitAngle + (Math.PI * 2 * d) / p.paddlehelper;
         const ox = run.paddle.x + Math.cos(a) * orbitRx;
         const oy = run.paddle.y - 0.02 + Math.sin(a) * orbitRy;
         for (let c = run.coins.length - 1; c >= 0; c--) {

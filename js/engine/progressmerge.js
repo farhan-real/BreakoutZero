@@ -14,7 +14,7 @@
 
     t.stagesCleared++;
     if (snap.scoreGain > b.bestStageScore) b.bestStageScore = snap.scoreGain;
-    if (run.perks.chill && run.levelIndex + 1 > b.maxEndlessStage) b.maxEndlessStage = run.levelIndex + 1;
+    if (run.perks.endlesszen && run.levelIndex + 1 > b.maxEndlessStage) b.maxEndlessStage = run.levelIndex + 1;
 
     if (lvl && !lvl.custom) {
       if (lvl.category) {
@@ -86,8 +86,8 @@
       const runMs = Math.round(run.totalTimeMs || run.levelTimeMs || 0);
       if (runMs > 0 && (!b.fastestWinMs || runMs < b.fastestWinMs)) b.fastestWinMs = runMs;
       if ((run.stats.totalMisses || 0) === 0) t.zeroMissWins++;
-      if ((run.perks.doubleornothing || 0) > 0) t.allInWins++;
-      if ((run.perks.morelevels || 0) >= 2) t.overtimeWins++;
+      if ((run.perks.allornothing || 0) > 0) t.allInWins++;
+      if ((run.perks.overtime || 0) >= 2) t.overtimeWins++;
       const stUpg = UPGRADE_BY_ID[run.starterPerkId];
       if (stUpg && (stUpg.risk === 'risk' || stUpg.risk === 'risky' || stUpg.risk === 'challenge' || stUpg.risk === 'extreme')) {
         t.riskyStarterWins++;
@@ -116,7 +116,7 @@
     if (ownedCount > best.maxDistinctUpgradesRun) best.maxDistinctUpgradesRun = ownedCount;
     if (run.stats.bricksBroken > best.bestRunBricks) best.bestRunBricks = run.stats.bricksBroken;
     if (run.stats.goldMedals > best.bestRunGold) best.bestRunGold = run.stats.goldMedals;
-    if (run.perks.chill && run.levelIndex + 1 > best.maxEndlessStage) best.maxEndlessStage = run.levelIndex + 1;
+    if (run.perks.endlesszen && run.levelIndex + 1 > best.maxEndlessStage) best.maxEndlessStage = run.levelIndex + 1;
     return {
       ...profile,
       highScore: Math.max(profile.highScore || 0, run.score || 0),
