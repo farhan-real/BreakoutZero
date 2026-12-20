@@ -157,8 +157,8 @@
   "./js/sim/tracker/events.js": "ab36f308ec7f",
   "./js/sim/tracker/tracker.js": "230ec437cbe2",
   "./js/ui/charts.js": "e8b40f6c9fd8",
-  "./js/ui/codex/codex.js": "17017ed96173",
-  "./js/ui/codex/detail.js": "87bcc5901cbe",
+  "./js/ui/codex/codex.js": "7b3e99709425",
+  "./js/ui/codex/detail.js": "5083d0bc5f68",
   "./js/ui/dialogs.js": "fcd72f5cf989",
   "./js/ui/dom.js": "42faf7401e8e",
   "./js/ui/editor/codec.js": "692a485c81ca",
@@ -182,7 +182,7 @@
   "./js/ui/shop/cards.js": "9670bd2d50e5",
   "./js/ui/shop/shop.js": "641cfe9246c7",
   "./js/ui/stagecharts.js": "27a4177ad302",
-  "./js/ui/starterpicker.js": "ae77d0204eba",
+  "./js/ui/starterpicker.js": "e570598ae623",
   "./js/ui/toast.js": "e1be9458430e",
   "./js/ui/tooltip.js": "2d53d6ecf94a"
 }

@@ -28,7 +28,7 @@
     function selectStarter(id) {
       saveStarterPerk(id);
       updateProfile(state, { starterPerk: id });
-      toast(`Starting upgrade saved: ${getStarterDisplayName(id)}`, 'success', 'star');
+      toast(`Starting upgrade saved: ${getStarterDisplayName(id)}`, 'success', 'flame');
       render(true);
     }
 
@@ -116,7 +116,7 @@
       const { body, foot } = dialogs.open({
         title: 'Starting Upgrade',
         subtitle: `Saved: ${getStarterDisplayName(current)}`,
-        icon: 'star',
+        icon: 'flame',
         size: 'normal',
         allowClose: true,
         preserveScroll,

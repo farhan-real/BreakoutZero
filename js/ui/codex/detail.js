@@ -152,7 +152,7 @@
       ${showProfileActions ? `
         <div class="actionbar">
           <button type="button" class="btn ${isStarter ? 'primary' : 'tonal'}" id="detstarter">
-            ${iconMarkup('star', 'sm')} ${isStarter ? 'Starter Selected' : 'Set as Starter'}
+            ${iconMarkup('flame', 'sm')} ${isStarter ? 'Starter Selected' : 'Set as Starter'}
           </button>
           <button type="button" class="btn ${isExcl ? 'danger' : 'tonal'}" id="dettoggle">
             ${iconMarkup(isExcl ? 'ban' : 'check', 'sm')} ${isExcl ? 'Excluded' : 'Included in Shop'}
@@ -209,7 +209,7 @@
     body.querySelector('#detstarter')?.addEventListener('click', () => {
       const nextId = state.profile.starterPerk === u.id ? 'random' : u.id;
       updateProfile(state, { starterPerk: nextId });
-      toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${u.name}`, 'success', 'star');
+      toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${u.name}`, 'success', 'flame');
       openUpgradeDetail(ctx, u.id, list, onReturn, opts);
     });
 

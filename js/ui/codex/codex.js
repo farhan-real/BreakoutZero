@@ -64,7 +64,7 @@
             </span>
             <span class="rowactions">
               <button type="button" class="btn sm icononly ${isStarter ? 'primary' : 'ghost'}" data-starter="${u.id}" title="Use as starter">
-                ${iconMarkup('star', 'sm')}
+                ${iconMarkup('flame', 'sm')}
               </button>
               <button type="button" class="btn sm icononly ${isExcl ? 'danger' : 'tonal'}" data-toggle="${u.id}" title="${isExcl ? 'Include upgrade' : 'Exclude upgrade'}">
                 ${iconMarkup(isExcl ? 'ban' : 'check', 'sm')}
@@ -160,7 +160,7 @@
           const id = b.dataset.starter;
           const nextId = state.profile.starterPerk === id ? 'random' : id;
           updateProfile(state, { starterPerk: nextId });
-          toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${UPGRADE_BY_ID[id]?.name}`, 'success', 'star');
+          toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${UPGRADE_BY_ID[id]?.name}`, 'success', 'flame');
           render(true);
         });
       });
