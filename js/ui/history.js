@@ -14,6 +14,7 @@
     saveSandboxState,
     formatScore,
     formatSeconds,
+    formatHours,
     formatDateShort,
     iconMarkup,
     escapeHtml
@@ -109,7 +110,7 @@
           <span class="statpill">Bricks <strong>${formatScore(prof.totalBricks, shortNum)}</strong></span>
           <span class="statpill">Medals <strong>${prof.totalGoldMedals || 0}G / ${prof.totalSilverMedals || 0}S</strong></span>
           <span class="statpill">Catch Rate <strong>${catchAvg}</strong></span>
-          <span class="statpill">Play Time <strong>${formatSeconds(prof.totalPlayTimeMs || 0)}</strong></span>
+          <span class="statpill">Play Time <strong>${formatHours(prof.totalPlayTimeMs || 0)}</strong></span>
         </div>
 
         ${rows.length ? `

@@ -28,6 +28,11 @@
     return sec < 10 ? `${sec.toFixed(1)}s` : `${Math.ceil(sec)}s`;
   }
 
+  function formatHours(ms) {
+    const hours = Math.max(0, (Number(ms) || 0) / 3600000);
+    return `${hours.toFixed(1)}h`;
+  }
+
   function formatDateShort(ts) {
     try {
       const d = new Date(ts);
@@ -93,5 +98,5 @@
       .replace(/"/g, '&quot;');
   }
 
-  Object.assign(BZ, { formatScore, formatSeconds, formatDateShort, clamp, lerp, createIcon, iconMarkup, medalIconMarkup, escapeHtml });
+  Object.assign(BZ, { formatScore, formatSeconds, formatHours, formatDateShort, clamp, lerp, createIcon, iconMarkup, medalIconMarkup, escapeHtml });
 })();
