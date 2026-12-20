@@ -26,11 +26,10 @@ After each stage, three medals grade how cleanly you cleared it. You always star
 
 The shop uses weighted odds to shape each draft without replacement:
 
-- Base weight starts at `((1 + synergies + owned level + unlocked prerequisite bonus) × Lucky shop boost) / (1 + times offered this run + conflicts × 1.5)`.
-- Each owned upgrade that pairs well with an unowned choice adds +1 to its weight and gives the card a Synergy tag.
-- Each level you already hold in an upgrade adds +1 to its weight so drafts favor building up what you own.
-- Unowned upgrades that unlock after a prerequisite get a +1 weight bonus once unlocked.
-- Lucky shop boosts unowned synergy choices by +50% per level.
+- Base weight starts at `((3 + owned bonus) × Lucky shop boost) / (1 + times offered this run + conflicts × 1.5)`.
+- Already holding an upgrade adds +1 total to its weight (not per level), so owned upgrades get a slight bump without crowding out new picks.
+- Synergies do not raise odds on their own; unowned synergy cards still show a Synergy tag, and Lucky shop boosts them by +50% per level.
+- Prerequisites only unlock upgrades into the pool and do not add extra weight.
 - Each time an upgrade was already offered in the current run adds +1 to the divisor so drafts stay varied, and each owned conflict adds +1.5 to the divisor for unowned choices.
 - Endless zen drops to 0.25x weight until you own at least 3 upgrades. Overtime gets a 1.6x boost from Stage 7 onward when Endless zen is not active.
 - The first 30% of draft slots (at least 1 slot) multiply Boosters and Combo upgrades by 1.4x, while the remaining slots multiply them by 0.7x so other categories show up too.

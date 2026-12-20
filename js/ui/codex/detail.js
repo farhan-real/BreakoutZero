@@ -144,7 +144,7 @@
       <p class="statsnote">Counts an upgrade once per run when you first take it. Level-ups after you already own it are skipped.</p>
 
       ${reqIds.length ? `<div class="sectionhead">Requires one of</div><div class="chiprow">${chipLinks(reqIds, '')}</div>` : ''}
-      ${synIds.length ? `<div class="sectionhead">Synergies (boosted odds)</div><div class="chiprow">${chipLinks(synIds, 'active')}</div>` : ''}
+      ${synIds.length ? `<div class="sectionhead">Synergies (boosted with Lucky shop)</div><div class="chiprow">${chipLinks(synIds, 'active')}</div>` : ''}
       ${conIds.length ? `<div class="sectionhead">Conflicts (reduced odds)</div><div class="chiprow">${chipLinks(conIds, '')}</div>` : ''}
 
       ${showProfileActions ? `

@@ -111,10 +111,10 @@
         if (cons.includes(own) && ownedLvl === 0) conflictCount++;
       }
 
-      const reqBonus = (UPGRADE_REQUIRES[u.id]?.length || 0) > 0 && ownedLvl === 0 ? 1 : 0;
+      const ownedBonus = ownedLvl > 0 ? 1 : 0;
       const seen = offersCount ? (offersCount[u.id] || 0) : 0;
       const luckyBoost = synCount > 0 && perks?.luckyshop ? 1 + perks.luckyshop * 0.5 : 1;
-      let baseScore = ((1 + synCount + ownedLvl + reqBonus) * luckyBoost) / (1 + seen + conflictCount * 1.5);
+      let baseScore = ((3 + ownedBonus) * luckyBoost) / (1 + seen + conflictCount * 1.5);
       if (u.id === 'endlesszen' && ownedIds.length < 3) baseScore *= 0.25;
       if (u.id === 'overtime' && levelIndex >= 6 && !hasEndless) baseScore *= 1.6;
 
