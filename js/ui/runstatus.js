@@ -4,8 +4,8 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     UPGRADE_BY_ID,
-    getUpgradeCap,
-    getUpgradeLevelDesc,
+    renderBuildCardHtml,
+    openUpgradeDetail,
     renderLevelThumb,
     formatScore,
     formatSeconds,
@@ -14,7 +14,7 @@
     getTotalLevels
   } = BZ;
 
-  function openBuildInspector(ctx) {
+  function openBuildInspector(ctx, restoreScroll = false) {
     const { dialogs, state, actions, sound } = ctx;
     const run = state.run;
     if (!run) return;
@@ -28,17 +28,7 @@
     const rowsHtml = owned.length
       ? `<div class="buildgrid">${owned.map(([id, lvl]) => {
         const u = UPGRADE_BY_ID[id];
-        const cap = u ? getUpgradeCap(u, run.perks) : lvl;
-        const desc = u ? getUpgradeLevelDesc(u, lvl) : '';
-        return `
-          <div class="buildcard ${u?.category || ''}" data-tooltip="${escapeHtml(desc)}" data-help-tip="${escapeHtml(desc)}">
-            <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(u?.name || id)}</span>
-              <span class="menuitemdesc">${escapeHtml(desc)}</span>
-            </span>
-            <span class="badge primary">Lv ${lvl}/${cap}</span>
-          </div>
-        `;
+        return renderBuildCardHtml(u, id, lvl, run.perks);
       }).join('')}</div>`
       : '<div class="emptystate">No upgrades active yet.</div>';
 
@@ -71,10 +61,12 @@
     `;
 
     const { body } = dialogs.open({
+      id: 'runstatus',
       title: `Stage ${run.levelIndex + 1} / ${totalTxt}`,
       subtitle: run.currentLevel?.name || '',
       size: 'normal',
       allowClose: true,
+      restoreScroll,
       bodyHtml
     });
 
@@ -100,6 +92,22 @@
         strip?.appendChild(wrap);
       }
     }
+
+    body.querySelectorAll('[data-inspect-uid]').forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!openUpgradeDetail) return;
+        sound.uiClick();
+        const id = card.dataset.inspectUid;
+        const list = owned.map(([uid]) => UPGRADE_BY_ID[uid]).filter(Boolean);
+        openUpgradeDetail(ctx, id, list, () => openBuildInspector(ctx, true), {
+          backLabel: 'Back to Build',
+          allowClose: true,
+          currentLevel: run.perks[id] || 0,
+          perks: run.perks,
+          showProfileActions: false
+        });
+      });
+    });
 
     body.querySelector('#inspback')?.addEventListener('click', () => { sound.uiClick(); dialogs.close(); });
     body.querySelector('#inspbot')?.addEventListener('click', () => { sound.uiClick(); actions.toggleBot(); openBuildInspector(ctx); });

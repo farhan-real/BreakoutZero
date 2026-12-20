@@ -175,10 +175,8 @@
   background: color-mix(in srgb, var(--md-primary) 7%, var(--md-surface-1));
 }
 
-.draftcard.picked,
-.draftcard:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
+.draftcard.picked {
+  opacity: 0.56;
 }
 
 .drafttop {
@@ -205,11 +203,24 @@
   line-height: 1.36;
 }
 
+.draftfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: auto;
+  padding-block-start: 2px;
+}
+
 .drafttags {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-block-start: auto;
+}
+
+.draftpickbtn {
+  margin-inline-start: auto;
+  flex-shrink: 0;
 }
 
 .upcomingstrip {

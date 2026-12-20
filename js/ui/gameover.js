@@ -4,6 +4,8 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     UPGRADE_BY_ID,
+    renderBuildCardHtml,
+    openUpgradeDetail,
     formatScore,
     formatSeconds,
     iconMarkup,
@@ -12,7 +14,7 @@
     buildRunHistogramsHtml
   } = BZ;
 
-  function openGameOverDialog(ctx, run, won, isNewBest, newlyUnlocked = []) {
+  function openGameOverDialog(ctx, run, won, isNewBest, newlyUnlocked = [], restoreScroll = false) {
     const { dialogs, state, sound, actions } = ctx;
     const shortNum = state.settings.shortNumbers;
     const prof = state.profile;
@@ -66,20 +68,10 @@
       ? buildRunHistogramsHtml(prof.history || [currentEntry], currentEntry, shortNum)
       : '';
 
-    const ownedRows = Object.entries(run.perks)
-      .filter(([, v]) => v > 0)
-      .map(([id, v]) => {
-        const u = UPGRADE_BY_ID[id];
-        return `
-          <div class="buildcard ${u?.category || ''}">
-            <span class="menuitembody">
-              <span class="menuitemtitle">${escapeHtml(u?.name || id)}</span>
-              <span class="menuitemdesc">${escapeHtml(u?.summary || '')}</span>
-            </span>
-            <span class="badge primary">Lv ${v}</span>
-          </div>
-        `;
-      }).join('');
+    const ownedList = Object.entries(run.perks).filter(([, v]) => v > 0);
+    const ownedRows = ownedList
+      .map(([id, v]) => renderBuildCardHtml(UPGRADE_BY_ID[id], id, v, run.perks))
+      .join('');
 
     const showPerfBanner = Boolean(ctx.perf?.shouldSuggest?.(state.settings));
     const perfBannerHtml = showPerfBanner ? `
@@ -135,10 +127,12 @@
     `;
 
     const { body } = dialogs.open({
+      id: 'gameover',
       title: won ? 'Run Complete' : 'Game Over',
       subtitle: run.mode === 'normal' ? `Stage ${levelsPlayed} · $${formatScore(run.score, shortNum)}` : 'Unranked session',
       size: 'wide',
       allowClose: false,
+      restoreScroll,
       bodyHtml
     });
 
@@ -154,6 +148,22 @@
       ctx.perf?.dismiss?.();
       body.querySelector('#goperfbanner')?.remove();
     });
+    body.querySelectorAll('[data-inspect-uid]').forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!openUpgradeDetail) return;
+        sound.uiClick();
+        const id = card.dataset.inspectUid;
+        const list = ownedList.map(([uid]) => UPGRADE_BY_ID[uid]).filter(Boolean);
+        openUpgradeDetail(ctx, id, list, () => openGameOverDialog(ctx, run, won, isNewBest, newlyUnlocked, true), {
+          backLabel: 'Back to Summary',
+          allowClose: false,
+          currentLevel: run.perks[id] || 0,
+          perks: run.perks,
+          showProfileActions: false
+        });
+      });
+    });
+
     body.querySelector('#gomilestones')?.addEventListener('click', () => { sound.uiClick(); actions.openMilestones(); });
     body.querySelector('#gomenu')?.addEventListener('click', () => { sound.uiClick(); actions.openMenu(); });
     body.querySelector('#goretry')?.addEventListener('click', () => { sound.uiClick(); actions.startNewRun(); });

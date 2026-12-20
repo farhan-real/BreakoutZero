@@ -83,8 +83,8 @@
 
   function getUpgradePickRate(upgradeStats, id) {
     const st = upgradeStats?.[id];
-    if (!st) return 0;
-    return (st.picked || 0) / (1 + (st.shown || 0));
+    if (!st || !st.shown) return 0;
+    return Math.min(1, (st.picked || 0) / st.shown);
   }
 
   function rollShopUpgrades(perks, excludedIds, count, offersCount = null, upgradeStats = null, shopCtx = null) {

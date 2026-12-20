@@ -259,12 +259,36 @@
 
 .buildcard {
   display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 10px 11px;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  padding: 10px 12px;
   border-radius: var(--shape-sm);
   background: var(--md-surface-1);
   border: 1px solid var(--md-outline-subtle);
+  color: var(--md-on-surface);
+  text-align: start;
+  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
+}
+
+button.buildcard {
+  cursor: pointer;
+}
+
+button.buildcard:hover {
+  background: var(--md-surface-2);
+  border-color: var(--md-outline);
+}
+
+button.buildcard:active {
+  background: var(--md-surface-3);
+}
+
+.buildlvl {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  flex-shrink: 0;
 }
 
 .buildcard.combo { border-inline-start: 3px solid var(--md-warning); }

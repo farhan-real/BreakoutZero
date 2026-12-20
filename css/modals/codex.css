@@ -73,6 +73,87 @@
 .detaildesc {
   margin: 0;
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.54;
   color: var(--md-on-surface-var);
+}
+
+.levellist {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--md-outline-subtle);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-1);
+  overflow: clip;
+}
+
+.levelrow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px;
+  border-block-end: 1px solid var(--md-outline-subtle);
+}
+
+.levelrow:last-child {
+  border-block-end: none;
+}
+
+.levelrow.current {
+  background: color-mix(in srgb, var(--md-primary) 10%, var(--md-surface-1));
+  box-shadow: inset 3px 0 0 var(--md-primary);
+}
+
+.levelrow.next {
+  background: color-mix(in srgb, var(--md-success) 9%, var(--md-surface-1));
+  box-shadow: inset 3px 0 0 var(--md-success);
+}
+
+.levelrow.overclock {
+  background: color-mix(in srgb, var(--md-gold) 7%, var(--md-surface-1));
+}
+
+.levelrowhead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.leveltag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.leveldesc {
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: var(--md-on-surface-var);
+}
+
+.detailnotes {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--md-on-surface-var);
+}
+
+.statnote {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--md-on-surface-muted);
+}
+
+.statsnote {
+  margin: -4px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--md-on-surface-muted);
 }

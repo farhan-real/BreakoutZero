@@ -30,15 +30,17 @@
         if (activeCat !== 'all' && u.category !== activeCat) return false;
         if (query) {
           const q = query.toLowerCase();
+          const longDesc = BZ.UPGRADE_DETAILS?.[u.id]?.desc || '';
           return u.name.toLowerCase().includes(q)
             || u.summary.toLowerCase().includes(q)
-            || u.detail.toLowerCase().includes(q);
+            || u.detail.toLowerCase().includes(q)
+            || longDesc.toLowerCase().includes(q);
         }
         return true;
       });
 
       if (sortKey === 'pickrate') {
-        filtered.sort((a, b) => getUpgradePickRate(uStats, b.id) - getUpgradePickRate(uStats, a.id) || a.name.localeCompare(b.name));
+        filtered.sort((a, b) => getUpgradePickRate(uStats, b.id) - getUpgradePickRate(uStats, a.id) || (uStats[b.id]?.picked || 0) - (uStats[a.id]?.picked || 0) || a.name.localeCompare(b.name));
       } else if (sortKey === 'picked') {
         filtered.sort((a, b) => (uStats[b.id]?.picked || 0) - (uStats[a.id]?.picked || 0) || a.name.localeCompare(b.name));
       } else if (sortKey === 'name') {
@@ -55,7 +57,10 @@
         const isExcl = excluded.has(u.id);
         const isStarter = starterId === u.id;
         const st = uStats[u.id];
-        const pickNote = st?.picked ? ` · Picked ${st.picked}x` : '';
+        const pct = st?.shown > 0 ? Math.round(getUpgradePickRate(uStats, u.id) * 100) : 0;
+        const pickNote = st?.shown > 0
+          ? ` · Picked ${st.picked || 0}/${st.shown} (${pct}%)`
+          : (st?.picked ? ` · Picked ${st.picked}×` : '');
         const notes = getAllMilestones(u.id);
         const milestoneHtml = notes.length
           ? `<span class="menuitemdesc" style="color:var(--md-primary)">${escapeHtml(notes.join(' '))}</span>`
