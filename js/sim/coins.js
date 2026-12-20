@@ -137,7 +137,7 @@
     run.lastScoreMs = run.levelTimeMs;
     run.paddle.catchFlash = 1;
     spawnCoinCatchFx(run, settings, coin.x, coin.y, coin.color);
-    sound?.coinCatch(run.combo, coin.x);
+    sound?.coinCatch(run.combo, coin.x, gain);
 
     if (p.coinallergy) addCombo(run, -p.coinallergy * coin.value, coin.x, coin.y, settings, sound);
   }
@@ -202,6 +202,7 @@
     const catchBot = padY + pad.h * 0.9;
     const baseCatchHalf = padHalfW + 0.02 + (p.widecatch || 0) * 0.028;
 
+    sound?.beginCoinBatch?.();
     for (let i = coins.length - 1; i >= 0; i--) {
       const c = coins[i];
       if (c.stuckBrickId >= 0) {
@@ -354,6 +355,7 @@
         }
       }
     }
+    sound?.endCoinBatch?.();
   }
 
   Object.assign(BZ, { spawnCoinsForBrick, collectCoin, stepCoins });
