@@ -40,7 +40,7 @@ Shop layout and controls:
 - Click or tap anywhere on a draft card to pick or upgrade it immediately. Each card also has an Info button that opens its detail view (with a pick button inside too).
 - Cards that unlock a special level-up effect carry a `Lv X special` badge. Other tags mark Level up, High risk, Combo, Synergy, and Favorite.
 - With Sort shop by favorites turned on, drawn cards sort by your lifetime pick rate (`picked / shown`, counting first-time unowned offers once per run). Upgrades picked at least 6 times at a 45% rate or higher get a Favorite badge.
-- You get 1 reroll at the start of a run, and Extra rerolls or Bonus reroll can add more.
+- You get 1 reroll at the start of a run, and Extra rerolls or Bonus reroll can add more. Rerolls pick completely at random from every eligible upgrade, ignoring weights, owned bonuses, Lucky shop, Favorite boost, conflicts, prior offers, and category weighting.
 - Closing the shop (or pressing Esc) acts as Discard run and asks for confirmation when Confirm before leaving is enabled.
 - Tapping any card in Equipped Upgrades opens that upgrade's detail view inside the shop.
 - When Foresight is active, the shop shows pixel-art thumbnails of your next 5 upcoming stages.

@@ -37,6 +37,29 @@
   color: var(--md-on-surface-var);
 }
 
+.shoprerollbtn {
+  position: relative;
+}
+
+.shoprerolllabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.shoprerollsub {
+  position: absolute;
+  inset-block-start: calc(100% + 2px);
+  inset-inline: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: var(--md-on-surface-muted);
+  pointer-events: none;
+}
+
 .medalbox {
   display: flex;
   flex-direction: column;

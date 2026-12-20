@@ -114,8 +114,9 @@
             <div class="cardsub">${formatScore(run.levelCaughtCoins, shortNum)} / ${formatScore(run.levelSpawnedCoins, shortNum)} coins · $${formatScore(run.score, shortNum)}</div>
           </div>
           <div class="btngroup">
-            <button type="button" class="btn tonal sm" id="shopreroll" ${run.rerolls <= 0 ? 'disabled' : ''}>
-              ${iconMarkup('reroll', 'sm')} Reroll (${run.rerolls})
+            <button type="button" class="btn tonal sm shoprerollbtn" id="shopreroll" ${run.rerolls <= 0 ? 'disabled' : ''}>
+              <span class="shoprerolllabel">${iconMarkup('rerollrand', 'sm')} Reroll (${run.rerolls})</span>
+              <span class="shoprerollsub" aria-hidden="true">random</span>
             </button>
             <button type="button" class="btn ghost sm" id="shopskip">Skip</button>
           </div>
@@ -164,7 +165,7 @@
         if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
           BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopReroll', { run }));
         }
-        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), shopCtx());
+        offers = rollShopUpgrades(run.perks, state.profile.excludedUpgrades, evalRes.choices, run.offersCount, statsForSort(), { ...shopCtx(), random: true });
         trackShown(offers);
         if (!run.track?.wasBotUsed && BZ.recordMetaEvent) {
           BZ.queueUnlockToasts?.(ctx, BZ.recordMetaEvent(state, 'shopOpen', { choices: offers.length, picks: evalRes.picks }));

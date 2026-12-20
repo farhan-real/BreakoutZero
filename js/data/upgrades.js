@@ -105,6 +105,7 @@
     const excluded = new Set(excludedIds || []);
     const ownedIds = Object.keys(perks).filter((k) => perks[k] > 0);
     const levelIndex = shopCtx?.levelIndex ?? 0;
+    const pureRandom = Boolean(shopCtx?.random);
     const favMode = shopCtx?.favoriteBoost || 'small';
     const favStats = shopCtx?.favoriteStats || upgradeStats;
     const hasEndless = Boolean(perks?.endlesszen);
@@ -145,32 +146,41 @@
     }
 
     const totalToPick = Math.min(count, pool.length);
-    const earlySlotCount = Math.max(1, Math.round(totalToPick * 0.3));
     const chosen = [];
 
-    for (let slot = 0; slot < totalToPick; slot++) {
-      const catMult = slot < earlySlotCount ? 1.4 : 0.7;
-      let totalWeight = 0;
-      const weights = new Array(pool.length);
-      for (let i = 0; i < pool.length; i++) {
-        const cat = pool[i].upgrade.category;
-        const mult = (cat === 'boost' || cat === 'combo') ? catMult : 1;
-        const w = Math.max(0.05, pool[i].baseScore * mult);
-        weights[i] = w;
-        totalWeight += w;
+    if (pureRandom) {
+      for (let slot = 0; slot < totalToPick; slot++) {
+        const pickIdx = Math.floor(Math.random() * pool.length);
+        const picked = pool.splice(pickIdx, 1)[0];
+        picked.score = 1;
+        chosen.push(picked);
       }
-      let r = Math.random() * totalWeight;
-      let pickIdx = pool.length - 1;
-      for (let i = 0; i < pool.length; i++) {
-        r -= weights[i];
-        if (r <= 0) {
-          pickIdx = i;
-          break;
+    } else {
+      const earlySlotCount = Math.max(1, Math.round(totalToPick * 0.3));
+      for (let slot = 0; slot < totalToPick; slot++) {
+        const catMult = slot < earlySlotCount ? 1.4 : 0.7;
+        let totalWeight = 0;
+        const weights = new Array(pool.length);
+        for (let i = 0; i < pool.length; i++) {
+          const cat = pool[i].upgrade.category;
+          const mult = (cat === 'boost' || cat === 'combo') ? catMult : 1;
+          const w = Math.max(0.05, pool[i].baseScore * mult);
+          weights[i] = w;
+          totalWeight += w;
         }
+        let r = Math.random() * totalWeight;
+        let pickIdx = pool.length - 1;
+        for (let i = 0; i < pool.length; i++) {
+          r -= weights[i];
+          if (r <= 0) {
+            pickIdx = i;
+            break;
+          }
+        }
+        const picked = pool.splice(pickIdx, 1)[0];
+        picked.score = weights[pickIdx];
+        chosen.push(picked);
       }
-      const picked = pool.splice(pickIdx, 1)[0];
-      picked.score = weights[pickIdx];
-      chosen.push(picked);
     }
 
     if (upgradeStats) {
