@@ -47,12 +47,11 @@
           this.actions().discardShopRun?.();
           return true;
         }
-        if (this.dialogs.currentId === 'mainmenu' || this.dialogs.currentId === 'confirm') return false;
-        if (!this.state.run || this.state.run.status !== 'playing') {
-          this.actions().openMenu();
-          return true;
+        if (this.dialogs.currentId === 'mainmenu' || this.dialogs.currentId === 'confirm' || this.dialogs.currentId === 'runstatus') {
+          return false;
         }
-        return false;
+        this.actions().openMenu();
+        return true;
       });
       this.loop = new FrameLoop(
         (dt) => this.tick(dt),

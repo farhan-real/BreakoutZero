@@ -78,6 +78,8 @@
       subtitle: lvl.author ? `By ${lvl.author}` : `${lvl.size}×${lvl.size} stage`,
       size: 'normal',
       allowClose: true,
+      closeLabel: 'Back to Levels',
+      onClose: onReturn || null,
       bodyHtml,
       footHtml
     });

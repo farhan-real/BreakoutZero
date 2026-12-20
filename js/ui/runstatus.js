@@ -66,6 +66,7 @@
       subtitle: run.currentLevel?.name || '',
       size: 'normal',
       allowClose: true,
+      closeLabel: 'Back to game',
       restoreScroll,
       bodyHtml
     });

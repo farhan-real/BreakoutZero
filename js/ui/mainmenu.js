@@ -192,6 +192,7 @@
       title: 'Breakout Zero',
       size: 'normal',
       allowClose: hasActiveRun,
+      closeLabel: 'Back to game',
       hideHeader: true,
       bodyHtml
     });

@@ -10,6 +10,7 @@
       this.onOpenChange = onOpenChange;
       this.onUserClose = onUserClose;
       this.allowClose = true;
+      this.onClose = null;
       this.currentId = '';
       this.lastHeadHtml = null;
       this.scrollMemo = new Map();
@@ -21,6 +22,9 @@
       this.el.addEventListener('cancel', (e) => {
         if (!this.allowClose) {
           e.preventDefault();
+        } else if (this.onClose) {
+          e.preventDefault();
+          this.onClose();
         } else if (this.onUserClose?.()) {
           e.preventDefault();
         }
@@ -102,7 +106,8 @@
         subtitle = '',
         size = 'normal',
         allowClose = true,
-        closeLabel = 'Back to game',
+        closeLabel = 'Back to menu',
+        onClose = null,
         hideHeader = false,
         bodyHtml = '',
         footHtml = '',
@@ -121,6 +126,7 @@
         : null;
       this.currentId = id;
       this.allowClose = allowClose;
+      this.onClose = onClose;
 
       const sizeCls = size === 'wide' ? ' wide' : size === 'full' ? ' full' : '';
       const nextCls = `m3dialog${sizeCls}${hideHeader ? ' nohead' : ''}`;
@@ -172,6 +178,10 @@
         const cbtn = head.querySelector('#dlgclosebtn');
         if (cbtn) {
           cbtn.addEventListener('click', () => {
+            if (this.onClose) {
+              this.onClose();
+              return;
+            }
             if (this.onUserClose?.()) return;
             this.close();
           });
@@ -235,6 +245,7 @@
         subtitle,
         size: 'normal',
         allowClose: true,
+        closeLabel: 'Cancel',
         bodyHtml: `<p class="cardsub" style="font-size:0.9rem;line-height:1.5;color:var(--md-on-surface-var)">${escapeHtml(message)}</p>`,
         footHtml: `
           <button type="button" class="btn ghost" id="cfmcancel">${escapeHtml(cancelLabel)}</button>

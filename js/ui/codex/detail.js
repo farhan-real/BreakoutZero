@@ -172,6 +172,8 @@
       subtitle: u.summary,
       size: 'normal',
       allowClose,
+      closeLabel: backLabel,
+      onClose: onReturn ? () => { stopActivePreview(); onReturn(); } : null,
       bodyHtml,
       footHtml
     });

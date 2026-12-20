@@ -239,8 +239,7 @@
     });
 
     foot.querySelector('#setdone')?.addEventListener('click', () => {
-      if (!state.run || state.run.status !== 'playing') actions.openMenu();
-      else dialogs.close();
+      actions.openMenu();
     });
 
     renderContent(false);
