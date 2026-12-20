@@ -5,7 +5,6 @@
   const {
     ALL_UPGRADES,
     UPGRADE_BY_ID,
-    getAllMilestones,
     UPGRADE_CATEGORIES,
     MIN_ENABLED_UPGRADES,
     getUpgradePickRate,
@@ -56,17 +55,12 @@
       const rowsHtml = filtered.map((u) => {
         const isExcl = excluded.has(u.id);
         const isStarter = starterId === u.id;
-        const notes = getAllMilestones(u.id);
-        const milestoneHtml = notes.length
-          ? `<span class="menuitemdesc" style="color:var(--md-primary)">${escapeHtml(notes.join(' '))}</span>`
-          : '';
         return `
           <div class="menuitem ${isExcl ? 'excluded' : ''}" data-inspect="${u.id}" style="cursor:pointer">
             <span class="cardicon ${u.category}">${iconMarkup(u.icon)}</span>
             <span class="menuitembody">
               <span class="menuitemtitle">${escapeHtml(u.name)} <span class="cardsub">(Max Lv ${u.max})</span></span>
               <span class="menuitemdesc">${escapeHtml(u.detail)}</span>
-              ${milestoneHtml}
             </span>
             <span class="rowactions">
               <button type="button" class="btn sm icononly ${isStarter ? 'primary' : 'ghost'}" data-starter="${u.id}" title="Use as starter">

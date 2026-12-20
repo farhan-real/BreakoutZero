@@ -48,6 +48,7 @@
     catchandaim: 2,
     topgravity: 3,
     leftgravity: 3,
+    rightgravity: 3,
     splitshot: 2,
     bonusreroll: 3,
     aftershock: 3,

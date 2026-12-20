@@ -12,7 +12,9 @@
     const inRun = Boolean(perks);
     const activeCap = inRun && BZ.getUpgradeCap ? BZ.getUpgradeCap(upgrade, perks) : baseMax;
     const overclockMax = Math.min(baseMax + 1, hardLimit);
-    const maxRow = Math.min(hardLimit, Math.max(baseMax, currentLevel, activeCap, overclockMax));
+    const msKeys = BZ.LEVEL_MILESTONES?.[id] ? Object.keys(BZ.LEVEL_MILESTONES[id]).map(Number) : [];
+    const maxMilestone = msKeys.length ? Math.max(...msKeys) : 0;
+    const maxRow = Math.min(hardLimit, Math.max(baseMax, currentLevel, activeCap, overclockMax, maxMilestone));
 
     const desc = entry?.desc || upgrade.detail || upgrade.summary || '';
     const notes = Array.isArray(entry?.notes) ? entry.notes : [];
