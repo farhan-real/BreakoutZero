@@ -10,9 +10,9 @@ A normal run is 10 stages (longer with Overtime, endless with Endless zen). Stag
 
 Every brick drops bouncing coins equal to your combo (times coin multipliers). Your upgrades set the combo rules, and misses or rule breaks knock it back down.
 
-A shot counts as a miss if a ball hits the top wall without touching a brick and then comes back to or drops past your paddle while bricks remain. Forgiving ignores your first few misses per stage and keeps them off your accuracy medal. After the last brick breaks, combo resets stop and a 5-second timer lets you grab leftover coins. If every coin drops out early with no float or magnet active, that timer cuts to 0.9 seconds.
+A shot counts as a miss if a ball hits the top wall without touching a brick and then comes back to or drops past your paddle while bricks remain. Forgiving ignores your first few misses per stage and keeps them off your accuracy medal. After the last brick breaks, combo resets stop and a 5-second timer lets you grab leftover coins. If every coin drops out early with no float or magnet active, that timer shortens to 0.9 seconds.
 
-Runs autosave between stages, and your score saves every second during play. Normal runs that end or get discarded with more than 10 coins save to history; runs with 10 coins or fewer are dropped. With Confirm before leaving on (the default), restarting, opening a separate stage past Stage 1, or closing the shop asks before ending the active run.
+Runs autosave between stages, and your score saves every second during play. Normal runs that end or get discarded with more than 10 coins save to history; runs with 10 coins or fewer are not saved. With Confirm before leaving on (the default), restarting, opening a separate stage past Stage 1, or closing the shop asks before ending the active run.
 
 ## Medals and the Shop
 
@@ -24,24 +24,25 @@ Three medals grade each stage. You always get 1 pick from 6 choices; medals wide
 | Coins | Over 98% | Over 90% | Silver: +1 pick, +2 choices |
 | Accuracy | 0 misses | Under 3 misses | None: no bonus |
 
-Drafts pull without replacement. Weighted slots use `((3 + owned bonus) * Lucky shop boost * Favorite boost) / (1 + times offered this run + conflicts * 1.5)`:
+You never see the same upgrade twice in one shop. Most slots use weighted odds to pick what appears, while the end of the shop is pure random:
 
-- Already holding an upgrade adds +1 total (not per level).
-- Unowned synergies display a Synergy tag. Synergies add no weight by themselves; Lucky shop adds +50% per level.
-- Prerequisites unlock upgrades into the pool and add no weight.
-- Favorite boost (Settings > Controls & Audio: Off, Small, Big; default Small) applies once an upgrade has at least 6 picks at a 45% pick rate or higher. Small scales 1.15x to 1.5x; Big scales 1.4x to 2.5x.
-- Each prior offer this run adds +1 to the divisor. Each owned conflict adds +1.5 for unowned choices.
-- Endless zen drops to 0.25x weight until you own at least 3 upgrades. Overtime gets a 1.6x boost from Stage 7 onward when Endless zen is not active.
-- The last 30% of slots (at least 1 when 2 or more choices appear) draw uniformly at random from the full eligible pool first, ignoring every weight, bonus, penalty, and setting.
-- Of the remaining weighted slots, the first 30% (at least 1) multiply Boosters and Combo upgrades by 1.4x; the rest multiply them by 0.7x.
+- Upgrades you already own are about a third more likely to show up again (regardless of current level) so you can level them up.
+- Unowned synergies show a Synergy tag. They do not show up more often on their own, though each level of Lucky shop makes them 50% more likely.
+- Prerequisites only unlock new upgrades into the shop; they do not make those upgrades more common.
+- Favorite boost (Settings > Controls & Audio: Off, Small, Big; default Small) boosts upgrades you pick often. It kicks in once you have picked an upgrade at least 6 times and take it at least 45% of the time it appears. Small boosts its chance by 15% to 50%; Big boosts it by 40% to 150%.
+- Every time an upgrade appears during a run, it becomes less likely to appear again that run (half as likely after 1 sighting, a third as likely after 2, and so on).
+- Owning a conflicting upgrade makes an unowned upgrade much less likely to appear (dropping its chance faster than a repeat sighting, and further with each conflict).
+- Endless zen is rare (75% less likely) until you own at least 3 upgrades. Overtime becomes 60% more likely from Stage 7 onward when Endless zen is not active.
+- The first 30% of weighted slots (at least 1) favor Boosters and Combo upgrades (40% more likely); the remaining weighted slots lower them (30% less likely) to leave room for other categories.
+- The last 30% of choices (at least 1 when 2 or more choices appear) are completely random from every upgrade you can get, ignoring all odds, bonuses, conflicts, and settings.
 
-Rerolls throw out the weights too. You start with 1 reroll per run (Extra rerolls and Bonus reroll add more), and every reroll picks uniformly at random from all eligible upgrades.
+Rerolls are also completely random. You start with 1 reroll per run (Extra rerolls and Bonus reroll add more), and rerolling picks randomly from every upgrade you can get.
 
 Shop controls:
 
 - Click or tap a card to pick or level it up. Use its Info button to open details before picking.
 - Badges mark `Lv X special`, Level up, High risk, Combo, Synergy, and Favorite.
-- Sort shop by favorites orders drawn cards by lifetime pick rate (`picked / shown`, counting first-time unowned offers once per run).
+- Sort shop by favorites puts upgrades you pick most often first (counting your first unowned offer per run).
 - Tap any card in Equipped Upgrades to open its detail view.
 - Closing the shop (or pressing Esc) discards the run (asking first if Confirm before leaving is on).
 - With Foresight active, the shop shows thumbnails of your next 5 stages.
@@ -74,19 +75,19 @@ Selected level-up effects that change how an upgrade plays:
 - Side lasers fires twin edge bolts on a 2.0s cooldown at Lv 2.
 - Foresight draws bricks as hollow outlines at Lv 2 and adds ball direction lines at Lv 3.
 - Shockwave drops from every 20 breaks to every 16 at Lv 2 and pushes nearby coins toward your paddle.
-- Still hands lets balls pass through your moving paddle at Lv 2+ (150 ms, +100 ms per extra stack).
+- Still hands lets balls pass through your moving paddle at Lv 2+ (150 ms, +100 ms per extra level).
 - Aftershock deals 2 damage on the second burst at Lv 3.
 
 ## Physics, Visuals, and Audio
 
-Balls move across a square brick grid. The paddle top curves quadratically to match its bounce angle (`atan(offset)`), dipping concave when Concave paddle is active. Starting launches tilt toward the safe side under directional or lava perks, and launch straight up with Concave paddle.
+Balls move across a square brick grid. The paddle top is curved to match the bounce angle off its surface (dipping inward when Concave paddle is active). Starting launches tilt toward the safe side under directional or lava perks, and launch straight up with Concave paddle.
 
 Coins act like physical discs: they burst out from broken bricks with hit momentum, spin off wall and brick scrapes, roll across flat brick tops, rest on intact ledges, tilt off corners, and drop when the brick underneath breaks. Explosions push coins outward (Vacuum blast pulls them in).
 
 On-screen cues tied to play:
 
 - A background-colored halo fades in behind balls when coins crowd the board.
-- Current combo draws directly on the paddle with a gold dot, dimming at base multiplier.
+- Current combo draws directly on the paddle with a gold dot, dimming when at your starting combo.
 - The paddle flashes gold on coin catches and dips on ball hits. Spare extra-life bars sit under the paddle and dim during multiball.
 - Broken bricks burst into combo-scaled shards; multi-hit bricks crack and flash white when chipped.
 - Caught coins send a spark to the score pill and flash it gold; dropped coins spark at the bottom edge.
@@ -95,7 +96,7 @@ On-screen cues tied to play:
 - Scanline glitch flickers on brick breaks, ball rims, paddle edges, spinning coins (up to 6 coins at a time), lightning, lasers, miss trails, and popup text. Clean visuals turns it off.
 - Missed shots leave a fading trail.
 
-Only core gameplay sounds play: brick breaks, paddle hits, wall taps, and coin catches. Audio generates live sine tones in C Major Pentatonic (40 Hz high-pass, 6.8 kHz low-pass, peak limiter, 9-step stereo panning, up to 32 voices, idle suspend after 1.5s). Same-frame coin catches batch into one pickup tone with pitch decay after pauses, a low harmonic on big coins or 3+ bursts, and a fifth harmonic every 6th catch in a streak. Supported phones add short vibration pulses.
+Only core gameplay sounds play: brick breaks, paddle hits, wall taps, and coin catches. Sounds are generated live in a C Major Pentatonic scale with soft stereo panning and volume limiting (pausing audio work when idle). Coins caught on the same frame merge into one chime that drops back in pitch after a short pause, with a deeper tone on big coins or groups of 3 or more and a richer chime every 6th catch in a streak. Supported phones add short vibration pulses.
 
 ## Hazard Warnings and Hints
 
@@ -103,12 +104,12 @@ Upgrades add rules, so the board marks hazards directly where they apply:
 
 - Bricks that would break your combo (wrong color, lowest row, bombs under Pacifist, outside your paddle column under Spotlight, same-color clusters under Color spectrum) get moving dashed red outlines.
 - Coins under Coin allergy get a dashed red ring when catching them would cut your combo.
-- Walls, ceiling, floor, and the paddle (under No touch) switch to dashed red lines whenever combo sits above baseline.
+- Walls, ceiling, floor, and the paddle (under No touch) switch to dashed red lines whenever your combo is above its starting level.
 - Hazardous walls emit red embers that thicken as combo climbs. Directional rules leak red sparks from forbidden brick faces.
 - Wrap portals drift blue or cyan motes, gravity perks drop golden motes along the active edge, and respawning bricks pull sparks inward.
 - Missed balls shed sparks while falling (blue if forgiven, red if resetting combo).
 - Vertical rails mark your paddle column for Spotlight, Sweet spot, Gentle bounce, and Helium.
-- Your paddle goes translucent during Still hands pass-through. Balls fade during Phantom ball or when Gentle bounce makes them harmless outside your paddle column.
+- Your paddle turns see-through during Still hands pass-through. Balls fade during Phantom ball or when Gentle bounce makes them harmless outside your paddle column.
 - Desktop uses hover tooltips; touch devices show a bottom help tip that clears on your next tap or scroll. Menu and Score pulse until opened once.
 
 ## 336 Levels and the Level Editor
@@ -151,16 +152,16 @@ Beyond standard runs:
 - Creative Mode picks any built-in or custom level and stacks any upgrades up to Lv 8. Your last setup saves locally.
 - Single-level play runs one stage on its own.
 - Random Autoplay Demo drops the bot onto a random level with 10 random upgrades and their prerequisites.
-- Stress Test fills the screen with coins and blasts alongside live sim/draw timing bars, FPS, coin count, and particle count.
-- Auto-Play runs a perk-aware bot that targets the lowest brick, banks shots for Bank shot, picks safe walls on directional rules, dodges coins on Coin allergy/Wishing well/Floaters, and keeps moving under Bullet time.
+- Stress Test fills the screen with coins and blasts alongside frame-time bars for game logic and drawing, FPS, coin count, and particle count.
+- Auto-Play runs a bot that adapts to your upgrades: it aims at the lowest brick, banks shots for Bank shot, picks safe walls on directional rules, dodges coins on Coin allergy/Wishing well/Floaters, and keeps moving under Bullet time.
 
 Progress stays local in your browser:
 
 - 110 milestone groups hold 338 goals across Basics (12 groups, 59 goals), Combat (17, 66), Economy (17, 61), Tricks (28, 57), Builds (17, 47), and Explorer (19, 48). Tiers: New (78), Normal (102), Veteran (95), Master (63).
-- 80 multi-level milestones expand to show every tier; 30 are single-goal badges. Filter by category, tier, or status (All, In Progress, Unlocked, Locked) and sort by Default, Nearest, Completed, Tier, or Name. History & Stats shows your 3 nearest incomplete goals, and unlocks toast mid-run.
+- 80 multi-level milestones expand to show every tier; 30 are single-goal badges. Filter by category, tier, or status (All, In Progress, Unlocked, Locked) and sort by Default, Nearest, Completed, Tier, or Name. History & Stats shows your 3 nearest incomplete goals, and new unlocks pop up mid-run.
 - Run history keeps up to 1,000 runs (loads 50, button adds 100 more), sorted by score, recency, or best combo. Play time shows in hours with one decimal. Expanding a run shows its stats, exact upgrade list, and a button to open that build in Creative Mode.
 - End-of-run screens draw stage-by-stage score and peak combo charts, a stage table, and history comparison bars.
-- Settings > Data exports and imports one versioned JSON backup (settings, stats, milestones, history, custom levels, Creative setup, UI prefs). Older backups migrate renamed upgrade IDs and retired settings on import.
+- Settings > Data exports and imports one JSON backup (settings, stats, milestones, history, custom levels, Creative setup, UI prefs). Older backups automatically convert renamed upgrades and retired settings when imported.
 
 ## Controls and Themes
 
@@ -173,17 +174,17 @@ Progress stays local in your browser:
 | Restart run | R | Menu button |
 | Fullscreen | F | Build panel |
 
-Layout adapts to portrait and landscape while respecting notches, rounded corners, and home bars. Portrait and touch landscape add extra space below the paddle for your thumb, with matching touch or desktop launch hints. Auto-pause covers tab switches, minimize, resize, rotation, and optional finger lift. Optional Random pause delay waits 10 to 500 ms before manual pauses. Desktop adds optional Pointer lock with sensitivity, paddle smoothing, and arrow-key navigation inside dialogs.
+Layout adapts to portrait and landscape while respecting notches, rounded corners, and home bars. Portrait and touch landscape add extra space below the paddle for your thumb, with matching touch or desktop launch hints. Auto-pause covers tab switches, minimize, resize, rotation, and optional finger lift. Optional Random pause delay waits 10 to 500 ms before manual pauses. Desktop adds optional mouse lock (Pointer lock) with sensitivity, paddle smoothing, and arrow-key navigation inside dialogs.
 
 Ten flat themes: Black Blue, Dark Blue, Orange, Green, Purple, Gold, Red, Teal, Light, and Gray. You also get sliders for accent hue and strength, surface choice (AMOLED Black, Dark, Light), corner radius (Sharp to Extra Round), brick style (Solid, Rounded, Outlined), UI motion (Reduced, Standard, Springy), high-contrast borders, and brick-colored coins. Dependent settings disable automatically when their parent switch is off (muting audio disables Combo pitch climb; 0% particles disables Missed shot trails).
 
 ## Performance and Offline Play
 
-- Launch detects display refresh rate (24 to 360 Hz) and sets the top of the Target frame rate slider (down to 20 FPS). Lower caps sleep between frames.
+- Launch detects display refresh rate (24 to 360 Hz) and sets the top of the Target frame rate slider (down to 20 FPS). Lower caps save power and battery.
 - Paused states and open menus stop drawing new frames until you resume.
-- Supported mobile browsers keep the screen awake during active play and release the wake lock on pause.
-- Static bricks render to a cached layer that redraws only on breaks, cracks, or color changes. Spinning coins use pre-drawn 128-angle sprite sheets per color.
-- Render scale options: Auto (up to 2.5x), 1x, 1.5x, 2x, or Native Max (up to 4x). Separate sliders control particle density (0% to 150%), max visible coins (80 to 1,600), and screen shake (0% to 150%).
+- Supported mobile browsers keep the screen awake during active play and let it sleep again when paused.
+- Unchanged bricks are cached until broken, cracked, or recolored, and spinning coins reuse pre-drawn 128-angle sprites.
+- Resolution scale options: Auto (up to 2.5x), 1x, 1.5x, 2x, or Native Max (up to 4x). Separate sliders control particle density (0% to 150%), max visible coins (80 to 1,600), and screen shake (0% to 150%).
 - If active play holds 30 FPS or lower for most of 6 or more seconds, the shop or end screen offers a one-tap Optimize button (Clean visuals on, particles at 50%).
 - Offline caching downloads all assets once. Updates only fetch changed files and copy unchanged ones from the previous cache.
-- Update checks run on load, focus, tab return, reconnect, and every 30 minutes. Idle main-menu sessions with no active run reload automatically; otherwise you get a reload button or toast (autosaving first), plus manual Check for Updates in Settings > Data.
+- Update checks run on load, focus, tab return, reconnect, and every 30 minutes. If you are idle on the main menu with no active run, updates reload automatically; otherwise you get a reload button or toast (autosaving first), plus manual Check for Updates in Settings > Data.
