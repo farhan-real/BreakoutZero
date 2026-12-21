@@ -72,12 +72,25 @@
     return ok;
   }
 
+  function hasMinHistoryCoins(run) {
+    if (!run) return false;
+    const coins = run.stats?.totalCoinsCaught || run.levelCaughtCoins || 0;
+    return Math.max(coins, run.score || 0) > 10;
+  }
+
+  function archiveActiveRunFlow(app) {
+    const r = app.state?.run;
+    if (!r || r.mode !== 'normal' || r.endRecorded) return;
+    recordRunEndFlow(app, r, false, false);
+  }
+
   async function discardShopRunFlow(app, reopenFn = null) {
     const r = app.state.run;
+    const willSave = hasMinHistoryCoins(r);
     if (app.state.settings?.confirmPrompts !== false && r) {
       const ok = await openConfirmDialog(app.dialogs, {
         title: 'Discard this run?',
-        message: `You cleared Stage ${r.levelIndex + 1} with $${r.score}. Closing the shop will discard this run.`,
+        message: `You cleared Stage ${r.levelIndex + 1} with $${r.score}. ${willSave ? 'This run will be saved to your history.' : 'Runs with 10 coins or fewer are not saved to history.'}`,
         confirmLabel: 'Discard Run',
         cancelLabel: 'Back to Shop',
         danger: true
@@ -89,12 +102,14 @@
     }
     app.cancelPauseTimer?.();
     app.quickPaused = false;
+    archiveActiveRunFlow(app);
     startNewRunFlow(app, true);
-    app.uiCtx.toast('Run discarded', 'info', 'trash');
+    app.uiCtx.toast(willSave ? 'Run saved to history' : 'Run discarded', 'info', 'trash');
     app.actions().openMenu();
   }
 
   function startNewRunFlow(app, silent = false) {
+    archiveActiveRunFlow(app);
     saveAutosave(null);
     const avoidLevelId = app.state.run?.currentLevel?.id || '';
     app.state.run = createRun({
@@ -140,6 +155,7 @@
     run.stats = { ...run.stats, ...(snap.stats || {}) };
     setupLevel(run, snap.levelIndex || 0, app.state.settings.delayedStart);
     hydrateTracker?.(run, snap.track);
+    archiveActiveRunFlow(app);
     if (app.state.settings.autoPlay) markBotUsed?.(run);
     app.state.run = run;
     app.dialogs.close();
@@ -148,6 +164,7 @@
   }
 
   function startPreviewFlow(app, level, mode) {
+    archiveActiveRunFlow(app);
     app.state.run = createRun({ mode, singleLevel: level, delayedStart: false });
     app.dialogs.close();
     app.state.paused = false;
@@ -155,6 +172,7 @@
   }
 
   function startSandboxFlow(app, level, perks) {
+    archiveActiveRunFlow(app);
     app.state.run = createRun({ mode: 'sandbox', singleLevel: level, presetPerks: perks, delayedStart: false });
     app.dialogs.close();
     app.state.paused = false;
@@ -189,8 +207,8 @@
     saveProfile?.(p);
   }
 
-  function recordRunEndFlow(app, run, won) {
-    if (run.endRecorded) return;
+  function recordRunEndFlow(app, run, won, showDialog = true) {
+    if (!run || run.endRecorded) return;
     run.endRecorded = true;
     run.status = 'ended';
     saveAutosave(null);
@@ -208,73 +226,89 @@
       const delta = Math.max(0, run.score - (run.persistedScore || 0));
       isNewBest = Boolean(run.beatHighScore || run.score > p.highScore);
       run.persistedScore = run.score;
-      const ownedPerks = {};
-      for (const [k, v] of Object.entries(run.perks)) {
-        if (v > 0) ownedPerks[k] = v;
+      const saveToHistory = hasMinHistoryCoins(run);
+
+      if (!saveToHistory) {
+        if (delta > 0 || isNewBest) {
+          const nextProfile = {
+            ...p,
+            highScore: Math.max(p.highScore, run.score),
+            totalScore: p.totalScore + delta
+          };
+          updateProfile(app.state, nextProfile);
+        }
+      } else {
+        const ownedPerks = {};
+        for (const [k, v] of Object.entries(run.perks)) {
+          if (v > 0) ownedPerks[k] = v;
+        }
+
+        const entry = {
+          date: Date.now(),
+          score: run.score,
+          starter: run.starterPerkId,
+          levelReached: run.levelIndex + 1,
+          maxCombo: run.stats.maxCombo,
+          goldMedals: run.stats.goldMedals,
+          silverMedals: run.stats.silverMedals || 0,
+          bricksBroken: run.stats.bricksBroken,
+          coinsCaught: run.stats.totalCoinsCaught || run.levelCaughtCoins,
+          coinsSpawned: run.stats.totalCoinsSpawned || run.levelSpawnedCoins,
+          misses: run.stats.totalMisses ?? run.levelMisses,
+          paddleBounces: run.stats.paddleBounces || 0,
+          wallBounces: run.stats.wallBounces || 0,
+          ballsLost: run.stats.ballsLost || 0,
+          upgradesPicked: run.stats.upgradesPicked || 0,
+          runTimeMs: Math.round(run.totalTimeMs || run.levelTimeMs),
+          perks: ownedPerks,
+          won
+        };
+        run.savedHistoryDate = entry.date;
+
+        const starterKey = run.starterPerkId || 'random';
+        const starterRecords = { ...(p.starterRecords || {}) };
+        const prevRec = starterRecords[starterKey] || { highScore: 0, maxLevel: 0, runs: 0, wins: 0 };
+        starterRecords[starterKey] = {
+          highScore: Math.max(prevRec.highScore, run.score),
+          maxLevel: Math.max(prevRec.maxLevel, run.levelIndex + 1),
+          runs: prevRec.runs + 1,
+          wins: prevRec.wins + (won ? 1 : 0)
+        };
+
+        const nextProfile = {
+          ...p,
+          highScore: Math.max(p.highScore, run.score),
+          totalScore: p.totalScore + delta,
+          totalRuns: p.totalRuns + 1,
+          totalWins: (p.totalWins || 0) + (won ? 1 : 0),
+          totalBricks: p.totalBricks + run.stats.bricksBroken,
+          totalPlayTimeMs: (p.totalPlayTimeMs || 0) + entry.runTimeMs,
+          maxLevelReached: Math.max(p.maxLevelReached || 0, run.levelIndex + 1),
+          bestCombo: Math.max(p.bestCombo || 1, run.stats.maxCombo),
+          totalGoldMedals: p.totalGoldMedals + run.stats.goldMedals,
+          totalSilverMedals: (p.totalSilverMedals || 0) + (run.stats.silverMedals || 0),
+          totalCoinsCaught: (p.totalCoinsCaught || 0) + entry.coinsCaught,
+          totalCoinsSpawned: (p.totalCoinsSpawned || 0) + entry.coinsSpawned,
+          totalMisses: (p.totalMisses || 0) + entry.misses,
+          totalPaddleBounces: (p.totalPaddleBounces || 0) + entry.paddleBounces,
+          totalWallBounces: (p.totalWallBounces || 0) + entry.wallBounces,
+          totalBallsLost: (p.totalBallsLost || 0) + entry.ballsLost,
+          starterRecords,
+          history: [entry, ...p.history].slice(0, 1000)
+        };
+
+        if (!run.track?.wasBotUsed) {
+          mergeRunProgress?.(nextProfile, run, won, isNewBest);
+          newlyUnlocked = evaluateProfileUnlocks(nextProfile);
+        }
+        updateProfile(app.state, nextProfile);
+        requestPersistentStorage?.();
       }
-
-      const entry = {
-        date: Date.now(),
-        score: run.score,
-        starter: run.starterPerkId,
-        levelReached: run.levelIndex + 1,
-        maxCombo: run.stats.maxCombo,
-        goldMedals: run.stats.goldMedals,
-        silverMedals: run.stats.silverMedals || 0,
-        bricksBroken: run.stats.bricksBroken,
-        coinsCaught: run.stats.totalCoinsCaught || run.levelCaughtCoins,
-        coinsSpawned: run.stats.totalCoinsSpawned || run.levelSpawnedCoins,
-        misses: run.stats.totalMisses ?? run.levelMisses,
-        paddleBounces: run.stats.paddleBounces || 0,
-        wallBounces: run.stats.wallBounces || 0,
-        ballsLost: run.stats.ballsLost || 0,
-        upgradesPicked: run.stats.upgradesPicked || 0,
-        runTimeMs: Math.round(run.totalTimeMs || run.levelTimeMs),
-        perks: ownedPerks,
-        won
-      };
-
-      const starterKey = run.starterPerkId || 'random';
-      const starterRecords = { ...(p.starterRecords || {}) };
-      const prevRec = starterRecords[starterKey] || { highScore: 0, maxLevel: 0, runs: 0, wins: 0 };
-      starterRecords[starterKey] = {
-        highScore: Math.max(prevRec.highScore, run.score),
-        maxLevel: Math.max(prevRec.maxLevel, run.levelIndex + 1),
-        runs: prevRec.runs + 1,
-        wins: prevRec.wins + (won ? 1 : 0)
-      };
-
-      const nextProfile = {
-        ...p,
-        highScore: Math.max(p.highScore, run.score),
-        totalScore: p.totalScore + delta,
-        totalRuns: p.totalRuns + 1,
-        totalWins: (p.totalWins || 0) + (won ? 1 : 0),
-        totalBricks: p.totalBricks + run.stats.bricksBroken,
-        totalPlayTimeMs: (p.totalPlayTimeMs || 0) + entry.runTimeMs,
-        maxLevelReached: Math.max(p.maxLevelReached || 0, run.levelIndex + 1),
-        bestCombo: Math.max(p.bestCombo || 1, run.stats.maxCombo),
-        totalGoldMedals: p.totalGoldMedals + run.stats.goldMedals,
-        totalSilverMedals: (p.totalSilverMedals || 0) + (run.stats.silverMedals || 0),
-        totalCoinsCaught: (p.totalCoinsCaught || 0) + entry.coinsCaught,
-        totalCoinsSpawned: (p.totalCoinsSpawned || 0) + entry.coinsSpawned,
-        totalMisses: (p.totalMisses || 0) + entry.misses,
-        totalPaddleBounces: (p.totalPaddleBounces || 0) + entry.paddleBounces,
-        totalWallBounces: (p.totalWallBounces || 0) + entry.wallBounces,
-        totalBallsLost: (p.totalBallsLost || 0) + entry.ballsLost,
-        starterRecords,
-        history: [entry, ...p.history].slice(0, 1000)
-      };
-
-      if (!run.track?.wasBotUsed) {
-        mergeRunProgress?.(nextProfile, run, won, isNewBest);
-        newlyUnlocked = evaluateProfileUnlocks(nextProfile);
-      }
-      updateProfile(app.state, nextProfile);
-      requestPersistentStorage?.();
     }
 
-    openGameOverDialog(app.uiCtx, run, won, isNewBest, newlyUnlocked);
+    if (showDialog) {
+      openGameOverDialog(app.uiCtx, run, won, isNewBest, newlyUnlocked);
+    }
   }
 
   function buildAutoplayDemoPerks() {
@@ -398,6 +432,7 @@
     buildAutoplayDemoPerks,
     resetDemoRun,
     flushLiveScore,
+    archiveActiveRunFlow,
     recordRunEndFlow,
     handleLevelClearFlow,
     handleRunLostFlow

@@ -7,7 +7,7 @@
     FrameLoop, PerfWatch, stepSimulation, launchBalls, StageRenderer, queryDom, initTooltips, showToast,
     DialogController, HudController, openMainMenu, openBuildInspector,
     openUpgradeCodex, openLevelLibrary, openSettingsDialog, openSandboxDialog,
-    openHistoryDialog, openMilestonesDialog, openLevelEditor, confirmLeaveActiveRun, discardShopRunFlow, startNewRunFlow, resumeAutosaveFlow,
+    openHistoryDialog, openMilestonesDialog, openLevelEditor, confirmLeaveActiveRun, archiveActiveRunFlow, discardShopRunFlow, startNewRunFlow, resumeAutosaveFlow,
     startPreviewFlow, startSandboxFlow, buildAutoplayDemoPerks, resetDemoRun, flushLiveScore, handleLevelClearFlow, handleRunLostFlow,
     createRun, getAllLevels, loadUiPrefs, saveUiPrefs
   } = BZ;
@@ -227,6 +227,7 @@
           const pick = lvls[Math.floor(Math.random() * lvls.length)];
           this.cancelPauseTimer();
           this.quickPaused = false;
+          archiveActiveRunFlow(this);
           this.state.run = createRun({
             mode: 'autoplay',
             singleLevel: pick,
@@ -245,6 +246,7 @@
           const pick = lvls[Math.floor(Math.random() * lvls.length)];
           this.cancelPauseTimer();
           this.quickPaused = false;
+          archiveActiveRunFlow(this);
           this.state.run = createRun({
             mode: 'stress',
             singleLevel: pick,

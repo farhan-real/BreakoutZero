@@ -54,16 +54,18 @@
 
     const progressionHtml = buildLevelProgressionHtml(run.stats.levelHistory || [], shortNum);
 
-    const currentEntry = prof.history?.[0] || {
-      score: run.score,
-      maxCombo: run.stats.maxCombo,
-      bricksBroken: run.stats.bricksBroken,
-      coinsCaught: totalCaught,
-      coinsSpawned: totalSpawned,
-      misses: totalMisses,
-      paddleBounces: bounces,
-      runTimeMs: totalTimeMs
-    };
+    const currentEntry = (run.savedHistoryDate && prof.history?.[0]?.date === run.savedHistoryDate)
+      ? prof.history[0]
+      : {
+        score: run.score,
+        maxCombo: run.stats.maxCombo,
+        bricksBroken: run.stats.bricksBroken,
+        coinsCaught: totalCaught,
+        coinsSpawned: totalSpawned,
+        misses: totalMisses,
+        paddleBounces: bounces,
+        runTimeMs: totalTimeMs
+      };
     const histogramsHtml = run.mode === 'normal'
       ? buildRunHistogramsHtml(prof.history || [currentEntry], currentEntry, shortNum)
       : '';

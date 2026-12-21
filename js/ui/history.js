@@ -123,7 +123,7 @@
           </div>
           <div class="menulist">${listHtml}</div>
           ${remaining > 0 ? `<button type="button" class="btn tonal sm" id="histmore">Show ${Math.min(100, remaining)} more (${remaining} left)</button>` : ''}
-        ` : '<div class="emptystate">Finish a run to see your history here.</div>'}
+        ` : '<div class="emptystate">Finish or exit a run with more than 10 coins to see your history here.</div>'}
 
         <div class="sectionhead">Milestones (${msSum.goalsDone} / ${msSum.goalsTotal})</div>
         <div class="mssummary">
