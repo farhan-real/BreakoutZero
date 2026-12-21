@@ -111,7 +111,7 @@
     ['endlesszen', 'overtime'],
     ['endlesszen', 'extrachoice'],
     ['endlesszen', 'extrarerolls'],
-    ['endlesszen', 'bonusreroll'],
+    ['endlesszen', 'goldreroll'],
     ['endlesszen', 'luckyshop'],
     ['oneshot', 'piercing'],
     ['gentlebounce', 'piercing'],

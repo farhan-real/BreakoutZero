@@ -380,8 +380,8 @@
       queueUnlockToasts?.(app.uiCtx, liveUnlocks);
       saveProfile?.(app.state.profile);
     }
-    if (run.perks.bonusreroll && snap.gold > 0) {
-      run.rerolls += run.perks.bonusreroll;
+    if (run.perks.goldreroll && snap.gold > 0) {
+      run.rerolls += run.perks.goldreroll;
     }
 
     const total = getTotalLevels(run);

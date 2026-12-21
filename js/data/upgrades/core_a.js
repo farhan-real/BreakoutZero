@@ -150,9 +150,9 @@
       category: 'run',
       risk: 'benefit',
       icon: 'reroll',
-      max: 2,
+      max: 1,
       summary: '+1 shop reroll after every stage.',
-      detail: 'Gives +1 extra reroll per stack each time the shop opens.'
+      detail: 'Gives +1 extra reroll each time the shop opens.'
     },
     {
       id: 'cornershot',

@@ -5,8 +5,8 @@
 
   const CORE_PLUS_UPGRADES = [
     {
-      id: 'bonusreroll',
-      name: 'Bonus reroll',
+      id: 'goldreroll',
+      name: 'Gold reroll',
       category: 'run',
       risk: 'benefit',
       icon: 'reroll',

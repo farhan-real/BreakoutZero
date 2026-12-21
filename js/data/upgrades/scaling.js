@@ -18,7 +18,7 @@
     overclock: { formula: 'Formula: raises every upgrade cap by +level (including itself).' },
     foresight: { stopAt: 3, formula: 'No extra effect past Lv 3. Lv 2 outlines bricks; Lv 3 adds ball direction lines.' },
     forgiving: { formula: 'Formula: ignores the first level missed shots each stage.' },
-    extrarerolls: { formula: 'Formula: +level shop rerolls after each stage (hard cap Lv 4).' },
+    extrarerolls: { stopAt: 1, formula: 'No extra effect past Lv 1. Adds +1 shop reroll after each stage.' },
     cornershot: { formula: 'Formula: paddle moves level brick widths past each side wall.' },
     warmcoin: { formula: 'Formula: +3 x level bonus coins on the first direct break each stage.' },
     coinbrake: { formula: 'Formula: bottom-zone drag is 1.4 x level below 75% screen height.' },

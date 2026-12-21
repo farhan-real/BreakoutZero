@@ -36,7 +36,7 @@
     coinrain: 1,
     chainflash: 1,
     roundbricks: 1,
-    extrarerolls: 4,
+    extrarerolls: 1,
     chainshock: 4,
     sidelasers: 4,
     shockwave: 4,
@@ -50,7 +50,7 @@
     leftgravity: 3,
     rightgravity: 3,
     splitshot: 2,
-    bonusreroll: 3,
+    goldreroll: 3,
     aftershock: 3,
     twincoin: 4,
     topmortar: 3
@@ -181,7 +181,7 @@
     }
     if (id === 'extrachoice') return `Shows +${n} extra shop choice${n > 1 ? 's' : ''} after each stage.`;
     if (id === 'extrarerolls') return `+${n} shop reroll${n > 1 ? 's' : ''} after each stage.`;
-    if (id === 'bonusreroll') return `+${n} shop reroll${n > 1 ? 's' : ''} on any Gold medal clear.`;
+    if (id === 'goldreroll') return `+${n} shop reroll${n > 1 ? 's' : ''} on any Gold medal clear.`;
     if (id === 'safetynet') return `Keeps ${calcSoftPct(n)}% of combo above the floor on reset.`;
     if (id === 'carryover') return `Carries ${calcSoftPct(n)}% of your ending combo into the next stage.`;
     if (id === 'respawn') return `${calcSoftPct(n)}% of broken bricks return after ${(3 / n).toFixed(1)}s.`;

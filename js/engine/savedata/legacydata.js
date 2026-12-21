@@ -4,7 +4,7 @@
   const BZ = (window.BZ = window.BZ || {});
 
   /* Bump this version and append a step to LEGACY_MIGRATIONS when changing saved formats or names. */
-  const LEGACY_SCHEMA_VERSION = 3;
+  const LEGACY_SCHEMA_VERSION = 4;
 
   /* Each entry accepts multiple old aliases in `old: [...]` and optional `oldNames` / `name`. */
   const LEGACY_MIGRATIONS = [
@@ -166,6 +166,20 @@
       migrate(bundle) {
         if (bundle.settings && typeof bundle.settings === 'object') {
           delete bundle.settings.uiSounds;
+        }
+      }
+    },
+    {
+      version: 4,
+      note: 'Rename Bonus reroll (bonusreroll) to Gold reroll (goldreroll) and cap Extra rerolls at Lv 1.',
+      renames: {
+        upgrades: [
+          { old: ['bonusreroll'], to: 'goldreroll', oldNames: ['Bonus reroll'], name: 'Gold reroll' }
+        ]
+      },
+      migrate(bundle) {
+        if (bundle.autosave?.perks && bundle.autosave.perks.extrarerolls > 1) {
+          bundle.autosave.perks.extrarerolls = 1;
         }
       }
     }

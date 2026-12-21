@@ -36,7 +36,7 @@ You never see the same upgrade twice in one shop. Most slots use weighted odds t
 - The first 30% of weighted slots (at least 1) favor Boosters and Combo upgrades (40% more likely); the remaining weighted slots lower them (30% less likely) to leave room for other categories.
 - The last 30% of choices (at least 1 when 2 or more choices appear) are completely random from every upgrade you can get, ignoring all odds, bonuses, conflicts, and settings.
 
-Rerolls are also completely random. You start with 1 reroll per run (Extra rerolls and Bonus reroll add more), and rerolling picks randomly from every upgrade you can get.
+Rerolls are also completely random. You start with 1 reroll per run (Extra rerolls and Gold reroll add more), and rerolling picks randomly from every upgrade you can get.
 
 Shop controls:
 

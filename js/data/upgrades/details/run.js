@@ -33,11 +33,11 @@
       notes: ['Levels past Lv 1 need Overclock.']
     },
     extrarerolls: {
-      desc: 'Gives you extra shop rerolls after every cleared stage. Any rerolls you do not use stay for later stages.',
-      perLevel: (n) => `+${n} reroll${n === 1 ? '' : 's'} added after every cleared stage.`,
-      notes: ['Hard cap is Lv 4, even with Overclock.']
+      desc: 'Gives you 1 extra shop reroll after every cleared stage. Any rerolls you do not use stay for later stages.',
+      perLevel: () => '+1 reroll added after every cleared stage.',
+      notes: ['Hard cap is Lv 1, even with Overclock.']
     },
-    bonusreroll: {
+    goldreroll: {
       desc: 'When you clear a stage and earn at least one Gold medal (Speed, Coins, or Accuracy), you get +1 shop reroll per level. You only get this once per stage, even if you earn 2 or 3 Gold medals.',
       perLevel: (n) => `+${n} shop reroll${n === 1 ? '' : 's'} on any stage clear with 1 or more Gold medals.`,
       notes: ['Hard cap is Lv 3.', 'Unused rerolls carry over to later stages.']
