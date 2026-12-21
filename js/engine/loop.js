@@ -2,19 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { SIM_LIMITS } = BZ;
-
-  const STD_RATES = [24, 30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 180, 240, 360];
-  const MIN_FPS = 20;
-
-  function snapRefreshRate(rawHz) {
-    const clamped = Math.max(MIN_FPS, Math.min(360, rawHz));
-    for (let i = 0; i < STD_RATES.length; i++) {
-      const rate = STD_RATES[i];
-      if (Math.abs(clamped - rate) / rate <= 0.06) return rate;
-    }
-    return Math.round(clamped);
-  }
+  const { SIM_LIMITS, MIN_TARGET_FPS: MIN_FPS, RefreshProbe } = BZ;
 
   class FrameLoop {
     constructor(onTick, onRender, shouldSleep = null) {
@@ -24,7 +12,6 @@
       this.rafId = 0;
       this.timerId = 0;
       this.lastTime = 0;
-      this.lastRafTime = 0;
       this.nextFrameTime = 0;
       this.running = false;
       this.sleeping = false;
@@ -36,15 +23,20 @@
       this.sampleAccum = 0;
 
       this.detectedFps = 60;
-      this.probeDeltas = [];
-      this.probeDone = false;
-      this.probeRafId = 0;
       this.targetFps = 0;
       this.onDetectedFps = null;
 
+      this.probe = new RefreshProbe((hz, liveOnly) => {
+        if (liveOnly && hz <= this.detectedFps) return;
+        if (hz === this.detectedFps) return;
+        this.detectedFps = hz;
+        this.fps = Math.min(this.fps, hz);
+        if (this.onDetectedFps) this.onDetectedFps(hz);
+      });
+      this.probe.canRun = () => this.running && !this.hidden;
+
       this.boundStep = this.step.bind(this);
       this.boundRafWake = this.scheduleRaf.bind(this);
-      this.boundProbe = this.probeStep.bind(this);
     }
 
     getEffectiveTargetFps() {
@@ -59,6 +51,7 @@
       if (next === this.targetFps) return;
       this.targetFps = next;
       this.nextFrameTime = 0;
+      this.probe.resetLive();
       if (this.running && !this.hidden) this.wake();
     }
 
@@ -66,13 +59,19 @@
       this.hidden = Boolean(isHidden);
       if (this.hidden) {
         this.cancelScheduled();
+        this.probe.stop();
+        this.probe.resetLive();
       } else if (this.running) {
-        this.lastTime = performance.now();
+        this.lastTime = 0;
         this.nextFrameTime = 0;
         this.forceRender = true;
         this.wake();
-        if (!this.probeDone) this.startProbe();
+        this.reprobe();
       }
+    }
+
+    reprobe() {
+      if (this.running && !this.hidden) this.probe.start();
     }
 
     requestRender() {
@@ -84,7 +83,8 @@
       if (!this.running || this.hidden) return;
       if (this.sleeping || (!this.rafId && !this.timerId)) {
         this.sleeping = false;
-        this.lastTime = performance.now();
+        this.lastTime = 0;
+        this.probe.resetLive();
         this.nextFrameTime = 0;
         this.scheduleRaf();
       }
@@ -107,57 +107,23 @@
       this.rafId = requestAnimationFrame(this.boundStep);
     }
 
-    startProbe() {
-      if (this.probeDone || this.probeRafId || typeof requestAnimationFrame !== 'function') return;
-      this.lastRafTime = 0;
-      this.probeDeltas.length = 0;
-      this.probeRafId = requestAnimationFrame(this.boundProbe);
-    }
-
-    probeStep(now) {
-      this.probeRafId = 0;
-      if (this.hidden) return;
-      if (this.lastRafTime > 0) {
-        const d = now - this.lastRafTime;
-        if (d >= 2 && d <= 55) this.probeDeltas.push(d);
-      }
-      this.lastRafTime = now;
-      if (this.probeDeltas.length >= 24) {
-        const sorted = this.probeDeltas.slice().sort((a, b) => a - b);
-        const trim = Math.max(0, Math.floor(sorted.length * 0.15));
-        const core = sorted.slice(trim, sorted.length - trim);
-        const median = core[Math.floor(core.length / 2)] || sorted[Math.floor(sorted.length / 2)];
-        const detected = snapRefreshRate(1000 / Math.max(2, median));
-        this.probeDone = true;
-        if (detected !== this.detectedFps) {
-          this.detectedFps = detected;
-          this.fps = Math.min(this.fps, detected);
-          if (this.onDetectedFps) this.onDetectedFps(detected);
-        }
-        return;
-      }
-      if (this.running) this.probeRafId = requestAnimationFrame(this.boundProbe);
-    }
-
     start() {
       if (this.running) return;
       this.running = true;
       this.sleeping = false;
       this.forceRender = true;
-      this.lastTime = performance.now();
+      this.lastTime = 0;
       this.nextFrameTime = 0;
+      this.probe.resetLive();
       this.scheduleRaf();
-      this.startProbe();
+      this.probe.start();
     }
 
     stop() {
       this.running = false;
       this.sleeping = false;
       this.cancelScheduled();
-      if (this.probeRafId) {
-        cancelAnimationFrame(this.probeRafId);
-        this.probeRafId = 0;
-      }
+      this.probe.stop();
     }
 
     scheduleNext(now) {
@@ -173,6 +139,7 @@
       }
       const waitMs = this.nextFrameTime - now - 4;
       if (waitMs > 4) {
+        this.probe.resetLive();
         this.timerId = setTimeout(this.boundRafWake, Math.floor(waitMs));
       } else {
         this.scheduleRaf();
@@ -196,10 +163,14 @@
       if (canSleep) {
         this.sleeping = true;
         this.nextFrameTime = 0;
+        this.probe.resetLive();
         return;
       }
 
-      const rawMs = Math.max(0.5, now - this.lastTime);
+      if (capped) this.probe.resetLive();
+      else this.probe.sampleLive(now);
+
+      const rawMs = this.lastTime > 0 ? Math.max(0.5, now - this.lastTime) : (1000 / Math.max(MIN_FPS, this.detectedFps));
       this.lastTime = now;
       this.forceRender = false;
 
@@ -227,11 +198,12 @@
       if (this.shouldSleep && this.shouldSleep() && !this.forceRender) {
         this.sleeping = true;
         this.nextFrameTime = 0;
+        this.probe.resetLive();
         return;
       }
       this.scheduleNext(performance.now());
     }
   }
 
-  Object.assign(BZ, { FrameLoop, MIN_TARGET_FPS: MIN_FPS });
+  Object.assign(BZ, { FrameLoop });
 })();

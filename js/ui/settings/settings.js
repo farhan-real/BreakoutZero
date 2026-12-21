@@ -225,6 +225,7 @@
       if (scroller && scroller.scrollTop !== prevTop) {
         scroller.scrollTop = prevTop;
       }
+      if (tab === 'graphics') ctx.loop?.reprobe?.();
     }
 
     body.querySelectorAll('[data-tab]').forEach((b) => {
