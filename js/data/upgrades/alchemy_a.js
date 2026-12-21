@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'wind',
       max: 3,
-      summary: 'Coins not above your paddle slow down or float up.',
-      detail: 'Coins outside your paddle width fall 65% slower at Lv 1, float up slowly at Lv 2, and rise fast at Lv 3.'
+      summary: 'Coins outside your paddle slow or float up and pull inward.',
+      detail: 'Coins outside your paddle width pull toward it and fall 65% slower at Lv 1, float up slowly at Lv 2, and rise fast at Lv 3.'
     },
     {
       id: 'paintcoins',

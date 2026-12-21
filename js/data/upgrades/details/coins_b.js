@@ -41,14 +41,14 @@
       notes: ['Hard cap is Lv 1, even with Overclock.']
     },
     helium: {
-      desc: 'Changes how fast coins fall when they are not directly above your paddle (and still above the bottom area). Coins above your paddle fall normally so you can catch them. Coins off to the side fall slower or float upward until you move under them.',
+      desc: 'Changes how fast coins fall when they are not directly above your paddle (and still above the bottom area), and pulls them inward into your paddle width. Coins above your paddle fall normally so you can catch them.',
       perLevel: (n) => {
-        if (n === 1) return 'Coins to the side fall 65% slower (35% gravity).';
-        if (n === 2) return 'Coins to the side float slowly upward (-24% gravity).';
+        if (n === 1) return 'Coins to the side pull inward and fall 65% slower (35% gravity).';
+        if (n === 2) return 'Coins to the side pull inward and float slowly upward (-24% gravity).';
         const liftPct = Math.round((0.55 + (n - 3) * 0.3) * 100);
-        return `Coins to the side rise quickly upward (-${liftPct}% gravity).`;
+        return `Coins to the side pull inward and rise quickly upward (-${liftPct}% gravity).`;
       },
-      notes: ['Slide your paddle under a floating coin to let it fall back down to you.']
+      notes: ['Coins drift inward until they enter your paddle width, then fall normally.']
     },
     luckypayout: {
       desc: 'Each coin you catch has a random chance to pay an extra 15% value (at least +1). This bonus also counts toward your stage coin catch stats.',

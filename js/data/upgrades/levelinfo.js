@@ -92,8 +92,8 @@
       3: 'Lv 3+: Draws flight direction lines on each ball.'
     },
     helium: {
-      2: 'Lv 2: Coins outside your paddle width float slowly upward.',
-      3: 'Lv 3+: Coins outside your paddle width rise fast until you move under them.'
+      2: 'Lv 2: Coins outside your paddle width pull inward and float slowly upward.',
+      3: 'Lv 3+: Coins outside your paddle width pull inward and rise fast until above your paddle.'
     },
     vacuumblast: {
       2: 'Lv 2+: Also grows explosion size by +1 brick ring per extra stack.'

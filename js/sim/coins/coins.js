@@ -216,8 +216,14 @@
       const cr = c.r;
       if (baseGrav !== 0) {
         let grav = baseGrav * c.weight;
-        if (helium && prevY < ARENA_H - 0.04 && Math.abs(prevX - padX) >= padHalfW + cr) {
+        const dxPad = padX - prevX;
+        const distOut = Math.abs(dxPad) - (padHalfW + cr);
+        if (helium && prevY < ARENA_H - 0.04 && distOut >= 0) {
           grav -= grav * heliumLift;
+          const dir = dxPad >= 0 ? 1 : -1;
+          const pull = (0.35 + helium * 0.2) * Math.min(1, 0.25 + distOut * 3) * dt;
+          c.vx += dir * pull;
+          if (Math.abs(dxPad) < 0.35) c.vx *= Math.exp(-0.5 * dt);
         }
         c.vy += grav * dt;
       }

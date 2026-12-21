@@ -117,7 +117,7 @@
     ballsattractcoins: { formula: 'Formula: pull toward nearest ball is 1.5 x level within 42% width.' },
     bricksattractcoins: { formula: 'Formula: nearby bricks pull coins at level times base strength.' },
     coinwarp: { stopAt: 2, formula: 'No extra effect past Lv 2. Lv 2 adds wall hits to brick hits.' },
-    helium: { formula: 'Formula: Lv 1-3 are fixed steps. Lv 3+ adds +30% upward lift per extra level.' },
+    helium: { formula: 'Formula: Lv 1-3 lift steps are fixed (Lv 3+ adds +30% upward lift per extra level). Inward pull scales with level.' },
     paintcoins: { formula: 'Formula: each coin paints the first level normal bricks it touches.' },
     colorcoat: { formula: 'Formula: first level wrong-color hits after a paddle hit paint instead of breaking.' },
     rainbow: { formula: 'Formula: level / (1 + level) chance for rainbow coins. Gains get smaller each level.' },
