@@ -254,7 +254,7 @@
         discoIdx: i % 8,
         hitBrickThisVolley: false,
         hitTopThisVolley: false,
-        bouncedToEmptyLevel: run.aliveCount < ballCount,
+        bouncedToEmptyLevel: run.aliveCount <= 0,
         bricksSinceBounce: 0,
         wallBouncesSinceHit: 0,
         pierceLeft: (p.piercing || 0) * 2 + (p.wallreload || 0),

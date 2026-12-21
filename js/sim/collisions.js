@@ -149,6 +149,29 @@
     }
   }
 
+  function isMissedShot(run, ball) {
+    return !ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0;
+  }
+
+  function registerMissedShot(run, ball, x, y, settings, sound, doReset = true) {
+    if (!isMissedShot(run, ball)) return false;
+    const p = run.perks;
+    pushTrailPoint(ball, settings, x, y);
+    run.levelMisses++;
+    if (run.levelMisses <= (p.forgiving || 0)) {
+      spawnMissTrail(run, settings, ball.trail, '#00b2ff');
+      if (settings.comboPopups) spawnPopup(run, x, y - 0.06, 'Forgiven', '#00b2ff', false, -0.09);
+    } else {
+      run.stats.totalMisses++;
+      spawnMissTrail(run, settings, ball.trail, '#ff2b3a');
+      const lost = doReset ? resetCombo(run, x, y - 0.06, 'missed shot', settings, sound) : 0;
+      if (!lost && settings.comboPopups) {
+        spawnPopup(run, x, y - 0.06, 'Missed', '#ff2b3a', true, 0.04);
+      }
+    }
+    return true;
+  }
+
   function resolvePaddleCollision(run, ball, settings, sound) {
     const pad = run.paddle;
     const p = run.perks;
@@ -164,22 +187,8 @@
     const top = getPaddleSurfaceY(pad, p, clamp(ball.x, left, right));
     if (ball.y + ball.r < top || ball.y - ball.r > bot) return;
 
-    /* Missed shot rule: hit top without touching brick, bricks remain, not empty-level bounce */
-    if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
-      pushTrailPoint(ball, settings, ball.x, top);
-      run.levelMisses++;
-      if (run.levelMisses <= (p.forgiving || 0)) {
-        spawnMissTrail(run, settings, ball.trail, '#00b2ff');
-        if (settings.comboPopups) spawnPopup(run, pad.x, top - 0.06, 'Forgiven', '#00b2ff', false, -0.09);
-      } else {
-        run.stats.totalMisses++;
-        spawnMissTrail(run, settings, ball.trail, '#ff2b3a');
-        const lost = resetCombo(run, ball.x, top - 0.06, 'missed shot', settings, sound);
-        if (!lost && settings.comboPopups) {
-          spawnPopup(run, ball.x, top - 0.06, 'Missed', '#ff2b3a', true, 0.04);
-        }
-      }
-    }
+    /* Missed shot rule: hit top without touching brick while bricks remain */
+    registerMissedShot(run, ball, ball.x, top, settings, sound, true);
 
     const offset = clamp((ball.x - pad.x) / Math.max(0.02, pad.w * 0.5), -1, 1);
     const angle = getPaddleBounceAngle(offset, p);
@@ -193,7 +202,7 @@
     BZ.trackPaddleHit?.(run, offset);
     ball.hitBrickThisVolley = false;
     ball.hitTopThisVolley = false;
-    ball.bouncedToEmptyLevel = run.aliveCount < run.balls.length;
+    ball.bouncedToEmptyLevel = run.aliveCount <= 0;
     ball.bricksSinceBounce = 0;
     ball.wallBouncesSinceHit = 0;
     ball.trail.length = 0;
@@ -291,6 +300,8 @@
 
   Object.assign(BZ, {
     normalizeBallSpeed,
+    isMissedShot,
+    registerMissedShot,
     resolveWallCollisions,
     resolvePaddleCollision,
     resolveBrickCollisions

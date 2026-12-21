@@ -10,7 +10,7 @@ A normal run lasts 10 stages (longer with Overtime, or endless with Endless zen)
 
 Every brick drops bouncing coins equal to your current combo (times any coin multipliers). You build your combo by following the rules of the upgrades you picked, and you keep it alive by avoiding misses and hazards.
 
-A shot counts as a miss if the ball hits the top wall without touching a brick and comes back to your paddle while bricks are still left. When you hold Forgiving, your first few misses per stage get ignored and do not count against your accuracy medal. Once the last brick breaks, combo resets stop triggering and a 5-second timer lets you scoop up leftover coins. If every coin drops past the bottom edge early (and no float or magnet upgrade is keeping them in play), that timer trims itself down to 0.9 seconds so you do not sit waiting.
+A shot counts as a miss if the ball hits the top wall without touching a brick and comes back to or drops past your paddle while bricks are still left. When you hold Forgiving, your first few misses per stage get ignored and do not count against your accuracy medal. Once the last brick breaks, combo resets stop triggering and a 5-second timer lets you scoop up leftover coins. If every coin drops past the bottom edge early (and no float or magnet upgrade is keeping them in play), that timer trims itself down to 0.9 seconds so you do not sit waiting.
 
 Runs autosave between stages, and your score saves every second during active play so a closed tab never wipes out a new best score. When Confirm before leaving is turned on (the default), trying to restart, play a separate stage past Stage 1, or close the shop asks before discarding your active run.
 

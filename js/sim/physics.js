@@ -13,11 +13,12 @@
     resetCombo,
     spawnBurst,
     spawnShockwave,
-    spawnMissTrail,
     pushParticle,
     addShake,
     triggerHaptic,
     normalizeBallSpeed,
+    isMissedShot,
+    registerMissedShot,
     resolveWallCollisions,
     resolvePaddleCollision,
     resolveBrickCollisions,
@@ -205,7 +206,7 @@
       const density = (settings?.particleDensity ?? 100) / 100;
       const hasSapper = (ball.sapperLeft || 0) > 0;
       const hasPierce = (ball.pierceLeft || 0) > 0 || (ball.colorPierceLeft || 0) > 0;
-      const isMissWarn = ball.vy > 0 && !ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0;
+      const isMissWarn = ball.vy > 0 && isMissedShot(run, ball);
       if ((isMissWarn || hasSapper || hasPierce) && density > 0 && Math.random() < Math.min(1, simDt * (isMissWarn ? 42 : 32) * density)) {
         const sparkCol = isMissWarn
           ? (run.levelMisses < (p.forgiving || 0) ? '#00b2ff' : '#ff2b3a')
@@ -229,19 +230,24 @@
       const outBottom = ball.y - ball.r > ARENA_H + 0.02;
       const outVoid = ball.x < -0.14 || ball.x > 1.14 || ball.y < -0.14;
       if (outBottom || outVoid) {
-        if (!ball.hitBrickThisVolley && !ball.bouncedToEmptyLevel && ball.hitTopThisVolley && run.aliveCount > 0) {
-          ball.trail.push({ x: clamp(ball.x, 0, 1), y: clamp(ball.y, 0, ARENA_H), vx: ball.vx, vy: ball.vy });
-          spawnMissTrail(run, settings, ball.trail, '#ff2b3a');
-        }
-        if (outBottom && !outVoid && (run.safeFloorsLeft || 0) > 0) {
+        const savedFloor = outBottom && !outVoid && (run.safeFloorsLeft || 0) > 0;
+        const savedLife = !savedFloor && run.balls.length === 1 && run.lives > 0;
+        const willEndRun = !savedFloor && !savedLife && run.balls.length === 1;
+        registerMissedShot(run, ball, clamp(ball.x, 0, 1), clamp(ball.y, 0, ARENA_H), settings, sound, !willEndRun);
+        if (savedFloor) {
           run.safeFloorsLeft--;
           BZ.trackEvent?.(run, 'save');
           ball.y = ARENA_H - ball.r - 0.004;
           ball.vy = -Math.abs(ball.vy || ball.speed);
           normalizeBallSpeed(ball, ball.speed);
+          ball.hitBrickThisVolley = false;
+          ball.hitTopThisVolley = false;
+          ball.bouncedToEmptyLevel = run.aliveCount <= 0;
+          ball.trail.length = 0;
+          ball.trailDist = 0;
           spawnShockwave(run, ball.x, ARENA_H, 0.18, '#38d9ff', 0.28);
           sound?.lifeSave(ball.x);
-        } else if (run.balls.length === 1 && run.lives > 0) {
+        } else if (savedLife) {
           run.lives--;
           BZ.trackEvent?.(run, 'save');
           if (outVoid) {
@@ -252,6 +258,9 @@
           }
           ball.vy = -Math.abs(ball.vy || ball.speed);
           normalizeBallSpeed(ball, ball.speed);
+          ball.hitBrickThisVolley = false;
+          ball.hitTopThisVolley = false;
+          ball.bouncedToEmptyLevel = run.aliveCount <= 0;
           ball.trail.length = 0;
           ball.trailDist = 0;
           sound?.lifeSave(ball.x);
@@ -332,7 +341,7 @@
       const angle = p.concavepaddle ? spread * 0.4 : clamp(baseDir + spread, -0.95, 0.95);
       b.vx = Math.sin(angle) * b.speed;
       b.vy = -Math.cos(angle) * b.speed;
-      b.bouncedToEmptyLevel = run.aliveCount < run.balls.length;
+      b.bouncedToEmptyLevel = run.aliveCount <= 0;
       b.trail.length = 0;
       b.trailDist = 0;
       b.trail.push({ x: b.x, y: b.y, vx: b.vx, vy: b.vy });
