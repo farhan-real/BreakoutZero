@@ -21,6 +21,7 @@
     }
 
     if (ball.stickyCooldown > 0) ball.stickyCooldown = Math.max(0, ball.stickyCooldown - dt);
+    if (ball.colliderGrace > 0) ball.colliderGrace = Math.max(0, ball.colliderGrace - dt);
 
     let changed = false;
     if (p.topgravity && ball.topGrav) {
@@ -88,14 +89,19 @@
 
     if (p.splitshot && (run.splitsUsed || 0) < p.splitshot && run.balls.length < SIM_LIMITS.maxBalls) {
       run.splitsUsed = (run.splitsUsed || 0) + 1;
+      const bounds = BZ.getArenaBoundsX ? BZ.getArenaBoundsX(run) : { left: 0, right: 1 };
       const spread = 0.28 + (p.widespread || 0) * 0.14;
-      const angle = Math.atan2(ball.vx, -ball.vy) + (run.splitsUsed % 2 === 1 ? spread : -spread);
+      const side = run.splitsUsed % 2 === 1 ? 1 : -1;
+      const angle = Math.atan2(ball.vx, -ball.vy) + side * spread;
       run.balls.push({
         ...ball,
+        uid: 0,
+        x: clamp(ball.x + side * ball.r * 0.5, bounds.left + ball.r, bounds.right - ball.r),
         vx: Math.sin(angle) * ball.speed,
         vy: -Math.cos(angle) * ball.speed,
         stickyTimer: 0,
         stickyCooldown: 0.8,
+        colliderGrace: 0.25,
         trail: [],
         trailDist: 0
       });

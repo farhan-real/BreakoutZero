@@ -282,7 +282,7 @@
       }
     }
 
-    resolveBallToBall(run, settings, sound);
+    resolveBallToBall(run, settings, sound, simDt);
     stepCoins(run, simDt, settings, sound);
     stepSpecials(run, simDt, settings, sound);
     stepEffectPools(run.pools, rawDt);

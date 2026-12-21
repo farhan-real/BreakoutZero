@@ -180,6 +180,8 @@
     run.crossCounter = 0;
     run.echoWalls = 0;
     run.coinPulseTimer = 0;
+    run.colliderTimes = Object.create(null);
+    run.nextBallUid = 0;
 
     run.coins.length = 0;
     run.pendingBlasts.length = 0;
