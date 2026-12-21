@@ -24,22 +24,14 @@ Three medals grade each stage. You always get 1 pick from 6 choices; medals wide
 | Coins | Over 98% | Over 90% | Silver: +1 pick, +2 choices |
 | Accuracy | 0 misses | Under 3 misses | None: no bonus |
 
-Drafts pull without replacement. Weighted slots and pure random slots follow two different rules:
-
-```js
-// Weighted slot score (per eligible upgrade)
-const ownedBonus = ownedLvl > 0 ? 1 : 0;
-const luckyBoost = synCount > 0 && perks.luckyshop ? 1 + perks.luckyshop * 0.5 : 1;
-let weight = ((3 + ownedBonus) * luckyBoost * favBoost) / (1 + seenThisRun + conflictCount * 1.5);
-if (id === 'endlesszen' && ownedCount < 3) weight *= 0.25;
-if (id === 'overtime' && stageIndex >= 6 && !hasEndless) weight *= 1.6;
-```
+Drafts pull without replacement. Weighted slots use `((3 + owned bonus) * Lucky shop boost * Favorite boost) / (1 + times offered this run + conflicts * 1.5)`:
 
 - Already holding an upgrade adds +1 total (not per level).
 - Unowned synergies display a Synergy tag. Synergies add no weight by themselves; Lucky shop adds +50% per level.
 - Prerequisites unlock upgrades into the pool and add no weight.
 - Favorite boost (Settings > Controls & Audio: Off, Small, Big; default Small) applies once an upgrade has at least 6 picks at a 45% pick rate or higher. Small scales 1.15x to 1.5x; Big scales 1.4x to 2.5x.
 - Each prior offer this run adds +1 to the divisor. Each owned conflict adds +1.5 for unowned choices.
+- Endless zen drops to 0.25x weight until you own at least 3 upgrades. Overtime gets a 1.6x boost from Stage 7 onward when Endless zen is not active.
 - The last 30% of slots (at least 1 when 2 or more choices appear) draw uniformly at random from the full eligible pool first, ignoring every weight, bonus, penalty, and setting.
 - Of the remaining weighted slots, the first 30% (at least 1) multiply Boosters and Combo upgrades by 1.4x; the rest multiply them by 0.7x.
 
