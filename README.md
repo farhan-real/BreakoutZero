@@ -33,7 +33,7 @@ The shop uses weighted odds to shape each draft without replacement:
 - Favorite boost (in Settings > Controls & Audio: Off, Small, or Big; default Small) boosts upgrades you have picked at least 6 times at a 45% pick rate or higher. Small scales from 1.15x at 45% up to 1.5x at 100%; Big scales from 1.4x at 45% up to 2.5x at 100%.
 - Each time an upgrade was already offered in the current run adds +1 to the divisor so drafts stay varied, and each owned conflict adds +1.5 to the divisor for unowned choices.
 - Endless zen drops to 0.25x weight until you own at least 3 upgrades. Overtime gets a 1.6x boost from Stage 7 onward when Endless zen is not active.
-- The first 30% of draft slots (at least 1 slot) multiply Boosters and Combo upgrades by 1.4x, while the remaining slots multiply them by 0.7x so other categories show up too.
+- The first 30% of draft slots (at least 1 slot) multiply Boosters and Combo upgrades by 1.4x, the middle slots multiply them by 0.7x, and the last 30% of slots (at least 1 slot when 2 or more choices are shown) draw uniformly at random from the full eligible pool before weighted slots run, ignoring every weight, bonus, penalty, and setting.
 
 Shop layout and controls:
 

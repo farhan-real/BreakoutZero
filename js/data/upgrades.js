@@ -157,7 +157,17 @@
       }
     } else {
       const earlySlotCount = Math.max(1, Math.round(totalToPick * 0.3));
-      for (let slot = 0; slot < totalToPick; slot++) {
+      const randomSlotCount = totalToPick >= 2 ? Math.max(1, Math.round(totalToPick * 0.3)) : 0;
+      const weightedSlotCount = totalToPick - randomSlotCount;
+      // Draw the truly random slots first from the full eligible pool so weights cannot skew them.
+      const randomPicks = [];
+      for (let slot = 0; slot < randomSlotCount; slot++) {
+        const pickIdx = Math.floor(Math.random() * pool.length);
+        const picked = pool.splice(pickIdx, 1)[0];
+        picked.score = 1;
+        randomPicks.push(picked);
+      }
+      for (let slot = 0; slot < weightedSlotCount; slot++) {
         const catMult = slot < earlySlotCount ? 1.4 : 0.7;
         let totalWeight = 0;
         const weights = new Array(pool.length);
@@ -181,6 +191,7 @@
         picked.score = weights[pickIdx];
         chosen.push(picked);
       }
+      for (let i = 0; i < randomPicks.length; i++) chosen.push(randomPicks[i]);
     }
 
     if (upgradeStats) {
