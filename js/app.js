@@ -58,7 +58,13 @@
         (dt, now) => this.render(now),
         () => this.state.paused || this.quickPaused || !this.state.run
       );
+      const savedHz = Number(this.uiPrefs.detectedFps) || 0;
+      if (savedHz >= 20 && savedHz <= 480) this.loop.detectedFps = Math.round(savedHz);
       this.loop.onDetectedFps = (hz) => {
+        if (this.uiPrefs.detectedFps !== hz) {
+          this.uiPrefs.detectedFps = hz;
+          saveUiPrefs?.({ detectedFps: hz });
+        }
         this.syncFpsSliderMax(hz);
         this.loop.requestRender();
       };

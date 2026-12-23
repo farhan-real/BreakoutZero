@@ -25,9 +25,14 @@
       this.detectedFps = 60;
       this.targetFps = 0;
       this.onDetectedFps = null;
+      this.probeAllowLower = false;
+      this.activeProbed = false;
 
       this.probe = new RefreshProbe((hz, liveOnly) => {
-        if (liveOnly && hz <= this.detectedFps) return;
+        const idle = this.sleeping || Boolean(this.shouldSleep && this.shouldSleep());
+        const capped = this.getEffectiveTargetFps() < this.detectedFps;
+        const canLower = !liveOnly && !idle && !capped && this.probeAllowLower;
+        if (!canLower && hz <= this.detectedFps) return;
         if (hz === this.detectedFps) return;
         this.detectedFps = hz;
         this.fps = Math.min(this.fps, hz);
@@ -61,17 +66,28 @@
         this.cancelScheduled();
         this.probe.stop();
         this.probe.resetLive();
+        this.probeAllowLower = false;
+        this.activeProbed = false;
       } else if (this.running) {
         this.lastTime = 0;
         this.nextFrameTime = 0;
         this.forceRender = true;
         this.wake();
-        this.reprobe();
+        if (!this.activeProbed) this.reprobe(false);
       }
     }
 
-    reprobe() {
-      if (this.running && !this.hidden) this.probe.start();
+    reprobe(allowLower = false, restart = false) {
+      if (!this.running || this.hidden) return;
+      const idle = this.sleeping || Boolean(this.shouldSleep && this.shouldSleep());
+      const capped = this.getEffectiveTargetFps() < this.detectedFps;
+      if (restart) this.probe.stop();
+      if (!this.probe.probeRafId) {
+        this.probeAllowLower = Boolean(allowLower) && !idle && !capped;
+        this.probe.start();
+      } else if (idle || capped) {
+        this.probeAllowLower = false;
+      }
     }
 
     requestRender() {
@@ -87,6 +103,10 @@
         this.probe.resetLive();
         this.nextFrameTime = 0;
         this.scheduleRaf();
+      }
+      if (!this.activeProbed && (!this.shouldSleep || !this.shouldSleep())) {
+        this.activeProbed = true;
+        this.reprobe(true, true);
       }
     }
 
@@ -163,6 +183,7 @@
       if (canSleep) {
         this.sleeping = true;
         this.nextFrameTime = 0;
+        this.probeAllowLower = false;
         this.probe.resetLive();
         return;
       }
@@ -198,6 +219,7 @@
       if (this.shouldSleep && this.shouldSleep() && !this.forceRender) {
         this.sleeping = true;
         this.nextFrameTime = 0;
+        this.probeAllowLower = false;
         this.probe.resetLive();
         return;
       }
