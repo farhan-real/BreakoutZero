@@ -418,14 +418,14 @@
     syncFpsSliderMax(hz) {
       const inp = document.getElementById('set_targetFps');
       if (!inp) return;
-      const maxFps = Math.max(20, Math.round(hz || 60));
-      inp.max = String(maxFps);
-      inp.dataset.maxFps = String(maxFps);
-      const raw = Number(this.state.settings.targetFps) || 0;
-      const cur = raw <= 0 || raw >= maxFps ? maxFps : Math.max(20, Math.round(raw));
-      inp.value = String(cur);
+      const ui = BZ.formatFpsSlider(this.state.settings.targetFps, hz);
+      inp.max = String(ui.maxFps);
+      inp.dataset.maxFps = String(ui.maxFps);
+      inp.value = String(ui.curFps);
       const badge = document.getElementById('val_targetFps');
-      if (badge) badge.textContent = cur >= maxFps ? `${maxFps} FPS (Max)` : `${cur} FPS`;
+      if (badge) badge.textContent = ui.badge;
+      const desc = document.getElementById('desc_targetFps');
+      if (desc) desc.textContent = ui.desc;
     }
 
     applyAllVisuals() {

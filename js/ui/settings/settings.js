@@ -105,7 +105,7 @@
           const key = inp.dataset.key;
           const badge = contentEl.querySelector(`#val_${key}`);
           if (key === 'targetFps') {
-            const maxFps = Number(inp.dataset.maxFps) || ctx.loop?.detectedFps || 60;
+            const maxFps = Math.max(20, Math.round(Number(inp.max) || Number(inp.dataset.maxFps) || ctx.loop?.detectedFps || 60));
             const storedVal = val >= maxFps ? 0 : val;
             if (badge) badge.textContent = storedVal === 0 ? `${maxFps} FPS (Max)` : `${val} FPS`;
             updateSettings(state, { targetFps: storedVal });
@@ -225,7 +225,7 @@
       if (scroller && scroller.scrollTop !== prevTop) {
         scroller.scrollTop = prevTop;
       }
-      if (tab === 'graphics') ctx.loop?.reprobe?.();
+      if (tab === 'graphics' && !preserveScroll) ctx.loop?.reprobe?.();
     }
 
     body.querySelectorAll('[data-tab]').forEach((b) => {
