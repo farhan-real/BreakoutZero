@@ -108,8 +108,8 @@
           const spr = atlas.getBrick(b.color, b.isBomb, b.isSteel, brickPx, brickStyle, pal.isLight, roundMode, dmgSteps);
           lctx.drawImage(spr, bx, by, brickPx, brickPx);
 
-          if ((showHpAll || b.maxHp > 1) && b.hp > 1) {
-            const fill = (hpTextStyle === 2 || b.isSteel) ? b.color : '#ffffff';
+          if (!b.isSteel && (showHpAll || b.maxHp > 1) && b.hp > 1) {
+            const fill = hpTextStyle === 2 ? b.color : '#ffffff';
             if (fill !== lastFill) {
               lctx.fillStyle = fill;
               lastFill = fill;
