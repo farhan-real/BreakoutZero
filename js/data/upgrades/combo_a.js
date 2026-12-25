@@ -13,7 +13,7 @@
       max: 1,
       starter: true,
       summary: '+1 combo per brick. Resets if any coin drops.',
-      detail: 'Adds +1 combo per stack on each break. Resets if a coin drops off the bottom while bricks remain.'
+      detail: 'Adds +1 combo per level on each break. Resets if a coin drops off the bottom while bricks remain.'
     },
     {
       id: 'notouch',
@@ -35,7 +35,7 @@
       max: 1,
       starter: true,
       summary: '+1 combo per brick. Resets on top wall hit.',
-      detail: 'Adds +1 combo per stack on each break. Resets on top wall hit. Lv 2 (via Overclock): removes top wall.'
+      detail: 'Adds +1 combo per level on each break. Resets on top wall hit. Lv 2 (via Overclock): removes top wall.'
     },
     {
       id: 'noleftwall',
@@ -46,7 +46,7 @@
       max: 1,
       starter: true,
       summary: '+1 combo per brick. Resets on left wall hit.',
-      detail: 'Adds +1 combo per stack on each break. Resets on left wall hit. Lv 2 (via Overclock): removes left wall.'
+      detail: 'Adds +1 combo per level on each break. Resets on left wall hit. Lv 2 (via Overclock): removes left wall.'
     },
     {
       id: 'norightwall',
@@ -57,7 +57,7 @@
       max: 1,
       starter: true,
       summary: '+1 combo per brick. Resets on right wall hit.',
-      detail: 'Adds +1 combo per stack on each break. Resets on right wall hit. Lv 2 (via Overclock): removes right wall.'
+      detail: 'Adds +1 combo per level on each break. Resets on right wall hit. Lv 2 (via Overclock): removes right wall.'
     },
     {
       id: 'highground',
@@ -79,7 +79,7 @@
       max: 7,
       starter: true,
       summary: '+1 combo per brick. Resets after 5s with no break.',
-      detail: 'Adds +1 combo per stack on each break. Resets after 5s / stack with no break.'
+      detail: 'Adds +1 combo per level on each break. Resets after 5s / level with no break.'
     },
     {
       id: 'coinallergy',
@@ -90,7 +90,7 @@
       max: 1,
       starter: true,
       summary: '+3 combo per brick, -1 per coin value caught.',
-      detail: 'Adds +3 combo per stack on each break. Catching coins lowers combo by 1 per stack times coin value.'
+      detail: 'Adds +3 combo per level on each break. Catching coins lowers combo by 1 per level times coin value.'
     },
     {
       id: 'headstart',
@@ -101,7 +101,7 @@
       max: 3,
       starter: true,
       summary: 'Start each stage at +30 combo. Drops by 1/s.',
-      detail: 'Starts every stage with +30 combo per stack. Drops by 1/s per stack.'
+      detail: 'Starts every stage with +30 combo per level. Drops by 1/s per level.'
     },
     {
       id: 'paceyourself',
@@ -112,7 +112,7 @@
       max: 3,
       starter: true,
       summary: '+2 combo per brick (max 2 breaks per bounce).',
-      detail: 'Adds +2 combo per stack on each break. Resets if a ball breaks over 2 bricks per stack between bounces (bombs count).'
+      detail: 'Adds +2 combo per level on each break. Resets if a ball breaks over 2 bricks per level between bounces (bombs count).'
     },
     {
       id: 'colormatch',
@@ -144,8 +144,8 @@
       icon: 'reroll',
       max: 3,
       starter: true,
-      summary: '+1 combo per wall hit before bricks (max +3/stack).',
-      detail: 'Wall hits before a brick add +1 combo each (max +3 per stack). Direct hits with no wall bounce reset combo.'
+      summary: '+1 combo per wall hit before bricks (max +3/level).',
+      detail: 'Wall hits before a brick add +1 combo each (max +3 per level). Direct hits with no wall bounce reset combo.'
     },
     {
       id: 'rightflank',
@@ -156,7 +156,7 @@
       max: 3,
       starter: true,
       summary: 'Breaks add +1 combo. Hitting the left side of a brick resets combo.',
-      detail: 'Adds +1 combo per stack on each break. Hitting the left side of a brick resets combo (bombs ignored).'
+      detail: 'Adds +1 combo per level on each break. Hitting the left side of a brick resets combo (bombs ignored).'
     },
     {
       id: 'leftflank',
@@ -167,7 +167,7 @@
       max: 3,
       starter: true,
       summary: 'Breaks add +1 combo. Hitting the right side of a brick resets combo.',
-      detail: 'Adds +1 combo per stack on each break. Hitting the right side of a brick resets combo (bombs ignored).'
+      detail: 'Adds +1 combo per level on each break. Hitting the right side of a brick resets combo (bombs ignored).'
     },
     {
       id: 'pacifist',
@@ -178,7 +178,7 @@
       max: 1,
       starter: true,
       summary: '+1 combo every 3s. Resets if any bomb blows up.',
-      detail: 'Adds +1 combo per stack every 3s while bricks remain. Any bomb blast resets combo.'
+      detail: 'Adds +1 combo per level every 3s while bricks remain. Any bomb blast resets combo.'
     },
     {
       id: 'stillhands',
@@ -189,7 +189,7 @@
       max: 4,
       starter: true,
       summary: '+1 combo per brick. Moving paddle drops coins.',
-      detail: 'Adds +1 combo per stack per break. Moving lets coins pass through your paddle for 50ms (+100ms per extra stack; balls too at Lv 2+).'
+      detail: 'Adds +1 combo per level on each break. Moving lets coins pass through your paddle for 50ms (+100ms per extra level; balls too at Lv 2+).'
     }
   ];
 

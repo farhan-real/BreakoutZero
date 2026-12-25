@@ -23,7 +23,7 @@
       icon: 'flame',
       max: 3,
       summary: 'Faster ball, +1 combo per break above base speed.',
-      detail: 'Raises target ball speed by +0.08 per stack. Adds +1 combo per stack while moving above starting speed.'
+      detail: 'Raises target ball speed by +0.08 per level. Adds +1 combo per level while moving above starting speed.'
     },
     {
       id: 'endgame',
@@ -33,7 +33,7 @@
       icon: 'crown',
       max: 3,
       summary: 'Extra combo per brick below 35% bricks left.',
-      detail: 'Below 35% bricks left: +1 combo per stack on each break (+2 below 15%).'
+      detail: 'Below 35% bricks left: +1 combo per level on each break (+2 below 15%).'
     },
     {
       id: 'oneshot',
@@ -43,7 +43,7 @@
       icon: 'target',
       max: 2,
       summary: 'First break after a paddle hit: +3 combo. 3+ resets.',
-      detail: 'Your first break after each paddle hit adds +3 combo per stack. Breaking 3+ before bouncing resets combo.'
+      detail: 'Your first break after each paddle hit adds +3 combo per level. Breaking 3+ before bouncing resets combo.'
     },
     {
       id: 'sidebank',
@@ -53,7 +53,7 @@
       icon: 'mirrorx',
       max: 2,
       summary: 'Breaks after hitting a side wall add +2 combo.',
-      detail: 'Adds +2 combo per stack if the ball hit a side wall before breaking the brick. Hitting only the top wall with no side wall hit resets combo.'
+      detail: 'Adds +2 combo per level if the ball hit a side wall before breaking the brick. Hitting only the top wall with no side wall hit resets combo.'
     }
   ];
 

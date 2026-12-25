@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'pierce',
       max: 3,
-      summary: 'Ball passes through 2 bricks per stack after a paddle hit.',
-      detail: 'Ball goes through 2 bricks per stack without bouncing. Recharges on each paddle hit.'
+      summary: 'Ball passes through 2 bricks per level after a paddle hit.',
+      detail: 'Ball goes through 2 bricks per level without bouncing. Recharges on each paddle hit.'
     },
     {
       id: 'colorpierce',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'palette',
       max: 4,
-      summary: 'Ball passes through 3 same-color bricks per stack.',
-      detail: 'Ball goes through 3 bricks matching its color per stack without bouncing. Recharges on each paddle hit.'
+      summary: 'Ball passes through 3 same-color bricks per level.',
+      detail: 'Ball goes through 3 bricks matching its color per level without bouncing. Recharges on each paddle hit.'
     },
     {
       id: 'sweetspot',
@@ -32,7 +32,7 @@
       icon: 'target',
       max: 3,
       summary: 'Above your paddle: +1 damage and 2 pass-through hits.',
-      detail: 'Bricks directly above your paddle take +1 damage per stack. Ball can pass through 2 killed bricks per stack each volley.'
+      detail: 'Bricks directly above your paddle take +1 damage per level. Ball can pass through 2 killed bricks per level each volley.'
     },
     {
       id: 'topslam',
@@ -42,7 +42,7 @@
       icon: 'arrowdown',
       max: 3,
       summary: 'Hitting the top side of a brick deals +1 damage and speeds up the ball.',
-      detail: 'Hitting the top side of a brick deals +1 damage per stack and speeds the ball up slightly. Does not pass through.'
+      detail: 'Hitting the top side of a brick deals +1 damage per level and speeds the ball up slightly. Does not pass through.'
     },
     {
       id: 'wallreload',
@@ -62,7 +62,7 @@
       icon: 'bomb',
       max: 7,
       summary: 'First brick broken after a paddle hit turns into a bomb.',
-      detail: 'Breaks the brick normally, then leaves a bomb in its spot (1 per stack after each paddle hit).'
+      detail: 'Breaks the brick normally, then leaves a bomb in its spot (1 per level after each paddle hit).'
     },
     {
       id: 'bombsquad',
@@ -72,7 +72,7 @@
       icon: 'shield',
       max: 1,
       summary: 'Breaking a brick next to a bomb turns it normal.',
-      detail: 'Turns 1 touching bomb (per stack) into a normal brick when you break a brick beside it. Helps Pacifist.'
+      detail: 'Turns 1 touching bomb (per level) into a normal brick when you break a brick beside it. Helps Pacifist.'
     },
     {
       id: 'blastradius',
@@ -81,7 +81,7 @@
       risk: 'benefit',
       icon: 'flame',
       max: 1,
-      summary: 'Bomb blasts grow from 3x3 to 5x5 (+1 ring per stack).',
+      summary: 'Bomb blasts grow from 3x3 to 5x5 (+1 ring per level).',
       detail: 'Makes bomb blasts bigger (5x5 at Lv 1, 7x7 at Lv 2 via Overclock) and pushes coins harder.'
     },
     {
@@ -92,7 +92,7 @@
       icon: 'magnet',
       max: 1,
       summary: 'Bomb blasts pull coins inward instead of pushing.',
-      detail: 'Reverses bomb blast force so coins get pulled in. Extra stacks via Overclock also widen blasts.'
+      detail: 'Reverses bomb blast force so coins get pulled in. Extra levels via Overclock also widen blasts.'
     },
     {
       id: 'chainflash',

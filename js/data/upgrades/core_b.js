@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'reroll',
       max: 3,
-      summary: '+1 shop reroll per stack on a Gold medal clear.',
-      detail: 'Gives +1 reroll per stack when you finish a stage with at least one Gold medal.'
+      summary: '+1 shop reroll per level on a Gold medal clear.',
+      detail: 'Gives +1 reroll per level when you finish a stage with at least one Gold medal.'
     },
     {
       id: 'catchandaim',
@@ -33,7 +33,7 @@
       max: 4,
       starter: true,
       summary: 'First brick break each stage drops +3 coins.',
-      detail: 'Your first break in each stage spawns +3 bonus coins per stack.'
+      detail: 'Your first break in each stage spawns +3 bonus coins per level.'
     },
     {
       id: 'coinbrake',

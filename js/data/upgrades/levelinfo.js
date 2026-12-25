@@ -67,7 +67,7 @@
       2: 'Lv 2: Removes the top wall. Balls and coins can fly out.'
     },
     stillhands: {
-      2: 'Lv 2+: Moving also lets balls pass through your paddle (150ms, +100ms per extra stack).'
+      2: 'Lv 2+: Moving also lets balls pass through your paddle (150ms, +100ms per extra level).'
     },
     risingtint: {
       2: 'Lv 2: Also paints every normal brick in the same row.'
@@ -96,7 +96,7 @@
       3: 'Lv 3+: Coins outside your paddle width pull inward and rise fast until above your paddle.'
     },
     vacuumblast: {
-      2: 'Lv 2+: Also grows explosion size by +1 brick ring per extra stack.'
+      2: 'Lv 2+: Also grows explosion size by +1 brick ring per extra level.'
     },
     collider: {
       2: 'Lv 2+: Widens the shockwave when balls hit each other.'

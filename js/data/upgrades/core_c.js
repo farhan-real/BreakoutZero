@@ -12,7 +12,7 @@
       icon: 'shield',
       max: 3,
       summary: 'Bottom edge bounces a dropped ball back once per stage.',
-      detail: 'Saves a dropped ball off the bottom edge 1 time per stack each stage, before Extra life.'
+      detail: 'Saves a dropped ball off the bottom edge 1 time per level each stage, before Extra life.'
     },
     {
       id: 'magnetpulse',
@@ -32,7 +32,7 @@
       icon: 'sparkles',
       max: 3,
       summary: 'Higher chance of synergy upgrades in the shop.',
-      detail: 'Boosts odds (+50% per stack) for upgrades that pair with what you own.'
+      detail: 'Boosts odds (+50% per level) for upgrades that pair with what you own.'
     },
     {
       id: 'gildedpaddle',
@@ -41,8 +41,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 3,
-      summary: 'Coins worth 10+ give +1 bonus point per stack.',
-      detail: 'Adds +1 point per stack whenever you catch a coin worth 10 or more.'
+      summary: 'Coins worth 10+ give +1 bonus point per level.',
+      detail: 'Adds +1 point per level whenever you catch a coin worth 10 or more.'
     },
     {
       id: 'widecatch',

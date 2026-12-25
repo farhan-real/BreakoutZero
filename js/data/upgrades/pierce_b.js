@@ -12,7 +12,7 @@
       icon: 'arrowright',
       max: 3,
       summary: 'Hitting the left side of a brick deals +1 damage and passes through.',
-      detail: 'Hitting the left side of a brick deals +1 damage per stack and goes straight through without bouncing.'
+      detail: 'Hitting the left side of a brick deals +1 damage per level and goes straight through without bouncing.'
     },
     {
       id: 'rightedge',
@@ -22,7 +22,7 @@
       icon: 'arrowleft',
       max: 3,
       summary: 'Hitting the right side of a brick deals +1 damage and passes through.',
-      detail: 'Hitting the right side of a brick deals +1 damage per stack and goes straight through without bouncing.'
+      detail: 'Hitting the right side of a brick deals +1 damage per level and goes straight through without bouncing.'
     },
     {
       id: 'aftershock',

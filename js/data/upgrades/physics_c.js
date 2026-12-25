@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'bolt',
       max: 3,
-      summary: 'Wall bounces add +12% ball speed per stack.',
-      detail: 'Raises ball speed by +12% per stack after hitting a side or top wall (up to the speed cap).'
+      summary: 'Wall bounces add +12% ball speed per level.',
+      detail: 'Raises ball speed by +12% per level after hitting a side or top wall (up to the speed cap).'
     },
     {
       id: 'paddlekick',

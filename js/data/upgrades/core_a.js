@@ -11,8 +11,8 @@
       risk: 'benefit',
       icon: 'paddle',
       max: 2,
-      summary: 'Widens paddle by 1/12 of the screen per stack.',
-      detail: 'Makes your paddle wider by 1/12 per stack (starts at 3/12).'
+      summary: 'Widens paddle by 1/12 of the screen per level.',
+      detail: 'Makes your paddle wider by 1/12 per level (starts at 3/12).'
     },
     {
       id: 'biggerball',
@@ -21,8 +21,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 2,
-      summary: 'Makes balls 25% wider per stack.',
-      detail: 'Increases ball size by +25% per stack.'
+      summary: 'Makes balls 25% wider per level.',
+      detail: 'Increases ball size by +25% per level.'
     },
     {
       id: 'slowerball',
@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'clock',
       max: 2,
-      summary: 'Slows balls by ~18% per stack.',
-      detail: 'Lowers ball speed by 0.13 arena-widths/sec per stack.'
+      summary: 'Slows balls by ~18% per level.',
+      detail: 'Lowers ball speed by 0.13 arena-widths/sec per level.'
     },
     {
       id: 'extralife',
@@ -41,7 +41,7 @@
       risk: 'benefit',
       icon: 'heart',
       max: 7,
-      summary: 'Saves your last ball once per stage per stack.',
+      summary: 'Saves your last ball once per stage per level.',
       detail: 'Bounces your last ball up from the bottom (or stops All or nothing resets). Shown as bars under the paddle.'
     },
     {
@@ -62,7 +62,7 @@
       icon: 'magnet',
       max: 3,
       summary: 'Paddle pulls nearby coins in.',
-      detail: 'Pulls falling and sinking coins toward your paddle. Higher stacks pull farther and harder.'
+      detail: 'Pulls falling and sinking coins toward your paddle. Higher levels pull farther and harder.'
     },
     {
       id: 'floaters',
@@ -71,8 +71,8 @@
       risk: 'benefit',
       icon: 'shield',
       max: 3,
-      summary: 'Coins float at the bottom for 0.65s per stack.',
-      detail: 'Coins stay on the bottom line for 0.65s per stack before sinking.'
+      summary: 'Coins float at the bottom for 0.65s per level.',
+      detail: 'Coins stay on the bottom line for 0.65s per level before sinking.'
     },
     {
       id: 'heavyair',
@@ -91,8 +91,8 @@
       risk: 'benefit',
       icon: 'sparkles',
       max: 7,
-      summary: 'Breaks the last normal brick per stack automatically.',
-      detail: 'When remaining normal bricks reach your stack count, they break on their own.'
+      summary: 'Breaks the last normal brick per level automatically.',
+      detail: 'When remaining normal bricks reach your level, they break on their own.'
     },
     {
       id: 'extrachoice',
@@ -141,7 +141,7 @@
       risk: 'benefit',
       icon: 'check',
       max: 1,
-      summary: 'Ignores your first missed shot per stage per stack.',
+      summary: 'Ignores your first missed shot per stage per level.',
       detail: 'Skips combo reset and gold medal loss on missed shots. Safe ball trails turn cyan.'
     },
     {
@@ -161,8 +161,8 @@
       risk: 'benefit',
       icon: 'arrowright',
       max: 1,
-      summary: 'Paddle slides 1 brick past each wall per stack.',
-      detail: 'Lets your paddle overhang side walls by 1 brick width per stack.'
+      summary: 'Paddle slides 1 brick past each wall per level.',
+      detail: 'Lets your paddle overhang side walls by 1 brick width per level.'
     }
   ];
 

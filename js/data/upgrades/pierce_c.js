@@ -12,7 +12,7 @@
       icon: 'arrowup',
       max: 3,
       summary: 'Hitting the bottom side of a brick deals +1 damage and passes through.',
-      detail: 'Hitting the bottom side of a brick deals +1 damage per stack and goes straight through without bouncing. No limit.'
+      detail: 'Hitting the bottom side of a brick deals +1 damage per level and goes straight through without bouncing. No limit.'
     },
     {
       id: 'crossblast',
@@ -42,7 +42,7 @@
       icon: 'layers',
       max: 3,
       summary: 'Finishing the last brick in a row drops +4 coins.',
-      detail: 'Direct breaks that clear the final normal brick in a row spawn +4 coins per stack.'
+      detail: 'Direct breaks that clear the final normal brick in a row spawn +4 coins per level.'
     },
     {
       id: 'brittlehits',
@@ -62,7 +62,7 @@
       icon: 'bomb',
       max: 3,
       summary: 'Bombs may turn 1 nearby brick into a bomb.',
-      detail: 'Each explosion has a 25% chance per stack (max 65%) to turn a nearby normal brick into a live bomb.'
+      detail: 'Each explosion has a 25% chance per level (max 65%) to turn a nearby normal brick into a live bomb.'
     }
   ];
 

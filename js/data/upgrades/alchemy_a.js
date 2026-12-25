@@ -22,7 +22,7 @@
       icon: 'eye',
       max: 3,
       summary: 'Coins pass slowly through bricks.',
-      detail: 'Coins drift through intact bricks without bouncing. Higher stacks move faster.'
+      detail: 'Coins drift through intact bricks without bouncing. Higher levels move faster.'
     },
     {
       id: 'stickycoins',
@@ -92,7 +92,7 @@
       icon: 'palette',
       max: 1,
       summary: 'Coins paint the first normal brick they touch.',
-      detail: 'Coins take their brick color and paint 1 normal brick per stack that they hit.'
+      detail: 'Coins take their brick color and paint 1 normal brick per level that they hit.'
     },
     {
       id: 'risingtint',
@@ -112,7 +112,7 @@
       icon: 'editor',
       max: 7,
       summary: 'First wrong-color hit after a paddle hit paints it.',
-      detail: 'After each paddle hit, the first 1 wrong-color brick hit (per stack) changes to your ball color instead of breaking.'
+      detail: 'After each paddle hit, the first 1 wrong-color brick hit (per level) changes to your ball color instead of breaking.'
     },
     {
       id: 'rainbow',
@@ -142,7 +142,7 @@
       icon: 'restart',
       max: 4,
       summary: 'Broken bricks can come back after a short wait.',
-      detail: 'Chance: 25% / 50% / 62.5% / 70% by stack. Delay: 3s / stack.'
+      detail: 'Chance: 25% / 50% / 62.5% / 70% by level. Delay: 3s / level.'
     },
     {
       id: 'luckypayout',
@@ -151,8 +151,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 2,
-      summary: '10% chance per stack for caught coins to pay +15%.',
-      detail: 'Caught coins have a 10% chance per stack (max 40%) to add +15% value.'
+      summary: '10% chance per level for caught coins to pay +15%.',
+      detail: 'Caught coins have a 10% chance per level (max 40%) to add +15% value.'
     },
     {
       id: 'endlesszen',

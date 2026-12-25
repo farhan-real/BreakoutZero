@@ -12,7 +12,7 @@
       icon: 'layers',
       max: 7,
       summary: 'Raises starting and reset combo floor.',
-      detail: 'Sets your combo floor to x4, x8, x13, x19, x26, x34, or x43 (by stack).'
+      detail: 'Sets your combo floor to x4, x8, x13, x19, x26, x34, or x43 (by level).'
     },
     {
       id: 'safetynet',
@@ -22,7 +22,7 @@
       icon: 'shield',
       max: 3,
       summary: 'Keeps 25% / 50% / 62.5% of combo on reset.',
-      detail: 'Saves part of your combo above the floor whenever it resets (25% / 50% / 62.5% by stack).'
+      detail: 'Saves part of your combo above the floor whenever it resets (25% / 50% / 62.5% by level).'
     },
     {
       id: 'carryover',
@@ -32,7 +32,7 @@
       icon: 'bolt',
       max: 3,
       summary: 'Carries 25% / 50% / 62.5% of combo to the next stage.',
-      detail: 'Brings part of your ending combo into the next stage (25% / 50% / 62.5% by stack). Stacks with Head start.'
+      detail: 'Brings part of your ending combo into the next stage (25% / 50% / 62.5% by level). Stacks with Head start.'
     },
     {
       id: 'allornothing',
@@ -51,8 +51,8 @@
       risk: 'risky',
       icon: 'minus',
       max: 2,
-      summary: 'Shrinks paddle by 1/12, +50% combo gain per stack.',
-      detail: 'Cuts paddle width by 1/12 per stack. Combo climbs +50% faster per stack.'
+      summary: 'Shrinks paddle by 1/12, +50% combo gain per level.',
+      detail: 'Cuts paddle width by 1/12 per level. Combo climbs +50% faster per level.'
     },
     {
       id: 'sturdybricks',
@@ -61,8 +61,8 @@
       risk: 'risky',
       icon: 'lock',
       max: 4,
-      summary: '+1 HP to bricks, +50% combo gain per stack.',
-      detail: 'Adds +1 HP to normal bricks per stack. Combo climbs +50% faster per stack.'
+      summary: '+1 HP to bricks, +50% combo gain per level.',
+      detail: 'Adds +1 HP to normal bricks per level. Combo climbs +50% faster per level.'
     },
     {
       id: 'liveordnance',
@@ -71,8 +71,8 @@
       risk: 'risky',
       icon: 'bomb',
       max: 3,
-      summary: '+10% combo gain per stack for each live bomb.',
-      detail: 'Every intact bomb on screen adds +10% per stack to combo gains.'
+      summary: '+10% combo gain per level for each live bomb.',
+      detail: 'Every intact bomb on screen adds +10% per level to combo gains.'
     },
     {
       id: 'contrast',
@@ -92,7 +92,7 @@
       icon: 'sparkles',
       max: 3,
       summary: 'Brick different from ball color: +1 combo. Same color: -2.',
-      detail: 'Breaking a brick with a different color than the ball adds +1 combo per stack. Breaking one matching the ball color subtracts 2 per stack (while 2+ colors remain).'
+      detail: 'Breaking a brick with a different color than the ball adds +1 combo per level. Breaking one matching the ball color subtracts 2 per level (while 2+ colors remain).'
     },
     {
       id: 'paddlerhythm',
@@ -102,7 +102,7 @@
       icon: 'arrowup',
       max: 1,
       summary: '+1 combo on paddle hit, -1 on wall hit.',
-      detail: 'Adds +1 combo per stack when hitting the paddle. Subtracts 1 per stack when hitting a wall.'
+      detail: 'Adds +1 combo per level when hitting the paddle. Subtracts 1 per level when hitting a wall.'
     },
     {
       id: 'wishingwell',
@@ -111,8 +111,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 7,
-      summary: 'Missed coins can add +1 combo (up to x30/stack).',
-      detail: 'While combo is under 30 per stack, each missed coin can randomly add +1 combo.'
+      summary: 'Missed coins can add +1 combo (up to x30/level).',
+      detail: 'While combo is under 30 per level, each missed coin can randomly add +1 combo.'
     },
     {
       id: 'martyr',
@@ -122,7 +122,7 @@
       icon: 'heart',
       max: 7,
       summary: 'Losing a life or spare ball adds +25 combo.',
-      detail: 'Requires Extra life. Adds +25 combo per stack when an Extra life saves you or a spare ball drops.'
+      detail: 'Requires Extra life. Adds +25 combo per level when an Extra life saves you or a spare ball drops.'
     },
     {
       id: 'phantomball',
@@ -131,8 +131,8 @@
       risk: 'risky',
       icon: 'eye',
       max: 3,
-      summary: 'Ball fades near the top. +50% combo gain per stack.',
-      detail: 'Fades the ball near the top (lower at higher stacks). Combo climbs +50% faster per stack.'
+      summary: 'Ball fades near the top. +50% combo gain per level.',
+      detail: 'Fades the ball near the top (lower at higher levels). Combo climbs +50% faster per level.'
     },
     {
       id: 'fullhouse',
@@ -142,7 +142,7 @@
       icon: 'multiball',
       max: 1,
       summary: '+1 combo per extra ball on paddle hit. Losing one resets.',
-      detail: 'Requires Multi ball. Paddle hits add +1 combo per extra ball per stack. Dropping any ball resets combo.'
+      detail: 'Requires Multi ball. Paddle hits add +1 combo per extra ball per level. Dropping any ball resets combo.'
     },
     {
       id: 'armoredtops',

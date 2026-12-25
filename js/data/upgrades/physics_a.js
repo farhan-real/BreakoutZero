@@ -81,8 +81,8 @@
       risk: 'benefit',
       icon: 'target',
       max: 1,
-      summary: 'Balls curve toward bricks for 3 hits per stack.',
-      detail: 'Bends balls toward nearby bricks for 3 hits per stack after each paddle hit.'
+      summary: 'Balls curve toward bricks for 3 hits per level.',
+      detail: 'Bends balls toward nearby bricks for 3 hits per level after each paddle hit.'
     },
     {
       id: 'collider',
@@ -92,7 +92,7 @@
       icon: 'bolt',
       max: 1,
       summary: 'Colliding balls swap paths and blast nearby bricks.',
-      detail: 'Requires Multi ball. Two balls hitting each other swap speeds and deal 1 blast damage nearby. Higher stacks widen the blast.'
+      detail: 'Requires Multi ball. Two balls hitting each other swap speeds and deal 1 blast damage nearby. Higher levels widen the blast.'
     },
     {
       id: 'wrapsides',
@@ -151,7 +151,7 @@
       risk: 'benefit',
       icon: 'orbit',
       max: 2,
-      summary: 'Adds 1 orbiting helper per stack to catch coins.',
+      summary: 'Adds 1 orbiting helper per level to catch coins.',
       detail: 'Circles your paddle and collects coins only. Does not hit bricks or bombs.'
     }
   ];

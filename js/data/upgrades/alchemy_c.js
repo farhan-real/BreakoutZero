@@ -31,8 +31,8 @@
       risk: 'benefit',
       icon: 'coin',
       max: 3,
-      summary: 'Bomb blasts drop +4 bonus coins per stack.',
-      detail: 'Each bomb explosion spawns +4 extra coins per stack.'
+      summary: 'Bomb blasts drop +4 bonus coins per level.',
+      detail: 'Each bomb explosion spawns +4 extra coins per level.'
     },
     {
       id: 'hueshift',
@@ -42,7 +42,7 @@
       icon: 'sparkles',
       max: 3,
       summary: 'Coins matching your first ball color pay +25% value.',
-      detail: 'Caught coins that match your primary (first) ball color give +25% value per stack.'
+      detail: 'Caught coins that match your primary (first) ball color give +25% value per level.'
     },
     {
       id: 'latebonus',
@@ -52,7 +52,7 @@
       icon: 'plus',
       max: 3,
       summary: 'Coins worth 10+ gain +15% value passing the bottom edge.',
-      detail: 'Coins worth 10 or more gain +15% value per stack when they drop past the bottom edge of the playfield.'
+      detail: 'Coins worth 10 or more gain +15% value per level when they drop past the bottom edge of the playfield.'
     },
     {
       id: 'steelbloom',

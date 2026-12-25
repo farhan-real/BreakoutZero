@@ -12,7 +12,7 @@
       icon: 'restart',
       max: 3,
       summary: 'Losing a ball restores half the broken bricks.',
-      detail: 'When a ball drops, half the broken bricks come back and combo rises by +10 per stack.'
+      detail: 'When a ball drops, half the broken bricks come back and combo rises by +10 per level.'
     },
     {
       id: 'armorbreaker',
@@ -22,7 +22,7 @@
       icon: 'shield',
       max: 3,
       summary: 'Steel bricks take +1 damage and drop 2x coins.',
-      detail: 'Deals +1 damage per stack to steel bricks and multiplies their coin drops by 2x / 4x / 6x.'
+      detail: 'Deals +1 damage per level to steel bricks and multiplies their coin drops by 2x / 4x / 6x.'
     },
     {
       id: 'chainreaction',
@@ -32,7 +32,7 @@
       icon: 'bomb',
       max: 3,
       summary: 'Repeated bomb blasts in one volley add more combo.',
-      detail: 'Each bomb blast before your next paddle hit adds +2, +4, +6... combo (times stack).'
+      detail: 'Each bomb blast before your next paddle hit adds +2, +4, +6... combo (times level).'
     },
     {
       id: 'overdrive',
@@ -42,7 +42,7 @@
       icon: 'bolt',
       max: 3,
       summary: 'Faster paddle movement during breaks adds up to +25% coins.',
-      detail: 'Sliding your paddle fast when a brick breaks raises its coin drop by up to +25% per stack.'
+      detail: 'Sliding your paddle fast when a brick breaks raises its coin drop by up to +25% per level.'
     },
     {
       id: 'laststand',
@@ -52,7 +52,7 @@
       icon: 'heart',
       max: 2,
       summary: 'With 1 ball and 0 lives, combo climbs +50% faster.',
-      detail: 'Down to your last ball and no extra lives: combo gains get +50% per stack.'
+      detail: 'Down to your last ball and no extra lives: combo gains get +50% per level.'
     }
   ];
 

@@ -41,8 +41,8 @@
       risk: 'risk',
       icon: 'layers',
       max: 2,
-      summary: 'Moves side walls inward by 6% per stack.',
-      detail: 'Pulls both left and right bounce walls inward by 6% per stack.'
+      summary: 'Moves side walls inward by 6% per level.',
+      detail: 'Pulls both left and right bounce walls inward by 6% per level.'
     },
     {
       id: 'corepull',
@@ -62,7 +62,7 @@
       icon: 'bolt',
       max: 2,
       summary: 'Outer 20% paddle hits boost ball speed by +15%.',
-      detail: 'Hitting near either tip of your paddle boosts ball speed by +15% per stack.'
+      detail: 'Hitting near either tip of your paddle boosts ball speed by +15% per level.'
     }
   ];
 

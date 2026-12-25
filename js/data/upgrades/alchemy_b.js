@@ -11,7 +11,7 @@
       risk: 'benefit',
       icon: 'coin',
       max: 4,
-      summary: 'Every 5th spawned coin is worth 2x (faster per stack).',
+      summary: 'Every 5th spawned coin is worth 2x (faster per level).',
       detail: 'Doubles the value of every 5th coin at Lv 1 (4th at Lv 2, 3rd at Lv 3, 2nd at Lv 4).'
     },
     {
@@ -32,7 +32,7 @@
       icon: 'fill',
       max: 3,
       summary: 'Breaks can paint the 4 bricks beside them.',
-      detail: '30% chance per stack (max 90%) on direct breaks to paint up, down, left, and right neighbors.'
+      detail: '30% chance per level (max 90%) on direct breaks to paint up, down, left, and right neighbors.'
     }
   ];
 
