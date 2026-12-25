@@ -10,7 +10,7 @@ A normal run is 10 stages (longer with Overtime, endless with Endless zen). Stag
 
 Every brick drops bouncing coins equal to your combo (times coin multipliers). Your upgrades set the combo rules, and misses or rule breaks knock it back down.
 
-A shot counts as a miss if a ball hits the top wall without touching a brick and then comes back to or drops past your paddle while bricks remain. Forgiving ignores your first few misses per stage and keeps them off your accuracy medal. After the last brick breaks, combo resets stop and a 5-second timer lets you grab leftover coins. If every coin drops out early with no float or magnet active, that timer shortens to 0.9 seconds.
+A shot counts as a miss if a ball hits the top wall without touching a brick and then bounces back on your paddle while bricks remain. A ball that drops past your paddle without bouncing back does not count as a miss. Forgiving ignores your first few misses per stage and keeps them off your accuracy medal. After the last brick breaks, combo resets stop and a 5-second timer lets you grab leftover coins. If every coin drops out early with no float or magnet active, that timer shortens to 0.9 seconds.
 
 Runs autosave between stages, and your score saves every second during play. Normal runs that end or get discarded with more than 10 coins save to history; runs with 10 coins or fewer are not saved. With Confirm before leaving on (the default), restarting, opening a separate stage past Stage 1, or closing the shop asks before ending the active run.
 
@@ -22,7 +22,7 @@ Three medals grade each stage. You always get 1 pick from 6 choices; medals wide
 | --- | --- | --- | --- |
 | Speed | Under 25s | Under 35s | Gold: +1 pick, +4 choices |
 | Coins | Over 98% | Over 90% | Silver: +1 pick, +2 choices |
-| Accuracy | 0 misses | Under 3 misses | None: no bonus |
+| Accuracy | 0 misses | Under 2 misses | None: no bonus |
 
 You never see the same upgrade twice in one shop. Most slots use weighted odds to pick what appears, while the end of the shop is pure random:
 
@@ -93,6 +93,7 @@ On-screen cues tied to play:
 - Caught coins send a spark to the score pill and flash it gold; dropped coins spark at the bottom edge.
 - Combo popups scale up on large jumps with thick outlines.
 - Dashed tethers link your paddle to balls pulled by Updraft guide or Return pull.
+- Balls shed rainbow sparks when pushed or pulled by Ball flock, Ball repel, or Bricks attract balls, and purple sparks while steered with Steering.
 - Scanline glitch flickers on brick breaks, ball rims, paddle edges, spinning coins (up to 6 coins at a time), lightning, lasers, miss trails, and popup text. Clean visuals turns it off.
 - Missed shots leave a fading trail.
 
