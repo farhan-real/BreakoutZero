@@ -18,7 +18,7 @@
     catchGoldRate: 0.98,
     catchSilverRate: 0.90,
     missesGoldMax: 0,
-    missesSilverMax: 2
+    missesSilverMax: 1
   };
 
   const MEDAL_REWARDS = {
