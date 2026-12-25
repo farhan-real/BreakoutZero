@@ -20,7 +20,7 @@
     let sortKey = 'default';
     let query = '';
 
-    function render(preserveScroll = false) {
+    function render(preserveScroll = false, restoreScroll = false) {
       const excluded = new Set(state.profile.excludedUpgrades);
       const starterId = state.profile.starterPerk || 'random';
       const uStats = state.profile.upgradeStats || {};
@@ -113,12 +113,14 @@
         : `${catLabel}: ${catEnabled} of ${catPool.length} included${searchNote}`;
 
       const { body, foot } = dialogs.open({
+        id: 'codex',
         title: 'Upgrades',
         subtitle,
         icon: 'upgrades',
         size: 'normal',
         allowClose: true,
         preserveScroll,
+        restoreScroll,
         bodyHtml,
         footHtml
       });
@@ -141,7 +143,7 @@
       body.querySelector('#codexenableall')?.addEventListener('click', () => {
         updateProfile(state, { excludedUpgrades: [] });
         toast('All upgrades included', 'success', 'check');
-        render();
+        render(true);
       });
 
       body.querySelectorAll('[data-sort]').forEach((b) => {
@@ -151,7 +153,7 @@
       body.querySelectorAll('[data-inspect]').forEach((row) => {
         row.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
-          openUpgradeDetail?.(ctx, row.dataset.inspect, filtered, () => render(true));
+          openUpgradeDetail?.(ctx, row.dataset.inspect, filtered, () => render(false, true));
         });
       });
 

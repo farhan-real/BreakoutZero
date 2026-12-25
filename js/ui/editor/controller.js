@@ -113,15 +113,18 @@
       toast(`Exported "${lvl.name}"`, 'success', 'download');
     };
 
-    function render() {
+    function render(preserveScroll = false, restoreScroll = false) {
       const { headLeftHtml, bodyHtml, footHtml } = buildEditorMarkup(ed, state.customLevels, exportReadableLevelJson(buildCurrent()));
       const { head, body, foot } = dialogs.open({
+        id: 'editor',
         title: 'Level Editor',
         subtitle: '30 colors, Bomb, Steel, Erase (max 10 colors per level)',
         icon: 'editor',
         size: 'full',
         allowClose: true,
         stackTitle: true,
+        preserveScroll,
+        restoreScroll,
         headLeftHtml,
         bodyHtml,
         footHtml
@@ -166,34 +169,34 @@
       }, palTopEl, palBotEl, palSelEl);
 
       const on = (id, fn) => body.querySelector(`#${id}`)?.addEventListener('click', () => { fn(); });
-      on('edbrush', () => { ed.tool = 'brush'; render(); });
-      on('edfill', () => { ed.tool = 'fill'; render(); });
-      on('edmirx', () => { ed.mirrorX = !ed.mirrorX; render(); });
-      on('edmiry', () => { ed.mirrorY = !ed.mirrorY; render(); });
+      on('edbrush', () => { ed.tool = 'brush'; render(true); });
+      on('edfill', () => { ed.tool = 'fill'; render(true); });
+      on('edmirx', () => { ed.mirrorX = !ed.mirrorX; render(true); });
+      on('edmiry', () => { ed.mirrorY = !ed.mirrorY; render(true); });
       on('edundo', () => {
         if (!ed.undo.length) return;
         ed.redo.push(cloneMatrix(ed.matrix));
         ed.matrix = ed.undo.pop();
-        render();
+        render(true);
       });
       on('edredo', () => {
         if (!ed.redo.length) return;
         ed.undo.push(cloneMatrix(ed.matrix));
         ed.matrix = ed.redo.pop();
-        render();
+        render(true);
       });
-      on('edshl', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, -1, 0); render(); });
-      on('edshr', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, 1, 0); render(); });
-      on('edshu', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, 0, -1); render(); });
-      on('edshd', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, 0, 1); render(); });
-      on('edsizedown', () => { pushUndo(); ed.matrix = resizeMatrix(ed.matrix, ed.matrix.length - 1); render(); });
-      on('edsizeup', () => { pushUndo(); ed.matrix = resizeMatrix(ed.matrix, ed.matrix.length + 1); render(); });
-      on('edclear', () => { pushUndo(); ed.matrix = createBlankGrid(ed.matrix.length); render(); });
+      on('edshl', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, -1, 0); render(true); });
+      on('edshr', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, 1, 0); render(true); });
+      on('edshu', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, 0, -1); render(true); });
+      on('edshd', () => { pushUndo(); ed.matrix = shiftMatrix(ed.matrix, 0, 1); render(true); });
+      on('edsizedown', () => { pushUndo(); ed.matrix = resizeMatrix(ed.matrix, ed.matrix.length - 1); render(true); });
+      on('edsizeup', () => { pushUndo(); ed.matrix = resizeMatrix(ed.matrix, ed.matrix.length + 1); render(true); });
+      on('edclear', () => { pushUndo(); ed.matrix = createBlankGrid(ed.matrix.length); render(true); });
       on('edloadany', () => {
         openEditorLoadPicker?.(ctx, (lvl) => {
           draftState = createDraftFrom(lvl);
           openLevelEditor(ctx);
-        }, () => render());
+        }, () => render(false, true));
       });
       on('ednew', () => { draftState = createDraftFrom(null); openLevelEditor(ctx); });
       const stepCustom = (dir) => {
@@ -266,13 +269,13 @@
         b.addEventListener('click', () => {
           updateCustomLevels(state, state.customLevels.filter((x) => x.id !== b.dataset.del));
           toast('Custom level removed', 'info', 'trash');
-          render();
+          render(true);
         });
       });
 
       head?.querySelector('#edmenu')?.addEventListener('click', () => { actions.openMenu(); });
       foot.querySelector('#edexport')?.addEventListener('click', () => { exportLevelFile(buildCurrent(), jsonEl.value); });
-      foot.querySelector('#edsave')?.addEventListener('click', () => { if (saveToLibrary()) render(); });
+      foot.querySelector('#edsave')?.addEventListener('click', () => { if (saveToLibrary()) render(true); });
       foot.querySelector('#edplay')?.addEventListener('click', () => {
         const lvl = buildCurrent();
         if (lvl.stats.bricks === 0) { toast('Add bricks before playtesting', 'error', 'ban'); return; }

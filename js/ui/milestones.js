@@ -197,6 +197,7 @@
       `;
 
       const { body, foot } = dialogs.open({
+        id: 'milestones',
         title: 'Milestones',
         subtitle: `${goalsDone} of ${goalsTotal} goals across ${MILESTONE_GROUPS.length} badges`,
         icon: 'trophy',

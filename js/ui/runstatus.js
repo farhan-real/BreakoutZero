@@ -14,7 +14,7 @@
     getTotalLevels
   } = BZ;
 
-  function openBuildInspector(ctx, restoreScroll = false) {
+  function openBuildInspector(ctx, restoreScroll = false, preserveScroll = false) {
     const { dialogs, state, actions } = ctx;
     const run = state.run;
     if (!run) return;
@@ -67,6 +67,7 @@
       size: 'normal',
       allowClose: true,
       closeLabel: 'Back to game',
+      preserveScroll,
       restoreScroll,
       bodyHtml
     });
@@ -110,7 +111,7 @@
     });
 
     body.querySelector('#inspback')?.addEventListener('click', () => { dialogs.close(); });
-    body.querySelector('#inspbot')?.addEventListener('click', () => { actions.toggleBot(); openBuildInspector(ctx); });
+    body.querySelector('#inspbot')?.addEventListener('click', () => { actions.toggleBot(); openBuildInspector(ctx, false, true); });
     body.querySelector('#inspfull')?.addEventListener('click', () => { actions.toggleFullscreen(); });
     body.querySelector('#inspmenu')?.addEventListener('click', () => { actions.openMenu(); });
   }

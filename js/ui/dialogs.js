@@ -14,6 +14,7 @@
       this.currentId = '';
       this.lastHeadHtml = null;
       this.scrollMemo = new Map();
+      this.subScrollMemo = new Map();
       this.lastFocusIdx = null;
       this.setupEvents();
     }
@@ -92,11 +93,34 @@
     rememberScroll() {
       if (this.currentId && this.el.open) {
         this.scrollMemo.set(this.currentId, this.getScrollTop());
+        this.subScrollMemo.set(this.currentId, this.getSubScrolls());
       }
     }
 
     getScrollTop() {
       return this.el.querySelector('.dlgbody')?.scrollTop || 0;
+    }
+
+    getSubScrolls() {
+      return {
+        tabs: this.el.querySelector('.tabs')?.scrollLeft || 0,
+        upcoming: this.el.querySelector('.upcomingstrip')?.scrollLeft || 0,
+        customlist: this.el.querySelector('.customlist')?.scrollTop || 0,
+        tablewrap: this.el.querySelector('.tablewrap')?.scrollLeft || 0
+      };
+    }
+
+    applySubScrolls(subs) {
+      if (!subs) return;
+      const setProp = (sel, prop, val) => {
+        if (val === undefined) return;
+        const el = this.el.querySelector(sel);
+        if (el && el[prop] !== val) el[prop] = val;
+      };
+      setProp('.tabs', 'scrollLeft', subs.tabs);
+      setProp('.upcomingstrip', 'scrollLeft', subs.upcoming);
+      setProp('.customlist', 'scrollTop', subs.customlist);
+      setProp('.tablewrap', 'scrollLeft', subs.tablewrap);
     }
 
     open(options) {
@@ -117,11 +141,19 @@
         restoreScroll = false
       } = options;
 
+      const prevId = this.currentId;
+      const wasOpen = this.el.open;
+      const sameId = Boolean(id && id === prevId && wasOpen);
+      const liveSubs = sameId ? this.getSubScrolls() : null;
       this.rememberScroll();
-      const prevScroll = preserveScroll && this.el.open
+      const prevScroll = preserveScroll && wasOpen
         ? this.getScrollTop()
         : (restoreScroll && id ? (this.scrollMemo.get(id) || 0) : 0);
-      const restoreFocusIdx = preserveScroll && this.el.open && id && id === this.currentId
+      const memoSubs = id ? this.subScrollMemo.get(id) : null;
+      const targetSubs = preserveScroll && wasOpen
+        ? liveSubs
+        : (restoreScroll ? memoSubs : (sameId && liveSubs ? { tabs: liveSubs.tabs } : null));
+      const restoreFocusIdx = preserveScroll && sameId
         ? this.lastFocusIdx
         : null;
       this.currentId = id;
@@ -201,11 +233,15 @@
       if (scroller.scrollTop !== targetScroll) {
         scroller.scrollTop = targetScroll;
       }
+      this.applySubScrolls(targetSubs);
 
       if (restoreFocusIdx !== null) {
         const buttons = this.el.querySelectorAll('button:not(:disabled)');
         const target = buttons[restoreFocusIdx];
         if (target) target.focus({ preventScroll: true });
+      } else if (!sameId) {
+        this.el.tabIndex = -1;
+        this.el.focus({ preventScroll: true });
       }
 
       if (this.onOpenChange) this.onOpenChange(true);

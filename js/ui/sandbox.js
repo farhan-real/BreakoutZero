@@ -76,6 +76,7 @@
       `;
 
       const { body, foot } = dialogs.open({
+        id: 'sandbox',
         title: 'Creative Mode',
         subtitle: 'Pick any upgrades and level (saved locally)',
         icon: 'sandbox',

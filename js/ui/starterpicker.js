@@ -114,6 +114,7 @@
       `;
 
       const { body, foot } = dialogs.open({
+        id: 'starterpicker',
         title: 'Starting Upgrade',
         subtitle: `Saved: ${getStarterDisplayName(current)}`,
         icon: 'flame',

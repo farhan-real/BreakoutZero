@@ -64,7 +64,8 @@
       perks = null,
       showProfileActions = true,
       pickLabel = '',
-      onPick = null
+      onPick = null,
+      preserveScroll = false
     } = opts;
     const { dialogs, state, toast } = ctx;
     const u = UPGRADE_BY_ID[upgradeId];
@@ -174,6 +175,7 @@
       allowClose,
       closeLabel: backLabel,
       onClose: onReturn ? () => { stopActivePreview(); onReturn(); } : null,
+      preserveScroll,
       bodyHtml,
       footHtml
     });
@@ -210,7 +212,7 @@
       const nextId = state.profile.starterPerk === u.id ? 'random' : u.id;
       updateProfile(state, { starterPerk: nextId });
       toast(nextId === 'random' ? 'Starter set to random' : `Starter: ${u.name}`, 'success', 'flame');
-      openUpgradeDetail(ctx, u.id, list, onReturn, opts);
+      openUpgradeDetail(ctx, u.id, list, onReturn, { ...opts, preserveScroll: true });
     });
 
     body.querySelector('#dettoggle')?.addEventListener('click', () => {
@@ -225,7 +227,7 @@
         next.add(u.id);
       }
       updateProfile(state, { excludedUpgrades: [...next] });
-      openUpgradeDetail(ctx, u.id, list, onReturn, opts);
+      openUpgradeDetail(ctx, u.id, list, onReturn, { ...opts, preserveScroll: true });
     });
 
     foot.querySelector('#detpick')?.addEventListener('click', () => {

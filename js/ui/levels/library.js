@@ -22,7 +22,7 @@
     let sortKey = loadUiPrefs?.().levelSort || 'category';
     let query = '';
 
-    function render(preserveScroll = false) {
+    function render(preserveScroll = false, restoreScroll = false) {
       const allLevels = getAllLevels(state.customLevels);
       const excluded = new Set(state.profile.excludedLevels);
       const enabledCount = allLevels.filter((l) => !excluded.has(l.id)).length;
@@ -97,12 +97,14 @@
       const footHtml = `<button type="button" class="btn tonal" id="lvlback">${iconMarkup('arrowleft', 'sm')} Menu</button>`;
 
       const { body, foot } = dialogs.open({
+        id: 'levels',
         title: 'Levels',
         subtitle: `${enabledCount} of ${allLevels.length} included`,
         icon: 'levels',
         size: 'normal',
         allowClose: true,
         preserveScroll,
+        restoreScroll,
         bodyHtml,
         footHtml
       });
@@ -130,7 +132,7 @@
       body.querySelector('#lvlenableall')?.addEventListener('click', () => {
         updateProfile(state, { excludedLevels: [] });
         toast('All levels included', 'success', 'check');
-        render();
+        render(true);
       });
 
       body.querySelector('#lvlcreate')?.addEventListener('click', () => {
@@ -148,7 +150,7 @@
       body.querySelectorAll('[data-inspect]').forEach((row) => {
         row.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
-          openLevelDetail?.(ctx, row.dataset.inspect, filtered, () => render(true));
+          openLevelDetail?.(ctx, row.dataset.inspect, filtered, () => render(false, true));
         });
       });
 

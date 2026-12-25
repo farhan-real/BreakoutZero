@@ -50,6 +50,7 @@
       const footHtml = `<button type="button" class="btn tonal" id="edloadback">${iconMarkup('arrowleft', 'sm')} Back to Editor</button>`;
 
       const { body, foot } = dialogs.open({
+        id: 'edload',
         title: 'Load Level',
         subtitle: `Pick a level to copy into the editor (${filtered.length})`,
         size: 'normal',

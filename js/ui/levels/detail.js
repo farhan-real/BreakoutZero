@@ -24,7 +24,7 @@
     return set.size;
   }
 
-  function openLevelDetail(ctx, levelId, orderedList = null, onReturn = null) {
+  function openLevelDetail(ctx, levelId, orderedList = null, onReturn = null, preserveScroll = false) {
     const { dialogs, state, toast, actions } = ctx;
     const allLevels = getAllLevels(state.customLevels);
     const list = orderedList?.length ? orderedList : allLevels;
@@ -74,12 +74,14 @@
     const footHtml = `<button type="button" class="btn tonal" id="ldetback">${iconMarkup('arrowleft', 'sm')} Back to Levels</button>`;
 
     const { body, foot } = dialogs.open({
+      id: 'leveldetail',
       title: lvl.name,
       subtitle: lvl.author ? `By ${lvl.author}` : `${lvl.size}×${lvl.size} stage`,
       size: 'normal',
       allowClose: true,
       closeLabel: 'Back to Levels',
       onClose: onReturn || null,
+      preserveScroll,
       bodyHtml,
       footHtml
     });
@@ -141,7 +143,7 @@
         next.add(lvl.id);
       }
       updateProfile(state, { excludedLevels: [...next] });
-      openLevelDetail(ctx, lvl.id, list, onReturn);
+      openLevelDetail(ctx, lvl.id, list, onReturn, true);
     });
     foot.querySelector('#ldetback')?.addEventListener('click', () => {
       if (onReturn) onReturn();

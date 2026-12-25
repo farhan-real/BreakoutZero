@@ -140,6 +140,7 @@
       const footHtml = `<button type="button" class="btn tonal" id="histback">${iconMarkup('arrowleft', 'sm')} Menu</button>`;
 
       const { body, foot } = dialogs.open({
+        id: 'history',
         title: 'History & Stats',
         subtitle: `${msSum.goalsDone} of ${msSum.goalsTotal} milestone goals unlocked`,
         icon: 'history',

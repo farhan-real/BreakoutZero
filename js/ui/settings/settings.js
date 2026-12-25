@@ -24,9 +24,10 @@
     { id: 'data', label: 'Data', icon: 'download' }
   ];
 
-  function openSettingsDialog(ctx) {
+  function openSettingsDialog(ctx, initialTab = 'theme', restoreScroll = false) {
     const { dialogs, state, toast, actions } = ctx;
-    let tab = 'theme';
+    let tab = SETTINGS_TABS.some((t) => t.id === initialTab) ? initialTab : 'theme';
+    const savedScrollTop = restoreScroll ? (dialogs.scrollMemo.get('settings') || 0) : 0;
 
     const tabNav = SETTINGS_TABS.map((t) => `
       <button type="button" class="tabbtn ${tab === t.id ? 'active' : ''}" data-tab="${t.id}">
@@ -40,6 +41,7 @@
       icon: 'settings',
       size: 'normal',
       allowClose: true,
+      restoreScroll,
       bodyHtml: `<div class="tabs">${tabNav}</div><div id="setcontent" style="display:flex;flex-direction:column;gap:14px"></div>`,
       footHtml: `<button type="button" class="btn primary" id="setdone">${iconMarkup('check', 'sm')} Done</button>`
     });
@@ -191,7 +193,7 @@
       contentEl.querySelector('#setdefaults')?.addEventListener('click', () => {
         updateSettings(state, { ...DEFAULT_SETTINGS });
         toast('Default settings restored', 'success', 'restart');
-        renderContent(false);
+        renderContent(true);
       });
 
       contentEl.querySelector('#setwipe')?.addEventListener('click', async () => {
@@ -203,7 +205,7 @@
           danger: true
         });
         if (!ok) {
-          openSettingsDialog(ctx);
+          openSettingsDialog(ctx, tab, true);
           return;
         }
         wipeAllData();
@@ -211,8 +213,8 @@
       });
     }
 
-    function renderContent(preserveScroll = false) {
-      const prevTop = preserveScroll && scroller ? scroller.scrollTop : 0;
+    function renderContent(preserveScroll = false, scrollOverride = null) {
+      const prevTop = scrollOverride !== null ? scrollOverride : (preserveScroll && scroller ? scroller.scrollTop : 0);
       const s = state.settings;
       contentEl.innerHTML = tab === 'theme'
         ? buildThemeTab(s)
@@ -225,7 +227,7 @@
       if (scroller && scroller.scrollTop !== prevTop) {
         scroller.scrollTop = prevTop;
       }
-      if (tab === 'graphics' && !preserveScroll) ctx.loop?.reprobe?.();
+      if (tab === 'graphics' && !preserveScroll && scrollOverride === null) ctx.loop?.reprobe?.();
     }
 
     body.querySelectorAll('[data-tab]').forEach((b) => {
@@ -243,7 +245,7 @@
       actions.openMenu();
     });
 
-    renderContent(false);
+    renderContent(restoreScroll, restoreScroll ? savedScrollTop : null);
   }
 
   Object.assign(BZ, { openSettingsDialog });
