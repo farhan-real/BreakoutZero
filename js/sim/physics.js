@@ -4,6 +4,7 @@
   const BZ = (window.BZ = window.BZ || {});
   const {
     SIM_LIMITS,
+    RAINBOW_HEXES,
     clamp,
     ARENA_H,
     stepEffectPools,
@@ -18,7 +19,6 @@
     triggerHaptic,
     normalizeBallSpeed,
     isMissedShot,
-    registerMissedShot,
     resolveWallCollisions,
     resolvePaddleCollision,
     resolveBrickCollisions,
@@ -43,9 +43,10 @@
     return Math.max(0.36, Math.min(1.42, base));
   }
 
-  function applyBallFieldForces(run, ball, dt) {
+  function applyBallFieldForces(run, ball, dt, settings) {
     const p = run.perks;
     const pad = run.paddle;
+    const density = (settings?.particleDensity ?? 100) / 100;
     let changed = false;
 
     if (p.wind) {
@@ -68,6 +69,9 @@
     if (p.steering && Math.abs(pad.vx) > 0.01) {
       ball.vx += pad.vx * (0.28 * p.steering) * dt;
       changed = true;
+      if (density > 0 && Math.random() < Math.min(1, dt * 14 * density)) {
+        pushParticle(run.pools, ball.x, ball.y, -ball.vx * 0.22, -ball.vy * 0.22, 0.007, 0.36, '#6262ea', true);
+      }
     }
 
     if (p.airbrake && ball.vy > 0 && ball.y > ARENA_H * 0.72) {
@@ -97,6 +101,10 @@
         ball.vx += tx * invLen * k;
         ball.vy += ty * invLen * k;
         changed = true;
+        if (density > 0 && Math.random() < Math.min(1, dt * 28 * density)) {
+          const col = RAINBOW_HEXES[Math.floor((run.levelTimeMs || 0) / 50) % RAINBOW_HEXES.length];
+          pushParticle(run.pools, bx, by, -tx * invLen * 0.55, -ty * invLen * 0.55, 0.007, 0.14, col, true);
+        }
       }
     }
 
@@ -171,7 +179,7 @@
       ball.airtimeSec = (ball.airtimeSec || 0) + simDt;
       ball.speed += (targetSpeed - ball.speed) * Math.min(1, simDt * 1.4);
       normalizeBallSpeed(ball, ball.speed);
-      applyBallFieldForces(run, ball, simDt);
+      applyBallFieldForces(run, ball, simDt, settings);
       if (applyPlusBallForces && applyPlusBallForces(run, ball, simDt, normalizeBallSpeed)) continue;
 
       const dist = Math.hypot(ball.vx, ball.vy) * simDt;
@@ -232,8 +240,6 @@
       if (outBottom || outVoid) {
         const savedFloor = outBottom && !outVoid && (run.safeFloorsLeft || 0) > 0;
         const savedLife = !savedFloor && run.balls.length === 1 && run.lives > 0;
-        const willEndRun = !savedFloor && !savedLife && run.balls.length === 1;
-        registerMissedShot(run, ball, clamp(ball.x, 0, 1), clamp(ball.y, 0, ARENA_H), settings, sound, !willEndRun);
         if (savedFloor) {
           run.safeFloorsLeft--;
           BZ.trackEvent?.(run, 'save');

@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { damageBrick, spawnShockwave, addShake, getArenaBoundsX } = BZ;
+  const { RAINBOW_HEXES, damageBrick, spawnShockwave, pushParticle, addShake, getArenaBoundsX } = BZ;
 
   const COLLIDER_COOLDOWN_MS = 220;
 
@@ -44,6 +44,9 @@
     if (!p.ballflock && !p.ballrepel && !p.collider) return;
 
     const stepDt = Math.max(0.001, Math.min(0.05, dt || 0.016));
+    const density = (settings?.particleDensity ?? 100) / 100;
+    const fxChance = density > 0 ? Math.min(1, stepDt * 60 * density) : 0;
+    const fxColor = RAINBOW_HEXES[Math.floor((run.levelTimeMs || 0) / 50) % RAINBOW_HEXES.length];
     const nowMs = run.totalTimeMs || 0;
     const times = run.colliderTimes || (run.colliderTimes = Object.create(null));
 
@@ -70,6 +73,10 @@
           a.vy += ny * pull;
           b.vx -= nx * pull;
           b.vy -= ny * pull;
+          if (fxChance > 0 && Math.random() < fxChance) {
+            pushParticle(run.pools, a.x, a.y, -nx * 0.72 + a.vx * 0.25 + (Math.random() - 0.5) * 0.18, -ny * 0.72 + a.vy * 0.25 + (Math.random() - 0.5) * 0.18, 0.008, 0.12, fxColor, true);
+            pushParticle(run.pools, b.x, b.y, nx * 0.72 + b.vx * 0.25 + (Math.random() - 0.5) * 0.18, ny * 0.72 + b.vy * 0.25 + (Math.random() - 0.5) * 0.18, 0.008, 0.12, fxColor, true);
+          }
         }
         if (p.ballrepel && dist < 0.28) {
           const push = 0.16 * p.ballrepel * stepDt;
@@ -77,6 +84,10 @@
           a.vy -= ny * push;
           b.vx += nx * push;
           b.vy += ny * push;
+          if (fxChance > 0 && Math.random() < fxChance) {
+            pushParticle(run.pools, a.x, a.y, nx * 0.72 + a.vx * 0.25 + (Math.random() - 0.5) * 0.18, ny * 0.72 + a.vy * 0.25 + (Math.random() - 0.5) * 0.18, 0.008, 0.12, fxColor, true);
+            pushParticle(run.pools, b.x, b.y, -nx * 0.72 + b.vx * 0.25 + (Math.random() - 0.5) * 0.18, -ny * 0.72 + b.vy * 0.25 + (Math.random() - 0.5) * 0.18, 0.008, 0.12, fxColor, true);
+          }
         }
 
         if (!p.collider || dist >= minR) continue;
