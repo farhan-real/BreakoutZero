@@ -20,14 +20,14 @@
     escapeHtml
   } = BZ;
 
-  function openHistoryDialog(ctx) {
+  function openHistoryDialog(ctx, restoreScroll = false) {
     const { dialogs, state, actions, toast } = ctx;
     let sortKey = loadUiPrefs().historySort || 'score';
     let sortDir = -1;
     let expandedDate = null;
     let visibleLimit = 50;
 
-    function render(preserveScroll = false) {
+    function render(preserveScroll = false, shouldRestore = false) {
       const prof = state.profile;
       const shortNum = state.settings.shortNumbers;
       const rows = [...prof.history].sort((a, b) => sortDir * ((a[sortKey] || 0) - (b[sortKey] || 0)));
@@ -71,7 +71,10 @@
                 <span class="menuitemtitle">$${formatScore(r.score, shortNum)} <span class="cardsub">(${escapeHtml(UPGRADE_BY_ID[r.starter]?.name || 'Random')})</span></span>
                 <span class="menuitemdesc">${escapeHtml(extra)}</span>
               </span>
-              <span class="badge ${r.won ? 'success' : 'error'}">${r.won ? 'Won' : 'Ended'}</span>
+              <span class="rowactions">
+                <span class="badge ${r.won ? 'success' : 'error'}">${r.won ? 'Won' : 'Ended'}</span>
+                <button type="button" class="btn sm icononly tonal" data-runinfo="${r.date}" title="Run details" aria-label="Details for ${escapeHtml(`$${formatScore(r.score, shortNum)}`)} run">${iconMarkup('info', 'sm')}</button>
+              </span>
             </div>
             ${detailHtml}
           </div>
@@ -147,6 +150,7 @@
         size: 'normal',
         allowClose: true,
         preserveScroll,
+        restoreScroll: shouldRestore,
         bodyHtml,
         footHtml
       });
@@ -168,10 +172,21 @@
       });
 
       body.querySelectorAll('[data-expand]').forEach((row) => {
-        row.addEventListener('click', () => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
           const d = Number(row.dataset.expand);
           expandedDate = expandedDate === d ? null : d;
           render(true);
+        });
+      });
+
+      body.querySelectorAll('[data-runinfo]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const d = Number(btn.dataset.runinfo);
+          const found = prof.history.find((r) => r.date === d);
+          if (!found || !BZ.openPastRunDialog) return;
+          BZ.openPastRunDialog(ctx, found, () => openHistoryDialog(ctx, true));
         });
       });
 
@@ -192,7 +207,7 @@
       foot.querySelector('#histback')?.addEventListener('click', () => { actions.openMenu(); });
     }
 
-    render(false);
+    render(false, restoreScroll);
   }
 
   Object.assign(BZ, { openHistoryDialog });

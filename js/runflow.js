@@ -243,12 +243,36 @@
           if (v > 0) ownedPerks[k] = v;
         }
 
+        const totalLvls = getTotalLevels(run);
+        const tr = run.track?.run || null;
+        const stageList = Array.isArray(run.stats.levelHistory)
+          ? run.stats.levelHistory.slice(0, 60).map((row) => ({
+            level: row.level,
+            name: row.name,
+            scoreGain: row.scoreGain || 0,
+            maxCombo: row.maxCombo || 1,
+            timeMs: row.timeMs || 0,
+            caught: row.caught || 0,
+            spawned: row.spawned || 0,
+            catchRate: row.catchRate || 0,
+            misses: row.misses || 0,
+            gold: row.gold || 0,
+            silver: row.silver || 0,
+            cleared: Boolean(row.cleared)
+          }))
+          : [];
+
         const entry = {
           date: Date.now(),
           score: run.score,
           starter: run.starterPerkId,
           levelReached: run.levelIndex + 1,
+          totalLevels: totalLvls === Infinity ? 0 : totalLvls,
+          endless: totalLvls === Infinity,
+          endReason: won ? 'All stages cleared.' : (run.gameOverReason || 'Run ended.'),
           maxCombo: run.stats.maxCombo,
+          comboSum: run.stats.comboSum || 0,
+          comboSamples: run.stats.comboSamples || 0,
           goldMedals: run.stats.goldMedals,
           silverMedals: run.stats.silverMedals || 0,
           bricksBroken: run.stats.bricksBroken,
@@ -260,6 +284,22 @@
           ballsLost: run.stats.ballsLost || 0,
           upgradesPicked: run.stats.upgradesPicked || 0,
           runTimeMs: Math.round(run.totalTimeMs || run.levelTimeMs),
+          rerollsLeft: run.rerolls || 0,
+          rerollsUsed: tr?.rerollsUsed || 0,
+          shopSkips: tr?.shopSkips || 0,
+          botUsed: Boolean(run.track?.wasBotUsed),
+          maxBallsAlive: tr?.maxBallsAlive || 1,
+          bombsDetonated: tr?.bombsDetonated || 0,
+          steelBroken: tr?.steelBroken || 0,
+          savesUsed: tr?.savesUsed || 0,
+          bestStageScore: tr?.bestStageScore || 0,
+          fastestStageMs: tr?.fastestStageClearMs || 0,
+          slowestStageMs: tr?.slowestStageClearMs || 0,
+          zeroMissStages: tr?.zeroMissStages || 0,
+          fullCatchStages: tr?.fullCatchStages || 0,
+          tripleCrownStages: tr?.tripleCrownStages || 0,
+          bombsAvoidedStages: tr?.bombsAvoidedStages || 0,
+          levelHistory: stageList,
           perks: ownedPerks,
           won
         };
