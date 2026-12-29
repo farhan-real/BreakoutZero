@@ -21,7 +21,9 @@
 
     const totalCaught = run.stats.totalCoinsCaught || run.levelCaughtCoins || 0;
     const totalSpawned = run.stats.totalCoinsSpawned || run.levelSpawnedCoins || 0;
-    const runCatchRate = totalSpawned > 0 ? Math.floor((totalCaught / totalSpawned) * 100) : 100;
+    const totalCountCaught = run.stats.totalCoinCountCaught ?? run.levelCaughtCoinCount ?? 0;
+    const totalCountSpawned = run.stats.totalCoinCountSpawned ?? run.levelSpawnedCoinCount ?? 0;
+    const runCatchRate = totalCountSpawned > 0 ? Math.floor((totalCountCaught / totalCountSpawned) * 100) : 100;
     const totalMisses = run.stats.totalMisses ?? run.levelMisses ?? 0;
     const bounces = run.stats.paddleBounces || 0;
     const hitRate = bounces > 0 ? Math.max(0, Math.round((1 - totalMisses / bounces) * 100)) : 100;
@@ -62,6 +64,8 @@
         bricksBroken: run.stats.bricksBroken,
         coinsCaught: totalCaught,
         coinsSpawned: totalSpawned,
+        coinCountCaught: totalCountCaught,
+        coinCountSpawned: totalCountSpawned,
         misses: totalMisses,
         paddleBounces: bounces,
         runTimeMs: totalTimeMs
@@ -117,7 +121,7 @@
       <div class="sectionhead">Run Summary</div>
       <div class="statgrid">
         <div class="statbox"><span class="statboxlbl">Stage</span><strong class="statboxval tabular">${levelsPlayed}</strong></div>
-        <div class="statbox"><span class="statboxlbl">Coins Caught</span><strong class="statboxval tabular">${runCatchRate}%</strong><span class="statboxsub">${formatScore(totalCaught, shortNum)} / ${formatScore(totalSpawned, shortNum)}</span></div>
+        <div class="statbox"><span class="statboxlbl">Coins Caught</span><strong class="statboxval tabular">${runCatchRate}%</strong><span class="statboxsub">${formatScore(totalCountCaught, shortNum)} / ${formatScore(totalCountSpawned, shortNum)}</span></div>
         <div class="statbox"><span class="statboxlbl">Peak Combo</span><strong class="statboxval tabular">x${formatScore(run.stats.maxCombo, shortNum)}</strong><span class="statboxsub">Avg x${avgCombo}</span></div>
         <div class="statbox"><span class="statboxlbl">Accuracy</span><strong class="statboxval tabular">${hitRate}%</strong><span class="statboxsub">${totalMisses} miss${totalMisses === 1 ? '' : 'es'} / ${bounces} hits</span></div>
         <div class="statbox"><span class="statboxlbl">Bricks</span><strong class="statboxval tabular">${formatScore(run.stats.bricksBroken, shortNum)}</strong><span class="statboxsub">${bpm} / min</span></div>

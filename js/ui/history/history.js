@@ -35,7 +35,9 @@
       const remaining = rows.length - shownRows.length;
 
       const listHtml = shownRows.map((r) => {
-        const catchPct = r.coinsSpawned > 0 ? Math.round((r.coinsCaught / r.coinsSpawned) * 100) : null;
+        const catchPct = r.coinCountSpawned > 0
+          ? Math.round(((r.coinCountCaught || 0) / r.coinCountSpawned) * 100)
+          : (r.coinsSpawned > 0 ? Math.round((r.coinsCaught / r.coinsSpawned) * 100) : null);
         const extra = [
           formatDateShort(r.date),
           `Lv ${r.levelReached}`,
@@ -99,9 +101,11 @@
         </div>
       `).join('');
 
-      const catchAvg = prof.totalCoinsSpawned > 0
-        ? `${Math.round((prof.totalCoinsCaught / prof.totalCoinsSpawned) * 100)}%`
-        : '—';
+      const catchAvg = prof.totalCoinCountSpawned > 0
+        ? `${Math.round(((prof.totalCoinCountCaught || 0) / prof.totalCoinCountSpawned) * 100)}%`
+        : prof.totalCoinsSpawned > 0
+          ? `${Math.round((prof.totalCoinsCaught / prof.totalCoinsSpawned) * 100)}%`
+          : '—';
 
       const arrow = (k) => (sortKey === k ? (sortDir < 0 ? ' ↓' : ' ↑') : '');
       const bodyHtml = `

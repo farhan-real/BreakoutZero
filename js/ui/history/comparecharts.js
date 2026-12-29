@@ -189,7 +189,10 @@
   function buildRunHistogramsHtml(history, currentEntry, shortNum) {
     if (!Array.isArray(history) || history.length === 0 || !currentEntry) return '';
 
-    const calcCatch = (r) => (r.coinsSpawned > 0 ? Math.floor((r.coinsCaught / r.coinsSpawned) * 100) : 100);
+    const calcCatch = (r) => {
+      if (r.coinCountSpawned > 0) return Math.floor(((r.coinCountCaught || 0) / r.coinCountSpawned) * 100);
+      return r.coinsSpawned > 0 ? Math.floor((r.coinsCaught / r.coinsSpawned) * 100) : 100;
+    };
     const calcBpm = (r) => (r.runTimeMs > 1000 ? Math.round((r.bricksBroken || 0) / (r.runTimeMs / 60000)) : 0);
     const calcAcc = (r) => {
       const b = r.paddleBounces || 0;

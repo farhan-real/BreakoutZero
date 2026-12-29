@@ -6,8 +6,8 @@
 
   function evaluateMedals(run) {
     const timeMs = run.levelTimeMs;
-    const spawned = run.levelSpawnedCoins || 0;
-    const caught = run.levelCaughtCoins || 0;
+    const spawned = run.levelSpawnedCoinCount || 0;
+    const caught = run.levelCaughtCoinCount || 0;
     const catchRate = spawned > 0 ? Math.min(1, caught / spawned) : 1;
     const forgiven = Math.min(run.levelMisses, run.perks.forgiving || 0);
     const effectiveMisses = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));

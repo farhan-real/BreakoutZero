@@ -100,6 +100,8 @@
         stuckBrickId: -1,
         collidedLast: false
       });
+      run.levelSpawnedCoinCount++;
+      run.stats.totalCoinCountSpawned++;
     }
   }
 
@@ -124,6 +126,8 @@
     run.scoreDirty = true;
     run.levelCaughtCoins += gain;
     run.stats.totalCoinsCaught += gain;
+    run.levelCaughtCoinCount++;
+    run.stats.totalCoinCountCaught++;
     BZ.trackEvent?.(run, 'coinCatch');
     run.lastScoreMs = run.levelTimeMs;
     run.paddle.catchFlash = 1;

@@ -76,6 +76,8 @@
       totalSilverMedals: 0,
       totalCoinsCaught: 0,
       totalCoinsSpawned: 0,
+      totalCoinCountCaught: 0,
+      totalCoinCountSpawned: 0,
       totalMisses: 0,
       totalPaddleBounces: 0,
       totalWallBounces: 0,

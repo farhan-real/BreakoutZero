@@ -23,7 +23,7 @@
     const owned = Object.entries(run.perks).filter(([, lvl]) => lvl > 0);
     const total = getTotalLevels(run);
     const totalTxt = total === Infinity ? 'Endless' : String(total);
-    const rate = run.levelSpawnedCoins > 0 ? Math.floor((run.levelCaughtCoins / run.levelSpawnedCoins) * 100) : 100;
+    const rate = run.levelSpawnedCoinCount > 0 ? Math.floor((run.levelCaughtCoinCount / run.levelSpawnedCoinCount) * 100) : 100;
     const effMiss = Math.max(0, run.levelMisses - (run.perks.forgiving || 0));
 
     const rowsHtml = owned.length
@@ -41,7 +41,7 @@
       <div class="statstrip">
         <span class="statpill">Score <strong>$${formatScore(run.score, shortNum)}</strong></span>
         <span class="statpill">Combo <strong>x${run.combo}</strong></span>
-        <span class="statpill">Coins <strong>${rate}% (${run.levelCaughtCoins}/${run.levelSpawnedCoins})</strong></span>
+        <span class="statpill">Coins <strong>${rate}% (${run.levelCaughtCoinCount}/${run.levelSpawnedCoinCount})</strong></span>
         <span class="statpill">Time <strong>${formatSeconds(run.levelTimeMs)}</strong></span>
         <span class="statpill">Misses <strong>${effMiss}</strong></span>
         <span class="statpill">Rerolls <strong>${run.rerolls ?? 0}</strong></span>

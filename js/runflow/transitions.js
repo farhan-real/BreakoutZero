@@ -28,6 +28,8 @@
       timeMs: Math.round(run.levelTimeMs),
       caught: run.levelCaughtCoins,
       spawned: run.levelSpawnedCoins,
+      caughtCount: run.levelCaughtCoinCount || 0,
+      spawnedCount: run.levelSpawnedCoinCount || 0,
       catchRate: Math.floor(ev.catchRate * 100),
       misses: ev.effectiveMisses,
       gold: cleared ? ev.goldCount : 0,

@@ -100,6 +100,8 @@
       lastPaddleMoveMs: -9999,
       levelSpawnedCoins: 0,
       levelCaughtCoins: 0,
+      levelSpawnedCoinCount: 0,
+      levelCaughtCoinCount: 0,
       levelMisses: 0,
       shake: 0,
       novaCounter: 0,
@@ -137,6 +139,8 @@
         totalMisses: 0,
         totalCoinsSpawned: 0,
         totalCoinsCaught: 0,
+        totalCoinCountSpawned: 0,
+        totalCoinCountCaught: 0,
         levelHistory: []
       }
     };

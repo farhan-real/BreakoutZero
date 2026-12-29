@@ -134,7 +134,7 @@
     if (ms > 0 && (!r.fastestStageClearMs || ms < r.fastestStageClearMs)) r.fastestStageClearMs = ms;
     if (ms > r.slowestStageClearMs) r.slowestStageClearMs = ms;
     if (ev.effectiveMisses === 0) r.zeroMissStages++;
-    const fullCatch = run.levelSpawnedCoins > 0 && run.levelCaughtCoins >= run.levelSpawnedCoins;
+    const fullCatch = run.levelSpawnedCoinCount > 0 && run.levelCaughtCoinCount >= run.levelSpawnedCoinCount;
     if (fullCatch) r.fullCatchStages++;
     if (ev.effectiveMisses === 0 && fullCatch) r.dryCleanStages++;
     if (ev.goldCount >= 3) r.tripleCrownStages++;

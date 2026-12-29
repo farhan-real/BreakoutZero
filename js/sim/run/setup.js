@@ -62,6 +62,8 @@
     run.levelStartScore = run.score;
     run.levelSpawnedCoins = 0;
     run.levelCaughtCoins = 0;
+    run.levelSpawnedCoinCount = 0;
+    run.levelCaughtCoinCount = 0;
     run.levelMisses = 0;
     run.hotDecayAccum = 0;
     run.zenTimer = 0;

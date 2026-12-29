@@ -99,7 +99,7 @@
         }
 
         if (settings.showStats) {
-          const rate = run.levelSpawnedCoins > 0 ? run.levelCaughtCoins / run.levelSpawnedCoins : 1;
+          const rate = run.levelSpawnedCoinCount > 0 ? run.levelCaughtCoinCount / run.levelSpawnedCoinCount : 1;
           const cCls = rate >= MEDAL_RULES.catchGoldRate
             ? 'great'
             : rate >= MEDAL_RULES.catchSilverRate ? 'good' : '';

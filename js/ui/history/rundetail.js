@@ -89,8 +89,9 @@
     const { dialogs, state, actions, toast } = ctx;
     const shortNum = state.settings.shortNumbers;
 
-    const totalCaught = entry.coinsCaught || 0;
-    const totalSpawned = entry.coinsSpawned || 0;
+    const hasCoinCount = entry.coinCountSpawned > 0;
+    const totalCaught = hasCoinCount ? (entry.coinCountCaught || 0) : (entry.coinsCaught || 0);
+    const totalSpawned = hasCoinCount ? entry.coinCountSpawned : (entry.coinsSpawned || 0);
     const catchRate = totalSpawned > 0 ? Math.floor((totalCaught / totalSpawned) * 100) : 100;
     const totalMisses = entry.misses || 0;
     const bounces = entry.paddleBounces || 0;
