@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/components/buttons.css">
   <link rel="stylesheet" href="css/components/cards.css">
   <link rel="stylesheet" href="css/components/controls.css">
+  <link rel="stylesheet" href="css/components/tabs.css">
   <link rel="stylesheet" href="css/components/badges.css">
   <link rel="stylesheet" href="css/components/toasts.css">
 
@@ -30,11 +31,15 @@
 
   <link rel="stylesheet" href="css/modals/dialog.css">
   <link rel="stylesheet" href="css/modals/menu.css">
+  <link rel="stylesheet" href="css/modals/build.css">
   <link rel="stylesheet" href="css/modals/shop.css">
+  <link rel="stylesheet" href="css/modals/draft.css">
   <link rel="stylesheet" href="css/modals/codex.css">
   <link rel="stylesheet" href="css/modals/settings.css">
   <link rel="stylesheet" href="css/modals/history.css">
+  <link rel="stylesheet" href="css/modals/charts.css">
   <link rel="stylesheet" href="css/modals/milestones.css">
+  <link rel="stylesheet" href="css/modals/milestonebars.css">
 
   <link rel="stylesheet" href="css/editor/workspace.css">
   <link rel="stylesheet" href="css/editor/grid.css">
@@ -162,6 +167,7 @@
   <script defer src="js/engine/savedata/legacydata.js"></script>
   <script defer src="js/engine/savedata/legacy.js"></script>
   <script defer src="js/engine/savedata/storage.js"></script>
+  <script defer src="js/engine/savedata/records.js"></script>
   <script defer src="js/engine/savedata/backup.js"></script>
   <script defer src="js/engine/state.js"></script>
   <script defer src="js/engine/themeengine.js"></script>
@@ -183,27 +189,35 @@
   <script defer src="js/sim/perks/offense.js"></script>
   <script defer src="js/sim/perks/alchemy.js"></script>
   <script defer src="js/sim/perks/comboperks.js"></script>
+  <script defer src="js/sim/coins/contact.js"></script>
   <script defer src="js/sim/coins/collide.js"></script>
+  <script defer src="js/sim/coins/spawn.js"></script>
   <script defer src="js/sim/coins/coins.js"></script>
   <script defer src="js/sim/bricks/breakrules.js"></script>
+  <script defer src="js/sim/bricks/effects.js"></script>
   <script defer src="js/sim/bricks/bricks.js"></script>
   <script defer src="js/sim/ambientfx.js"></script>
   <script defer src="js/sim/gadgets.js"></script>
   <script defer src="js/sim/ballpair.js"></script>
-  <script defer src="js/sim/collisions.js"></script>
+  <script defer src="js/sim/collisions/walls.js"></script>
+  <script defer src="js/sim/collisions/paddlebricks.js"></script>
   <script defer src="js/sim/bot.js"></script>
+  <script defer src="js/sim/ballforces.js"></script>
   <script defer src="js/sim/physics.js"></script>
   <script defer src="js/sim/medals.js"></script>
-  <script defer src="js/sim/run.js"></script>
+  <script defer src="js/sim/run/create.js"></script>
+  <script defer src="js/sim/run/setup.js"></script>
 
   <script defer src="js/render/bricksprites.js"></script>
   <script defer src="js/render/coinsprites.js"></script>
   <script defer src="js/render/bricklayer.js"></script>
   <script defer src="js/render/background.js"></script>
   <script defer src="js/render/balls.js"></script>
+  <script defer src="js/render/paddle.js"></script>
   <script defer src="js/render/entities.js"></script>
   <script defer src="js/render/particles.js"></script>
-  <script defer src="js/render/hudfx.js"></script>
+  <script defer src="js/render/popups.js"></script>
+  <script defer src="js/render/levelthumb.js"></script>
   <script defer src="js/render/glitch/lines.js"></script>
   <script defer src="js/render/glitch/glitch.js"></script>
   <script defer src="js/render/canvas.js"></script>
@@ -211,7 +225,8 @@
   <script defer src="js/ui/dom.js"></script>
   <script defer src="js/ui/tooltip.js"></script>
   <script defer src="js/ui/toast.js"></script>
-  <script defer src="js/ui/dialogs.js"></script>
+  <script defer src="js/ui/dialogs/helpers.js"></script>
+  <script defer src="js/ui/dialogs/controller.js"></script>
   <script defer src="js/ui/hud.js"></script>
   <script defer src="js/ui/shop/cards.js"></script>
   <script defer src="js/ui/perkpreview.js"></script>
@@ -225,13 +240,15 @@
   <script defer src="js/ui/settings/tabs.js"></script>
   <script defer src="js/ui/settings/settings.js"></script>
   <script defer src="js/ui/sandbox.js"></script>
-  <script defer src="js/ui/milestones.js"></script>
+  <script defer src="js/ui/milestones/cards.js"></script>
+  <script defer src="js/ui/milestones/milestones.js"></script>
   <script defer src="js/ui/history/history.js"></script>
   <script defer src="js/ui/editor/gridops.js"></script>
   <script defer src="js/ui/editor/gridview.js"></script>
   <script defer src="js/ui/editor/jsonio.js"></script>
   <script defer src="js/ui/editor/template.js"></script>
   <script defer src="js/ui/editor/loader.js"></script>
+  <script defer src="js/ui/editor/ioevents.js"></script>
   <script defer src="js/ui/editor/controller.js"></script>
   <script defer src="js/ui/shop/shop.js"></script>
   <script defer src="js/ui/history/stagecharts.js"></script>
@@ -239,8 +256,12 @@
   <script defer src="js/ui/history/comparecharts.js"></script>
   <script defer src="js/ui/gameover.js"></script>
 
-  <script defer src="js/runflow.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/runflow/transitions.js"></script>
+  <script defer src="js/runflow/endrun.js"></script>
+  <script defer src="js/runflow/outcomes.js"></script>
+  <script defer src="js/app/actions.js"></script>
+  <script defer src="js/app/events.js"></script>
+  <script defer src="js/app/app.js"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

@@ -1,45 +1,18 @@
-/* Searchable and filterable Milestones browser with multi-level cards */
+/* Searchable and filterable Milestones browser */
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
   const {
     MILESTONE_CATEGORIES,
     MILESTONE_GROUPS,
-    PROFILE_MILESTONES,
     TIER_RANK,
+    TIER_LABELS,
     getGroupState,
+    buildMilestoneSummaryData,
+    renderMilestoneCardHtml,
     iconMarkup,
     escapeHtml
   } = BZ;
-
-  const TIER_LABELS = { starter: 'New', regular: 'Normal', veteran: 'Veteran', master: 'Master' };
-
-  function buildMilestoneSummaryData(profile) {
-    const unlockedSet = new Set(profile.unlockedMilestones || []);
-    const tierStats = {
-      starter: { done: 0, total: 0 },
-      regular: { done: 0, total: 0 },
-      veteran: { done: 0, total: 0 },
-      master: { done: 0, total: 0 }
-    };
-    let goalsDone = 0;
-    for (const m of PROFILE_MILESTONES) {
-      const ts = tierStats[m.tier] || tierStats.starter;
-      ts.total++;
-      if (unlockedSet.has(m.id)) {
-        goalsDone++;
-        ts.done++;
-      }
-    }
-    const goalsTotal = PROFILE_MILESTONES.length;
-    const pct = goalsTotal > 0 ? Math.round((goalsDone / goalsTotal) * 100) : 0;
-    return { unlockedSet, tierStats, goalsDone, goalsTotal, pct };
-  }
-
-  function renderTierBadge(tier) {
-    const label = TIER_LABELS[tier] || 'New';
-    return `<span class="badge tierchip ${tier}">${escapeHtml(label)}</span>`;
-  }
 
   function openMilestonesDialog(ctx) {
     const { dialogs, state, actions } = ctx;
@@ -52,8 +25,7 @@
 
     function render(preserveScroll = false) {
       const prof = state.profile;
-      const sum = buildMilestoneSummaryData(prof);
-      const { unlockedSet, tierStats, goalsDone, goalsTotal, pct } = sum;
+      const { unlockedSet, tierStats, goalsDone, goalsTotal, pct } = buildMilestoneSummaryData(prof);
 
       const entries = MILESTONE_GROUPS.map((g) => ({
         group: g,
@@ -63,10 +35,7 @@
       const q = query.trim().toLowerCase();
       const filtered = entries.filter(({ group, st }) => {
         if (activeCat !== 'all' && group.cat !== activeCat) return false;
-        if (activeTier !== 'all') {
-          const matchesTier = group.levels.some((lv) => lv.tier === activeTier);
-          if (!matchesTier) return false;
-        }
+        if (activeTier !== 'all' && !group.levels.some((lv) => lv.tier === activeTier)) return false;
         if (activeStatus === 'done' && !st.allDone && st.doneCount === 0) return false;
         if (activeStatus === 'progress' && (st.allDone || !st.inProgress)) return false;
         if (activeStatus === 'locked' && (st.allDone || st.doneCount > 0)) return false;
@@ -108,60 +77,9 @@
         </button>
       `).join('');
 
-      const cardsHtml = filtered.map(({ group, st }) => {
-        const isOpen = expandedIds.has(group.id);
-        const pipHtml = group.multi
-          ? `<div class="mspips">${group.levels.map((lv) => `<span class="mspip ${unlockedSet.has(lv.id) ? 'filled' : ''}"></span>`).join('')}</div>`
-          : '';
-        const lvBadge = group.multi
-          ? `<span class="badge ${st.allDone ? 'gold' : st.doneCount > 0 ? 'primary' : ''}">${st.allDone ? `Max ${st.totalLevels}` : `Lv ${st.doneCount}/${st.totalLevels}`}</span>`
-          : `<span class="badge ${st.allDone ? 'gold' : ''}">${st.allDone ? 'Done' : 'Locked'}</span>`;
-        const levelsHtml = group.multi && isOpen
-          ? `
-            <div class="mslevels">
-              ${group.levels.map((lv) => {
-                const done = unlockedSet.has(lv.id);
-                return `
-                  <div class="mslevelrow ${done ? 'done' : ''}">
-                    <span class="mslevelleft">
-                      ${iconMarkup(done ? 'check' : 'lock', 'sm')}
-                      <span><strong>${escapeHtml(lv.name)}</strong>: ${escapeHtml(lv.desc)}</span>
-                    </span>
-                    ${renderTierBadge(lv.tier)}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `
-          : '';
-        const arrowHtml = group.multi
-          ? `<span class="msarrow" aria-hidden="true">${iconMarkup('chevrondown', 'sm')}</span>`
-          : '';
-        const expandAttrs = group.multi
-          ? `role="button" tabindex="0" aria-expanded="${isOpen}"`
-          : '';
-        return `
-          <div class="mscard ${group.multi ? 'expandable' : ''} ${isOpen ? 'open' : ''} ${st.allDone ? 'done' : ''}" data-msid="${group.id}" ${expandAttrs}>
-            <div class="mstop">
-              <span class="cardicon ${st.allDone ? 'boost' : st.doneCount > 0 ? 'physics' : ''}">${iconMarkup(st.allDone ? 'trophy' : group.icon, 'sm')}</span>
-              <div class="msbody">
-                <div class="mstitlerow">
-                  <span class="mstitle">${escapeHtml(group.multi ? group.name : st.active.name)}</span>
-                  ${renderTierBadge(st.active.tier)}
-                </div>
-                <div class="msdesc">${escapeHtml(st.active.desc)}</div>
-                ${pipHtml}
-              </div>
-              <div class="msright">${lvBadge}${arrowHtml}</div>
-            </div>
-            <div class="msprog">
-              <div class="msbar ${st.allDone ? 'gold' : ''}"><i style="inline-size:${st.pct}%"></i></div>
-              <span class="msproglbl">${escapeHtml(st.allDone ? 'Complete' : st.label)}</span>
-            </div>
-            ${levelsHtml}
-          </div>
-        `;
-      }).join('');
+      const cardsHtml = filtered
+        .map(({ group, st }) => renderMilestoneCardHtml(group, st, unlockedSet, expandedIds.has(group.id)))
+        .join('');
 
       const statusChips = [['all', 'All'], ['progress', 'In Progress'], ['done', 'Unlocked'], ['locked', 'Locked']]
         .map(([id, label]) => `<button type="button" class="chip ${activeStatus === id ? 'active' : ''}" data-status="${id}">${label}</button>`)
@@ -261,5 +179,5 @@
     render(false);
   }
 
-  Object.assign(BZ, { buildMilestoneSummaryData, renderTierBadge, openMilestonesDialog });
+  Object.assign(BZ, { openMilestonesDialog });
 })();

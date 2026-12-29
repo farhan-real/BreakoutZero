@@ -171,88 +171,9 @@
     writeJson(KEYS.customLevels, levels);
   }
 
-  function loadAutosave() {
-    ensureSaveMigrated();
-    return readJson(KEYS.autosave, null);
-  }
-
-  function saveAutosave(snapshot) {
-    if (!snapshot) {
-      try { localStorage.removeItem(KEYS.autosave); } catch (_) {}
-      return;
-    }
-    writeJson(KEYS.autosave, snapshot);
-  }
-
-  function loadSandboxState() {
-    ensureSaveMigrated();
-    return readJson(KEYS.sandbox, { levelId: '', perks: {} });
-  }
-
-  function saveSandboxState(data) {
-    writeJson(KEYS.sandbox, data);
-  }
-
-  function loadUiPrefs() {
-    ensureSaveMigrated();
-    return readJson(KEYS.uiPrefs, { historySort: 'score' });
-  }
-
-  function saveUiPrefs(patch) {
-    const next = { ...loadUiPrefs(), ...patch };
-    writeJson(KEYS.uiPrefs, next);
-    return next;
-  }
-
-  function recordUpgradeShown(state, ids) {
-    if (!state?.profile || !Array.isArray(ids)) return;
-    const stats = { ...(state.profile.upgradeStats || {}) };
-    for (const id of ids) {
-      const cur = stats[id] || { shown: 0, picked: 0 };
-      stats[id] = { shown: cur.shown + 1, picked: cur.picked };
-    }
-    state.profile.upgradeStats = stats;
-    saveProfile(state.profile);
-  }
-
-  function recordUpgradePicked(state, id) {
-    if (!state?.profile || !id) return;
-    const stats = { ...(state.profile.upgradeStats || {}) };
-    const cur = stats[id] || { shown: 0, picked: 0 };
-    stats[id] = { shown: cur.shown, picked: cur.picked + 1 };
-    state.profile.upgradeStats = stats;
-    saveProfile(state.profile);
-  }
-
-  function recordLevelClearStats(state, levelId, timeMs, catchRate) {
-    if (!state?.profile || !levelId) return;
-    const map = { ...(state.profile.levelStats || {}) };
-    const prev = map[levelId] || { clears: 0, bestTimeMs: Infinity, bestCatchRate: 0 };
-    map[levelId] = {
-      clears: prev.clears + 1,
-      bestTimeMs: Math.min(prev.bestTimeMs || Infinity, Math.round(timeMs)),
-      bestCatchRate: Math.max(prev.bestCatchRate || 0, Math.round(catchRate * 100))
-    };
-    state.profile.levelStats = map;
-    saveProfile(state.profile);
-  }
-
   function markSaveVersionCurrent(version = CURRENT_SAVE_VERSION) {
     try { localStorage.setItem(KEYS.saveVersion, String(version)); } catch (_) {}
     saveMigrated = true;
-  }
-
-  let persistRequested = false;
-  function requestPersistentStorage() {
-    if (persistRequested) return;
-    persistRequested = true;
-    try {
-      if (navigator.storage?.persisted && navigator.storage?.persist) {
-        navigator.storage.persisted().then((granted) => {
-          if (!granted) navigator.storage.persist().catch(() => {});
-        }).catch(() => {});
-      }
-    } catch (_) {}
   }
 
   function wipeAllData() {
@@ -263,6 +184,10 @@
   }
 
   Object.assign(BZ, {
+    SAVE_KEYS: KEYS,
+    ensureSaveMigrated,
+    readSavedJson: readJson,
+    writeSavedJson: writeJson,
     createDefaultProfile,
     loadSettings,
     saveSettings,
@@ -272,17 +197,7 @@
     saveProfile,
     loadCustomLevels,
     saveCustomLevels,
-    loadAutosave,
-    saveAutosave,
-    loadSandboxState,
-    saveSandboxState,
-    loadUiPrefs,
-    saveUiPrefs,
-    recordUpgradeShown,
-    recordUpgradePicked,
-    recordLevelClearStats,
     markSaveVersionCurrent,
-    requestPersistentStorage,
     wipeAllData
   });
 })();

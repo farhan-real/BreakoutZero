@@ -2,7 +2,7 @@
 
 (() => {
   const BZ = (window.BZ = window.BZ || {});
-  const { iconMarkup, escapeHtml } = BZ;
+  const { iconMarkup, escapeHtml, buildDialogHeadHtml } = BZ;
 
   class DialogController {
     constructor(dialogEl, onOpenChange, onUserClose = null) {
@@ -154,58 +154,24 @@
       const targetSubs = preserveScroll && wasOpen
         ? liveSubs
         : (restoreScroll ? memoSubs : (sameId && liveSubs ? { tabs: liveSubs.tabs } : null));
-      const restoreFocusIdx = preserveScroll && sameId
-        ? this.lastFocusIdx
-        : null;
+      const restoreFocusIdx = preserveScroll && sameId ? this.lastFocusIdx : null;
       this.currentId = id;
       this.allowClose = allowClose;
       this.onClose = onClose;
 
       const sizeCls = size === 'wide' ? ' wide' : size === 'full' ? ' full' : '';
       const nextCls = `m3dialog${sizeCls}${hideHeader ? ' nohead' : ''}`;
-      if (this.el.className !== nextCls) {
-        this.el.className = nextCls;
-      }
+      if (this.el.className !== nextCls) this.el.className = nextCls;
 
       if ('closedBy' in HTMLDialogElement.prototype) {
         const closedBy = allowClose ? 'closerequest' : 'none';
-        if (this.el.getAttribute('closedby') !== closedBy) {
-          this.el.setAttribute('closedby', closedBy);
-        }
+        if (this.el.getAttribute('closedby') !== closedBy) this.el.setAttribute('closedby', closedBy);
       }
 
       const closeBtn = allowClose
         ? `<button type="button" class="btn ghost sm icononly" id="dlgclosebtn" aria-label="${escapeHtml(closeLabel)}" title="${escapeHtml(closeLabel)}">${iconMarkup('close', 'sm')}</button>`
         : '';
-
-      const headRight = (headRightHtml || closeBtn)
-        ? `<div class="dlgheadright">${headRightHtml}${closeBtn}</div>`
-        : '';
-
-      const headHtml = hideHeader
-        ? `<h1 class="visuallyhidden" id="dlgheading">${escapeHtml(title)}</h1>`
-        : stackTitle
-          ? `
-            <div class="dlgheadstack">
-              <div class="dlgheadtop">
-                <div class="dlgheadleft">${headLeftHtml}</div>
-                ${headRight}
-              </div>
-              <div class="dlgtitlewrap">
-                <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
-                ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
-              </div>
-            </div>
-          `
-          : `
-            <div class="dlgheadinner">
-              <div class="dlgtitlewrap">
-                <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
-                ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
-              </div>
-              ${headRight}
-            </div>
-          `;
+      const headHtml = buildDialogHeadHtml({ title, subtitle, headLeftHtml, headRightHtml, closeBtn, hideHeader, stackTitle });
 
       const { head, scroller, body, foot, footInner } = this.ensureShell();
       head.classList.toggle('visuallyhidden', hideHeader);
@@ -229,15 +195,11 @@
       foot.hidden = !footHtml;
       footInner.innerHTML = footHtml;
 
-      if (!this.el.open) {
-        this.el.showModal();
-      }
+      if (!this.el.open) this.el.showModal();
       this.attachToastRegion();
 
       const targetScroll = (preserveScroll || restoreScroll) ? prevScroll : 0;
-      if (scroller.scrollTop !== targetScroll) {
-        scroller.scrollTop = targetScroll;
-      }
+      if (scroller.scrollTop !== targetScroll) scroller.scrollTop = targetScroll;
       this.applySubScrolls(targetSubs);
 
       if (restoreFocusIdx !== null) {
@@ -254,9 +216,7 @@
     }
 
     close() {
-      if (this.el.open) {
-        this.el.close();
-      }
+      if (this.el.open) this.el.close();
     }
 
     isOpen() {
@@ -264,63 +224,5 @@
     }
   }
 
-  function openConfirmDialog(dialogs, opts = {}) {
-    const {
-      title = 'Are you sure?',
-      subtitle = '',
-      message = '',
-      confirmLabel = 'Confirm',
-      cancelLabel = 'Cancel',
-      danger = false
-    } = opts;
-    return new Promise((resolve) => {
-      let settled = false;
-      const done = (val) => {
-        if (settled) return;
-        settled = true;
-        resolve(val);
-      };
-      const { body, foot } = dialogs.open({
-        id: 'confirm',
-        title,
-        subtitle,
-        size: 'normal',
-        allowClose: true,
-        closeLabel: 'Cancel',
-        bodyHtml: `<p class="cardsub" style="font-size:0.9rem;line-height:1.5;color:var(--md-on-surface-var)">${escapeHtml(message)}</p>`,
-        footHtml: `
-          <button type="button" class="btn ghost" id="cfmcancel">${escapeHtml(cancelLabel)}</button>
-          <button type="button" class="btn ${danger ? 'danger' : 'primary'}" id="cfmok">${escapeHtml(confirmLabel)}</button>
-        `
-      });
-      const onCancel = () => {
-        dialogs.el.removeEventListener('cancel', onCancel);
-        done(false);
-      };
-      dialogs.el.addEventListener('cancel', onCancel, { once: true });
-      foot.querySelector('#cfmcancel')?.addEventListener('click', () => {
-        dialogs.el.removeEventListener('cancel', onCancel);
-        dialogs.close();
-        done(false);
-      });
-      foot.querySelector('#cfmok')?.addEventListener('click', () => {
-        dialogs.el.removeEventListener('cancel', onCancel);
-        dialogs.close();
-        done(true);
-      });
-      body.ownerDocument.getElementById('dlgclosebtn')?.addEventListener('click', () => {
-        dialogs.el.removeEventListener('cancel', onCancel);
-        done(false);
-      }, { once: true });
-    });
-  }
-
-  function renderDialogMoney(amount, shortNum = true, label = '') {
-    const val = `$${BZ.formatScore(amount, shortNum)}`;
-    const tip = label ? `${label} money` : 'Total money';
-    const lblHtml = label ? `<span class="dlgmoneylbl">${escapeHtml(label)}</span>` : '';
-    return `<span class="dlgmoney" data-tooltip="${escapeHtml(tip)}" data-help-tip="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)} ${escapeHtml(val)}">${lblHtml}${escapeHtml(val)}</span>`;
-  }
-
-  Object.assign(BZ, { DialogController, openConfirmDialog, renderDialogMoney });
+  Object.assign(BZ, { DialogController });
 })();

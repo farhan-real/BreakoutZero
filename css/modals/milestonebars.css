@@ -1,0 +1,88 @@
+/* Milestone progress bars, pips, level rows, and tier chips */
+
+.msprog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msbar {
+  flex: 1 1 auto;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--md-surface-4);
+  overflow: clip;
+}
+
+.msbar > i {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--md-primary);
+}
+
+.msbar.gold > i {
+  background: var(--md-gold);
+}
+
+.msproglbl {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--md-on-surface-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mspips {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.mspip {
+  inline-size: 10px;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--md-surface-4);
+}
+
+.mspip.filled {
+  background: var(--md-gold);
+}
+
+.mslevels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--md-outline-subtle);
+}
+
+.mslevelrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  padding: 4px 6px;
+  border-radius: var(--shape-xs);
+  background: var(--md-surface-2);
+  color: var(--md-on-surface-var);
+}
+
+.mslevelrow.done {
+  color: var(--md-on-surface);
+}
+
+.mslevelleft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.tierchip.starter { background: var(--md-surface-3); color: var(--md-on-surface-var); }
+.tierchip.regular { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.tierchip.veteran { background: var(--md-warning-container); color: var(--md-warning); }
+.tierchip.master { background: var(--md-gold); color: var(--md-on-gold); }
