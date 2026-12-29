@@ -66,8 +66,11 @@
         paddleBounces: bounces,
         runTimeMs: totalTimeMs
       };
-    const histogramsHtml = run.mode === 'normal'
-      ? buildRunHistogramsHtml(prof.history || [currentEntry], currentEntry, shortNum)
+    const historyForCharts = Array.isArray(prof.history) ? prof.history : [];
+    const hasCurrentSaved = Boolean(run.savedHistoryDate && historyForCharts[0]?.date === run.savedHistoryDate);
+    const compareRuns = hasCurrentSaved ? historyForCharts : [currentEntry, ...historyForCharts];
+    const histogramsHtml = run.mode === 'normal' && historyForCharts.length > 0
+      ? buildRunHistogramsHtml(compareRuns, currentEntry, shortNum)
       : '';
 
     const ownedList = Object.entries(run.perks).filter(([, v]) => v > 0);
@@ -119,12 +122,12 @@
         <div class="statbox"><span class="statboxlbl">Accuracy</span><strong class="statboxval tabular">${hitRate}%</strong><span class="statboxsub">${totalMisses} miss${totalMisses === 1 ? '' : 'es'} / ${bounces} hits</span></div>
         <div class="statbox"><span class="statboxlbl">Bricks</span><strong class="statboxval tabular">${formatScore(run.stats.bricksBroken, shortNum)}</strong><span class="statboxsub">${bpm} / min</span></div>
         <div class="statbox"><span class="statboxlbl">Duration</span><strong class="statboxval tabular">${formatSeconds(totalTimeMs)}</strong><span class="statboxsub">~${avgLvlSec}s / stage</span></div>
-        <div class="statbox"><span class="statboxlbl">Wall Hits</span><strong class="statboxval tabular">${formatScore(run.stats.wallBounces || 0, shortNum)}</strong><span class="statboxsub">${run.stats.ballsLost || 0} lost</span></div>
+        <div class="statbox"><span class="statboxlbl">Wall Hits</span><strong class="statboxval tabular">${formatScore(run.stats.wallBounces || 0, shortNum)}</strong><span class="statboxsub">${run.stats.ballsLost || 0} ball${(run.stats.ballsLost || 0) === 1 ? '' : 's'} lost</span></div>
         <div class="statbox"><span class="statboxlbl">Upgrades</span><strong class="statboxval tabular">${run.stats.upgradesPicked || 0}</strong><span class="statboxsub">${Object.values(run.perks).filter((v) => v > 0).length} distinct</span></div>
       </div>
 
       ${progressionHtml ? `<div class="sectionhead">Stage Breakdown</div>${progressionHtml}` : ''}
-      ${histogramsHtml ? `<div class="sectionhead">Compared to Past Runs (${(prof.history || []).length})</div>${histogramsHtml}` : ''}
+      ${histogramsHtml ? `<div class="sectionhead">Compared to Past Runs (${compareRuns.length})</div>${histogramsHtml}` : ''}
       ${ownedRows ? `<div class="sectionhead">Final Build</div><div class="buildgrid">${ownedRows}</div>` : ''}
     `;
 

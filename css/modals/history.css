@@ -220,12 +220,19 @@
   gap: 8px;
 }
 
+.histmeta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--md-on-surface-muted);
+  line-height: 1.3;
+}
+
 .histbars {
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  block-size: 88px;
-  padding-block-start: 6px;
+  block-size: 102px;
+  padding-block-start: 4px;
 }
 
 .histcol {
@@ -234,8 +241,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   block-size: 100%;
+}
+
+.histcnt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--md-on-surface-var);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.histcol.active .histcnt {
+  color: var(--md-primary);
+}
+
+.histcol.empty .histcnt {
+  color: var(--md-on-surface-muted);
+  opacity: 0.55;
 }
 
 .histtrack {
