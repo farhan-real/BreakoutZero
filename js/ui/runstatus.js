@@ -9,6 +9,7 @@
     renderLevelThumb,
     formatScore,
     formatSeconds,
+    renderDialogMoney,
     iconMarkup,
     escapeHtml,
     getTotalLevels
@@ -67,6 +68,7 @@
       size: 'normal',
       allowClose: true,
       closeLabel: 'Back to game',
+      headRightHtml: renderDialogMoney(run.score, shortNum),
       preserveScroll,
       restoreScroll,
       bodyHtml

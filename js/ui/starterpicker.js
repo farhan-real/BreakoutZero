@@ -8,6 +8,7 @@
     UPGRADE_CATEGORIES,
     updateProfile,
     saveStarterPerk,
+    renderDialogMoney,
     iconMarkup,
     escapeHtml
   } = BZ;
@@ -120,6 +121,7 @@
         icon: 'flame',
         size: 'normal',
         allowClose: true,
+        headRightHtml: renderDialogMoney(state.profile.totalScore, state.settings.shortNumbers, 'Total'),
         preserveScroll,
         bodyHtml,
         footHtml

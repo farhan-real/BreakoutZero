@@ -158,6 +158,7 @@
           allowClose: false,
           currentLevel: run.perks[id] || 0,
           perks: run.perks,
+          money: run.score,
           showProfileActions: false
         });
       });

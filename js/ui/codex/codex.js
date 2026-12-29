@@ -10,6 +10,7 @@
     getUpgradePickRate,
     updateProfile,
     openUpgradeDetail,
+    renderDialogMoney,
     iconMarkup,
     escapeHtml
   } = BZ;
@@ -119,6 +120,7 @@
         icon: 'upgrades',
         size: 'normal',
         allowClose: true,
+        headRightHtml: renderDialogMoney(state.profile.totalScore, state.settings.shortNumbers, 'Total'),
         preserveScroll,
         restoreScroll,
         bodyHtml,

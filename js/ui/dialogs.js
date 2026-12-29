@@ -136,6 +136,7 @@
         bodyHtml = '',
         footHtml = '',
         headLeftHtml = '',
+        headRightHtml = '',
         stackTitle = false,
         preserveScroll = false,
         restoreScroll = false
@@ -177,6 +178,10 @@
         ? `<button type="button" class="btn ghost sm icononly" id="dlgclosebtn" aria-label="${escapeHtml(closeLabel)}" title="${escapeHtml(closeLabel)}">${iconMarkup('close', 'sm')}</button>`
         : '';
 
+      const headRight = (headRightHtml || closeBtn)
+        ? `<div class="dlgheadright">${headRightHtml}${closeBtn}</div>`
+        : '';
+
       const headHtml = hideHeader
         ? `<h1 class="visuallyhidden" id="dlgheading">${escapeHtml(title)}</h1>`
         : stackTitle
@@ -184,7 +189,7 @@
             <div class="dlgheadstack">
               <div class="dlgheadtop">
                 <div class="dlgheadleft">${headLeftHtml}</div>
-                ${closeBtn}
+                ${headRight}
               </div>
               <div class="dlgtitlewrap">
                 <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
@@ -198,7 +203,7 @@
                 <h1 class="dlgtitle" id="dlgheading">${escapeHtml(title)}</h1>
                 ${subtitle ? `<p class="dlgsub">${escapeHtml(subtitle)}</p>` : ''}
               </div>
-              ${closeBtn}
+              ${headRight}
             </div>
           `;
 
@@ -310,5 +315,12 @@
     });
   }
 
-  Object.assign(BZ, { DialogController, openConfirmDialog });
+  function renderDialogMoney(amount, shortNum = true, label = '') {
+    const val = `$${BZ.formatScore(amount, shortNum)}`;
+    const tip = label ? `${label} money` : 'Total money';
+    const lblHtml = label ? `<span class="dlgmoneylbl">${escapeHtml(label)}</span>` : '';
+    return `<span class="dlgmoney" data-tooltip="${escapeHtml(tip)}" data-help-tip="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)} ${escapeHtml(val)}">${lblHtml}${escapeHtml(val)}</span>`;
+  }
+
+  Object.assign(BZ, { DialogController, openConfirmDialog, renderDialogMoney });
 })();

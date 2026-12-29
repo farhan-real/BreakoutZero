@@ -8,7 +8,7 @@
     UPGRADE_BY_ID,
     evaluateMedals,
     getTotalLevels,
-    formatScore,
+    renderDialogMoney,
     iconMarkup,
     openUpgradeDetail,
     recordUpgradeShown,
@@ -109,10 +109,7 @@
       const bodyHtml = `
         ${perfBannerHtml}
         <div class="shophead">
-          <div>
-            <div class="shoppicks">Pick ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} from ${offers.length}</div>
-            <div class="cardsub">${formatScore(run.levelCaughtCoins, shortNum)} / ${formatScore(run.levelSpawnedCoins, shortNum)} coins · $${formatScore(run.score, shortNum)}</div>
-          </div>
+          <div class="shoppicks">Pick ${picksLeft} upgrade${picksLeft > 1 ? 's' : ''} from ${offers.length}</div>
           <div class="btngroup">
             <button type="button" class="btn tonal sm shoprerollbtn" id="shopreroll" ${run.rerolls <= 0 ? 'disabled' : ''}>
               <span class="shoprerolllabel">${iconMarkup('rerollrand', 'sm')} Reroll (${run.rerolls})</span>
@@ -138,6 +135,7 @@
         size: 'wide',
         allowClose: true,
         closeLabel: 'Discard run',
+        headRightHtml: renderDialogMoney(run.score, shortNum),
         preserveScroll,
         restoreScroll,
         bodyHtml

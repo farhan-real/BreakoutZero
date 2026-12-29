@@ -14,6 +14,7 @@
     getUpgradePickRate,
     updateProfile,
     startPerkPreview,
+    renderDialogMoney,
     iconMarkup,
     escapeHtml
   } = BZ;
@@ -167,6 +168,11 @@
       ${canPickHere ? `<button type="button" class="btn primary" id="detpick">${iconMarkup('check', 'sm')} ${escapeHtml(pickLabel)}</button>` : ''}
     `;
 
+    const moneyVal = opts.money !== undefined
+      ? opts.money
+      : (perks ? (state.run?.score || 0) : state.profile.totalScore);
+    const moneyLbl = opts.money !== undefined || perks ? '' : 'Total';
+
     const { body, foot } = dialogs.open({
       id: 'codexdetail',
       title: u.name,
@@ -174,6 +180,7 @@
       size: 'normal',
       allowClose,
       closeLabel: backLabel,
+      headRightHtml: renderDialogMoney(moneyVal, state.settings.shortNumbers, moneyLbl),
       onClose: onReturn ? () => { stopActivePreview(); onReturn(); } : null,
       preserveScroll,
       bodyHtml,
